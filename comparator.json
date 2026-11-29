@@ -2,14 +2,12 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "HigherLambdaModel.Lambda.ExtensionalKan.fixedFillerMixedFront",
-    "HigherLambdaModel.Lambda.ExtensionalKan.fixedFillerPentagonFront"
+    "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.mixed_front_contracts",
+    "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.pentagon_front_contracts"
   ],
-  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Quot.sound",
-    "Classical.choice"
-  ],
-  "enable_nanoda": true
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

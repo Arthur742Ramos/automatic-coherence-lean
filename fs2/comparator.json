@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["NativeKan.PalomarNative.pentagon_front_contracts"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

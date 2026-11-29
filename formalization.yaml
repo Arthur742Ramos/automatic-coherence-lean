@@ -1,69 +1,81 @@
 version: "v0.4"
+
 project:
-  name: "Automatic Coherence in Higher λ-Models: Mixed and Pentagon Fronts"
+  name: "Fixed-Filler Front Coherence for Kan Complexes"
   description: >-
-    Two explicit fixed-filler coherence results for Kan complexes. The
-    mixed front built from left and right whiskering contracts to a reflexive
-    2-cell. The inner-right pentagon front on four composable paths
-    contracts to the reflexive 2-cell on the indicated composite.
+    The chosen mixed-whiskering and pentagon front loops in an explicitly
+    presented Kan complex contract by native horn filling. Both statements
+    use the actual selected composition, whiskering and associator operations.
   authors:
-    - Arthur Freitas Ramos
-    - David Barros Hulak
-    - Ruy de Queiroz
-  license: MIT
+    - "Arthur Freitas Ramos"
+    - "David Barros Hulak"
+    - "Ruy de Queiroz"
+  license: "MIT"
   responsible_maintainers:
-    - Arthur Freitas Ramos
+    - "Arthur Freitas Ramos"
+
 classification:
   arxiv: ["math.AT", "math.LO"]
   msc2020: ["55U10", "03B35"]
+
 sources:
-  - title: "Automatic Coherence in Higher λ-Models: Lean 4.24 proof development"
-    authors:
-      - Arthur Freitas Ramos
-      - David Barros Hulak
-      - Ruy de Queiroz
-    id: "https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/1c09a9276181ed86e3980f0e7deecf7d9691734b"
-    type: formalization
-    relationship: adapts
-    license: MIT
-    note: "Lean 4.36 port of the native fixed-filler proofs, with a standalone statement module."
+  - title: "Native fixed-filler mixed and pentagon front contractions"
+    type: original-proof
+    relationship: other
+    note: >-
+      The two exact boundaries and their witness proofs are specified by this
+      formalization. This is not a priority claim for general Kan coherence.
+
 status:
   scope: >-
-    FS1 and FS2 for the displayed horn-filler operations in the internal
-    face-and-degeneracy presentation. The archive also contains an ordinary
-    realization–singular unit development, which is outside this snapshot.
-    No claim about functorial realization or uniqueness of horn fillers is made.
+    The two stated raw front contractions for any bare Kan complex with chosen
+    fillers are covered. The witnesses use the fixed native front constructions,
+    without adding coherence or filler-uniqueness hypotheses. Geometry of
+    simplicial realization, other coherence dimensions, and an interpretation
+    theorem for a whole paper are not claimed by the submission.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, Classical.choice, Quot.sound]
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
 automation:
   methods:
     - method: agent
+      models: []
       framework: "OpenAI Codex"
-      tool_setup: "Lean 4.36.0; Lean tactics; separate standalone statements and proof modules."
+      tool_setup: "Lean 4.24.0 original development; Lean 4.36.0 isolated preflight port"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud Linux"
+      prompting_notes: "Retain actual selected fillers and verify exact native boundary contracts."
   spend_usd: "not tracked"
-  notes: >-
-    AI-assisted extraction, porting and package preparation. The authors are
-    responsible for the mathematics and the claims made in this formalization.
+  notes: "Agent-assisted formalization and separate source and proof audits."
+
 fidelity:
   divergences: >-
-    Native FS1 and FS2 use the same chosen-filler operations as the source.
-    Some modules are split and declaration visibility and tactic syntax are
-    updated for Lean 4.36. The other source results are not compared here.
+    The compact dependency closure preserves the mathematical definitions of the
+    original proof development. Registry theorem wrappers express the existence of
+    the original witness as Nonempty. The scope is restricted to these two raw
+    boundaries and does not make a geometric or full-paper claim.
+
 review:
-  status: self-assessed
-  notes: "The native declarations and their axiom dependencies are checked in Lean."
+  status: "independently checked by a separate agent on Lean 4.24.0; not journal peer review"
+  reviewers:
+    - "independent Codex verification agent"
+  notes: "Compared the two exact fixed-filler boundaries, their original proof witnesses, and the axiom footprint."
+
 alignment:
-  namespace: "HigherLambdaModel.Lambda.ExtensionalKan"
+  namespace: "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative"
   statements:
-    - source: "FS1, NativeMixedShells: KanComplex.frontSeedFS1_native"
-      lean: HigherLambdaModel.Lambda.ExtensionalKan.fixedFillerMixedFront
-      module: Solution
+    - source: "Native mixed-whiskering front contraction (FS1)"
+      lean: "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.mixed_front_contracts"
+      module: "Solution"
       status: proved
-      note: "Packages the explicit Path3 witness in Nonempty."
-    - source: "FS2, NativePentagonShells: KanComplex.frontSeedFS2_native"
-      lean: HigherLambdaModel.Lambda.ExtensionalKan.fixedFillerPentagonFront
-      module: Solution
+      note: "Asserts inhabitation of the exact Path3 from the native mixed-whiskering front to the indicated reflexive Path2."
+    - source: "Native pentagon front contraction (FS2)"
+      lean: "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.pentagon_front_contracts"
+      module: "Solution"
       status: proved
-      note: "Packages the explicit Path3 witness in Nonempty."
-acknowledgements: "Lean 4 and the Palomar Registry tools."
+      note: "Asserts inhabitation of the exact Path3 from the native pentagon front to the indicated reflexive Path2."
+
+acknowledgements: "The Lean 4 project and its bundled proof checking tools."

@@ -1,37 +1,47 @@
-# Automatic Coherence in Higher λ-Models
+# Fixed-Filler Front Coherence for Kan Complexes
 
-Arthur Freitas Ramos, David Barros Hulak, and Ruy de Queiroz
+This dependency-free Lean 4.36.0 project formalizes two exact statements:
 
-## What the two theorems say
+- **FS1:** The selected front loop of the native mixed-whiskering construction contracts.
+- **FS2:** The selected front loop of the native pentagon construction contracts.
 
-A Kan complex supplies a chosen filler for each horn. This does not make
-the choices unique. Consequently, two composites with the same boundary
-are not automatically the same simplex. The proofs establish higher cells
-between specific composites formed using those choices.
+Both statements quantify over the original Kan-complex interface with arbitrary
+chosen horn fillers. No filler-uniqueness axiom, extensionality condition, or
+additional coherence structure is assumed. Each result is the inhabitation of its
+specified type of 3-simplex witnesses. This project does not claim geometric
+realization, a whole-paper theorem, or higher coherence beyond these statements.
 
-* **Mixed front (FS1).** Start with a 2-cell between parallel paths. Whisker
-  it on the left and right by composable paths. The chosen mixed front
-  comparing the middle and right constructions forms a loop at the final
-  vertex. That loop admits a 3-cell to the reflexive 2-cell.
-* **Pentagon front (FS2).** Start with four composable paths. The chosen
-  inner-right pentagon front is a 2-loop on the designated composite of
-  the last three paths. It admits a 3-cell to the reflexive 2-cell there.
+`Challenge.lean` imports only the Lean distribution. Its shared prefix with
+`Solution.lean` includes the original operations and front definitions rather
+than trusting a project-local import. Only the two final Challenge theorem
+bodies are intentionally omitted. Solution builds with none omitted, and its two
+witnesses use the checked native horn constructions. The Comparator has no
+definition holes; it compares the definitions in both theorem statements
+transitively. Standard Lean axioms only are permitted.
 
-The Solution wraps each explicitly constructed 3-cell in Nonempty. Neither
-statement takes a front contraction or a uniqueness principle as a
-hypothesis. Challenge.lean is standalone and reconstructs the precise
-chosen-filler operations; Solution.lean imports the underlying proofs
-instead of importing the Challenge.
+The original chosen-front source is the independently checked native v4 Lean
+4.24.0 snapshot. This compact port uses Lean 4.36.0's documented proof
+elaboration options and `simpa ... using!` compatibility syntax without changing
+the mathematical operations. The native original model and the compact model
+have independently verified identical front simplex values and mutually
+convertible Path3 witnesses under their canonical fieldwise repackaging.
 
-## Reproduce
+To reproduce the ordinary build with the declared Lean release:
 
-Use the pinned Lean 4.36.0 toolchain and run lake build. The two intentional
-holes are only in Challenge.lean. The Solution and its imported proof
-modules require no external Lean packages. Comparator is configured to
-match both theorem statements, including the exact definitions they depend
-on. No definition bodies are left unspecified.
+```sh
+lake build
+```
 
-This snapshot covers the two fixed-filler results. The broader [Lean 4.24
-development](https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/1c09a9276181ed86e3980f0e7deecf7d9691734b)
-also contains a separate ordinary realization–singular unit theorem; that
-theorem is not part of this Comparator package.
+For the protected verification on a compatible Linux runner, use the official
+Palomar Template Comparator invocation with the toolchain's NanoDa and con-ron
+kernels. No Mathlib cache retrieval is needed; the manifest has no packages.
+
+
+This is the combined mathematical build. For registry rendering, use the
+two smaller projects in [fs1](fs1) and [fs2](fs2), each with its own
+Challenge, Solution, Comparator configuration, and metadata. They retain
+both results across two entries; the earlier combined rendering exceeded
+Palomar's per-file HTML limit.
+
+The broader [Lean 4.24 archive](https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/1c09a9276181ed86e3980f0e7deecf7d9691734b)
+contains the original fixed-filler development and additional results.

@@ -1,13 +1,11 @@
-name = "AutomaticCoherencePalomar"
+name = "nativeFrontCoherencePalomar"
 version = "0.1.0"
-defaultTargets = ["Proof", "Challenge", "Solution"]
-
-[[lean_lib]]
-name = "Proof"
-roots = ["HigherLambdaModel.Lambda.Term", "HigherLambdaModel.Lambda.Reduction", "HigherLambdaModel.Simplicial.OmegaGroupoid", "HigherLambdaModel.Lambda.HigherTerms", "HigherLambdaModel.Lambda.ExtensionalKanCore", "HigherLambdaModel.Lambda.ExtensionalKanHigherBase", "HigherLambdaModel.Lambda.ExtensionalKanHigher", "HigherLambdaModel.Lambda.FrontSeedIntegration", "NativeHornFillerComparison", "NativePentagonRaw", "NativePentagonShells", "NativeMixedRaw", "NativeMixedShells", "NativeFrontSeedUnconditional"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[lean_lib]]
 name = "Challenge"
+roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
+roots = ["Solution"]
