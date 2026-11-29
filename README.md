@@ -1,47 +1,32 @@
-# Fixed-Filler Front Coherence for Kan Complexes
+# Automatic Coherence in Extensional Kan Lambda Models
 
-This dependency-free Lean 4.36.0 project formalizes two exact statements:
+The original front-seed sufficiency theorem assumed that an extensional Kan
+lambda model carried two additional coherence witnesses. The first open
+problem in [Section 9.3 of the earlier paper](https://arxiv.org/html/2604.12981v1)
+asked whether these witnesses follow from the extensional Kan model itself.
 
-- **FS1:** The selected front loop of the native mixed-whiskering construction contracts.
-- **FS2:** The selected front loop of the native pentagon construction contracts.
+This formalization verifies two statements:
 
-Both statements quantify over the original Kan-complex interface with arbitrary
-chosen horn fillers. No filler-uniqueness axiom, extensionality condition, or
-additional coherence structure is assumed. Each result is the inhabitation of its
-specified type of 3-simplex witnesses. This project does not claim geometric
-realization, a whole-paper theorem, or higher coherence beyond these statements.
+1. **Model-preserving completion.** Every extensional Kan lambda model admits
+   a front-seed coherent extension whose projection is exactly the input.
+2. **Semantic pentagon without front seeds.** For any four composable
+   βη reduction sequences interpreted in the input model, there is a semantic
+   3-cell between the two structural pentagon composites of associators and
+   whiskering. There is no additional coherence assumption.
 
-`Challenge.lean` imports only the Lean distribution. Its shared prefix with
-`Solution.lean` includes the original operations and front definitions rather
-than trusting a project-local import. Only the two final Challenge theorem
-bodies are intentionally omitted. Solution builds with none omitted, and its two
-witnesses use the checked native horn constructions. The Comparator has no
-definition holes; it compares the definitions in both theorem statements
-transitively. Standard Lean axioms only are permitted.
+The mixed and pentagon front contractions are ingredients of the proof, not
+the statements selected for comparison. The second result retains the
+predecessor's actual interpretation and pentagon boundaries. The underlying
+model is not replaced by an equivalent model. The result assumes an already
+extensional lambda model with chosen Kan horn fillers; it says neither that
+fillers are unique nor that all higher coherence is automatic.
 
-The original chosen-front source is the independently checked native v4 Lean
-4.24.0 snapshot. This compact port uses Lean 4.36.0's documented proof
-elaboration options and `simpa ... using!` compatibility syntax without changing
-the mathematical operations. The native original model and the compact model
-have independently verified identical front simplex values and mutually
-convertible Path3 witnesses under their canonical fieldwise repackaging.
+The [original Lean 4.24 development](https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/f9ffc52e142e0e6c71976547ca2c4dac3c181cbe)
+is the mathematical source. These standalone modules retain the declarations
+needed for the two statements and their proofs under Lean 4.36.0, using no
+external Lean package dependencies. The only intentional holes are the two
+Challenge theorem bodies; no definitions are exempted from comparison.
 
-To reproduce the ordinary build with the declared Lean release:
+## Verification status
 
-```sh
-lake build
-```
-
-For the protected verification on a compatible Linux runner, use the official
-Palomar Template Comparator invocation with the toolchain's NanoDa and con-ron
-kernels. No Mathlib cache retrieval is needed; the manifest has no packages.
-
-
-This is the combined mathematical build. For registry rendering, use the
-two smaller projects in [fs1](fs1) and [fs2](fs2), each with its own
-Challenge, Solution, Comparator configuration, and metadata. They retain
-both results across two entries; the earlier combined rendering exceeded
-Palomar's per-file HTML limit.
-
-The broader [Lean 4.24 archive](https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/1c09a9276181ed86e3980f0e7deecf7d9691734b)
-contains the original fixed-filler development and additional results.
+Both Solution theorems pass Lean 4.36.0 with only the standard axioms. The protected Comparator and registry rendering checks are pending; this branch is a candidate, not a submission.

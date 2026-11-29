@@ -2,12 +2,14 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.mixed_front_contracts",
-    "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.pentagon_front_contracts"
+    "HigherLambdaModel.Lambda.ExtensionalKan.frontSeedCompletion_exists",
+    "HigherLambdaModel.Lambda.ExtensionalKan.reductionSeq_pentagon_without_front_seeds"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ]
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
 }

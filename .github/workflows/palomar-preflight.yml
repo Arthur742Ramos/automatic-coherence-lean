@@ -1,20 +1,13 @@
 name: Palomar candidate preflight
 on:
   push:
-    branches: [palomar-fixed-filler-lean436]
+    branches: [palomar-automatic-coherence-lean436]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [".", fs1, fs2]
-    defaults:
-      run:
-        working-directory: ${{ matrix.project }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

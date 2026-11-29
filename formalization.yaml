@@ -1,81 +1,71 @@
 version: "v0.4"
-
 project:
-  name: "Fixed-Filler Front Coherence for Kan Complexes"
+  name: "Automatic Coherence in Extensional Kan Lambda Models"
   description: >-
-    The chosen mixed-whiskering and pentagon front loops in an explicitly
-    presented Kan complex contract by native horn filling. Both statements
-    use the actual selected composition, whiskering and associator operations.
+    Every extensional Kan lambda model admits a front-seed coherent extension
+    whose underlying model is exactly the original. Consequently the structural
+    semantic pentagon for four composable interpreted reduction sequences needs
+    no extra front-seed hypothesis.
   authors:
-    - "Arthur Freitas Ramos"
-    - "David Barros Hulak"
-    - "Ruy de Queiroz"
-  license: "MIT"
+    - Arthur Freitas Ramos
+    - David Barros Hulak
+    - Ruy de Queiroz
+  license: MIT
   responsible_maintainers:
-    - "Arthur Freitas Ramos"
-
+    - Arthur Freitas Ramos
 classification:
-  arxiv: ["math.AT", "math.LO"]
-  msc2020: ["55U10", "03B35"]
-
+  arxiv: ["math.LO", "math.AT"]
+  msc2020: ["03B40", "55U10", "03B35"]
 sources:
-  - title: "Native fixed-filler mixed and pentagon front contractions"
-    type: original-proof
-    relationship: other
-    note: >-
-      The two exact boundaries and their witness proofs are specified by this
-      formalization. This is not a priority claim for general Kan coherence.
-
+  - title: "Recursive Completion in Higher Lambda Models: Front-Seed Semantics, Proof-Relevant Witnesses, and the K-infinity Model"
+    id: "https://arxiv.org/abs/2604.12981"
+    type: preprint
+    relationship: background
+    note: "Theorem 6.8 assumes front seeds; Section 9.3(1) asks whether the assumption can be removed."
+  - title: "Automatic Coherence in Higher Lambda Models: Lean 4.24 proof development"
+    authors:
+      - Arthur Freitas Ramos
+      - David Barros Hulak
+      - Ruy de Queiroz
+    id: "https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/f9ffc52e142e0e6c71976547ca2c4dac3c181cbe"
+    type: formalization
+    relationship: adapts
+    license: MIT
+    note: "Native fixed-recipe witnesses and a model-preserving lift; the structural pentagon is specialized to the original model."
 status:
   scope: >-
-    The two stated raw front contractions for any bare Kan complex with chosen
-    fillers are covered. The witnesses use the fixed native front constructions,
-    without adding coherence or filler-uniqueness hypotheses. Geometry of
-    simplicial realization, other coherence dimensions, and an interpretation
-    theorem for a whole paper are not claimed by the submission.
+    Front-seed completion for the given extensional models and the indicated
+    structural semantic 3-cell. The models are already extensional and have
+    chosen Kan horn fillers. This is not filler uniqueness, full all-dimensional
+    coherence, or a statement about an arbitrary non-extensional model.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
-      models: []
       framework: "OpenAI Codex"
-      tool_setup: "Lean 4.24.0 original development; Lean 4.36.0 isolated preflight port"
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "cloud Linux"
-      prompting_notes: "Retain actual selected fillers and verify exact native boundary contracts."
+      tool_setup: "Lean 4.36.0 and Lake; dependency-closure extraction and comparison."
   spend_usd: "not tracked"
-  notes: "Agent-assisted formalization and separate source and proof audits."
-
+  notes: >-
+    AI assisted with the formalization, proof extraction, and package preparation.
+    The authors are responsible for the mathematics.
 fidelity:
   divergences: >-
-    The compact dependency closure preserves the mathematical definitions of the
-    original proof development. Registry theorem wrappers express the existence of
-    the original witness as Nonempty. The scope is restricted to these two raw
-    boundaries and does not make a geometric or full-paper claim.
-
+    Uses the original operations in the face-and-degeneracy presentation.
+    Theorems record the existence of the extension and the indicated 3-cell;
+    they do not compare other results of the source development.
 review:
-  status: "independently checked by a separate agent on Lean 4.24.0; not journal peer review"
-  reviewers:
-    - "independent Codex verification agent"
-  notes: "Compared the two exact fixed-filler boundaries, their original proof witnesses, and the axiom footprint."
-
+  status: self-assessed
+  notes: "Selected theorems build in Lean 4.36 and their axiom dependencies were audited."
 alignment:
-  namespace: "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative"
+  namespace: "HigherLambdaModel.Lambda.ExtensionalKan"
   statements:
-    - source: "Native mixed-whiskering front contraction (FS1)"
-      lean: "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.mixed_front_contracts"
-      module: "Solution"
+    - source: "Section 9.3(1); NativeFrontSeedUnconditional: model-preserving completion"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.frontSeedCompletion_exists
+      module: Solution
       status: proved
-      note: "Asserts inhabitation of the exact Path3 from the native mixed-whiskering front to the indicated reflexive Path2."
-    - source: "Native pentagon front contraction (FS2)"
-      lean: "HigherLambdaModel.Lambda.ExtensionalKan.PalomarNative.pentagon_front_contracts"
-      module: "Solution"
+    - source: "Theorem 6.8(ii) on the original model, dropping the additional seed hypothesis"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.reductionSeq_pentagon_without_front_seeds
+      module: Solution
       status: proved
-      note: "Asserts inhabitation of the exact Path3 from the native pentagon front to the indicated reflexive Path2."
-
-acknowledgements: "The Lean 4 project and its bundled proof checking tools."
