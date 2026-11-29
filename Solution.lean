@@ -4,6 +4,7 @@ public import Lean
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1600000
 set_option linter.unusedVariables false
+set_option backward.proofsInPublic true
 namespace HigherLambdaModel.Lambda
 universe u
 inductive Term : Type where
@@ -109,12 +110,11 @@ def KanComplex.reflPath2 (K : KanComplex) {a b : K.Obj} (p : K.PathSpace a b) : 
     { simplex := K.degen 1 1 p.simplex
       face0 := ?_, face1 := ?_, face2 := ?_ }
   · calc
-      K.face 1 0 (K.degen 1 1 p.simplex) = K.degen 0 0 (K.face 0 0 p.simplex) := by
-              simpa using (K.face_degen_lt 0 p.simplex (i := 0) (j := 1) (by omega) (by omega))
+      K.face 1 0 (K.degen 1 1 p.simplex) = K.degen 0 0 (K.face 0 0 p.simplex) := (K.face_degen_lt 0 p.simplex (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.degen 0 0 b := by rw [p.target]
       _ = (K.reflPath b).simplex := rfl
-  · simpa using (K.face_degen_eq 0 p.simplex (i := 1) (by omega))
-  · simpa using (K.face_degen_succ 0 p.simplex (i := 1) (by omega))
+  · simpa using (K.face_degen_eq 0 p.simplex (i := 1) (of_decide_eq_true rfl))
+  · simpa using (K.face_degen_succ 0 p.simplex (i := 1) (of_decide_eq_true rfl))
 structure KanComplex.Path3 (K : KanComplex) {a b : K.Obj}
     {p q : K.PathSpace a b} (α β : K.Path2 p q) where
   simplex : K.Simplex 3
@@ -126,15 +126,14 @@ def KanComplex.sourceDegenerateTriangle (K : KanComplex) {a b : K.Obj} (p : K.Pa
   refine
     { simplex := K.degen 1 0 p.simplex
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · simpa using (K.face_degen_eq 0 p.simplex (i := 0) (by omega))
-  · simpa using (K.face_degen_succ 0 p.simplex (i := 0) (by omega))
+  · simpa using (K.face_degen_eq 0 p.simplex (i := 0) (of_decide_eq_true rfl))
+  · simpa using (K.face_degen_succ 0 p.simplex (i := 0) (of_decide_eq_true rfl))
   · calc
-      K.face 1 2 (K.degen 1 0 p.simplex) = K.degen 0 0 (K.face 0 1 p.simplex) := by
-              simpa using (K.face_degen_gt 0 p.simplex (i := 2) (j := 0) (by omega) (by omega))
+      K.face 1 2 (K.degen 1 0 p.simplex) = K.degen 0 0 (K.face 0 1 p.simplex) := (K.face_degen_gt 0 p.simplex (i := 2) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.degen 0 0 a := by rw [p.source]
       _ = (K.reflPath a).simplex := rfl
 def KanComplex.compHorn (K : KanComplex) {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) : Horn K.toSimplicialSet 1 1 :=
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ => if h0 : i = 0 then q.simplex else p.simplex
     compatibility := by
       intro i j hi hj hmi hmj hij
@@ -153,34 +152,31 @@ def KanComplex.compPath (K : KanComplex) {a b c : K.Obj} (p : K.PathSpace a b) (
       source := ?_, target := ?_ }
   · have h2 : K.face 1 2 (K.compSimplex p q) = p.simplex := by
       simpa [KanComplex.compSimplex, Λ] using!
-      K.fill_spec Λ (i := 2) (by omega) (by omega)
+      K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 0 1 (K.face 1 1 (K.compSimplex p q)) = K.face 0 1 (K.face 1 2 (K.compSimplex p q)) := by
-              symm
-              simpa [KanComplex.compSimplex] using (K.face_face 0 (K.compSimplex p q) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 0 1 p.simplex := by rw [h2]
+      K.face 0 1 (K.face 1 1 (K.compSimplex p q)) = K.face 0 1 (K.face 1 2 (K.compSimplex p q)) := (K.face_face 0 (K.compSimplex p q) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 0 1 p.simplex := congrArg (K.face 0 1) h2
       _ = a := p.source
   · have h0 : K.face 1 0 (K.compSimplex p q) = q.simplex := by
       simpa [KanComplex.compSimplex, Λ] using!
-      K.fill_spec Λ (i := 0) (by omega) (by omega)
+      K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 0 0 (K.face 1 1 (K.compSimplex p q)) = K.face 0 0 (K.face 1 0 (K.compSimplex p q)) := by
-              simpa [KanComplex.compSimplex] using (K.face_face 0 (K.compSimplex p q) (i := 0) (j := 0) (by omega) (by omega))
-      _ = K.face 0 0 q.simplex := by rw [h0]
+      K.face 0 0 (K.face 1 1 (K.compSimplex p q)) = K.face 0 0 (K.face 1 0 (K.compSimplex p q)) := (K.face_face 0 (K.compSimplex p q) (i := 0) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 0 0 q.simplex := congrArg (K.face 0 0) h0
       _ = c := q.target
 def KanComplex.compTriangle (K : KanComplex) {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) : K.Triangle p (K.compPath p q) q := by
   let Λ := K.compHorn p q
   refine
     { simplex := K.compSimplex p q
       face0 := ?_, face1 := rfl, face2 := ?_ }
-  · simpa [KanComplex.compSimplex, Λ] using! (K.fill_spec Λ (i := 0) (by omega) (by omega))
-  · simpa [KanComplex.compSimplex, Λ] using! (K.fill_spec Λ (i := 2) (by omega) (by omega))
+  · simpa [KanComplex.compSimplex, Λ] using! (K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+  · simpa [KanComplex.compSimplex, Λ] using! (K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
 def KanComplex.transPath2 (K : KanComplex) {a b : K.Obj}
     {p q r : K.PathSpace a b} (α : K.Path2 p q) (β : K.Path2 q r) :
     K.Path2 p r := by
   let ε := K.reflPath2 (K.reflPath b)
   let Λ : Horn K.toSimplicialSet 2 2 :=
-    { missing_le := by omega
+    { missing_le := of_decide_eq_true rfl
       facet := fun i _ =>
         if h0 : i = 0 then ε.simplex else if h1 : i = 1 then β.simplex else α.simplex
       compatibility := by
@@ -197,24 +193,24 @@ def KanComplex.transPath2 (K : KanComplex) {a b : K.Obj}
   refine
     { simplex := K.face 2 2 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = ε.simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = ε.simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 ε.simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 ε.simplex := congrArg (K.face 1 1) h0
       _ = (K.reflPath b).simplex := ε.face1
-  · have h1 : K.face 2 1 (K.fill Λ) = β.simplex := K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · have h1 : K.face 2 1 (K.fill Λ) = β.simplex := K.fill_spec Λ (i := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 1 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 β.simplex := by rw [h1]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 β.simplex := congrArg (K.face 1 1) h1
       _ = r.simplex := β.face1
-  · have h3 : K.face 2 3 (K.fill Λ) = α.simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = α.simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 2 (K.fill Λ)) = K.face 1 2 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (by omega) (by omega))
-      _ = K.face 1 2 α.simplex := by rw [h3]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 2 α.simplex := congrArg (K.face 1 2) h3
       _ = p.simplex := α.face2
 def KanComplex.symmPath2 (K : KanComplex) {a b : K.Obj}
     {p q : K.PathSpace a b} (α : K.Path2 p q) :
@@ -222,7 +218,7 @@ def KanComplex.symmPath2 (K : KanComplex) {a b : K.Obj}
   let ε := K.reflPath2 (K.reflPath b)
   let ρ := K.reflPath2 p
   let Λ : Horn K.toSimplicialSet 2 1 :=
-    { missing_le := by omega
+    { missing_le := of_decide_eq_true rfl
       facet := fun i _ =>
         if h0 : i = 0 then ε.simplex else if h2 : i = 2 then ρ.simplex else α.simplex
       compatibility := by
@@ -239,32 +235,32 @@ def KanComplex.symmPath2 (K : KanComplex) {a b : K.Obj}
   refine
     { simplex := K.face 2 1 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = ε.simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = ε.simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 1 (K.fill Λ)) = K.face 1 0 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 0) (by omega) (by omega))
-      _ = K.face 1 0 ε.simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 0 ε.simplex := congrArg (K.face 1 0) h0
       _ = (K.reflPath b).simplex := ε.face0
-  · have h2 : K.face 2 2 (K.fill Λ) = ρ.simplex := K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · have h2 : K.face 2 2 (K.fill Λ) = ρ.simplex := K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 1 (K.fill Λ)) = K.face 1 1 (K.face 2 2 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 ρ.simplex := by rw [h2]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 ρ.simplex := congrArg (K.face 1 1) h2
       _ = p.simplex := ρ.face1
-  · have h3 : K.face 2 3 (K.fill Λ) = α.simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = α.simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 1 (K.fill Λ)) = K.face 1 1 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 2) (by omega) (by omega))
-      _ = K.face 1 1 α.simplex := by rw [h3]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 α.simplex := congrArg (K.face 1 1) h3
       _ = q.simplex := α.face1
 def KanComplex.triangleComparisonHorn (K : KanComplex) {a b c : K.Obj}
     {p : K.PathSpace a b} {m n : K.PathSpace a c} {q : K.PathSpace b c}
     (τ₁ : K.Triangle p m q) (τ₂ : K.Triangle p n q) :
     Horn K.toSimplicialSet 2 1 :=
   let ε := K.reflPath2 q
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ =>
       if h0 : i = 0 then ε.simplex else if h2 : i = 2 then τ₂.simplex else τ₁.simplex
     compatibility := by
@@ -290,29 +286,24 @@ def KanComplex.trianglePath2 (K : KanComplex) {a b c : K.Obj}
   refine
     { simplex := K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.triangleComparisonSimplex τ₁ τ₂) = (K.reflPath2 q).simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.triangleComparisonSimplex τ₁ τ₂) = (K.reflPath2 q).simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 0 (K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)) = K.face 1 0 (K.face 2 0 (K.triangleComparisonSimplex τ₁ τ₂)) := by
-              simpa using (K.face_face 1 (K.triangleComparisonSimplex τ₁ τ₂) (i := 0) (j := 0) (by omega) (by omega))
-      _ = K.face 1 0 (K.reflPath2 q).simplex := by rw [h0]
+      K.face 1 0 (K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)) = K.face 1 0 (K.face 2 0 (K.triangleComparisonSimplex τ₁ τ₂)) := (K.face_face 1 (K.triangleComparisonSimplex τ₁ τ₂) (i := 0) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 0 (K.reflPath2 q).simplex := congrArg (K.face 1 0) h0
       _ = (K.reflPath c).simplex := (K.reflPath2 q).face0
-  · have h2 : K.face 2 2 (K.triangleComparisonSimplex τ₁ τ₂) = τ₂.simplex := K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · have h2 : K.face 2 2 (K.triangleComparisonSimplex τ₁ τ₂) = τ₂.simplex := K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 1 (K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)) = K.face 1 1 (K.face 2 2 (K.triangleComparisonSimplex τ₁ τ₂)) := by
-              symm
-              simpa using (K.face_face 1 (K.triangleComparisonSimplex τ₁ τ₂) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 τ₂.simplex := by rw [h2]
+      K.face 1 1 (K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)) = K.face 1 1 (K.face 2 2 (K.triangleComparisonSimplex τ₁ τ₂)) := (K.face_face 1 (K.triangleComparisonSimplex τ₁ τ₂) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 1 τ₂.simplex := congrArg (K.face 1 1) h2
       _ = n.simplex := τ₂.face1
-  · have h3 : K.face 2 3 (K.triangleComparisonSimplex τ₁ τ₂) = τ₁.simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.triangleComparisonSimplex τ₁ τ₂) = τ₁.simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 2 (K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)) = K.face 1 1 (K.face 2 3 (K.triangleComparisonSimplex τ₁ τ₂)) := by
-              symm
-              simpa using (K.face_face 1 (K.triangleComparisonSimplex τ₁ τ₂) (i := 1) (j := 2) (by omega) (by omega))
-      _ = K.face 1 1 τ₁.simplex := by rw [h3]
+      K.face 1 2 (K.face 2 1 (K.triangleComparisonSimplex τ₁ τ₂)) = K.face 1 1 (K.face 2 3 (K.triangleComparisonSimplex τ₁ τ₂)) := (K.face_face 1 (K.triangleComparisonSimplex τ₁ τ₂) (i := 1) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 1 τ₁.simplex := congrArg (K.face 1 1) h3
       _ = m.simplex := τ₁.face1
 def KanComplex.assocTriangle (K : KanComplex) {a b c d : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) (r : K.PathSpace c d) : K.Triangle p (K.compPath (K.compPath p q) r) (K.compPath q r) := by
   let Λ : Horn K.toSimplicialSet 2 2 :=
-    { missing_le := by omega
+    { missing_le := of_decide_eq_true rfl
       facet := fun i _ =>
         if h0 : i = 0 then (K.compTriangle q r).simplex
         else if h1 : i = 1 then (K.compTriangle (K.compPath p q) r).simplex
@@ -331,23 +322,23 @@ def KanComplex.assocTriangle (K : KanComplex) {a b c d : K.Obj} (p : K.PathSpace
   refine
     { simplex := K.face 2 2 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = (K.compTriangle q r).simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = (K.compTriangle q r).simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle q r).simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.compTriangle q r).simplex := congrArg (K.face 1 1) h0
       _ = (K.compPath q r).simplex := (K.compTriangle q r).face1
-  · have h1 : K.face 2 1 (K.fill Λ) = (K.compTriangle (K.compPath p q) r).simplex := K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · have h1 : K.face 2 1 (K.fill Λ) = (K.compTriangle (K.compPath p q) r).simplex := K.fill_spec Λ (i := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 1 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle (K.compPath p q) r).simplex := by rw [h1]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.compTriangle (K.compPath p q) r).simplex := congrArg (K.face 1 1) h1
       _ = (K.compPath (K.compPath p q) r).simplex := (K.compTriangle (K.compPath p q) r).face1
-  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle p q).simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle p q).simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 2 (K.fill Λ)) = K.face 1 2 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (by omega) (by omega))
+              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.face 1 2 (K.compTriangle p q).simplex := by rw [h3]
       _ = p.simplex := (K.compTriangle p q).face2
 def KanComplex.associatorPath2 (K : KanComplex) {a b c d : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) (r : K.PathSpace c d) : K.Path2 (K.compPath (K.compPath p q) r) (K.compPath p (K.compPath q r)) :=
@@ -357,7 +348,7 @@ def KanComplex.whiskerRightTriangle (K : KanComplex) {a b c : K.Obj}
     K.Triangle q (K.compPath p r) r := by
   let αinv := K.symmPath2 α
   let Λ : Horn K.toSimplicialSet 2 2 :=
-    { missing_le := by omega
+    { missing_le := of_decide_eq_true rfl
       facet := fun i _ =>
         if h0 : i = 0 then (K.sourceDegenerateTriangle r).simplex
         else if h1 : i = 1 then (K.compTriangle p r).simplex
@@ -376,31 +367,31 @@ def KanComplex.whiskerRightTriangle (K : KanComplex) {a b c : K.Obj}
   refine
     { simplex := K.face 2 2 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = (K.sourceDegenerateTriangle r).simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = (K.sourceDegenerateTriangle r).simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.sourceDegenerateTriangle r).simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.sourceDegenerateTriangle r).simplex := congrArg (K.face 1 1) h0
       _ = r.simplex := (K.sourceDegenerateTriangle r).face1
-  · have h1 : K.face 2 1 (K.fill Λ) = (K.compTriangle p r).simplex := K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · have h1 : K.face 2 1 (K.fill Λ) = (K.compTriangle p r).simplex := K.fill_spec Λ (i := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 1 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle p r).simplex := by rw [h1]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.compTriangle p r).simplex := congrArg (K.face 1 1) h1
       _ = (K.compPath p r).simplex := (K.compTriangle p r).face1
-  · have h3 : K.face 2 3 (K.fill Λ) = αinv.simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = αinv.simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 2 (K.fill Λ)) = K.face 1 2 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (by omega) (by omega))
-      _ = K.face 1 2 αinv.simplex := by rw [h3]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 2 αinv.simplex := congrArg (K.face 1 2) h3
       _ = q.simplex := αinv.face2
 def KanComplex.whiskerRightPath2 (K : KanComplex) {a b c : K.Obj}
     {p q : K.PathSpace a b} (α : K.Path2 p q) (r : K.PathSpace b c) :
     K.Path2 (K.compPath p r) (K.compPath q r) :=
   K.trianglePath2 (K.whiskerRightTriangle α r) (K.compTriangle q r)
 def KanComplex.whiskerLeftHorn (K : KanComplex) {x a b : K.Obj} (r : K.PathSpace x a) {p q : K.PathSpace a b} (α : K.Path2 p q) : Horn K.toSimplicialSet 2 1 :=
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ =>
       if h0 : i = 0 then α.simplex
       else if h2 : i = 2 then (K.compTriangle r q).simplex
@@ -423,31 +414,26 @@ def KanComplex.whiskerLeftPath2 (K : KanComplex) {x a b : K.Obj} (r : K.PathSpac
   refine
     { simplex := K.face 2 1 (K.whiskerLeftSimplex r α)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.whiskerLeftSimplex r α) = α.simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.whiskerLeftSimplex r α) = α.simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 0 (K.face 2 1 (K.whiskerLeftSimplex r α)) = K.face 1 0 (K.face 2 0 (K.whiskerLeftSimplex r α)) := by
-              simpa using (K.face_face 1 (K.whiskerLeftSimplex r α) (i := 0) (j := 0) (by omega) (by omega))
-      _ = K.face 1 0 α.simplex := by rw [h0]
+      K.face 1 0 (K.face 2 1 (K.whiskerLeftSimplex r α)) = K.face 1 0 (K.face 2 0 (K.whiskerLeftSimplex r α)) := (K.face_face 1 (K.whiskerLeftSimplex r α) (i := 0) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 0 α.simplex := congrArg (K.face 1 0) h0
       _ = (K.reflPath b).simplex := α.face0
-  · have h2 : K.face 2 2 (K.whiskerLeftSimplex r α) = (K.compTriangle r q).simplex := K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · have h2 : K.face 2 2 (K.whiskerLeftSimplex r α) = (K.compTriangle r q).simplex := K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 1 (K.face 2 1 (K.whiskerLeftSimplex r α)) = K.face 1 1 (K.face 2 2 (K.whiskerLeftSimplex r α)) := by
-              symm
-              simpa using (K.face_face 1 (K.whiskerLeftSimplex r α) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle r q).simplex := by rw [h2]
+      K.face 1 1 (K.face 2 1 (K.whiskerLeftSimplex r α)) = K.face 1 1 (K.face 2 2 (K.whiskerLeftSimplex r α)) := (K.face_face 1 (K.whiskerLeftSimplex r α) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 1 (K.compTriangle r q).simplex := congrArg (K.face 1 1) h2
       _ = (K.compPath r q).simplex := (K.compTriangle r q).face1
-  · have h3 : K.face 2 3 (K.whiskerLeftSimplex r α) = (K.compTriangle r p).simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.whiskerLeftSimplex r α) = (K.compTriangle r p).simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 2 (K.face 2 1 (K.whiskerLeftSimplex r α)) = K.face 1 1 (K.face 2 3 (K.whiskerLeftSimplex r α)) := by
-              symm
-              simpa using (K.face_face 1 (K.whiskerLeftSimplex r α) (i := 1) (j := 2) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle r p).simplex := by rw [h3]
+      K.face 1 2 (K.face 2 1 (K.whiskerLeftSimplex r α)) = K.face 1 1 (K.face 2 3 (K.whiskerLeftSimplex r α)) := (K.face_face 1 (K.whiskerLeftSimplex r α) (i := 1) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 1 (K.compTriangle r p).simplex := congrArg (K.face 1 1) h3
       _ = (K.compPath r p).simplex := (K.compTriangle r p).face1
 def KanComplex.whiskerLeftCompHorn (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 1 :=
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ =>
       if h0 : i = 0 then (K.compTriangle r s).simplex
       else if h2 : i = 2 then (K.compTriangle q (K.compPath r s)).simplex
@@ -472,31 +458,31 @@ def KanComplex.whiskerLeftCompTriangle (K : KanComplex)
   refine
     { simplex := K.face 2 1 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = (K.compTriangle r s).simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = (K.compTriangle r s).simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 1 (K.fill Λ)) = K.face 1 0 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 0) (by omega) (by omega))
-      _ = K.face 1 0 (K.compTriangle r s).simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 0 (K.compTriangle r s).simplex := congrArg (K.face 1 0) h0
       _ = s.simplex := (K.compTriangle r s).face0
-  · have h2 : K.face 2 2 (K.fill Λ) = (K.compTriangle q (K.compPath r s)).simplex := K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · have h2 : K.face 2 2 (K.fill Λ) = (K.compTriangle q (K.compPath r s)).simplex := K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 1 (K.fill Λ)) = K.face 1 1 (K.face 2 2 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle q (K.compPath r s)).simplex := by rw [h2]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.compTriangle q (K.compPath r s)).simplex := congrArg (K.face 1 1) h2
       _ = (K.compPath q (K.compPath r s)).simplex := (K.compTriangle q (K.compPath r s)).face1
-  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle q r).simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle q r).simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 1 (K.fill Λ)) = K.face 1 1 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 2) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle q r).simplex := by rw [h3]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.compTriangle q r).simplex := congrArg (K.face 1 1) h3
       _ = (K.compPath q r).simplex := (K.compTriangle q r).face1
 def KanComplex.pentagonRightBackHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 2 :=
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ =>
       if h0 : i = 0 then (K.compTriangle q (K.compPath r s)).simplex
       else if h1 : i = 1 then (K.assocTriangle (K.compPath p q) r s).simplex
@@ -520,30 +506,30 @@ def KanComplex.pentagonRightBackTriangle (K : KanComplex)
   refine
     { simplex := K.face 2 2 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = (K.compTriangle q (K.compPath r s)).simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = (K.compTriangle q (K.compPath r s)).simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.compTriangle q (K.compPath r s)).simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.compTriangle q (K.compPath r s)).simplex := congrArg (K.face 1 1) h0
       _ = (K.compPath q (K.compPath r s)).simplex := (K.compTriangle q (K.compPath r s)).face1
-  · have h1 : K.face 2 1 (K.fill Λ) = (K.assocTriangle (K.compPath p q) r s).simplex := K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · have h1 : K.face 2 1 (K.fill Λ) = (K.assocTriangle (K.compPath p q) r s).simplex := K.fill_spec Λ (i := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 1 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.assocTriangle (K.compPath p q) r s).simplex := by rw [h1]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.assocTriangle (K.compPath p q) r s).simplex := congrArg (K.face 1 1) h1
       _ = (K.compPath (K.compPath (K.compPath p q) r) s).simplex := (K.assocTriangle (K.compPath p q) r s).face1
-  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle p q).simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle p q).simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 2 (K.fill Λ)) = K.face 1 2 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (by omega) (by omega))
+              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.face 1 2 (K.compTriangle p q).simplex := by rw [h3]
       _ = p.simplex := (K.compTriangle p q).face2
 def KanComplex.pentagonInnerBackHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 2 :=
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ =>
       if h0 : i = 0 then (K.whiskerLeftCompTriangle q r s).simplex
       else if h1 : i = 1 then (K.whiskerRightTriangle (K.associatorPath2 p q r) s).simplex
@@ -567,26 +553,25 @@ def KanComplex.pentagonInnerBackTriangle (K : KanComplex)
   refine
     { simplex := K.face 2 2 (K.fill Λ)
       face0 := ?_, face1 := ?_, face2 := ?_ }
-  · have h0 : K.face 2 0 (K.fill Λ) = (K.whiskerLeftCompTriangle q r s).simplex := K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · have h0 : K.face 2 0 (K.fill Λ) = (K.whiskerLeftCompTriangle q r s).simplex := K.fill_spec Λ (i := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 0 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 0 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.whiskerLeftCompTriangle q r s).simplex := by rw [h0]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.whiskerLeftCompTriangle q r s).simplex := congrArg (K.face 1 1) h0
       _ = (K.compPath q (K.compPath r s)).simplex := (K.whiskerLeftCompTriangle q r s).face1
   · have h1 : K.face 2 1 (K.fill Λ) = (K.whiskerRightTriangle (K.associatorPath2 p q r) s).simplex :=
-      K.fill_spec Λ (i := 1) (by omega) (by omega)
+      K.fill_spec Λ (i := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 1 (K.face 2 2 (K.fill Λ)) = K.face 1 1 (K.face 2 1 (K.fill Λ)) := by
-              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (by omega) (by omega))
-      _ = K.face 1 1 (K.whiskerRightTriangle (K.associatorPath2 p q r) s).simplex := by
-            rw [h1]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 1) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 1 (K.whiskerRightTriangle (K.associatorPath2 p q r) s).simplex := congrArg (K.face 1 1) h1
       _ = (K.compPath (K.compPath (K.compPath p q) r) s).simplex := (K.whiskerRightTriangle (K.associatorPath2 p q r) s).face1
-  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle p (K.compPath q r)).simplex := K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · have h3 : K.face 2 3 (K.fill Λ) = (K.compTriangle p (K.compPath q r)).simplex := K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
       K.face 1 2 (K.face 2 2 (K.fill Λ)) = K.face 1 2 (K.face 2 3 (K.fill Λ)) := by
               symm
-              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (by omega) (by omega))
-      _ = K.face 1 2 (K.compTriangle p (K.compPath q r)).simplex := by rw [h3]
+              simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
+      _ = K.face 1 2 (K.compTriangle p (K.compPath q r)).simplex := congrArg (K.face 1 2) h3
       _ = p.simplex := (K.compTriangle p (K.compPath q r)).face2
 def FunctorSpace (K : KanComplex) : Type := K.Obj → K.Obj
 structure ReflexiveKanComplex extends KanComplex where
@@ -875,7 +860,7 @@ def KanComplex.pentagonInnerRightReflHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 0 :=
-  { missing_le := by omega
+  { missing_le := of_decide_eq_true rfl
     facet := fun i _ =>
       if h1 : i = 1 then (K.reflPath2 (K.compPath (K.compPath (K.compPath p q) r) s)).simplex
       else if h2 : i = 2 then (K.pentagonRightBackTriangle p q r s).simplex
@@ -904,31 +889,22 @@ def KanComplex.pentagonInnerRightFrontPath2 (K : KanComplex)
     { simplex := K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)
       face0 := ?_, face1 := ?_, face2 := ?_ }
   · have h1 : K.face 2 1 (K.pentagonInnerRightReflSimplex p q r s) = (K.reflPath2 (K.compPath (K.compPath (K.compPath p q) r) s)).simplex :=
-      K.fill_spec Λ (i := 1) (by omega) (by omega)
+      K.fill_spec Λ (i := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 0 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 1 (K.pentagonInnerRightReflSimplex p q r s)) := by
-              symm
-              simpa using (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 0) (by omega) (by omega))
-      _ = K.face 1 0 (K.reflPath2 (K.compPath (K.compPath (K.compPath p q) r) s)).simplex := by
-            rw [h1]
+      K.face 1 0 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 1 (K.pentagonInnerRightReflSimplex p q r s)) := (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 0) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 0 (K.reflPath2 (K.compPath (K.compPath (K.compPath p q) r) s)).simplex := congrArg (K.face 1 0) h1
       _ = (K.reflPath e).simplex := (K.reflPath2 (K.compPath (K.compPath (K.compPath p q) r) s)).face0
   · have h2 : K.face 2 2 (K.pentagonInnerRightReflSimplex p q r s) = (K.pentagonRightBackTriangle p q r s).simplex :=
-      K.fill_spec Λ (i := 2) (by omega) (by omega)
+      K.fill_spec Λ (i := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 1 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 2 (K.pentagonInnerRightReflSimplex p q r s)) := by
-              symm
-              simpa using (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 1) (by omega) (by omega))
-      _ = K.face 1 0 (K.pentagonRightBackTriangle p q r s).simplex := by
-            rw [h2]
+      K.face 1 1 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 2 (K.pentagonInnerRightReflSimplex p q r s)) := (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 1) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 0 (K.pentagonRightBackTriangle p q r s).simplex := congrArg (K.face 1 0) h2
       _ = (K.compPath q (K.compPath r s)).simplex := (K.pentagonRightBackTriangle p q r s).face0
   · have h3 : K.face 2 3 (K.pentagonInnerRightReflSimplex p q r s) = (K.pentagonInnerBackTriangle p q r s).simplex :=
-      K.fill_spec Λ (i := 3) (by omega) (by omega)
+      K.fill_spec Λ (i := 3) (of_decide_eq_true rfl) (of_decide_eq_true rfl)
     calc
-      K.face 1 2 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 3 (K.pentagonInnerRightReflSimplex p q r s)) := by
-              symm
-              simpa using (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 2) (by omega) (by omega))
-      _ = K.face 1 0 (K.pentagonInnerBackTriangle p q r s).simplex := by
-            rw [h3]
+      K.face 1 2 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 3 (K.pentagonInnerRightReflSimplex p q r s)) := (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
+      _ = K.face 1 0 (K.pentagonInnerBackTriangle p q r s).simplex := congrArg (K.face 1 0) h3
       _ = (K.compPath q (K.compPath r s)).simplex := (K.pentagonInnerBackTriangle p q r s).face0
 structure FrontSeedCoherentExtensionalKanComplex extends ExtensionalKanComplex where
   pentagonInnerRightFrontReflPath3 : ∀ {a b c d e : toExtensionalKanComplex.toReflexiveKanComplex.Obj} (p : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace a b) (q : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace b c)
@@ -4872,3 +4848,5 @@ theorem reductionSeq_pentagon_without_front_seeds
 
 end HigherLambdaModel.Lambda.ExtensionalKan
 
+
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.betaEtaStep_sound

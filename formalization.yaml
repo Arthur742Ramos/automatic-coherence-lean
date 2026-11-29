@@ -69,3 +69,7 @@ alignment:
       lean: HigherLambdaModel.Lambda.ExtensionalKan.reductionSeq_pentagon_without_front_seeds
       module: Solution
       status: proved
+    - source: "Supporting lemma only: preservation of the original beta/eta step interpretation"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.betaEtaStep_sound
+      module: Solution
+      status: proved
