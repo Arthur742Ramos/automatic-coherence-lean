@@ -4,6 +4,7 @@
   "theorem_names": [
     "HigherLambdaModel.Lambda.ExtensionalKan.frontSeedCompletion_exists",
     "HigherLambdaModel.Lambda.ExtensionalKan.reductionSeq_pentagon_without_front_seeds",
+    "HigherLambdaModel.Lambda.ExtensionalKan.semantic_path_pentagon_without_front_seeds",
     "HigherLambdaModel.Lambda.ExtensionalKan.betaEtaStep_sound"
   ],
   "definition_names": [],

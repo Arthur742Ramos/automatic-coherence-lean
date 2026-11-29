@@ -3,9 +3,9 @@ project:
   name: "Automatic Coherence in Extensional Kan Lambda Models"
   description: >-
     Every extensional Kan lambda model admits a front-seed coherent extension
-    whose underlying model is exactly the original. Consequently the structural
-    semantic pentagon for four composable interpreted reduction sequences needs
-    no extra front-seed hypothesis.
+    whose underlying model is unchanged. This revision uses admissible endomaps
+    for object semantics. The structural pentagon extends to arbitrary
+    valuation-indexed semantic path families without extra front-seed data.
   authors:
     - Arthur Freitas Ramos
     - David Barros Hulak
@@ -57,10 +57,14 @@ fidelity:
     they do not compare other results of the source development.
 review:
   status: self-assessed
-  notes: "Selected theorems build in Lean 4.36 and their axiom dependencies were audited."
+  notes: "Local Lean 4.36 build and standard-axiom audit; research revision, not a registry submission."
 alignment:
   namespace: "HigherLambdaModel.Lambda.ExtensionalKan"
   statements:
+    - source: "Exact chosen structural pentagon for arbitrary valuation-indexed paths"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.semantic_path_pentagon_without_front_seeds
+      module: Solution
+      status: proved
     - source: "Section 9.3(1); NativeFrontSeedUnconditional: model-preserving completion"
       lean: HigherLambdaModel.Lambda.ExtensionalKan.frontSeedCompletion_exists
       module: Solution

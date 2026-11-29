@@ -573,21 +573,37 @@ def KanComplex.pentagonInnerBackTriangle (K : KanComplex)
               simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.face 1 2 (K.compTriangle p (K.compPath q r)).simplex := congrArg (K.face 1 2) h3
       _ = p.simplex := (K.compTriangle p (K.compPath q r)).face2
-def FunctorSpace (K : KanComplex) : Type := K.Obj → K.Obj
+/-- The admissible maps of the model, not the full set of object functions. -/
+def FunctorSpace (K : KanComplex) (admissible : (K.Obj → K.Obj) → Prop) : Type :=
+  { f : K.Obj → K.Obj // admissible f }
+
+/-- Object-level interface to an exact reflexive model in an admissible
+function space. The evaluator must be compositional and its abstraction
+bodies must lie in that space. No beta/eta soundness of syntax is assumed. -/
 structure ReflexiveKanComplex extends KanComplex where
-  F : toKanComplex.Obj → FunctorSpace toKanComplex
-  G : FunctorSpace toKanComplex → toKanComplex.Obj
-  eta : ∀ (f : FunctorSpace toKanComplex) (x : toKanComplex.Obj), F (G f) x = f x
+  admissible : (toKanComplex.Obj → toKanComplex.Obj) → Prop
+  F : toKanComplex.Obj → FunctorSpace toKanComplex admissible
+  G : FunctorSpace toKanComplex admissible → toKanComplex.Obj
+  eta : ∀ (f : FunctorSpace toKanComplex admissible) (x : toKanComplex.Obj),
+    (F (G f)).val x = f.val x
+  eval : (Nat → toKanComplex.Obj) → Term → toKanComplex.Obj
+  eval_var : ∀ ρ n, eval ρ (.var n) = ρ n
+  eval_app : ∀ ρ M N, eval ρ (.app M N) = (F (eval ρ M)).val (eval ρ N)
+  eval_closed : ∀ (ρ : Nat → toKanComplex.Obj) M, admissible (fun x => eval (fun n => if n = 0 then x else ρ (n - 1)) M)
+  eval_lam : ∀ ρ M, eval ρ (.lam M) =
+    G ⟨fun x => eval (fun n => if n = 0 then x else ρ (n - 1)) M, eval_closed ρ M⟩
+
 structure ExtensionalKanComplex extends ReflexiveKanComplex where
   epsilon : ∀ (x : toReflexiveKanComplex.Obj), x = G (F x)
-def ReflexiveKanComplex.app (K : ReflexiveKanComplex) (a b : K.Obj) : K.Obj := K.F a b
+
+def ReflexiveKanComplex.app (K : ReflexiveKanComplex) (a b : K.Obj) : K.Obj := (K.F a).val b
 scoped infixl:70 " ·ₖ " => ReflexiveKanComplex.app
-def Valuation (K : ReflexiveKanComplex) := Nat → K.Obj
-noncomputable def interpret (K : ReflexiveKanComplex) (ρ : Valuation K) : Term → K.Obj
-  | Term.var n => ρ n
-  | Term.app M N => K.app (interpret K ρ M) (interpret K ρ N)
-  | Term.lam M => K.G (fun f => interpret K (fun n => if n = 0 then f else ρ (n - 1)) M)
-def Valuation.update {K : ReflexiveKanComplex} (ρ : Valuation K) (v : K.Obj) : Valuation K := fun n => if n = 0 then v else ρ (n - 1)
+abbrev Valuation (K : ReflexiveKanComplex) := Nat → K.Obj
+
+def interpret (K : ReflexiveKanComplex) (ρ : Valuation K) (M : Term) : K.Obj := K.eval ρ M
+
+abbrev Valuation.update {K : ReflexiveKanComplex} (ρ : Valuation K) (v : K.Obj) : Valuation K :=
+  fun n => if n = 0 then v else ρ (n - 1)
 def TheoryEq (K : ExtensionalKanComplex) (M N : Term) : Prop := ∀ (ρ : Valuation K.toReflexiveKanComplex), interpret K.toReflexiveKanComplex ρ M = interpret K.toReflexiveKanComplex ρ N
 def Theory1 (K : ExtensionalKanComplex) (M N : Term) : Sort _ := ∀ (ρ : Valuation K.toReflexiveKanComplex), K.PathSpace (interpret K.toReflexiveKanComplex ρ M) (interpret K.toReflexiveKanComplex ρ N)
 noncomputable def Theory1.comp (K : ExtensionalKanComplex) {L M N : Term} (α : Theory1 K L M) (β : Theory1 K M N) : Theory1 K L N :=
@@ -709,6 +725,22 @@ open Term HigherTerms
 Kan lambda models, without changing any of their underlying data. -/
 theorem frontSeedCompletion_exists (K : ExtensionalKanComplex) :
     ∃ L : FrontSeedCoherentExtensionalKanComplex, L.toExtensionalKanComplex = K := by sorry
+
+/-- The fixed pentagon works for every valuation-indexed semantic path
+family, not just the canonical equality-as-degeneracy interpretation. -/
+theorem semantic_path_pentagon_without_front_seeds
+    (K : ExtensionalKanComplex) {L M N P Q : Term}
+    (p : Theory1 K L M) (q : Theory1 K M N)
+    (r : Theory1 K N P) (s : Theory1 K P Q) :
+    Nonempty (Theory3 K
+      (Theory2.trans K
+        (Theory2.associator K (Theory1.comp K p q) r s)
+        (Theory2.associator K p q (Theory1.comp K r s)))
+      (Theory2.trans K
+        (Theory2.trans K
+          (Theory2.whiskerRight K (Theory2.associator K p q r) s)
+          (Theory2.associator K p (Theory1.comp K q r) s))
+        (Theory2.whiskerLeft K p (Theory2.associator K q r s)))) := by sorry
 
 /-- Theorem 6.8(ii) on the original model, with no front-seed hypothesis. -/
 theorem reductionSeq_pentagon_without_front_seeds
