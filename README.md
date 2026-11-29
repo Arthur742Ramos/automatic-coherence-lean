@@ -1,5 +1,7 @@
 # Automatic Coherence in Extensional Kan Lambda Models
 
+**Scope correction.** This branch preserves a mechanically verified submission, not a solution for arbitrary nontrivial extensional Kan lambda models. Its `ReflexiveKanLambdaModel` field maps onto the full set of object endofunctions. The eta equation and a diagonal argument force the object type to be a singleton. The checked 3-cell statements still concern the specified higher-cell data, but the semantic equality on objects is automatic. A replacement using the admissible endomorphism space requires new statements and verification.
+
 The original front-seed sufficiency theorem assumed that an extensional Kan
 lambda model carried two additional coherence witnesses. The first open
 problem in [Section 9.3 of the earlier paper](https://arxiv.org/html/2604.12981v1)
@@ -32,5 +34,4 @@ are exempted from comparison.
 
 ## Verification status
 
-Both research theorems and their supporting lemma pass Lean 4.36.0 with only
-the standard axioms. The protected Comparator and registry rendering checks are pending; this branch is a candidate, not a submission.
+At the recorded submission revision [`15dd7de10de3e21eee61ffd33e03a04f9c67f3d8`](https://github.com/Arthur742Ramos/automatic-coherence-lean/commit/15dd7de10de3e21eee61ffd33e03a04f9c67f3d8), the [protected Comparator job](https://github.com/Arthur742Ramos/automatic-coherence-lean/actions/runs/46278553819/job/141395285792) passed. Lean 4.36.0 checks both principal statements and the supporting lemma with only the standard axioms. The protected job verifies the submitted formal statements, not the adequacy of their model definition, research interest, or final registry acceptance. The local rendering preflight passed; no registry rendering or final acceptance is asserted here. The documentation correction does not change the compared files.
