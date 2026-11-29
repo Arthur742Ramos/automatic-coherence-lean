@@ -1,5 +1,7 @@
 # Automatic coherence: exact Lean 4.24 mathematical sources
 
+**Authors:** Arthur Freitas Ramos, David Barros Hulak, and Ruy de Queiroz. See [citation metadata](CITATION.cff).
+
 Source-only reproducibility bundle. Not a Palomar Challenge package, not a
 Lean 4.36 port, not a registry submission. Contains no private manuscript,
 attachments, compiled proof objects, package caches, or renderer artifacts.

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it using this metadata."
+title: "Automatic Coherence in Higher λ-Models: Fixed-Filler Transport and Unital Coherence"
+type: software
+authors:
+  - family-names: "Ramos"
+    given-names: "Arthur Freitas"
+  - family-names: "Hulak"
+    given-names: "David Barros"
+  - family-names: "de Queiroz"
+    given-names: "Ruy"
+repository-code: "https://github.com/Arthur742Ramos/automatic-coherence-lean"
+license: MIT
