@@ -28,10 +28,20 @@ and its mathematical limitation separately. This branch is not a resubmission.
 The new admissibility interface is not an identification with the simplicial
 internal hom. The [published K-infinity construction](https://doi.org/10.1093/jigpal/jzag021)
 and [the Lean continuous-map inverse laws](https://github.com/Arthur742Ramos/HigherLambdaModel/blob/415ef023cfb40bceec920ede661e5f2fc68ae583/HigherLambdaModel/KInfinity/Properties.lean)
-give a concrete source for an admissible object algebra. The bridge from that
-construction to the revised joint-admissibility interface is not included.
-The upstream equality-path packaging is not evidence of distinct parallel
-semantic edges.
+supply the concrete admissible object algebra used by the
+[separate K∞ integration check](integration/kinfinity/README.md).
+Lean 4.24 checks that the repaired evaluator agrees with the paper's
+continuous evaluator on every finite context, that the two closed
+projections denote distinct objects, and that front-seed completion leaves
+this model unchanged.
+
+On the paper's exact fixed span, the integration preserves the two original
+β/η representative points and verifies the pentagon on four composable
+tagged legs. The edge projections do not distinguish the two classes.
+The formalized K∞ carrier is constant and its parallel paths are
+subsingletons; a theorem rules out recovering the different original points
+from those paths by any decoder. This is not an identification of the
+representative points with actual simplicial 1-cells.
 
 The existing syntax stores primitive steps in `Prop`, and its canonical path
 interpreter uses degenerate edges. The arbitrary-path theorem does not impose
@@ -54,5 +64,9 @@ research artifact, not an editorially cleared research-note submission.
 
 Run `lake build` with the pinned Lean 4.36.0 toolchain. This builds the joint-admissibility, tagged-path and concrete Kan example audits.
 The explicit axioms audits cover the selected results and the model repair.
-The previous revision's protected Comparator receipt does not apply to this
-branch. Registry rendering, editorial screening and acceptance are not asserted.
+The standalone corrected proofs at
+[`ea68343`](https://github.com/Arthur742Ramos/automatic-coherence-lean/commit/ea683439d24cf32c0ecb44bc8495100a4143a507)
+passed the [separate hosted Comparator check](https://github.com/Arthur742Ramos/automatic-coherence-lean/actions/runs/46290996879/job/141434344538).
+The opt-in K∞ build checks the integration at the original toolchain; it is
+not part of that Comparator receipt. Registry rendering, editorial
+screening and acceptance are not asserted.
