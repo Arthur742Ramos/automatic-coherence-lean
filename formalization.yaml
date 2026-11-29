@@ -1,11 +1,12 @@
 version: "v0.4"
 project:
-  name: "Automatic Coherence in Extensional Kan Lambda Models"
+  name: "A Fixed-Filler Pentagon Comparison in Kan Complexes"
   description: >-
-    Every extensional Kan lambda model admits a front-seed coherent extension
-    whose underlying model is unchanged. This revision uses admissible endomaps
-    for object semantics. The structural pentagon extends to arbitrary
-    valuation-indexed semantic path families without extra front-seed data.
+    In every Kan complex with chosen fillers, the specified inner-right
+    pentagon front contracts to reflexivity and the two full pentagon
+    composites admit a comparison using the original operations.
+    A Boolean-labelled example with identity inputs requires a nondegenerate
+    comparison tetrahedron and has two distinct fillers of the same horn.
   authors:
     - Arthur Freitas Ramos
     - David Barros Hulak
@@ -14,30 +15,27 @@ project:
   responsible_maintainers:
     - Arthur Freitas Ramos
 classification:
-  arxiv: ["math.LO", "math.AT"]
-  msc2020: ["03B40", "55U10", "03B35"]
+  arxiv: ["math.AT", "math.LO"]
+  msc2020: ["55U10", "03B35", "03B40"]
 sources:
   - title: "Recursive Completion in Higher Lambda Models: Front-Seed Semantics, Proof-Relevant Witnesses, and the K-infinity Model"
     id: "https://arxiv.org/abs/2604.12981"
     type: preprint
     relationship: background
-    note: "Theorem 6.8 assumes front seeds; Section 9.3(1) asks whether the assumption can be removed."
-  - title: "Automatic Coherence in Higher Lambda Models: Lean 4.24 proof development"
+    note: "Section 6 specifies the pentagon front as an input; Section 9.3(1) asks whether front seeds can be derived."
+  - title: "Algebraic Models for Higher Categories"
     authors:
-      - Arthur Freitas Ramos
-      - David Barros Hulak
-      - Ruy de Queiroz
-    id: "https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/f9ffc52e142e0e6c71976547ca2c4dac3c181cbe"
-    type: formalization
-    relationship: adapts
-    license: MIT
-    note: "Native fixed-recipe witnesses and a model-preserving lift; the structural pentagon is specialized to the original model."
+      - Thomas Nikolaus
+    id: "https://arxiv.org/abs/1003.1342"
+    type: preprint
+    relationship: background
+    note: "Broader context for Kan complexes with selected horn fillers; no priority claim about general Kan coherence."
 status:
   scope: >-
-    Front-seed completion for the given extensional models and the indicated
-    structural semantic 3-cell. The models are already extensional and have
-    chosen Kan horn fillers. This is not filler uniqueness, full all-dimensional
-    coherence, or a statement about an arbitrary non-extensional model.
+    The two selected results concern the exact chosen pentagon front and
+    a nondegenerate, nonunique-filler example. They do not compare the
+    separate lambda-model integration, prove a nonzero homotopy class,
+    or claim new general pentagon coherence.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -52,28 +50,21 @@ automation:
     The authors are responsible for the mathematics.
 fidelity:
   divergences: >-
-    Uses the original operations in the face-and-degeneracy presentation.
-    Theorems record the existence of the extension and the indicated 3-cell;
-    they do not compare other results of the source development.
+    Uses the original chosen composition, associator and pentagon front in a
+    face-and-degeneracy presentation. The example distinguishes a nondegenerate
+    simplex from homotopical nontriviality. The separate K-infinity bridge
+    is not selected for comparison by this package.
 review:
   status: self-assessed
-  notes: "Local Lean 4.36 build and standard-axiom audit; research revision, not a registry submission."
+  notes: "Mechanical and editorial judgments are tracked separately."
 alignment:
   namespace: "HigherLambdaModel.Lambda.ExtensionalKan"
   statements:
-    - source: "Exact chosen structural pentagon for arbitrary valuation-indexed paths"
-      lean: HigherLambdaModel.Lambda.ExtensionalKan.semantic_path_pentagon_without_front_seeds
-      module: Solution
+    - source: "Section 6 inner-right pentagon front, discharging that front seed"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.selected_front_contracts
+      module: GeometricSolution
       status: proved
-    - source: "Section 9.3(1); NativeFrontSeedUnconditional: model-preserving completion"
-      lean: HigherLambdaModel.Lambda.ExtensionalKan.frontSeedCompletion_exists
-      module: Solution
-      status: proved
-    - source: "Theorem 6.8(ii) on the original model, dropping the additional seed hypothesis"
-      lean: HigherLambdaModel.Lambda.ExtensionalKan.reductionSeq_pentagon_without_front_seeds
-      module: Solution
-      status: proved
-    - source: "Supporting lemma only: preservation of the original beta/eta step interpretation"
-      lean: HigherLambdaModel.Lambda.ExtensionalKan.betaEtaStep_sound
-      module: Solution
+    - source: "Boolean-labelled example showing that exact comparison is not reflexivity or unique filling"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.selected_front_nontrivial
+      module: GeometricSolution
       status: proved

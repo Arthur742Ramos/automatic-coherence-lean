@@ -1,4 +1,14 @@
-# Automatic Coherence for Fixed Kan Path Operations
+# A Fixed-Filler Pentagon Comparison in Kan Complexes
+
+The [submission account](PALOMAR.md) explains the two results selected in
+`comparator.json`. The first discharges a specific missing comparison in a
+prior pentagon criterion and compares the full original pentagon composites
+for all four composable paths. The second proves
+that the comparison can require a nondegenerate tetrahedron, even with
+identity inputs, and gives two fillers for its indicated horn. Both
+statements refer to the exact front chosen by the original operations.
+
+## Separate λ-model integration
 
 This research branch revises the object-level model used in the recorded
 submission. The previous full function space forced the object type to be
@@ -64,9 +74,10 @@ research artifact, not an editorially cleared research-note submission.
 
 Run `lake build` with the pinned Lean 4.36.0 toolchain. This builds the joint-admissibility, tagged-path and concrete Kan example audits.
 The explicit axioms audits cover the selected results and the model repair.
-The standalone corrected proofs at
+The earlier standalone corrected λ-model proofs at
 [`ea68343`](https://github.com/Arthur742Ramos/automatic-coherence-lean/commit/ea683439d24cf32c0ecb44bc8495100a4143a507)
-passed the [separate hosted Comparator check](https://github.com/Arthur742Ramos/automatic-coherence-lean/actions/runs/46290996879/job/141434344538).
-The opt-in K∞ build checks the integration at the original toolchain; it is
-not part of that Comparator receipt. Registry rendering, editorial
-screening and acceptance are not asserted.
+passed their [hosted Comparator check](https://github.com/Arthur742Ramos/automatic-coherence-lean/actions/runs/46290996879/job/141434344538).
+That receipt does not apply to the two newly selected geometric statements.
+The opt-in K∞ build checks the integration at the original toolchain; it
+is separate from the geometry-only Comparator. Registry rendering,
+editorial screening and acceptance are not asserted.
