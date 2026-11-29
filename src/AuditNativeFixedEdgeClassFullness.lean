@@ -1,0 +1,8 @@
+import NativeSingularTriangleClassFullness
+#print axioms SSet.realizedStandardMap_chart
+#print axioms SSet.singularUnit_triangle_class_full
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.path2Cone_maps_trackBoundary
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.realizedPath2_class_full
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.realizedTrackClass_injective
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.realizedTrackClass_surjective
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.realizedTrackClassEquiv
