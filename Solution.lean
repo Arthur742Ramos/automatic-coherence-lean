@@ -573,21 +573,49 @@ def KanComplex.pentagonInnerBackTriangle (K : KanComplex)
               simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.face 1 2 (K.compTriangle p (K.compPath q r)).simplex := congrArg (K.face 1 2) h3
       _ = p.simplex := (K.compTriangle p (K.compPath q r)).face2
-def FunctorSpace (K : KanComplex) : Type := K.Obj → K.Obj
+/-- The admissible maps of the model, not the full set of object functions. -/
+def FunctorSpace (K : KanComplex) (admissible : (K.Obj → K.Obj) → Prop) : Type :=
+  { f : K.Obj → K.Obj // admissible f }
+
+/-- Object-level interface to an exact reflexive model in an admissible
+function space. The evaluator must be compositional and its abstraction
+bodies must lie in that space. No beta/eta soundness of syntax is assumed. -/
 structure ReflexiveKanComplex extends KanComplex where
-  F : toKanComplex.Obj → FunctorSpace toKanComplex
-  G : FunctorSpace toKanComplex → toKanComplex.Obj
-  eta : ∀ (f : FunctorSpace toKanComplex) (x : toKanComplex.Obj), F (G f) x = f x
+  admissible : (toKanComplex.Obj → toKanComplex.Obj) → Prop
+  F : toKanComplex.Obj → FunctorSpace toKanComplex admissible
+  G : FunctorSpace toKanComplex admissible → toKanComplex.Obj
+  eta : ∀ (f : FunctorSpace toKanComplex admissible) (x : toKanComplex.Obj),
+    (F (G f)).val x = f.val x
+  eval : (Nat → toKanComplex.Obj) → Term → toKanComplex.Obj
+  eval_var : ∀ ρ n, eval ρ (.var n) = ρ n
+  eval_app : ∀ ρ M N, eval ρ (.app M N) = (F (eval ρ M)).val (eval ρ N)
+  eval_closed : ∀ (ρ : Nat → toKanComplex.Obj) M, admissible (fun x => eval (fun n => if n = 0 then x else ρ (n - 1)) M)
+  eval_lam : ∀ ρ M, eval ρ (.lam M) =
+    G ⟨fun x => eval (fun n => if n = 0 then x else ρ (n - 1)) M, eval_closed ρ M⟩
+
 structure ExtensionalKanComplex extends ReflexiveKanComplex where
   epsilon : ∀ (x : toReflexiveKanComplex.Obj), x = G (F x)
-def ReflexiveKanComplex.app (K : ReflexiveKanComplex) (a b : K.Obj) : K.Obj := K.F a b
+
+def ReflexiveKanComplex.app (K : ReflexiveKanComplex) (a b : K.Obj) : K.Obj := (K.F a).val b
 scoped infixl:70 " ·ₖ " => ReflexiveKanComplex.app
-def Valuation (K : ReflexiveKanComplex) := Nat → K.Obj
-noncomputable def interpret (K : ReflexiveKanComplex) (ρ : Valuation K) : Term → K.Obj
-  | Term.var n => ρ n
-  | Term.app M N => K.app (interpret K ρ M) (interpret K ρ N)
-  | Term.lam M => K.G (fun f => interpret K (fun n => if n = 0 then f else ρ (n - 1)) M)
-def Valuation.update {K : ReflexiveKanComplex} (ρ : Valuation K) (v : K.Obj) : Valuation K := fun n => if n = 0 then v else ρ (n - 1)
+abbrev Valuation (K : ReflexiveKanComplex) := Nat → K.Obj
+
+def interpret (K : ReflexiveKanComplex) (ρ : Valuation K) (M : Term) : K.Obj := K.eval ρ M
+
+abbrev Valuation.update {K : ReflexiveKanComplex} (ρ : Valuation K) (v : K.Obj) : Valuation K :=
+  fun n => if n = 0 then v else ρ (n - 1)
+
+private theorem interpret_var (K : ReflexiveKanComplex) (ρ : Valuation K) (n : Nat) :
+    interpret K ρ (.var n) = ρ n := K.eval_var ρ n
+private theorem interpret_app (K : ReflexiveKanComplex) (ρ : Valuation K) (M N : Term) :
+    interpret K ρ (.app M N) = K.app (interpret K ρ M) (interpret K ρ N) := K.eval_app ρ M N
+private theorem interpret_lam_congr (K : ReflexiveKanComplex) (ρ σ : Valuation K) (M N : Term)
+    (h : ∀ x, interpret K (ρ.update x) M = interpret K (σ.update x) N) :
+    interpret K ρ (.lam M) = interpret K σ (.lam N) := by
+  change K.eval ρ (.lam M) = K.eval σ (.lam N)
+  rw [K.eval_lam, K.eval_lam]
+  exact congrArg K.G (Subtype.ext (funext h))
+
 theorem nat_add_one_toNat (n : Nat) : (↑n + (1 : Int)).toNat = n + 1 := by
   have h : (↑n : Int) + 1 = ↑(n + 1) := by omega
   rw [h]
@@ -596,31 +624,31 @@ theorem interpret_shift_aux (K : ReflexiveKanComplex) (M : Term) : ∀ (ρ₁ ρ
   induction M with
   | var n =>
     intro ρ₁ ρ₂ c h_lt h_ge
-    simp only [Term.shift, interpret]
+    simp only [Term.shift, interpret_var, interpret_app]
     split
-    · rename_i h; exact h_lt n h
+    · rename_i h; simpa only [interpret_var] using h_lt n h
     · rename_i h_nlt
       have h : n ≥ c := Nat.le_of_not_lt h_nlt
-      simp only [nat_add_one_toNat, interpret]
+      simp only [nat_add_one_toNat, interpret_var, interpret_app]
       exact h_ge n h
   | app M₁ M₂ ih₁ ih₂ =>
     intro ρ₁ ρ₂ c h_lt h_ge
-    simp only [Term.shift, interpret, ReflexiveKanComplex.app]
+    simp only [Term.shift, interpret_var, interpret_app, ReflexiveKanComplex.app]
     rw [ih₁ ρ₁ ρ₂ c h_lt h_ge, ih₂ ρ₁ ρ₂ c h_lt h_ge]
   | lam M ih =>
     intro ρ₁ ρ₂ c h_lt h_ge
-    simp only [Term.shift, interpret]
-    congr 1
-    funext f
+    simp only [Term.shift, interpret_var, interpret_app]
+    apply interpret_lam_congr
+    intro f
     apply ih
     · intro n hn
       cases n with
       | zero => rfl
-      | succ n => simp only [Nat.succ_sub_one]; exact h_lt n (by omega)
+      | succ n => exact h_lt n (by omega)
     · intro n hn
       cases n with
       | zero => omega
-      | succ n => simp only [Nat.succ_sub_one]; exact h_ge n (by omega)
+      | succ n => exact h_ge n (by omega)
 theorem interpret_shift1 (K : ReflexiveKanComplex) (N : Term) (ρ : Valuation K) (f : K.Obj) : interpret K (fun n => if n = 0 then f else ρ (n - 1)) (Term.shift1 N) = interpret K ρ N := by
   apply interpret_shift_aux
   · intro n hn; omega
@@ -637,23 +665,24 @@ theorem interpret_subst_aux (K : ReflexiveKanComplex) (M : Term) : ∀ (N : Term
   induction M with
   | var n =>
     intro N ρ j
-    simp only [Term.subst, interpret]
+    simp only [Term.subst, interpret_var, interpret_app]
     split
     · rfl
-    · split <;> simp only [interpret]
+    · split <;> simp only [interpret_var, interpret_app]
   | app M₁ M₂ ih₁ ih₂ =>
     intro N ρ j
-    simp only [Term.subst, interpret, ReflexiveKanComplex.app]
+    simp only [Term.subst, interpret_var, interpret_app, ReflexiveKanComplex.app]
     rw [ih₁, ih₂]
   | lam M ih =>
     intro N ρ j
-    simp only [Term.subst, interpret]
-    congr 1
-    funext g
+    simp only [Term.subst, interpret_var, interpret_app]
+    apply interpret_lam_congr
+    intro g
     let ρ' := fun n => if n = 0 then g else ρ (n - 1)
     rw [ih (Term.shift1 N) ρ' (j + 1)]
     congr 1
     funext n
+    simp only [Valuation.update]
     cases n with
     | zero =>
       have h1 : ¬(0 = j + 1) := by omega
@@ -704,9 +733,9 @@ theorem interpret_unshift_aux (K : ReflexiveKanComplex) (M : Term) : ∀ (ρ₁ 
   | var n =>
     intro ρ₁ ρ₂ c h_lt h_gt hfv
     simp only [Term.hasFreeVar] at hfv
-    simp only [Term.shift, interpret]
+    simp only [Term.shift, interpret_var, interpret_app]
     by_cases hn : n < c
-    · simp only [hn, ↓reduceIte, interpret]
+    · simp only [hn, ↓reduceIte, interpret_var, interpret_app]
       exact h_lt n hn
     · -- n ≥ c and n ≠ c (from hfv), so n > c
       have hne : n ≠ c := by
@@ -715,19 +744,19 @@ theorem interpret_unshift_aux (K : ReflexiveKanComplex) (M : Term) : ∀ (ρ₁ 
       have hn_gt : n > c := Nat.lt_of_le_of_ne (Nat.le_of_not_lt hn) (Ne.symm hne)
       simp only [hn, ↓reduceIte]
       have hn_ge1 : n ≥ 1 := by omega
-      simp only [nat_sub_one_toNat n hn_ge1, interpret]
+      simp only [nat_sub_one_toNat n hn_ge1, interpret_var, interpret_app]
       exact h_gt n hn_gt
   | app M₁ M₂ ih₁ ih₂ =>
     intro ρ₁ ρ₂ c h_lt h_gt hfv
     simp only [Term.hasFreeVar, Bool.or_eq_false_iff] at hfv
-    simp only [Term.shift, interpret, ReflexiveKanComplex.app]
+    simp only [Term.shift, interpret_var, interpret_app, ReflexiveKanComplex.app]
     rw [ih₁ ρ₁ ρ₂ c h_lt h_gt hfv.1, ih₂ ρ₁ ρ₂ c h_lt h_gt hfv.2]
   | lam M ih =>
     intro ρ₁ ρ₂ c h_lt h_gt hfv
     simp only [Term.hasFreeVar] at hfv
-    simp only [Term.shift, interpret]
-    congr 1
-    funext g
+    simp only [Term.shift, interpret_var, interpret_app]
+    apply interpret_lam_congr
+    intro g
     let ρ₁' : Valuation K := fun n => if n = 0 then g else ρ₁ (n - 1)
     let ρ₂' : Valuation K := fun n => if n = 0 then g else ρ₂ (n - 1)
     apply ih ρ₁' ρ₂' (c + 1)
@@ -786,10 +815,27 @@ noncomputable def Theory2.associator (K : ExtensionalKanComplex) {L M N P : Term
 def Theory3 (K : ExtensionalKanComplex) {M N : Term}
     {α β : Theory1 K M N} (η θ : Theory2 K α β) : Sort _ :=
   ∀ (ρ : Valuation K.toReflexiveKanComplex), K.Path3 (η ρ) (θ ρ)
+/-- Distinct semantic objects are detected by two closed lambda terms.
+In particular object-level soundness is not obtained by identifying all vertices. -/
+theorem closed_projections_separate (K : ReflexiveKanComplex) (ρ : Valuation K)
+    {a b : K.Obj} (distinct : a ≠ b) :
+    interpret K ρ (.lam (.lam (.var 1))) ≠ interpret K ρ (.lam (.lam (.var 0))) := by
+  have betaEval (σ : Valuation K) (M : Term) (x : K.Obj) :
+      K.app (interpret K σ (.lam M)) x = interpret K (σ.update x) M := by
+    change (K.F (K.eval σ (.lam M))).val x = K.eval (σ.update x) M
+    rw [K.eval_lam]
+    exact K.eta _ x
+  intro same
+  apply distinct
+  have h := congrArg (fun f => K.app (K.app f a) b) same
+  rw [betaEval, betaEval, betaEval, betaEval, interpret_var, interpret_var] at h
+  exact h
+
 theorem beta_sound_reflexive (K : ReflexiveKanComplex) (M N : Term) (ρ : Valuation K) : interpret K ρ (Term.app (Term.lam M) N) = interpret K ρ (M[N]) := by
-  let f : FunctorSpace K.toKanComplex := fun v => interpret K (ρ.update v) M
-  change K.F (K.G f) (interpret K ρ N) = interpret K ρ (M[N])
-  exact (K.eta f (interpret K ρ N)).trans (interpret_subst K M N ρ).symm
+  rw [interpret_app]
+  change (K.F (K.eval ρ (.lam M))).val (interpret K ρ N) = _
+  rw [K.eval_lam]
+  exact (K.eta _ (interpret K ρ N)).trans (interpret_subst K M N ρ).symm
 theorem beta_sound (K : ExtensionalKanComplex) (M N : Term) (ρ : Valuation K.toReflexiveKanComplex) : interpret K.toReflexiveKanComplex ρ (Term.app (Term.lam M) N) = interpret K.toReflexiveKanComplex ρ (M[N]) := by
   exact beta_sound_reflexive K.toReflexiveKanComplex M N ρ
 end HigherLambdaModel.Lambda.ExtensionalKan
@@ -800,15 +846,14 @@ theorem betaStep_sound (K : ExtensionalKanComplex) (M N : Term) (h : BetaStep M 
   | beta M N =>
     exact beta_sound K M N ρ
   | appL _ ih =>
-    simp only [interpret, ReflexiveKanComplex.app]
+    simp only [interpret_app, ReflexiveKanComplex.app]
     rw [ih]
   | appR _ ih =>
-    simp only [interpret, ReflexiveKanComplex.app]
+    simp only [interpret_app, ReflexiveKanComplex.app]
     rw [ih]
   | lam _ ih =>
-    simp only [interpret]
-    congr 1
-    funext f
+    apply interpret_lam_congr
+    intro f
     exact ih (fun n => if n = 0 then f else ρ (n - 1))
 theorem etaStep_sound (K : ExtensionalKanComplex) (M N : Term) (h : EtaStep M N) (ρ : Valuation K.toReflexiveKanComplex) : interpret K.toReflexiveKanComplex ρ M = interpret K.toReflexiveKanComplex ρ N := by
   induction h generalizing ρ with
@@ -816,28 +861,34 @@ theorem etaStep_sound (K : ExtensionalKanComplex) (M N : Term) (h : EtaStep M N)
     have h_not_free : Term.hasFreeVar 0 M = false := by
       simp at hfv
       exact hfv
-    simp only [interpret, ReflexiveKanComplex.app]
     have key : ∀ f, interpret K.toReflexiveKanComplex (fun n => if n = 0 then f else ρ (n - 1)) M =
                    interpret K.toReflexiveKanComplex ρ (Term.shift (-1) 0 M) := by
       intro f
       exact interpret_unshift K.toReflexiveKanComplex M ρ f h_not_free
-    have inner_eq : (fun f => K.F (interpret K.toReflexiveKanComplex (fun n => if n = 0 then f else ρ (n - 1)) M)
-                                   (if True then f else ρ (0 - 1))) =
-                    K.F (interpret K.toReflexiveKanComplex ρ (Term.shift (-1) 0 M)) := by
+    let a := interpret K.toReflexiveKanComplex ρ (Term.shift (-1) 0 M)
+    change K.eval ρ (.lam (.app M (.var 0))) = a
+    rw [K.eval_lam]
+    have hcode :
+        (⟨fun f => K.eval (fun n => if n = 0 then f else ρ (n - 1)) (.app M (.var 0)),
+          K.eval_closed ρ (.app M (.var 0))⟩ :
+          FunctorSpace K.toKanComplex K.admissible) = K.F a := by
+      apply Subtype.ext
       funext f
-      simp only [ite_true, key]
-    rw [inner_eq]
-    exact (K.epsilon (interpret K.toReflexiveKanComplex ρ (Term.shift (-1) 0 M))).symm
+      change K.eval _ (.app M (.var 0)) = (K.F a).val f
+      rw [K.eval_app, K.eval_var]
+      change (K.F (interpret K.toReflexiveKanComplex _ M)).val f = (K.F a).val f
+      rw [key f]
+    rw [hcode]
+    exact (K.epsilon a).symm
   | appL _ ih =>
-    simp only [interpret, ReflexiveKanComplex.app]
+    simp only [interpret_app, ReflexiveKanComplex.app]
     rw [ih]
   | appR _ ih =>
-    simp only [interpret, ReflexiveKanComplex.app]
+    simp only [interpret_app, ReflexiveKanComplex.app]
     rw [ih]
   | lam _ ih =>
-    simp only [interpret]
-    congr 1
-    funext f
+    apply interpret_lam_congr
+    intro f
     exact ih (fun n => if n = 0 then f else ρ (n - 1))
 theorem betaEtaStep_sound (K : ExtensionalKanComplex) (M N : Term) (h : BetaEtaStep M N) (ρ : Valuation K.toReflexiveKanComplex) : interpret K.toReflexiveKanComplex ρ M = interpret K.toReflexiveKanComplex ρ N := by
   cases h with
@@ -4801,6 +4852,23 @@ theorem frontSeedCompletion_exists (K : ExtensionalKanComplex) :
     ∃ L : FrontSeedCoherentExtensionalKanComplex, L.toExtensionalKanComplex = K :=
   ⟨K.toFrontSeedCoherentNative, K.toFrontSeedCoherentNative_forget⟩
 
+/-- The fixed pentagon works for every valuation-indexed semantic path
+family, not just the canonical equality-as-degeneracy interpretation. -/
+theorem semantic_path_pentagon_without_front_seeds
+    (K : ExtensionalKanComplex) {L M N P Q : Term}
+    (p : Theory1 K L M) (q : Theory1 K M N)
+    (r : Theory1 K N P) (s : Theory1 K P Q) :
+    Nonempty (Theory3 K
+      (Theory2.trans K
+        (Theory2.associator K (Theory1.comp K p q) r s)
+        (Theory2.associator K p q (Theory1.comp K r s)))
+      (Theory2.trans K
+        (Theory2.trans K
+          (Theory2.whiskerRight K (Theory2.associator K p q r) s)
+          (Theory2.associator K p (Theory1.comp K q r) s))
+        (Theory2.whiskerLeft K p (Theory2.associator K q r s)))) := by
+  exact ⟨fun ρ => K.toKanComplex.pentagonWitness_native (p ρ) (q ρ) (r ρ) (s ρ)⟩
+
 /-- Theorem 6.8(ii) on the original model, with no front-seed hypothesis. -/
 theorem reductionSeq_pentagon_without_front_seeds
     (K : ExtensionalKanComplex)
@@ -4843,6 +4911,9 @@ theorem reductionSeq_pentagon_without_front_seeds
             (reductionSeq_in_Theory1 K s))))) := by
   exact ⟨K.toFrontSeedCoherentNative.reductionSeq_pentagon_in_Theory3 p q r s⟩
 
+#print axioms closed_projections_separate
+#print axioms KanComplex.fixedRecipe_nativeWitnesses
+#print axioms semantic_path_pentagon_without_front_seeds
 #print axioms frontSeedCompletion_exists
 #print axioms reductionSeq_pentagon_without_front_seeds
 

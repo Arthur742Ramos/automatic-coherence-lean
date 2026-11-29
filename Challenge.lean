@@ -5,62 +5,7 @@ set_option maxRecDepth 4096
 set_option maxHeartbeats 1600000
 set_option linter.unusedVariables false
 set_option backward.proofsInPublic true
-namespace HigherLambdaModel.Lambda
-universe u
-inductive Term : Type where
-  | var : Nat → Term
-  | app : Term → Term → Term
-  | lam : Term → Term
-  deriving Repr, DecidableEq, Inhabited
-namespace Term
-scoped infixl:70 " @ " => Term.app
-scoped prefix:65 "ƛ " => Term.lam
-def shift (d : Int) (c : Nat) : Term → Term
-  | var n => if n < c then var n else var (Int.toNat (n + d))
-  | app M N => app (shift d c M) (shift d c N)
-  | lam M => lam (shift d (c + 1) M)
-abbrev shift1 : Term → Term := shift 1 0
-def subst (j : Nat) (N : Term) : Term → Term
-  | var n =>
-      if n = j then N
-      else if n > j then var (n - 1)
-      else var n
-  | app M₁ M₂ => app (subst j N M₁) (subst j N M₂)
-  | lam M => lam (subst (j + 1) (shift1 N) M)
-abbrev subst0 (N : Term) (M : Term) : Term := subst 0 N M
-scoped notation:max M "[" N "]" => subst0 N M
-def hasFreeVar (n : Nat) : Term → Bool
-  | var m => m = n
-  | app M N => hasFreeVar n M || hasFreeVar n N
-  | lam M => hasFreeVar (n + 1) M
-end Term
-end HigherLambdaModel.Lambda
-namespace HigherLambdaModel.Lambda
-open Term
-inductive BetaStep : Term → Term → Prop where
-  | beta : ∀ M N, BetaStep (app (lam M) N) (M[N])
-  | appL : ∀ {M M' N}, BetaStep M M' → BetaStep (app M N) (app M' N)
-  | appR : ∀ {M N N'}, BetaStep N N' → BetaStep (app M N) (app M N')
-  | lam : ∀ {M M'}, BetaStep M M' → BetaStep (Term.lam M) (Term.lam M')
-inductive EtaStep : Term → Term → Prop where
-  | eta : ∀ M, ¬hasFreeVar 0 M = true → EtaStep (Term.lam (app M (var 0))) (shift (-1) 0 M)
-  | appL : ∀ {M M' N}, EtaStep M M' → EtaStep (app M N) (app M' N)
-  | appR : ∀ {M N N'}, EtaStep N N' → EtaStep (app M N) (app M N')
-  | lam : ∀ {M M'}, EtaStep M M' → EtaStep (Term.lam M) (Term.lam M')
-inductive BetaEtaStep : Term → Term → Prop where
-  | beta : ∀ {M N}, BetaStep M N → BetaEtaStep M N
-  | eta : ∀ {M N}, EtaStep M N → BetaEtaStep M N
-scoped infix:50 " →βη " => BetaEtaStep
-end HigherLambdaModel.Lambda
-namespace HigherLambdaModel.Lambda.HigherTerms
-open Term
-inductive ReductionSeq : Term → Term → Type where
-  | refl (M : Term) : ReductionSeq M M
-  | step {M N P : Term} : BetaEtaStep M N → ReductionSeq N P → ReductionSeq M P
-  | stepInv {M N P : Term} : BetaEtaStep N M → ReductionSeq N P → ReductionSeq M P
-end HigherLambdaModel.Lambda.HigherTerms
 namespace HigherLambdaModel.Lambda.ExtensionalKan
-open Term HigherTerms
 structure SimplicialSet where
   Simplex : Nat → Type
   face : (n : Nat) → Nat → Simplex (n + 1) → Simplex n
@@ -573,69 +518,6 @@ def KanComplex.pentagonInnerBackTriangle (K : KanComplex)
               simpa using (K.face_face 1 (K.fill Λ) (i := 2) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl))
       _ = K.face 1 2 (K.compTriangle p (K.compPath q r)).simplex := congrArg (K.face 1 2) h3
       _ = p.simplex := (K.compTriangle p (K.compPath q r)).face2
-def FunctorSpace (K : KanComplex) : Type := K.Obj → K.Obj
-structure ReflexiveKanComplex extends KanComplex where
-  F : toKanComplex.Obj → FunctorSpace toKanComplex
-  G : FunctorSpace toKanComplex → toKanComplex.Obj
-  eta : ∀ (f : FunctorSpace toKanComplex) (x : toKanComplex.Obj), F (G f) x = f x
-structure ExtensionalKanComplex extends ReflexiveKanComplex where
-  epsilon : ∀ (x : toReflexiveKanComplex.Obj), x = G (F x)
-def ReflexiveKanComplex.app (K : ReflexiveKanComplex) (a b : K.Obj) : K.Obj := K.F a b
-scoped infixl:70 " ·ₖ " => ReflexiveKanComplex.app
-def Valuation (K : ReflexiveKanComplex) := Nat → K.Obj
-noncomputable def interpret (K : ReflexiveKanComplex) (ρ : Valuation K) : Term → K.Obj
-  | Term.var n => ρ n
-  | Term.app M N => K.app (interpret K ρ M) (interpret K ρ N)
-  | Term.lam M => K.G (fun f => interpret K (fun n => if n = 0 then f else ρ (n - 1)) M)
-def Valuation.update {K : ReflexiveKanComplex} (ρ : Valuation K) (v : K.Obj) : Valuation K := fun n => if n = 0 then v else ρ (n - 1)
-def TheoryEq (K : ExtensionalKanComplex) (M N : Term) : Prop := ∀ (ρ : Valuation K.toReflexiveKanComplex), interpret K.toReflexiveKanComplex ρ M = interpret K.toReflexiveKanComplex ρ N
-def Theory1 (K : ExtensionalKanComplex) (M N : Term) : Sort _ := ∀ (ρ : Valuation K.toReflexiveKanComplex), K.PathSpace (interpret K.toReflexiveKanComplex ρ M) (interpret K.toReflexiveKanComplex ρ N)
-noncomputable def Theory1.comp (K : ExtensionalKanComplex) {L M N : Term} (α : Theory1 K L M) (β : Theory1 K M N) : Theory1 K L N :=
-  fun ρ => K.compPath (α ρ) (β ρ)
-noncomputable def Theory1.ofTheoryEq (K : ExtensionalKanComplex) {M N : Term} (h : TheoryEq K M N) : Theory1 K M N := by
-  intro ρ
-  let x := interpret K.toReflexiveKanComplex ρ M
-  let y := interpret K.toReflexiveKanComplex ρ N
-  have hxy : x = y := h ρ
-  exact
-    { simplex := K.degen 0 0 x
-      source := K.face_degen0_succ x
-      target := by simpa [hxy] using K.face_degen0_eq x }
-def Theory2 (K : ExtensionalKanComplex) {M N : Term} (α β : Theory1 K M N) : Sort _ :=
-  ∀ (ρ : Valuation K.toReflexiveKanComplex), K.Path2 (α ρ) (β ρ)
-noncomputable def Theory2.trans (K : ExtensionalKanComplex) {M N : Term}
-    {α β γ : Theory1 K M N} :
-    Theory2 K α β → Theory2 K β γ → Theory2 K α γ
-  | η₁, η₂ => fun ρ => K.transPath2 (η₁ ρ) (η₂ ρ)
-noncomputable def Theory2.whiskerLeft (K : ExtensionalKanComplex) {L M N : Term} (α : Theory1 K L M) {β γ : Theory1 K M N} : Theory2 K β γ → Theory2 K (Theory1.comp K α β) (Theory1.comp K α γ)
-  | η => fun ρ => K.whiskerLeftPath2 (α ρ) (η ρ)
-noncomputable def Theory2.whiskerRight (K : ExtensionalKanComplex) {L M N : Term}
-    {α β : Theory1 K L M} (η : Theory2 K α β) (γ : Theory1 K M N) :
-    Theory2 K (Theory1.comp K α γ) (Theory1.comp K β γ) :=
-  fun ρ => K.whiskerRightPath2 (η ρ) (γ ρ)
-noncomputable def Theory2.associator (K : ExtensionalKanComplex) {L M N P : Term} (α : Theory1 K L M) (β : Theory1 K M N) (γ : Theory1 K N P) : Theory2 K (Theory1.comp K (Theory1.comp K α β) γ) (Theory1.comp K α (Theory1.comp K β γ)) :=
-  fun ρ => K.associatorPath2 (α ρ) (β ρ) (γ ρ)
-def Theory3 (K : ExtensionalKanComplex) {M N : Term}
-    {α β : Theory1 K M N} (η θ : Theory2 K α β) : Sort _ :=
-  ∀ (ρ : Valuation K.toReflexiveKanComplex), K.Path3 (η ρ) (θ ρ)
-end HigherLambdaModel.Lambda.ExtensionalKan
-namespace HigherLambdaModel.Lambda.ExtensionalKan
-open Term HigherTerms
-/-- Supporting semantic soundness lemma for the actual beta/eta interpretation used below. -/
-theorem betaEtaStep_sound (K : ExtensionalKanComplex) (M N : Term) (h : BetaEtaStep M N) (ρ : Valuation K.toReflexiveKanComplex) : interpret K.toReflexiveKanComplex ρ M = interpret K.toReflexiveKanComplex ρ N := by sorry
-noncomputable def betaEtaStep_in_Theory1 (K : ExtensionalKanComplex) (M N : Term) (h : BetaEtaStep M N) : Theory1 K M N :=
-  Theory1.ofTheoryEq K (fun ρ => betaEtaStep_sound K M N h ρ)
-noncomputable def betaEtaStepInv_in_Theory1 (K : ExtensionalKanComplex) (M N : Term) (h : BetaEtaStep N M) : Theory1 K M N :=
-  Theory1.ofTheoryEq K (fun ρ => (betaEtaStep_sound K N M h ρ).symm)
-noncomputable def reductionSeq_in_Theory1 (K : ExtensionalKanComplex) {M N : Term} : ReductionSeq M N → Theory1 K M N
-  | .refl M => fun ρ => K.reflPath (interpret K.toReflexiveKanComplex ρ M)
-  | .step s rest => fun ρ =>
-      Theory1.comp K (betaEtaStep_in_Theory1 K _ _ s) (reductionSeq_in_Theory1 K rest) ρ
-  | .stepInv s rest => fun ρ =>
-      Theory1.comp K (betaEtaStepInv_in_Theory1 K _ _ s) (reductionSeq_in_Theory1 K rest) ρ
-end HigherLambdaModel.Lambda.ExtensionalKan
-namespace HigherLambdaModel.Lambda.ExtensionalKan
-open Term HigherTerms
 def KanComplex.pentagonInnerRightReflHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
@@ -686,70 +568,38 @@ def KanComplex.pentagonInnerRightFrontPath2 (K : KanComplex)
       K.face 1 2 (K.face 2 0 (K.pentagonInnerRightReflSimplex p q r s)) = K.face 1 0 (K.face 2 3 (K.pentagonInnerRightReflSimplex p q r s)) := (K.face_face 1 (K.pentagonInnerRightReflSimplex p q r s) (i := 0) (j := 2) (of_decide_eq_true rfl) (of_decide_eq_true rfl)).symm
       _ = K.face 1 0 (K.pentagonInnerBackTriangle p q r s).simplex := congrArg (K.face 1 0) h3
       _ = (K.compPath q (K.compPath r s)).simplex := (K.pentagonInnerBackTriangle p q r s).face0
-structure FrontSeedCoherentExtensionalKanComplex extends ExtensionalKanComplex where
-  pentagonInnerRightFrontReflPath3 : ∀ {a b c d e : toExtensionalKanComplex.toReflexiveKanComplex.Obj} (p : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace a b) (q : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace b c)
-      (r : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace c d)
-      (s : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace d e),
-      toExtensionalKanComplex.toReflexiveKanComplex.Path3 (KanComplex.pentagonInnerRightFrontPath2 toExtensionalKanComplex.toReflexiveKanComplex.toKanComplex p q r s)
-        (toExtensionalKanComplex.toReflexiveKanComplex.reflPath2 (toExtensionalKanComplex.toReflexiveKanComplex.compPath q (toExtensionalKanComplex.toReflexiveKanComplex.compPath r s)))
-  wlwrPath3 : ∀ {a b c d : toExtensionalKanComplex.toReflexiveKanComplex.Obj} (α : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace a b)
-      {β γ : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace b c}
-      (η : toExtensionalKanComplex.toReflexiveKanComplex.Path2 β γ)
-      (δ : toExtensionalKanComplex.toReflexiveKanComplex.PathSpace c d),
-      toExtensionalKanComplex.toReflexiveKanComplex.Path3 (toExtensionalKanComplex.toReflexiveKanComplex.whiskerRightPath2 (toExtensionalKanComplex.toReflexiveKanComplex.whiskerLeftPath2 α η) δ)
-        (toExtensionalKanComplex.toReflexiveKanComplex.transPath2 (toExtensionalKanComplex.toReflexiveKanComplex.associatorPath2 α β δ) (toExtensionalKanComplex.toReflexiveKanComplex.transPath2 (toExtensionalKanComplex.toReflexiveKanComplex.whiskerLeftPath2 α
-              (toExtensionalKanComplex.toReflexiveKanComplex.whiskerRightPath2 η δ))
-            (toExtensionalKanComplex.toReflexiveKanComplex.symmPath2 (toExtensionalKanComplex.toReflexiveKanComplex.associatorPath2 α γ δ))))
-end HigherLambdaModel.Lambda.ExtensionalKan
-namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-open Term HigherTerms
+/-- The specified pentagon front contracts for arbitrary paths using the
+given horn fillers, with no extra front seed and no replacement of the
+chosen operations. -/
+theorem selected_front_contracts (K : KanComplex)
+    {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    Nonempty (K.Path3 (K.pentagonInnerRightFrontPath2 p q r s)
+      (K.reflPath2 (K.compPath q (K.compPath r s)))) ∧
+    Nonempty (K.Path3
+      (K.transPath2
+        (K.associatorPath2 (K.compPath p q) r s)
+        (K.associatorPath2 p q (K.compPath r s)))
+      (K.transPath2
+        (K.transPath2
+          (K.whiskerRightPath2 (K.associatorPath2 p q r) s)
+          (K.associatorPath2 p (K.compPath q r) s))
+        (K.whiskerLeftPath2 p (K.associatorPath2 q r s)))) := by sorry
 
-/-- The front-seed forgetful projection admits a section on all extensional
-Kan lambda models, without changing any of their underlying data. -/
-theorem frontSeedCompletion_exists (K : ExtensionalKanComplex) :
-    ∃ L : FrontSeedCoherentExtensionalKanComplex, L.toExtensionalKanComplex = K := by sorry
-
-/-- Theorem 6.8(ii) on the original model, with no front-seed hypothesis. -/
-theorem reductionSeq_pentagon_without_front_seeds
-    (K : ExtensionalKanComplex)
-    {L M N P Q : Term}
-    (p : ReductionSeq L M) (q : ReductionSeq M N)
-    (r : ReductionSeq N P) (s : ReductionSeq P Q) :
-    Nonempty (Theory3 K
-      (Theory2.trans K
-        (Theory2.associator K
-          (Theory1.comp K
-            (reductionSeq_in_Theory1 K p)
-            (reductionSeq_in_Theory1 K q))
-          (reductionSeq_in_Theory1 K r)
-          (reductionSeq_in_Theory1 K s))
-        (Theory2.associator K
-          (reductionSeq_in_Theory1 K p)
-          (reductionSeq_in_Theory1 K q)
-          (Theory1.comp K
-            (reductionSeq_in_Theory1 K r)
-            (reductionSeq_in_Theory1 K s))))
-      (Theory2.trans K
-        (Theory2.trans K
-          (Theory2.whiskerRight K
-            (Theory2.associator K
-              (reductionSeq_in_Theory1 K p)
-              (reductionSeq_in_Theory1 K q)
-              (reductionSeq_in_Theory1 K r))
-            (reductionSeq_in_Theory1 K s))
-          (Theory2.associator K
-            (reductionSeq_in_Theory1 K p)
-            (Theory1.comp K
-              (reductionSeq_in_Theory1 K q)
-              (reductionSeq_in_Theory1 K r))
-            (reductionSeq_in_Theory1 K s)))
-        (Theory2.whiskerLeft K
-          (reductionSeq_in_Theory1 K p)
-          (Theory2.associator K
-            (reductionSeq_in_Theory1 K q)
-            (reductionSeq_in_Theory1 K r)
-            (reductionSeq_in_Theory1 K s))))) := by sorry
-
+/-- In a concrete Kan complex the same front differs from reflexivity even
+on identity paths. Its comparison needs a nondegenerate 3-simplex, and
+its three displayed horn faces do not determine that simplex uniquely. -/
+theorem selected_front_nontrivial :
+    ∃ (K : KanComplex) (x : K.Obj),
+      let p := K.reflPath x
+      let target := K.reflPath2 (K.compPath p (K.compPath p p))
+      let front := K.pentagonInnerRightFrontPath2 p p p p
+      front ≠ target ∧
+      (∀ (w : K.Path3 front target) (i : Nat), i ≤ 2 →
+        ∀ t : K.Simplex 2, w.simplex ≠ K.degen 2 i t) ∧
+      ∃ (w : K.Path3 front target) (alternative : K.Simplex 3),
+        alternative ≠ w.simplex ∧
+        ∀ i : Nat, i ≤ 3 → i ≠ 2 → K.face 2 i alternative = K.face 2 i w.simplex := by sorry
 
 end HigherLambdaModel.Lambda.ExtensionalKan

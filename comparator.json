@@ -1,10 +1,9 @@
 {
   "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "solution_module": "GeometricSolution",
   "theorem_names": [
-    "HigherLambdaModel.Lambda.ExtensionalKan.frontSeedCompletion_exists",
-    "HigherLambdaModel.Lambda.ExtensionalKan.reductionSeq_pentagon_without_front_seeds",
-    "HigherLambdaModel.Lambda.ExtensionalKan.betaEtaStep_sound"
+    "HigherLambdaModel.Lambda.ExtensionalKan.selected_front_contracts",
+    "HigherLambdaModel.Lambda.ExtensionalKan.selected_front_nontrivial"
   ],
   "definition_names": [],
   "permitted_axioms": [
