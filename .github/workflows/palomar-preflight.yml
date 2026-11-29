@@ -1,7 +1,7 @@
 name: Palomar candidate preflight
 on:
   push:
-    branches: [palomar-automatic-coherence-lean436]
+    branches: [palomar-automatic-coherence-lean436, research/admissible-kan-path-coherence]
 permissions:
   contents: read
 jobs:

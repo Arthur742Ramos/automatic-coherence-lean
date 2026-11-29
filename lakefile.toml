@@ -1,6 +1,6 @@
 name = "AutomaticCoherencePalomar"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution", "JointAdmissibility", "PathRealization"]
+defaultTargets = ["Challenge", "Solution", "JointAdmissibility", "PathRealization", "BooleanHorn"]
 
 [[lean_lib]]
 name = "Challenge"
@@ -13,3 +13,6 @@ name = "JointAdmissibility"
 
 [[lean_lib]]
 name = "PathRealization"
+
+[[lean_lib]]
+name = "BooleanHorn"

@@ -42,13 +42,17 @@ The mathematically relevant question is whether the two front seeds in
 [Section 6 of the predecessor](https://arxiv.org/html/2604.12981v1#S6)
 can be derived for its exact chosen operations even when fillers are
 nonunique. The result is not new generic pentagon coherence or a claim of
-all-dimensional coherence. A concrete nondegenerate instance of these exact
-boundaries is a separate check. On this evidence, the revised branch is a
+all-dimensional coherence. The machine-checked Boolean-labelled Kan example shows the exact front
+contraction is not a degeneracy, even for four identity paths. The front
+triangle differs from the reflexive target; the constructed tetrahedron and
+the zero tetrahedron both fill the same three-horn. This is a geometric
+nondegeneracy result, not a nonzero homotopy class, a lambda model, or an
+example of two distinct interpreted reductions. The revised branch is a
 research artifact, not an editorially cleared research-note submission.
 
 ## Verification
 
-Run `lake build` with the pinned Lean 4.36.0 toolchain. This builds the joint-admissibility and tagged-path audits.
+Run `lake build` with the pinned Lean 4.36.0 toolchain. This builds the joint-admissibility, tagged-path and concrete Kan example audits.
 The explicit axioms audits cover the selected results and the model repair.
 The previous revision's protected Comparator receipt does not apply to this
 branch. Registry rendering, editorial screening and acceptance are not asserted.
