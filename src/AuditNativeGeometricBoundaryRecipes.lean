@@ -1,8 +1,0 @@
-import NativeGeometricVerticalBoundary
-open HigherLambdaModel.Lambda.ExtensionalKan
-#print axioms KanComplex.realized_triangle_transport_of_tetrahedron
-#print axioms KanComplex.realized_left_whisker_of_boundary
-#print axioms KanComplex.realized_right_whisker_of_boundary
-#print axioms KanComplex.realized_associator_of_boundary
-#print axioms KanComplex.realized_vertical_of_boundary
-#print axioms KanComplex.realized_inverse_of_boundary

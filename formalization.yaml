@@ -1,0 +1,69 @@
+version: "v0.4"
+project:
+  name: "Automatic Coherence in Higher λ-Models: Mixed and Pentagon Fronts"
+  description: >-
+    Two explicit fixed-filler coherence results for Kan complexes. The
+    mixed front built from left and right whiskering contracts to a reflexive
+    2-cell. The inner-right pentagon front on four composable paths
+    contracts to the reflexive 2-cell on the indicated composite.
+  authors:
+    - Arthur Freitas Ramos
+    - David Barros Hulak
+    - Ruy de Queiroz
+  license: MIT
+  responsible_maintainers:
+    - Arthur Freitas Ramos
+classification:
+  arxiv: ["math.AT", "math.LO"]
+  msc2020: ["55U10", "03B35"]
+sources:
+  - title: "Automatic Coherence in Higher λ-Models: Lean 4.24 proof development"
+    authors:
+      - Arthur Freitas Ramos
+      - David Barros Hulak
+      - Ruy de Queiroz
+    id: "https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/1c09a9276181ed86e3980f0e7deecf7d9691734b"
+    type: formalization
+    relationship: adapts
+    license: MIT
+    note: "Lean 4.36 port of the native fixed-filler proofs, with a standalone statement module."
+status:
+  scope: >-
+    FS1 and FS2 for the displayed horn-filler operations in the internal
+    face-and-degeneracy presentation. The archive also contains an ordinary
+    realization–singular unit development, which is outside this snapshot.
+    No claim about functorial realization or uniqueness of horn fillers is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0; Lean tactics; separate standalone statements and proof modules."
+  spend_usd: "not tracked"
+  notes: >-
+    AI-assisted extraction, porting and package preparation. The authors are
+    responsible for the mathematics and the claims made in this formalization.
+fidelity:
+  divergences: >-
+    Native FS1 and FS2 use the same chosen-filler operations as the source.
+    Some modules are split and declaration visibility and tactic syntax are
+    updated for Lean 4.36. The other source results are not compared here.
+review:
+  status: self-assessed
+  notes: "The native declarations and their axiom dependencies are checked in Lean."
+alignment:
+  namespace: "HigherLambdaModel.Lambda.ExtensionalKan"
+  statements:
+    - source: "FS1, NativeMixedShells: KanComplex.frontSeedFS1_native"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.fixedFillerMixedFront
+      module: Solution
+      status: proved
+      note: "Packages the explicit Path3 witness in Nonempty."
+    - source: "FS2, NativePentagonShells: KanComplex.frontSeedFS2_native"
+      lean: HigherLambdaModel.Lambda.ExtensionalKan.fixedFillerPentagonFront
+      module: Solution
+      status: proved
+      note: "Packages the explicit Path3 witness in Nonempty."
+acknowledgements: "Lean 4 and the Palomar Registry tools."

@@ -1,54 +1,37 @@
-# Automatic coherence: exact Lean 4.24 mathematical sources
+# Automatic Coherence in Higher λ-Models
 
-**Authors:** Arthur Freitas Ramos, David Barros Hulak, and Ruy de Queiroz. See [citation metadata](CITATION.cff).
+Arthur Freitas Ramos, David Barros Hulak, and Ruy de Queiroz
 
-Source-only reproducibility bundle. Not a Palomar Challenge package, not a
-Lean 4.36 port, not a registry submission. Contains no private manuscript,
-attachments, compiled proof objects, package caches, or renderer artifacts.
+## What the two theorems say
 
-## What the named audits cover
+A Kan complex supplies a chosen filler for each horn. This does not make
+the choices unique. Consequently, two composites with the same boundary
+are not automatically the same simplex. The proofs establish higher cells
+between specific composites formed using those choices.
 
-Actual all-dimensional ordinary simplicial homotopy equivalence of the
-realization–singular unit for any Kan complex, including two native inverse
-homotopies, exact source/target boundary lifting in every degree, and a
-concrete degree-three test. The ordinary left-pinched endpoint comparison for
-the actual unit is in universe zero, the scope of the original native API.
+* **Mixed front (FS1).** Start with a 2-cell between parallel paths. Whisker
+  it on the left and right by composable paths. The chosen mixed front
+  comparing the middle and right constructions forms a loop at the final
+  vertex. That loop admits a 3-cell to the reflexive 2-cell.
+* **Pentagon front (FS2).** Start with four composable paths. The chosen
+  inner-right pentagon front is a 2-loop on the designated composite of
+  the last three paths. It admits a 3-cell to the reflexive 2-cell there.
 
-Bare-Kan FS1 and FS2 for the literal fixed recipes, without front-seed
-assumptions; the actual geometric route/filler laws, nonempty and unital
-equal-duration comparisons, and the actual geometric biequivalence (local
-categorical equivalences and adjoint-equivalence essential surjectivity).
-See AUDIT_ORDER and the exact individual audit sources.
+The Solution wraps each explicitly constructed 3-cell in Nonempty. Neither
+statement takes a front contraction or a uniqueness principle as a
+hypothesis. Challenge.lean is standalone and reconstructs the precise
+chosen-filler operations; Solution.lean imports the underlying proofs
+instead of importing the Challenge.
 
-## Reproduce at the original pin
+## Reproduce
 
-1. Verify the archive and then its INVENTORY_SHA256SUMS and SOURCE_SHA256SUMS.
-   HigherLambdaModel project provenance begins at base
-   415ef023cfb40bceec920ede661e5f2fc68ae583; the three original Core helper
-   declarations' separate visibility-only patch is recorded and already
-   reflected in the bundled source. No need to apply that patch twice.
-2. Install official Lean 4.24.0 x86-64, exact commit
-   797c613eb9b6d4ec95db23e3e00af9ac6657f24b. Check out actual Mathlib
-   f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and materialize its dependencies
-   from its unchanged revision-locked lake-manifest.json. The exact old
-   campaign lock and config are supplied for historical provenance.
-   All 69 direct external imports of this archive are from Mathlib;
-   no extra application repo is required as an external dependency.
-3. Build or obtain supported cached artifacts from that exact Mathlib pin
-   for the modules in DIRECT_EXTERNAL_IMPORTS. Do not use another pin
-   or run lake update against this archival bundle.
-4. Set UPSTREAM_MATHLIB_PROJECT to that prepared checkout and REPLAY_OUT
-   to a fresh writable directory. Run bash replay.sh. By default use the
-   exact checkout's lake env. When upstream builds are kept in a separately
-   pinned store, PINNED_UPSTREAM_BUILD_PATH may explicitly supply ONLY the
-   matching Mathlib, standard dependency, and Lean theorem artifact roots;
-   never include application proof objects in that search path. Replay
-   verifies source and pin, rebuilds 459 local modules serially from exact
-   source, and runs 15 named audit files.
-5. Inspect the printed dependencies. Expected kernel set is propext,
-   Classical.choice, Quot.sound, or a subset. The tripwire for sorryAx
-   is not a substitute for inspecting exact theorem statements and audits.
+Use the pinned Lean 4.36.0 toolchain and run lake build. The two intentional
+holes are only in Challenge.lean. The Solution and its imported proof
+modules require no external Lean packages. Comparator is configured to
+match both theorem statements, including the exact definitions they depend
+on. No definition bodies are left unspecified.
 
-A separate exact-toolchain Lean 4.36 port, review of the Challenge trust
-surface, the supported protected verifier, and actual Verso rendering
-are still required for any registry-readiness statement or submission.
+This snapshot covers the two fixed-filler results. The broader [Lean 4.24
+development](https://github.com/Arthur742Ramos/automatic-coherence-lean/tree/1c09a9276181ed86e3980f0e7deecf7d9691734b)
+also contains a separate ordinary realization–singular unit theorem; that
+theorem is not part of this Comparator package.

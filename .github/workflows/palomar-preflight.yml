@@ -1,0 +1,53 @@
+name: Palomar candidate preflight
+on:
+  push:
+    branches: [palomar-fixed-filler-lean436]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+      - name: Check source and build
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          files = [p for p in Path('.').rglob('*.lean') if not any(s in ('.git', '.lake') for s in p.parts)]
+          assert 'leanprover/lean4:v4.36.0' == Path('lean-toolchain').read_text().strip()
+          assert files
+          for p in files:
+              assert not p.is_symlink(), p
+              raw = p.read_bytes()
+              assert raw.splitlines()[0] == b'module', p
+              limit = 1000 if p.name == 'Challenge.lean' else 10000
+              assert len(raw.splitlines()) <= limit, p
+              if p.name == 'Challenge.lean':
+                  assert len(raw) <= 100 * 1024, p
+          PY
+          lake build
+      - name: Install the packaged bubblewrap sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+      - name: Run protected Comparator with bundled Lean kernels
+        run: |
+          config="$RUNNER_TEMP/palomar-comparator.json"
+          python3 - "$config" "$(lean --print-prefix)" <<'PY'
+          import json, pathlib, sys
+          d = json.loads(pathlib.Path('comparator.json').read_text())
+          d.pop('enable_nanoda', None)
+          toolchain_bin = pathlib.Path(sys.argv[2]) / 'bin'
+          d['external_kernels'] = {
+              'nanoda': [str(toolchain_bin / 'nanoda_bin')],
+              'con-ron': [str(toolchain_bin / 'con-ron')],
+          }
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(d))
+          PY
+          lake comparator --config "$config"
