@@ -1,13 +1,13 @@
 # Automatic Coherence in Extensional Kan Lambda Models
 
-**Scope correction.** This branch preserves a mechanically verified submission, not a solution for arbitrary nontrivial extensional Kan lambda models. Its `ReflexiveKanLambdaModel` field maps onto the full set of object endofunctions. The eta equation and a diagonal argument force the object type to be a singleton. The checked 3-cell statements still concern the specified higher-cell data, but the semantic equality on objects is automatic. A replacement using the admissible endomorphism space requires new statements and verification.
+**Scope correction.** This branch preserves a mechanically verified submission, not a solution for arbitrary nontrivial extensional Kan lambda models. Its `ReflexiveKanComplex` field maps onto the full set of object endofunctions. The eta equation and a diagonal argument force the object type to be a singleton. The checked 3-cell statements still concern the specified higher-cell data, but the semantic equality on objects is automatic. A replacement using the admissible endomorphism space requires new statements and verification.
 
 The original front-seed sufficiency theorem assumed that an extensional Kan
 lambda model carried two additional coherence witnesses. The first open
 problem in [Section 9.3 of the earlier paper](https://arxiv.org/html/2604.12981v1)
 asked whether these witnesses follow from the extensional Kan model itself.
 
-This formalization verifies two statements:
+Under that restricted model definition, the formalization verifies two statements:
 
 1. **Model-preserving completion.** Every extensional Kan lambda model admits
    a front-seed coherent extension whose projection is exactly the input.
