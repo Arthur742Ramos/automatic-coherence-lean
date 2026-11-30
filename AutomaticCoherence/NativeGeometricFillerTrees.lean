@@ -110,16 +110,19 @@ theorem kappa_transport (F G : NewFillers K) {a b : K.Obj} (T : Tree K a b) :
       chi_transport F G (eval G l) (eval G r)
     change classOf (F.model.realizedPath2 (F.model.transPath2 H X))=
       Groupoid.inv (horizontal (v F l) (v F r) ≫ C) ≫ (horizontal (v G l) (v G r) ≫ E)
-    rw [hc,hx]
+    rw [hc]
+    erw [hx]
     apply (cancel_epi (horizontal (v F l) (v F r) ≫ C)).mp
     have h₀ :
         (horizontal (v F l) (v F r) ≫ C) ≫ classOf (F.model.realizedPath2 H) =
           horizontal (v G l) (v G r) ≫ D := by
-      rw [Category.assoc,hh,←Category.assoc,←horizontal_comp,ihl,ihr,
+      erw [Category.assoc,hh,←Category.assoc,←horizontal_comp,ihl,ihr,
         ←Category.assoc (v F l),←Category.assoc (v F r),
         Groupoid.comp_inv,Groupoid.comp_inv,Category.id_comp,Category.id_comp]
-    rw [←Category.assoc,h₀,Category.assoc,←Category.assoc D,Groupoid.comp_inv,Category.id_comp]
-    simp only [←Category.assoc,Groupoid.comp_inv,Category.id_comp]
+      rfl
+    erw [←Category.assoc,h₀,Category.assoc,←Category.assoc D,Groupoid.comp_inv,Category.id_comp]
+    erw [←Category.assoc (horizontal (v F l) (v F r) ≫ C),Groupoid.comp_inv,Category.id_comp]
+    rfl
 
 /-- The independent reference track can be placed in front of both
 tree coordinates without changing κ. In particular this applies to

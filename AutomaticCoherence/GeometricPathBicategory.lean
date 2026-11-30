@@ -22,7 +22,7 @@ theorem morphism_has_track {p q : Path a b} (f : PObj p ⟶ PObj q) :
     ∃ H : p.Homotopy q, f=classOf H := by
   refine Quotient.inductionOn f ?_
   intro w
-  exact ⟨asSquare w,by simp only [classOf,path_square_inverse]⟩
+  exact ⟨asSquare w,by simp only [classOf,path_square_inverse]; rfl⟩
 
 noncomputable def geomIso {p q : Path a b} (f : PObj p ⟶ PObj q) : PObj p ≅ PObj q :=
   ⟨f,Groupoid.inv f,Groupoid.comp_inv f,Groupoid.inv_comp f⟩
@@ -72,8 +72,8 @@ noncomputable def pathBicategory (X : Type u) [TopologicalSpace X] :
     obtain ⟨H,e⟩ := morphism_has_track η
     subst η
     apply cancel_right_before
-    simpa only [classOf_refl,horizontal_id] using
-      ambient_associator_natural (Path.Homotopy.refl f.as) (Path.Homotopy.refl g.as) H
+    have h := ambient_associator_natural (Path.Homotopy.refl f.as) (Path.Homotopy.refl g.as) H
+    simp only [classOf_refl,horizontal_id] at h ⊢; exact h
   id_whiskerRight p q := horizontal_id p.as q.as
   comp_whiskerRight := by
     intro a b c p q r η θ j
@@ -84,21 +84,21 @@ noncomputable def pathBicategory (X : Type u) [TopologicalSpace X] :
     subst η
     apply cancel_right_before
     have h := (classOf_eq_iff _ _).mpr (ambientRightNaturality H)
-    simpa only [classOf_trans,classOf_hcomp,classOf_refl] using h
+    simp only [classOf_trans,classOf_hcomp,classOf_refl] at h ⊢; exact h
   whiskerRight_comp := by
     intro a b c d f g η q r
     obtain ⟨H,e⟩ := morphism_has_track η
     subst η
     apply cancel_left_before
-    simpa only [classOf_refl,horizontal_id] using
-      ambient_associator_natural H (Path.Homotopy.refl q.as) (Path.Homotopy.refl r.as)
+    have h := ambient_associator_natural H (Path.Homotopy.refl q.as) (Path.Homotopy.refl r.as)
+    simp only [classOf_refl,horizontal_id] at h ⊢; exact h
   whisker_assoc := by
     intro a b c d p q q' η r
     obtain ⟨H,e⟩ := morphism_has_track η
     subst η
     apply cancel_right_before
-    simpa only [classOf_refl] using
-      ambient_associator_natural (Path.Homotopy.refl p.as) H (Path.Homotopy.refl r.as)
+    have h := ambient_associator_natural (Path.Homotopy.refl p.as) H (Path.Homotopy.refl r.as)
+    simp only [classOf_refl] at h ⊢; exact h
   whisker_exchange := by
     intro a b c p p' q q' η θ
     calc
@@ -109,7 +109,7 @@ noncomputable def pathBicategory (X : Type u) [TopologicalSpace X] :
   pentagon p q r s := ambientPentagon_classes p.as q.as r.as s.as
   triangle p q := by
     have e := (classOf_eq_iff _ _).mpr (ambientTriangle p.as q.as)
-    simpa only [classOf_hcomp,classOf_trans,classOf_refl] using e
+    simp only [classOf_hcomp,classOf_trans,classOf_refl] at e ⊢; exact e
 
 end GeometricTrackClasses
 end HigherLambdaModel.Lambda.ExtensionalKan
