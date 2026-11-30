@@ -51,10 +51,10 @@ theorem oldFromCanonical_on_all_marked
         · have qm : C.marked (support q.val.val) :=
             C.marked_down pm (support_precompose e p.val.val)
           simp only [prismOldValue,dif_pos pm,dif_pos qm]
-          exact congrFun (f.naturality e) (C.projectedMarkedTop p.val pm)
+          exact ConcreteCategory.congr_hom (f.naturality e) (C.projectedMarkedTop p.val pm)
         · have pb := C.bottomOfUnmarked p pm
           have qb : ∀ i, IsBottom (q.val.val.down i) := fun i => pb (e.unop.toOrderHom i)
-          have nat := congrFun (g.naturality e) (C.bottomCoords p.val pb)
+          have nat := ConcreteCategory.congr_hom (g.naturality e) (C.bottomCoords p.val pb)
           change g.app b (C.bottomCoords q.val qb)=K.map e (g.app a (C.bottomCoords p.val pb)) at nat
           simp only [prismOldValue,dif_neg pm]
           rw [←nat]

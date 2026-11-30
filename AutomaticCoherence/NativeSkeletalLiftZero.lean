@@ -115,12 +115,12 @@ noncomputable def RelativeSkeletalLift.zero {X K L : SSet.{u}} {A : X.Subcomplex
   · apply NatTrans.ext
     funext a x
     change p.app a (K.map (zeroTo a.unop).op (atVertex (zeroCore x)))=v.app a x.val
-    have pp := congrFun (p.naturality (zeroTo a.unop).op) (atVertex (zeroCore x))
+    have pp := ConcreteCategory.congr_hom (p.naturality (zeroTo a.unop).op) (atVertex (zeroCore x))
     change p.app a (K.map (zeroTo a.unop).op (atVertex (zeroCore x)))=
       L.map (zeroTo a.unop).op (p.app _ (atVertex (zeroCore x))) at pp
     rw [pp]
     change L.map (zeroTo a.unop).op (p.app _ (atVertex (zeroCore x)))=v.app a x.val
-    have vv := congrFun (v.naturality (zeroTo a.unop).op) (zeroCore x)
+    have vv := ConcreteCategory.congr_hom (v.naturality (zeroTo a.unop).op) (zeroCore x)
     change v.app a (X.map (zeroTo a.unop).op (zeroCore x))=
       L.map (zeroTo a.unop).op (v.app _ (zeroCore x)) at vv
     rw [chain,←vv]
@@ -129,7 +129,7 @@ noncomputable def RelativeSkeletalLift.zero {X K L : SSet.{u}} {A : X.Subcomplex
   · intro a x hx
     have hc : zeroCore x∈A.obj (op (SimplexCategory.mk 0)) := A.map (SimplexCategory.const (SimplexCategory.mk 0) a.unop 0).op hx
     change K.map (zeroTo a.unop).op (atVertex (zeroCore x))=uA.app a ⟨x.val,hx⟩
-    have uu := congrFun (uA.naturality (zeroTo a.unop).op) ⟨zeroCore x,hc⟩
+    have uu := ConcreteCategory.congr_hom (uA.naturality (zeroTo a.unop).op) ⟨zeroCore x,hc⟩
     change uA.app a (A.toSSet.map (zeroTo a.unop).op ⟨zeroCore x,hc⟩)=
       K.map (zeroTo a.unop).op (uA.app _ ⟨zeroCore x,hc⟩) at uu
     rw [show atVertex (zeroCore x)=uA.app _ ⟨zeroCore x,hc⟩ from dif_pos hc,←uu]

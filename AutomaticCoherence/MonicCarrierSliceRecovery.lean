@@ -22,7 +22,7 @@ instance (X : SSet.{u}) : (MonicCarrier.ordinalFunctor X).Faithful where
   map_injective h := by
     apply Subtype.ext
     apply Quiver.Hom.unop_inj
-    apply Functor.Elements.hom_ext X
+    apply Functor.Elements.hom_ext
     exact congrArg Quiver.Hom.op h
 
 instance monicCarrier_hom_mono {X : SSet.{u}} {a b : MonicCarrier X} (f : a ⟶ b) :
@@ -58,7 +58,6 @@ theorem MonicCarrier.recover_occurrence_from_range {X : SSet.{u}} {a b z : Monic
   have fi := mono_iff_injective.mp fm
   have gi := mono_iff_injective.mp gm
   have hc := congrArg (fun s : Set (Fin ((P.obj z).len+1)) => Nat.card s) e
-  dsimp only at hc
   rw [Nat.card_range_of_injective fi,Nat.card_range_of_injective gi,Nat.card_fin,Nat.card_fin] at hc
   have od : P.obj a = P.obj b := SimplexCategory.ext (Nat.succ.inj hc)
   have ord : P.map f = eqToHom od ≫ P.map g := by
@@ -70,12 +69,13 @@ theorem MonicCarrier.recover_occurrence_from_range {X : SSet.{u}} {a b z : Monic
     exact Hom.ext _ _ (OrderHom.ext _ _ ((fs.range_inj ks).mp (e.trans rk.symm)))
   have h_op : b.occurrence.unop.1 = a.occurrence.unop.1 := congrArg op od.symm
   have ol : (P.map f).op = (P.map g).op ≫ eqToHom h_op := by
-    rw [ord,op_comp,eqToHom_op]
+    rw [ord,op_comp,eqToHom_op]; rfl
   have lab : X.map (eqToHom h_op) b.occurrence.unop.2=a.occurrence.unop.2 := by
     have h := carrierOrdinalMap_label f.val
     change X.map (P.map f).op z.occurrence.unop.2 = _ at h
-    rwa [ol,FunctorToTypes.map_comp_apply,show X.map (P.map g).op z.occurrence.unop.2 =
+    erw [ol,FunctorToTypes.map_comp_apply,show X.map (P.map g).op z.occurrence.unop.2 =
       b.occurrence.unop.2 from carrierOrdinalMap_label g.val] at h
+    exact h
   have h : a=b := congrArg MonicCarrier.mk (congrArg op
     (Functor.Elements.ext b.occurrence.unop a.occurrence.unop h_op lab).symm)
   subst b

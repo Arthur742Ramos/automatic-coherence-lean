@@ -122,7 +122,7 @@ def cylinderMap {X Y : SSet.{u}} (f : X⟶Y) : cylinder X⟶cylinder Y where
   app a := ↾fun q => (f.app a q.1,q.2)
   naturality a b g := by
     ext q; apply Prod.ext
-    · exact congrFun (f.naturality g) q.1
+    · exact ConcreteCategory.congr_hom (f.naturality g) q.1
     · rfl
 
 theorem curry_pre {X Y Z : SSet.{u}} (f : X⟶Y) (F : cylinder Y⟶Z) :
@@ -130,7 +130,7 @@ theorem curry_pre {X Y Z : SSet.{u}} (f : X⟶Y) (F : cylinder Y⟶Z) :
   apply NatTrans.ext; funext a x
   apply NatTrans.ext; funext b q
   let g := (projection (a:=b.unop) (b:=a.unop) q).op
-  have nat := congrFun (f.naturality g) x
+  have nat := ConcreteCategory.congr_hom (f.naturality g) x
   change f.app b (X.map g x)=Y.map g (f.app a x) at nat
   exact congrArg (fun y => F.app b (y,ULift.up (time (a:=b.unop) (b:=a.unop) q))) nat
 

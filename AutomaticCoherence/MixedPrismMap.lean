@@ -101,7 +101,7 @@ noncomputable def mixedOldMap : (start.{u} i).toSSet ⟶ Y where
     · obtain ⟨h,heq⟩ := hornLabel_map f p.val proper
       change (SSet.horn.{u} (d+1) i).toSSet.map f (hornLabel p.val proper)=hornLabel q.val h at heq
       rw [mixedSlot_horn U V a p proper,mixedSlot_horn U V b q h,←heq]
-      have eq := congrFun (U.naturality f) (hornLabel p.val proper)
+      have eq := ConcreteCategory.congr_hom (U.naturality f) (hornLabel p.val proper)
       change U.app b ((SSet.horn.{u} (d+1) i).toSSet.map f (hornLabel p.val proper)) =
           prismMap f.unop ≫ U.app a (hornLabel p.val proper) at eq
       rw [eq]

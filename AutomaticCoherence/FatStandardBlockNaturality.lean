@@ -22,7 +22,7 @@ noncomputable def fatRealizationMap {X Y : SSet.{u}} (F : X ⟶ Y) :
     cases h with
     | @glue k n g hm x q =>
       letI : Mono g := hm
-      have e : F.app _ (X.map g.op x)=Y.map g.op (F.app _ x) := congrFun (F.naturality g.op) x
+      have e : F.app _ (X.map g.op x)=Y.map g.op (F.app _ x) := ConcreteCategory.congr_hom (F.naturality g.op) x
       change Y.fatCharacteristic (F.app _ (X.map g.op x)) q =
         Y.fatCharacteristic (F.app _ x) (toTopMap g q)
       rw [e,Y.fatCharacteristic_mono_naturality]
@@ -43,7 +43,7 @@ private theorem fatRealizationMap_variableBlock {X Y : SSet.{u}} (F : X ⟶ Y) {
   change Y.fatCharacteristic (F.app _ (X.map (blockProject f).op x)) _ =
     Y.fatCharacteristic (Y.map (blockProject f).op (F.app _ x)) _
   have e : F.app (op (mk (m + 1 + n))) (X.map (blockProject f).op x) = Y.map (blockProject f).op (F.app _ x) :=
-    congrFun (F.naturality (blockProject f).op) x
+    ConcreteCategory.congr_hom (F.naturality (blockProject f).op) x
   rw [e]
 
 /-- The universal moving-base block homotopy is natural under every

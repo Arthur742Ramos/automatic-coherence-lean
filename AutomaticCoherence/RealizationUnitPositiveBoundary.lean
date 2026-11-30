@@ -33,7 +33,7 @@ private theorem cellChar_of_map {X : SSet.{u}} {n : ℕ} (F : Δ[n] ⟶ X) :
   apply NatTrans.ext; funext a x
   let f := stdSimplex.objEquiv x
   let j := stdSimplex.objEquiv.{u}.symm (𝟙 (mk n))
-  have H := congrFun (F.naturality f.op) j
+  have H := ConcreteCategory.congr_hom (F.naturality f.op) j
   have J : (Δ[n] : SSet.{u}).map f.op j=x := by
     apply stdSimplex.objEquiv.injective
     change stdSimplex.objEquiv.{u} (stdSimplex.objEquiv.{u}.symm (f≫𝟙 _))=f
@@ -51,7 +51,7 @@ private theorem b_ext {X : SSet.{u}} {m : ℕ}
   have cap : ((SSet.boundary.{u} (m+1)).toSSet).map g.op (OrdinaryBoundaryData.facetID i)=p := by
     apply Subtype.ext; apply stdSimplex.objEquiv.injective
     exact (Equiv.apply_symm_apply _ _).trans e
-  have eq := congrFun (b.naturality g.op) (OrdinaryBoundaryData.facetID i)
+  have eq := ConcreteCategory.congr_hom (b.naturality g.op) (OrdinaryBoundaryData.facetID i)
   change b.app d (((SSet.boundary.{u} (m+1)).toSSet).map g.op (OrdinaryBoundaryData.facetID i))
     = X.map g.op (b.app _ (OrdinaryBoundaryData.facetID i)) at eq
   change X.map (stdSimplex.objEquiv p.val).op a=b.app d p
@@ -127,7 +127,7 @@ theorem strict_side_of_geometric_relative_unit (X : SSet.{u}) (m : ℕ)
     change W≫eval (TopCat.nnToSSet.obj Y) 0=cellChar a≫j
     rw [e]
     apply NatTrans.ext; funext d x
-    exact (congrFun (j.naturality (stdSimplex.objEquiv x).op) a).symm
+    exact (ConcreteCategory.congr_hom (j.naturality (stdSimplex.objEquiv x).op) a).symm
   · change W≫eval (TopCat.nnToSSet.obj Y) 1=target
     rw [←tChar]
     apply singularOrdinaryPrism_eval

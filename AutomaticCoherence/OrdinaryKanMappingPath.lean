@@ -44,7 +44,7 @@ def eval (Y : SSet.{u}) (t : Fin 2) : pathObject Y ⟶ Y where
   app a := ↾fun H => H.app a (prismPoint a.unop (timeConstant a.unop t))
   naturality a b f := by
     ext H
-    exact congrFun (H.naturality f) (prismPoint a.unop (timeConstant a.unop t))
+    exact ConcreteCategory.congr_hom (H.naturality f) (prismPoint a.unop (timeConstant a.unop t))
 
 def projection {a b : SimplexCategory} (p : (Prism.{u} b).obj (op a)) : a ⟶ b :=
   Hom.mk ⟨fun i => (p.down i).1,fun _ _ h => (p.down.monotone h).1⟩

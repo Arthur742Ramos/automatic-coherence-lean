@@ -20,7 +20,7 @@ theorem monicCarrierLastVertex_natural {X Y : SSet.{u}} (F : X ⟶ Y) :
   let x := (E.obj (Fin.last a.unop.len)).unop.2
   let f := flagVertexMap E
   change Y.map f.op (F.app _ x)=F.app _ (X.map f.op x)
-  exact (congrFun (F.naturality f.op) x).symm
+  exact (ConcreteCategory.congr_hom (F.naturality f.op) x).symm
 
 theorem regularSecondFullInclusion_square {X Y : SSet.{u}} (F : X ⟶ Y) :
     (regularSecondNerveMap F) ≫ (Y.regularSecondFlagNerveIso).hom ≫ Y.regularSecondFlagSubcomplex.ι =

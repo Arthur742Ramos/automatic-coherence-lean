@@ -32,7 +32,7 @@ theorem secondFlagOriginalLastVertex_factors_terminal (X : SSet.{u}) {d : Nat}
   change X.monicCarrierLastVertex.app _ (P.map f.op w) = X.map (f≫h).op _
   have nty : X.monicCarrierLastVertex.app _ (P.map f.op w) =
     X.map f.op (X.monicCarrierLastVertex.app _ w) :=
-    congrFun (X.monicCarrierLastVertex.naturality f.op) w
+    ConcreteCategory.congr_hom (X.monicCarrierLastVertex.naturality f.op) w
   rw [nty,op_comp,FunctorToTypes.map_comp_apply]
   rfl
 

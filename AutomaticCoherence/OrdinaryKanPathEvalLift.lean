@@ -61,7 +61,7 @@ theorem properIntoOld_eval (U : (SSet.boundary.{u} n).toSSet ⟶ pathObject Y)
     change stdSimplex.objEquiv.symm (f ≫ stdSimplex.objEquiv x.val) =
       stdSimplex.objEquiv.symm (projection (a:=b.unop) (b:=mk n) q.val)
     rfl
-  have eq := congrFun (U.naturality f.op) x
+  have eq := ConcreteCategory.congr_hom (U.naturality f.op) x
   change U.app b ((SSet.boundary.{u} n).toSSet.map f.op x)=prismMap f ≫ U.app a x at eq
   change oldSlot U V b q=(U.app a x).app b p
   rw [oldSlot_proper U V overlap b q hp,←pred,eq]

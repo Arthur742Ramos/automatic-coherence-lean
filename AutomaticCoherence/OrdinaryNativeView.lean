@@ -91,7 +91,7 @@ theorem ordinaryNative_degen (X : SSet.{0}) (n : Nat) (i : Fin (n+1))
 
 def ordinaryNativeMap {X Y : SSet.{0}} (f : X⟶Y) : NativeSimplicialMap (ordinaryNative X) (ordinaryNative Y) where
   simplex n := f.app (op (mk n))
-  face_comm n i _ x := congrFun (f.naturality (δ (clip (n+1) i)).op) x
-  degen_comm n i _ x := congrFun (f.naturality (σ (clip n i)).op) x
+  face_comm n i _ x := ConcreteCategory.congr_hom (f.naturality (δ (clip (n+1) i)).op) x
+  degen_comm n i _ x := ConcreteCategory.congr_hom (f.naturality (σ (clip n i)).op) x
 
 end HigherLambdaModel.Lambda.ExtensionalKan

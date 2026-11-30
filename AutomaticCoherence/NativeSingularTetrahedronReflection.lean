@@ -31,7 +31,7 @@ theorem singularUnit_reflect_tetrahedron (X : SSet.{u}) [SSet.KanComplex X]
   let top := stdBlockLabel.{u} (𝟙 (mk 3))
   refine ⟨F.app _ top,?_⟩
   intro i
-  have nat := congrFun (F.naturality (δ i).op) top
+  have nat := ConcreteCategory.congr_hom (F.naturality (δ i).op) top
   have fac : (Δ[3] : SSet.{u}).map (δ i).op top=(standardBoundaryFacet i).val := by
     apply stdSimplex.objEquiv.injective
     exact Category.comp_id (δ i)

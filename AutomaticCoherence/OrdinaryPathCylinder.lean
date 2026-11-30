@@ -41,7 +41,7 @@ def pathUncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) : cylinder X⟶Y where
   app a := ↾fun v => (H.app a v.1).app a (prismPoint a.unop v.2.down)
   naturality a b f := by
     ext v
-    have eq := congrFun (H.naturality f) v.1
+    have eq := ConcreteCategory.congr_hom (H.naturality f) v.1
     change H.app b (X.map f v.1)=prismMap f.unop≫H.app a v.1 at eq
     change (H.app b (X.map f v.1)).app b (prismPoint b.unop (timeMap f v.2.down)) =
       Y.map f ((H.app a v.1).app a (prismPoint a.unop v.2.down))
@@ -59,7 +59,7 @@ def pathCurry {X Y : SSet.{u}} (F : cylinder X⟶Y) : X⟶pathObject Y where
         have e : (projection (a:=c.unop) (b:=a.unop) ((Prism.{u} a.unop).map f p)).op = g≫f := rfl
         change F.app c (X.map (projection (a:=c.unop) (b:=a.unop) ((Prism.{u} a.unop).map f p)).op x,_) = _
         rw [e,FunctorToTypes.map_comp_apply]
-        exact congrFun (F.naturality f) (X.map g x,ULift.up (time (a:=b.unop) (b:=a.unop) p)) }
+        exact ConcreteCategory.congr_hom (F.naturality f) (X.map g x,ULift.up (time (a:=b.unop) (b:=a.unop) p)) }
   naturality a b f := by
     ext x; apply NatTrans.ext
     funext c p
@@ -88,7 +88,7 @@ theorem curry_uncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) :
   apply NatTrans.ext; funext b p
   let g := (projection (a:=b.unop) (b:=a.unop) p).op
   let t := prismPoint b.unop (time (a:=b.unop) (b:=a.unop) p)
-  have q := congrFun (H.naturality g) x
+  have q := ConcreteCategory.congr_hom (H.naturality g) x
   change H.app b (X.map g x)=prismMap g.unop≫H.app a x at q
   change (H.app b (X.map g x)).app b t=(H.app a x).app b p
   rw [q]
@@ -115,6 +115,6 @@ theorem curry_const {X Y : SSet.{u}} (f : X⟶Y) :
   apply NatTrans.ext; funext a x
   apply NatTrans.ext; funext b p
   let g := (projection (a:=b.unop) (b:=a.unop) p).op
-  exact congrFun (f.naturality g) x
+  exact ConcreteCategory.congr_hom (f.naturality g) x
 
 end SSet.OrdinaryKanMappingPath

@@ -18,7 +18,7 @@ theorem mapOfCell_cellOfMap {Y : SSet.{u}} {n : Nat} (W : Δ[n] ⟶ pathObject Y
   apply NatTrans.ext
   funext a x
   let k := stdSimplex.objEquiv x
-  have wk := congrFun (W.naturality k.op) (stdSimplex.objEquiv.symm (𝟙 (mk n)))
+  have wk := ConcreteCategory.congr_hom (W.naturality k.op) (stdSimplex.objEquiv.symm (𝟙 (mk n)))
   change W.app a ((Δ[n] : SSet.{u}).map k.op (stdSimplex.objEquiv.symm (𝟙 (mk n)))) =
     prismMap k≫W.app (op (mk n)) (stdSimplex.objEquiv.symm (𝟙 (mk n))) at wk
   have id : (Δ[n] : SSet.{u}).map k.op (stdSimplex.objEquiv.symm (𝟙 (mk n))) = x := by

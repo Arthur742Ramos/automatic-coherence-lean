@@ -62,16 +62,16 @@ noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
       let j := inclusionOfLE (B := B) le_sup_left
       have pr : j.app a r=p := Subtype.ext rfl
       have pe : B.toSSet.map f (j.app a r)=j.app b (A.toSSet.map f r) :=
-        (congrFun (j.naturality f) r).symm
+        (ConcreteCategory.congr_hom (j.naturality f) r).symm
       rw [←pr,pe,D.slot_old,D.slot_old]
-      exact congrFun (D.old.naturality f) r
+      exact ConcreteCategory.congr_hom (D.old.naturality f) r
     · obtain ⟨x,hx⟩ := chosen_of_new p h
       have pe : (⟨c.app a x,Or.inr (Set.mem_range_self x)⟩ : B.toSSet.obj a)=p := Subtype.ext hx
       have new : B.toSSet.map f (⟨c.app a x,Or.inr (Set.mem_range_self x)⟩ : B.toSSet.obj a) =
           ⟨c.app b (V.map f x),Or.inr (Set.mem_range_self _)⟩ :=
-        Subtype.ext ((congrFun (c.naturality f) x).symm)
+        Subtype.ext ((ConcreteCategory.congr_hom (c.naturality f) x).symm)
       rw [←pe,new,D.slot_top,D.slot_top]
-      exact congrFun (D.top.naturality f) x
+      exact ConcreteCategory.congr_hom (D.top.naturality f) x
 
 theorem glue_old : inclusionOfLE (B := A ⊔ SSet.Subcomplex.range c) le_sup_left ≫ D.glue = D.old := by
   apply NatTrans.ext
@@ -87,7 +87,7 @@ private theorem RelativeChartRangeGluing.glue_over {Y V K L : SSet.{u}} {A : Y.S
     (ht : D.top ≫ p=
       ({ app := fun a x => ⟨c.app a x, Or.inr (Set.mem_range_self x)⟩
          naturality := by
-           intro a b f; funext x; apply Subtype.ext; exact congrFun (c.naturality f) x } :
+           intro a b f; funext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality f) x } :
           V ⟶ (A ⊔ Subcomplex.range c).toSSet) ≫ v) :
     D.glue ≫ p=v := by
   apply NatTrans.ext
@@ -119,11 +119,11 @@ theorem exact_horn_attachment_rlp {Y K L : SSet.{u}} (A : Y.Subcomplex)
   let fromHorn : (SSet.horn (d+1) i).toSSet ⟶ A.toSSet :=
     { app := fun a x => ⟨c.app a x.val,(inter a x.val).mpr x.property⟩
       naturality := by
-        intro a b e; funext x; apply Subtype.ext; exact congrFun (c.naturality e) x.val }
+        intro a b e; funext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality e) x.val }
   let fromChart : Δ[d+1] ⟶ (A ⊔ Subcomplex.range c).toSSet :=
     { app := fun a x => ⟨c.app a x,Or.inr (Set.mem_range_self x)⟩
       naturality := by
-        intro a b e; funext x; apply Subtype.ext; exact congrFun (c.naturality e) x }
+        intro a b e; funext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality e) x }
   have comp : fromHorn ≫ (inclusionOfLE (B:=A ⊔ Subcomplex.range c) le_sup_left) =
       (SSet.horn (d+1) i).ι ≫ fromChart := rfl
   have sq : CommSq (fromHorn≫u) (SSet.horn (d+1) i).ι p (fromChart≫v) := ⟨by

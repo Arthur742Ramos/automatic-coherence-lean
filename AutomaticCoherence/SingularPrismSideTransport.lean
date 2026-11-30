@@ -39,7 +39,7 @@ private theorem toSide_uncurry {Y : SSet.{u}} {m : ℕ} {a : SimplexCategory}
   apply NatTrans.ext; funext c p
   let g := projection (a:=c.unop) (b:=a) p
   let t := prismPoint c.unop (time (a:=c.unop) (b:=a) p)
-  have Hb := congrFun (H.naturality g.op) b
+  have Hb := ConcreteCategory.congr_hom (H.naturality g.op) b
   change H.app c (((SSet.boundary.{u} (m+1)).toSSet).map g.op b)
     = prismMap g ≫ H.app _ b at Hb
   have E : markedLabel ((prismMap (stdSimplex.objEquiv b.val)).app c p)

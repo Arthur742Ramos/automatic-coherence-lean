@@ -24,8 +24,8 @@ private theorem eq_on_characteristic {X : SSet.{0}} {n : Nat} {F G : Δ[n]⟶X}
   let f := SSet.stdSimplex.objEquiv x
   have e : (Δ[n] : SSet.{0}).map f.op (idLabel n)=x := by
     rw [opp_label,Equiv.symm_apply_apply]
-  have f' := congrFun (F.naturality f.op) (idLabel n)
-  have g' := congrFun (G.naturality f.op) (idLabel n)
+  have f' := ConcreteCategory.congr_hom (F.naturality f.op) (idLabel n)
+  have g' := ConcreteCategory.congr_hom (G.naturality f.op) (idLabel n)
   change F.app a ((Δ[n] : SSet.{0}).map f.op (idLabel n))=X.map f.op (F.app _ (idLabel n)) at f'
   change G.app a ((Δ[n] : SSet.{0}).map f.op (idLabel n))=X.map f.op (G.app _ (idLabel n)) at g'
   rw [e,h] at f'
@@ -76,8 +76,8 @@ private theorem boundary_maps_ext {X : SSet.{0}} {n : Nat} {F G : (∂Δ[n+1]).t
     apply Subtype.ext
     change SSet.stdSimplex.objEquiv.{0}.symm (f≫δ i)=x.val
     rw [ef,Equiv.symm_apply_apply]
-  have ff := congrFun (F.naturality f.op) z
-  have gg := congrFun (G.naturality f.op) z
+  have ff := ConcreteCategory.congr_hom (F.naturality f.op) z
+  have gg := ConcreteCategory.congr_hom (G.naturality f.op) z
   change F.app a ((∂Δ[n+1]).toSSet.map f.op z)=X.map f.op (F.app _ z) at ff
   change G.app a ((∂Δ[n+1]).toSSet.map f.op z)=X.map f.op (G.app _ z) at gg
   rw [eq,show F.app _ z=G.app _ z from h i] at ff
@@ -131,8 +131,8 @@ theorem NativeSimplicialMap.ordinary_rlp_of_boundaryLifts {S T : SimplicialSet}
             apply congrArg (S.ordinaryDegree m)
             let zi := SSet.OrdinaryBoundaryData.facetID.{0} i
             let zj := SSet.OrdinaryBoundaryData.facetID.{0} j
-            have ff := congrFun (U.naturality (δ a).op) zj
-            have gg := congrFun (U.naturality (δ b).op) zi
+            have ff := ConcreteCategory.congr_hom (U.naturality (δ a).op) zj
+            have gg := ConcreteCategory.congr_hom (U.naturality (δ b).op) zi
             change U.app _ ((∂Δ[m+2]).toSSet.map (δ a).op zj)=S.ordinary.map (δ a).op (U.app _ zj) at ff
             change U.app _ ((∂Δ[m+2]).toSSet.map (δ b).op zi)=S.ordinary.map (δ b).op (U.app _ zi) at gg
             rw [facet_overlap_id ij] at ff
@@ -141,7 +141,7 @@ theorem NativeSimplicialMap.ordinary_rlp_of_boundaryLifts {S T : SimplicialSet}
       change p.simplex n (S.ordinaryDegree n (U.app _ (SSet.OrdinaryBoundaryData.facetID.{0} i)))=_
       rw [← p.ordinary_degree,←T.ordinary_face n i]
       apply congrArg (T.ordinaryDegree n)
-      have hc := congrFun (V.naturality (δ i).op) (idLabel (n+1))
+      have hc := ConcreteCategory.congr_hom (V.naturality (δ i).op) (idLabel (n+1))
       change V.app _ ((Δ[n+1] : SSet.{0}).map (δ i).op (idLabel (n+1)))=
         T.ordinary.map (δ i).op (V.app _ (idLabel (n+1))) at hc
       rw [facet_id_characteristic] at hc

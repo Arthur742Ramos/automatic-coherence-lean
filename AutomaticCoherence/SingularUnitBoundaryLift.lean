@@ -50,7 +50,7 @@ private theorem singularShellLift_exists (X : SSet.{u}) {m : Nat}
   obtain ⟨g,hg⟩ := shellOrdinal_factor (stdSimplex.objEquiv s.val) i hi
   refine ⟨X.map g.op (label i),?_⟩
   have nty : U.app a (X.map g.op (label i)) = Y.map g.op (U.app _ (label i)) :=
-    congrFun (U.naturality g.op) (label i)
+    ConcreteCategory.congr_hom (U.naturality g.op) (label i)
   change U.app a (X.map g.op (label i)) = Y.map (stdSimplex.objEquiv s.val).op T
   rw [nty,←faces i,←FunctorToTypes.map_comp_apply,←op_comp,hg]
 
@@ -75,7 +75,7 @@ noncomputable def singularUnitBoundaryLift (X : SSet.{u}) {m : Nat}
     rw [(singularShellLift_exists X T label faces b v).choose_spec]
     have nty : U.app b (X.map f (singularShellLift_exists X T label faces a s).choose) =
       Y.map f (U.app a (singularShellLift_exists X T label faces a s).choose) :=
-      congrFun (U.naturality f) _
+      ConcreteCategory.congr_hom (U.naturality f) _
     rw [nty,(singularShellLift_exists X T label faces a s).choose_spec,
       ←FunctorToTypes.map_comp_apply]
     rfl

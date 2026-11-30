@@ -107,13 +107,13 @@ theorem extendStep :
         by_cases oldp : p.val∈(D.layer old n).obj a
         · have oldq : q.val∈(D.layer old n).obj b := (D.layer old n).map e oldp
           simp only [globalValue,dif_pos oldp,dif_pos oldq]
-          exact congrFun (f.naturality e) ⟨p.val,oldp⟩
+          exact ConcreteCategory.congr_hom (f.naturality e) ⟨p.val,oldp⟩
         · let T := D.support a p.val
           have new : D.NewCell old n T := ⟨a,p.val,p.property,oldp,rfl⟩
           let M := (localExtension T new).choose
           have agree := (localExtension T new).choose_spec
           have contained : D.support b q.val⊆T := D.restrict e p.val
-          have natural := congrFun (M.naturality e) ⟨p.val,fun _ h => h⟩
+          have natural := ConcreteCategory.congr_hom (M.naturality e) ⟨p.val,fun _ h => h⟩
           change M.app b ⟨q.val,contained⟩=K.map e (M.app a ⟨p.val,fun _ h => h⟩) at natural
           simp only [globalValue,dif_neg oldp]
           rw [localValue_eq localExtension p oldp T new rfl (fun _ h => h),←natural]

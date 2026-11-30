@@ -63,7 +63,7 @@ theorem hornIntoStart_map (U : (SSet.horn.{u} (d+1) i).toSSet ⟶ pathObject Y)
   have pred : (SSet.horn.{u} (d+1) i).toSSet.map f.op x=hornLabel q.val hp := by
     apply Subtype.ext
     rfl
-  have eq := congrFun (U.naturality f.op) x
+  have eq := ConcreteCategory.congr_hom (U.naturality f.op) x
   change U.app b ((SSet.horn.{u} (d+1) i).toSSet.map f.op x)=prismMap f ≫ U.app a x at eq
   change mixedSlot U V b q=(U.app a x).app b p
   rw [mixedSlot_horn U V b q hp,←pred,eq]

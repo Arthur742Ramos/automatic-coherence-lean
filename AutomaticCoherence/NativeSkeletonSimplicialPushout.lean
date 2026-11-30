@@ -95,7 +95,7 @@ noncomputable def descend :
         (X.nativeSkeletonStep n).app b ((X.nativeSkeleton n).toSSet.map f v) :=
         congrFun ((X.nativeSkeletonStep n).naturality f) v
       rw [eq,B.descendApp_old]
-      exact congrFun (B.old.naturality f) v
+      exact ConcreteCategory.congr_hom (B.old.naturality f) v
     · obtain ⟨y,g,_,eg,_⟩ := nextNativeSkeleton_core_any X x.val x.property h
       let z : (StdBlockSimplex.{u} (n+1)).obj a := stdSimplex.objEquiv.symm g
       have e : (X.nativeSkeletonTopChart y).app a z=x := Subtype.ext eg.symm

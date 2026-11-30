@@ -84,7 +84,7 @@ theorem gridStep (f : (gridLayer.{u} B n).toSSet ⟶ K) :
         · have hq : q.val∈(gridLayer B n).obj b :=
             (gridLayer B n).map e hp
           simp only [gluedValue,dif_pos hp,dif_pos hq]
-          exact congrFun (f.naturality e) ⟨p.val,hp⟩
+          exact ConcreteCategory.congr_hom (f.naturality e) ⟨p.val,hp⟩
         · let D := selectedFrame p hp
           have sample : sourceSupport p.val⊆D.support := by change _⊆(selectedFrame p hp).support; rw [selected_support]
           have obs : sourceSupport q.val⊆D.support := (sourceSupport_comp e p.val).trans sample

@@ -41,7 +41,7 @@ private theorem singular_vertex_map_exact {Y : TopCat.{u}}
     apply stdSimplex.objEquiv.injective
     change stdSimplex.objEquiv.{u} (stdSimplex.objEquiv.{u}.symm (f≫𝟙 _))=f
     rw [Equiv.apply_symm_apply,Category.comp_id]
-  have eq := congrFun (σ.naturality f.op) I
+  have eq := ConcreteCategory.congr_hom (σ.naturality f.op) I
   change σ.app a ((Δ[0] : SSet.{u}).map f.op I)=
     (TopCat.nnToSSet.obj Y).map f.op (σ.app (op (mk 0)) I) at eq
   rw [e] at eq

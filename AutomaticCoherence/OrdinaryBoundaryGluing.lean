@@ -112,7 +112,7 @@ theorem face_lift {U V : SSet.{u}} (p : U⟶V) {n : Nat} (B : OrdinaryBoundaryDa
     obtain ⟨i,g,e⟩ := boundary_has_facet x
     change p.app a (B.glueApp a x)=V.map (stdSimplex.objEquiv x.val).op y
     rw [B.glueApp_eq x i g e,←e,op_comp,FunctorToTypes.map_comp_apply]
-    have pe := congrFun (p.naturality g.op) (B.facet i)
+    have pe := ConcreteCategory.congr_hom (p.naturality g.op) (B.facet i)
     change p.app a (U.map g.op (B.facet i))=V.map g.op (p.app _ (B.facet i)) at pe
     rw [pe,agreement]⟩
   let I := stdSimplex.objEquiv.{u}.symm (𝟙 (SimplexCategory.mk (n+1)))
@@ -123,7 +123,7 @@ theorem face_lift {U V : SSet.{u}} (p : U⟶V) {n : Nat} (B : OrdinaryBoundaryDa
     have e0 : stdSimplex.objEquiv I=𝟙 (SimplexCategory.mk (n+1)) := Equiv.apply_symm_apply _ _
     rw [e0] at e
     exact e.trans (congrFun (V.map_id (op (SimplexCategory.mk (n+1)))) y)
-  · have e := congrFun (square.lift.naturality (δ i).op) I
+  · have e := ConcreteCategory.congr_hom (square.lift.naturality (δ i).op) I
     change square.lift.app _ ((Δ[n+1] : SSet.{u}).map (δ i).op I)=U.map (δ i).op x at e
     have e0 : (Δ[n+1] : SSet.{u}).map (δ i).op I=(facetID.{u} i).val := by
       apply stdSimplex.objEquiv.injective

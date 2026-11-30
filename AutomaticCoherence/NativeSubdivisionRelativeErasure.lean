@@ -46,11 +46,11 @@ theorem oldFromCanonical
         by_cases pb : ∀ i, IsBottom (p.val.val.down i)
         · have qb : ∀ i, IsBottom (q.val.val.down i) := fun i => pb (e.unop.toOrderHom i)
           simp only [oldValue,dif_pos qb,dif_pos pb]
-          exact congrFun (g.naturality e) (C.bottomCoords p.val pb)
+          exact ConcreteCategory.congr_hom (g.naturality e) (C.bottomCoords p.val pb)
         · have pm := C.mustMarked p pb
           have qm : C.marked (support q.val.val) :=
             C.marked_down pm (support_precompose e p.val.val)
-          have nat := congrFun (f.naturality e) (C.projectedMarkedTop p.val pm)
+          have nat := ConcreteCategory.congr_hom (f.naturality e) (C.projectedMarkedTop p.val pm)
           change f.app b (C.projectedMarkedTop q.val qm)=K.map e (f.app a (C.projectedMarkedTop p.val pm)) at nat
           simp only [oldValue,dif_neg pb]
           rw [←nat]

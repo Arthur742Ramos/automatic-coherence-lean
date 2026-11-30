@@ -103,10 +103,10 @@ theorem gridBoundaryMaps
         by_cases hp : ∀ i, (p.val.down i).2=0
         · have hq : ∀ i, (q.val.down i).2=0 := fun i => hp (e.unop.toOrderHom i)
           simp only [boundarySlot,dif_pos hp,dif_pos hq]
-          exact congrFun (g.naturality e) (projectedBase p.val)
+          exact ConcreteCategory.congr_hom (g.naturality e) (projectedBase p.val)
         · have pm := marked_if_not_bottom p hp
           have qm : ∀ i, (q.val.down i).1∈B := fun i => pm (e.unop.toOrderHom i)
-          have natural := congrFun (h.naturality e) (projectedMarked p.val pm)
+          have natural := ConcreteCategory.congr_hom (h.naturality e) (projectedMarked p.val pm)
           change h.app b (projectedMarked q.val qm) = K.map e (h.app a (projectedMarked p.val pm)) at natural
           simp only [boundarySlot,dif_neg hp]
           rw [←natural]

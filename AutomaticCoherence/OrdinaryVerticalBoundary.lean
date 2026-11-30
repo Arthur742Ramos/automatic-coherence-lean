@@ -56,7 +56,7 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     { app := fun _ p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   let vTop : (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet ⟶ L :=
     { app := fun a q => v.app a (projectedLabel q.val)
-      naturality := fun _ _ f => funext fun q => congrFun (v.naturality f) (projectedLabel q.val) }
+      naturality := fun _ _ f => funext fun q => ConcreteCategory.congr_hom (v.naturality f) (projectedLabel q.val) }
   have top : incl≫vTop=spatialProjection n≫v := rfl
   have comm : CommSq (oldPrismMap U V compat) (inclusionOfLE R.le) p vTop := ⟨by
     apply NatTrans.ext

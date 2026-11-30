@@ -65,14 +65,14 @@ noncomputable def pinchedSingularIso (a b : X) :
   refine NatIso.ofComponents (fun c => Equiv.toIso
     ((familyEquiv c.unop.len a b).trans (P.nnToSSetObjEquiv c).symm)) ?_
   intro c d f
-  funext F
+  ext F
   apply (P.nnToSSetObjEquiv d).injective
   apply ContinuousMap.ext
   intro x
-  apply Path.ext
+  apply _root_.Path.ext
   funext t
   change toFamily (pinchedPrecomp f.unop F) x t = toFamily F (toTopMap f.unop x) t
-  rw [toFamily_eval,toFamily_eval,pinchedPrecomp_eval,cone_natural]
+  erw [toFamily_eval,toFamily_eval,pinchedPrecomp_eval,cone_natural]
 
 theorem pinchedSingularIso_eval (a b : X) {n : ℕ} (F : PinnedSimplex n a b)
     (z : (mk n).toTopObj) (t : I) :

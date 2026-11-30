@@ -48,7 +48,7 @@ theorem singularUnit_simplex_class_full (X : SSet.{u}) [SSet.KanComplex X] (m : 
   let top := stdBlockLabel.{u} (𝟙 (mk (m+1)))
   refine ⟨N.app _ top,?_,⟨(rel.trans h).cast rfl (realizedStandardMap_chart N)⟩⟩
   intro i
-  have nat := congrFun (N.naturality (δ i).op) top
+  have nat := ConcreteCategory.congr_hom (N.naturality (δ i).op) top
   have fac : (Δ[m+1] : SSet.{u}).map (δ i).op top=(standardBoundaryFacet i).val := by
     apply stdSimplex.objEquiv.injective
     exact Category.comp_id (δ i)

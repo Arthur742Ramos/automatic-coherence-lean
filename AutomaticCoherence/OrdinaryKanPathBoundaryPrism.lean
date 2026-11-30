@@ -91,7 +91,7 @@ noncomputable def oldPrismMap : (layer.{u} n (n+1)).toSSet ⟶ Y where
     · obtain ⟨h,hmark⟩ := markedLabel_map f p.val proper
       change (SSet.boundary.{u} n).toSSet.map f (markedLabel p.val proper)=markedLabel q.val h at hmark
       rw [oldSlot_proper U V overlap a p proper,oldSlot_proper U V overlap b q h,←hmark]
-      have eq := congrFun (U.naturality f) (markedLabel p.val proper)
+      have eq := ConcreteCategory.congr_hom (U.naturality f) (markedLabel p.val proper)
       change U.app b ((SSet.boundary.{u} n).toSSet.map f (markedLabel p.val proper)) =
         prismMap f.unop ≫ U.app a (markedLabel p.val proper) at eq
       rw [eq]
@@ -100,6 +100,6 @@ noncomputable def oldPrismMap : (layer.{u} n (n+1)).toSSet ⟶ Y where
       exact ev
     · have h : bottomOnly q.val := fun i => bot (f.unop.toOrderHom i)
       rw [oldSlot_bottom U V a p bot,oldSlot_bottom U V b q h]
-      exact congrFun (V.naturality f) (projectedLabel p.val)
+      exact ConcreteCategory.congr_hom (V.naturality f) (projectedLabel p.val)
 
 end SSet.OrdinaryKanMappingPath

@@ -43,7 +43,7 @@ noncomputable def boundaryVertexOrderHom {P : Type} [PartialOrder P] {m : Nat}
       let g := SimplexCategory.const (mk 0) (mk 1) i
       have ne : F.app _ ((orderedNerve.{u} P).map g.op w) =
         (SSet.boundary.{u} (m+1)).toSSet.map g.op (F.app _ w) :=
-        congrFun (F.naturality g.op) w
+        ConcreteCategory.congr_hom (F.naturality g.op) w
       change boundaryVertexValue (F.app _ ((orderedNerve.{u} P).map g.op w))=_
       rw [ne]
       rfl
@@ -63,7 +63,7 @@ theorem orderedBoundary_app_vertex {P : Type} [PartialOrder P] {m : Nat}
   let g := SimplexCategory.const (mk 0) a.unop i
   have E : F.app _ ((orderedNerve.{u} P).map g.op p) =
     (SSet.boundary.{u} (m+1)).toSSet.map g.op (F.app _ p) :=
-    congrFun (F.naturality g.op) p
+    ConcreteCategory.congr_hom (F.naturality g.op) p
   change boundaryVertexValue ((SSet.boundary.{u} (m+1)).toSSet.map g.op (F.app _ p)) =
     boundaryVertexValue (F.app _ ((orderedNerve.{u} P).map g.op p))
   rw [E]
