@@ -79,17 +79,18 @@ theorem monicFlagAffineChart_coord {X : SSet.{u}} {k : Nat}
     ((monicFlagAffineChart F u t).val j : ℝ) = ∑ i, (t.val i : ℝ) *
       center (e ((MonicCarrier.ordinalFunctor X).obj z).len) (C i) j := by
   unfold monicFlagAffineChart monicFlagNestedCoordinates
-  rw [toTopMap_affineBlend]
+  erw [toTopMap_affineBlend]
   change ((∑ i : Fin (k+1), t.val i * (toTopMap ((MonicCarrier.ordinalFunctor X).map u)
     (toTopMap (flagTerminalArrow F i) (standardBarycenter (F.obj i).occurrence.unop.1.unop))).val j : NNReal) :
       ℝ) = _
   rw [NNReal.coe_sum]
   apply Finset.sum_congr rfl
   intro i _
-  rw [NNReal.coe_mul,←toTopMap_comp_point]
+  rw [NNReal.coe_mul]
+  erw [←toTopMap_comp_point]
   have re : flagTerminalArrow F i ≫ (MonicCarrier.ordinalFunctor X).map u =
     (MonicCarrier.ordinalFunctor X).map (F.map (homOfLE (Fin.le_last i)) ≫ u) := rfl
-  rw [re]
+  erw [re]
   letI : Mono ((MonicCarrier.ordinalFunctor X).map (F.map (homOfLE (Fin.le_last i)) ≫ u)) :=
     (F.map (homOfLE (Fin.le_last i)) ≫ u).property
   exact congrArg (fun r : ℝ => (t.val i : ℝ)*r) (push_barycenter_face_coord _ _ (rangeC i) j)
@@ -109,7 +110,8 @@ theorem monicFlagToFat_chart_factor {X : SSet.{u}} {k : Nat}
       (monicFlagNestedCoordinates F t) =
     X.fatCharacteristicAt _ z.occurrence.unop.2
       (toTopMap ((MonicCarrier.ordinalFunctor X).map u) (monicFlagNestedCoordinates F t))
-  rw [←h,X.fatCharacteristicAt_mono_naturality]
-  rfl
+  erw [←h]
+  exact @SSet.fatCharacteristicAt_mono_naturality X _ _ ((MonicCarrier.ordinalFunctor X).map u)
+    u.property _ _
 
 end SSet

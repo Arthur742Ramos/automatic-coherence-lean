@@ -24,7 +24,7 @@ structure FatSkeletonGluing (X : SSet.{u}) (n : Nat) (T : Type*) [TopologicalSpa
 namespace FatSkeletonGluing
 variable {X : SSet.{u}} {n : Nat} {T : Type*} [TopologicalSpace T] (B : FatSkeletonGluing X n T)
 
-private noncomputable def chartMap (d : Nat) (x : (X.nativeSkeleton (n+1)).toSSet.obj (op (SimplexCategory.mk d))) :
+noncomputable def chartMap (d : Nat) (x : (X.nativeSkeleton (n+1)).toSSet.obj (op (SimplexCategory.mk d))) :
     C((SimplexCategory.mk d).toTopObj,T) := by
   classical
   exact if h : x.val∈(X.nativeSkeleton n).obj (op (SimplexCategory.mk d)) then
@@ -34,7 +34,7 @@ private noncomputable def chartMap (d : Nat) (x : (X.nativeSkeleton (n+1)).toSSe
       (B.chart core.choose).comp ((StdBlockSimplex (n+1)).fatCharacteristic
         (stdBlockLabel core.choose_spec.choose))
 
-private theorem chartMap_old {d : Nat} (x : (X.nativeSkeleton n).toSSet.obj (op (SimplexCategory.mk d))) :
+theorem chartMap_old {d : Nat} (x : (X.nativeSkeleton n).toSSet.obj (op (SimplexCategory.mk d))) :
     B.chartMap d ((X.nativeSkeletonStep n).app _ x) =
       B.old.comp ((X.nativeSkeleton n).toSSet.fatCharacteristic x) := by
   classical
@@ -44,7 +44,7 @@ private theorem chartMap_old {d : Nat} (x : (X.nativeSkeleton n).toSSet.obj (op 
   rw [dif_pos h]
   rfl
 
-private theorem chartMap_top {d : Nat} (y : X.nonDegenerate (n+1)) (f : SimplexCategory.mk d ⟶ SimplexCategory.mk (n+1)) :
+theorem chartMap_top {d : Nat} (y : X.nonDegenerate (n+1)) (f : SimplexCategory.mk d ⟶ SimplexCategory.mk (n+1)) :
     B.chartMap d ((X.nativeSkeletonTopChart y).app _ (stdBlockLabel f)) =
       (B.chart y).comp ((StdBlockSimplex (n+1)).fatCharacteristic (stdBlockLabel f)) := by
   classical
@@ -76,7 +76,7 @@ private theorem chartMap_top {d : Nat} (y : X.nonDegenerate (n+1)) (f : SimplexC
     rw [fatRealizationMap_chart,fatRealizationMap_chart] at H
     exact H.symm
 
-private noncomputable def FatChartData : FatRealizationChartMap (X.nativeSkeleton (n+1)).toSSet T where
+noncomputable def FatChartData : FatRealizationChartMap (X.nativeSkeleton (n+1)).toSSet T where
   chart := B.chartMap
   agree {k d} g mono x p := by
     let H := (X.nativeSkeleton (n+1)).toSSet

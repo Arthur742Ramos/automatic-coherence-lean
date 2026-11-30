@@ -33,7 +33,7 @@ theorem core_mem_of_epi {X : SSet.{u}} (A : X.Subcomplex) {a b : SimplexCategory
 structure RelativeSkeletalLift {X K L : SSet.{u}} {A : X.Subcomplex}
     (p : K⟶L) (uA : A.toSSet⟶K) (v : X⟶L) (n : Nat) where
   map : (X.nativeSkeleton n).toSSet⟶K
-  over : map≫p=(X.nativeSkeleton n).ι≫v
+  «over» : map≫p=(X.nativeSkeleton n).ι≫v
   old : ∀ a (x : (X.nativeSkeleton n).toSSet.obj a) (h : x.val∈A.obj a),
     map.app a x=uA.app a ⟨x.val,h⟩
 
@@ -54,14 +54,14 @@ namespace RelativeSkeletalLift
 variable {X K L : SSet.{u}} {A : X.Subcomplex} {p : K⟶L} {uA : A.toSSet⟶K} {v : X⟶L}
     {n : Nat} (f : RelativeSkeletalLift p uA v n) (square : CommSq uA A.ι p v)
 
-private theorem chart_square (y : X.nonDegenerate (n+1)) :
+theorem chart_square (y : X.nonDegenerate (n+1)) :
     CommSq (X.nativeSkeletonAttach y≫f.map) (SSet.boundary.{u} (n+1)).ι p
       (X.nativeSkeletonTopChart y≫(X.nativeSkeleton (n+1)).ι≫v) := ⟨by
   rw [Category.assoc,f.over,←Category.assoc,←Category.assoc,←Category.assoc]
   have e : (X.nativeSkeleton n).ι=X.nativeSkeletonStep n≫(X.nativeSkeleton (n+1)).ι := rfl
   rw [e,←Category.assoc,←nativeSkeletonChart_square]⟩
 
-private theorem old_chart_coherent (y : X.nonDegenerate (n+1))
+theorem old_chart_coherent (y : X.nonDegenerate (n+1))
     (hy : y.val∈A.obj (op (SimplexCategory.mk (n+1)))) :
     (SSet.boundary.{u} (n+1)).ι≫(nativeCellIn A y.val hy≫uA)=X.nativeSkeletonAttach y≫f.map := by
   apply NatTrans.ext
@@ -104,7 +104,7 @@ subcomplex and the prescribed target map. No finite cardinality assumed. -/
 noncomputable def next (square : CommSq uA A.ι p v) [HasLiftingProperty (SSet.boundary.{u} (n+1)).ι p] :
     RelativeSkeletalLift p uA v (n+1) where
   map := f.nextGluing.descend
-  over := by
+  «over» := by
     apply NatTrans.ext
     funext a
     ext x
