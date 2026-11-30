@@ -30,7 +30,7 @@ theorem chart_evaluation {P : Type v} [TopologicalSpace P] {U V : C(P,Real Y)} {
   funext v
   change Y.regularFlagMass v (H (t,x)) = Y.regularFlagMass v
     ((RegularSecondFlagNerve Y).characteristicMapAt (mk n) C (mix (mk n) t p q))
-  rw [mass, Y.regularFlagMass_affine, hp, hq]
+  erw [mass, Y.regularFlagMass_affine, hp, hq]
 
 /-- Pointwise naturality of mass-specified interpolation, without
 any injectivity hypothesis on a simplicial relabelling. -/

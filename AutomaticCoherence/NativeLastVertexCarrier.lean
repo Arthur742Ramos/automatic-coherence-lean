@@ -30,10 +30,9 @@ theorem secondFlagOriginalLastVertex_factors_terminal (X : SSet.{u}) {d : Nat}
   let h := flagVertexMap H
   refine ⟨f≫h,?_⟩
   change X.monicCarrierLastVertex.app _ (P.map f.op w) = X.map (f≫h).op _
-  have nty : X.monicCarrierLastVertex.app _ (P.map f.op w) =
-    X.map f.op (X.monicCarrierLastVertex.app _ w) :=
-    ConcreteCategory.congr_hom (X.monicCarrierLastVertex.naturality f.op) w
-  rw [nty,op_comp,FunctorToTypes.map_comp_apply]
+  have nty := NatTrans.naturality_apply X.monicCarrierLastVertex f.op w
+  erw [nty]
+  erw [op_comp,FunctorToTypes.map_comp_apply]
   rfl
 
 /-- On a marked standard chart, a second-order star tag can only
@@ -64,8 +63,8 @@ theorem standardChart_star_lastVertex_in_support {m : Nat}
     X.map f.op v.originalCell.2 at hf
   have fEq : X.secondFlagOriginalLastVertex.app (op (mk 0)) C =
       stdBlockLabel.{u} (f≫g≫occ.ord) := by
-    rw [hf,←hg,←occ.label,←FunctorToTypes.map_comp_apply,
-      ←FunctorToTypes.map_comp_apply,←op_comp,←op_comp]
+    erw [hf,←hg,←occ.label,←FunctorToTypes.map_comp_apply,
+      ←FunctorToTypes.map_comp_apply]
     change X.map (f≫g≫occ.ord).op (stdBlockLabel (𝟙 (mk m)))=_
     apply stdSimplex.objEquiv.injective
     exact Category.comp_id (f≫g≫occ.ord)
