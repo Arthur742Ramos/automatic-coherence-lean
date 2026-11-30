@@ -37,9 +37,9 @@ theorem tower_compatible {n m : Nat} (le : n ≤ m) :
         inclusionOfLE (X.nativeSkeleton_mono nm)≫X.nativeSkeletonStep m := rfl
     rw [e,Category.assoc,tower_step,ih]
 
-private def levelCell (a : SimplexCategoryᵒᵖ) (x : X.obj a) : (X.nativeSkeleton a.unop.len).toSSet.obj a :=
+def levelCell (a : SimplexCategoryᵒᵖ) (x : X.obj a) : (X.nativeSkeleton a.unop.len).toSSet.obj a :=
   ⟨x,⟨a.unop.len,le_rfl,eqToHom (SimplexCategory.ext rfl),X.map (eqToHom
-    (SimplexCategory.ext (SimplexCategory.mk a.unop.len) a.unop rfl)).op x,by
+    (SimplexCategory.ext rfl : SimplexCategory.mk a.unop.len = a.unop)).op x,by
       rw [←FunctorToTypes.map_comp_apply,←op_comp,eqToHom_trans,eqToHom_refl,op_id,FunctorToTypes.map_id_apply]⟩⟩
 
 theorem tower_eval {n m : Nat} (le : n ≤ m) (a : SimplexCategoryᵒᵖ)
@@ -65,19 +65,19 @@ noncomputable def full : X⟶K where
     rw [←e,←e']
     let v : (X.nativeSkeleton n).toSSet.obj a :=
       ⟨x,X.nativeSkeleton_mono ha a (levelCell a x).property⟩
-    exact congrFun ((tower sq all n).map.naturality f) v
+    exact ConcreteCategory.congr_hom ((tower sq all n).map.naturality f) v
 
 theorem full_old : A.ι≫full sq all=uA := by
   apply NatTrans.ext
   funext a
-  ext x
+  ext x : 3
   exact (tower sq all a.unop.len).old a (levelCell a x.val) x.property
 
 theorem full_over : full sq all≫p=v := by
   apply NatTrans.ext
   funext a
   ext x
-  exact ConcreteCategory.congr_hom (congrArg (fun F => F.app a) (tower sq all a.unop.len).over) (levelCell a x)
+  exact ConcreteCategory.congr_hom (NatTrans.congr_app (tower sq all a.unop.len).over a) (levelCell a x)
 
 end RelativeSkeletalLift
 

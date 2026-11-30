@@ -12,12 +12,12 @@ with all ordinals and all nonempty literal subsets retained. -/
 def Vertex (n : Nat) :=
   {v : Nat // 0 < v ∧ v < base n+n+1}
 
-private def BoundLE (n x y : Nat) : Prop :=
+def BoundLE (n x y : Nat) : Prop :=
   if y < base n then x < base n ∧ x &&& y=x
   else if x < base n then ∀ i, i < n+1 → x.testBit i=true → i ≤ y-base n
   else x ≤ y
 
-private theorem BoundLE_num {n x y : Nat} (h : BoundLE n x y) : x ≤ y := by
+theorem BoundLE_num {n x y : Nat} (h : BoundLE n x y) : x ≤ y := by
   unfold BoundLE at h
   split at h
   · exact h.2 ▸ Nat.and_le_right
@@ -25,7 +25,7 @@ private theorem BoundLE_num {n x y : Nat} (h : BoundLE n x y) : x ≤ y := by
     · omega
     · exact h
 
-private theorem BoundLE_refl (n x : Nat) : BoundLE n x x := by
+theorem BoundLE_refl (n x : Nat) : BoundLE n x x := by
   unfold BoundLE
   split
   · rename_i h
@@ -33,7 +33,7 @@ private theorem BoundLE_refl (n x : Nat) : BoundLE n x x := by
   · rename_i h
     exact le_rfl
 
-private theorem BoundLE_trans {n x y z : Nat} (a : BoundLE n x y) (b : BoundLE n y z) :
+theorem BoundLE_trans {n x y z : Nat} (a : BoundLE n x y) (b : BoundLE n y z) :
     BoundLE n x z := by
   unfold BoundLE at *
   by_cases hz : z < base n

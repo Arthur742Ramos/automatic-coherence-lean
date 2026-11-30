@@ -8,7 +8,7 @@ public import Mathlib
 open CategoryTheory Opposite Simplicial
 namespace SSet
 universe u
-private structure RelativeChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex) (c : V ⟶ Y) where
+structure RelativeChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex) (c : V ⟶ Y) where
   injective : ∀ a, Function.Injective (c.app a)
   old : A.toSSet ⟶ K
   top : V ⟶ K
@@ -17,14 +17,14 @@ private structure RelativeChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex)
 namespace RelativeChartRangeGluing
 variable {Y V K : SSet.{u}} {A : Y.Subcomplex} {c : V ⟶ Y} (D : RelativeChartRangeGluing Y V K A c)
 
-private theorem chosen_of_new {a : SimplexCategoryᵒᵖ}
+theorem chosen_of_new {a : SimplexCategoryᵒᵖ}
     (v : (A ⊔ SSet.Subcomplex.range c).toSSet.obj a) (h : v.val∉A.obj a) :
     ∃ s : V.obj a, c.app a s=v.val := by
   rcases (show v.val∈A.obj a ∨ v.val∈Set.range (c.app a) from v.property) with e|e
   · exact False.elim (h e)
   · exact e
 
-private noncomputable def glueSlot (a : SimplexCategoryᵒᵖ)
+noncomputable def glueSlot (a : SimplexCategoryᵒᵖ)
     (v : (A ⊔ SSet.Subcomplex.range c).toSSet.obj a) : K.obj a := by
   classical
   exact if h : v.val∈A.obj a then D.old.app a ⟨v.val,h⟩
@@ -69,7 +69,7 @@ noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
       have pe : (⟨c.app a x,Or.inr (Set.mem_range_self x)⟩ : B.toSSet.obj a)=p := Subtype.ext hx
       have new : B.toSSet.map f (⟨c.app a x,Or.inr (Set.mem_range_self x)⟩ : B.toSSet.obj a) =
           ⟨c.app b (V.map f x),Or.inr (Set.mem_range_self _)⟩ :=
-        Subtype.ext ((ConcreteCategory.congr_hom (c.naturality f) x).symm)
+        Subtype.ext (by exact (NatTrans.naturality_apply c f x).symm)
       rw [←pe,new,D.slot_top,D.slot_top]
       exact ConcreteCategory.congr_hom (D.top.naturality f) x
 
@@ -81,7 +81,7 @@ theorem glue_old : inclusionOfLE (B := A ⊔ SSet.Subcomplex.range c) le_sup_lef
 
 end RelativeChartRangeGluing
 
-private theorem RelativeChartRangeGluing.glue_over {Y V K L : SSet.{u}} {A : Y.Subcomplex}
+theorem RelativeChartRangeGluing.glue_over {Y V K L : SSet.{u}} {A : Y.Subcomplex}
     {c : V ⟶ Y} (D : RelativeChartRangeGluing Y V K A c) (p : K ⟶ L)
     (v : (A ⊔ Subcomplex.range c).toSSet ⟶ L)
     (ha : D.old ≫ p=inclusionOfLE le_sup_left ≫ v)

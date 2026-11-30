@@ -25,7 +25,7 @@ noncomputable def GridFrame.localFill (D : GridFrame B n) (f : (gridLayer.{u} B 
       naturality := by
         intro a b e
         funext p
-        exact congrFun ((fillExists D f).choose.naturality e) ⟨p,by trivial⟩ }
+        exact ConcreteCategory.congr_hom ((fillExists D f).choose.naturality e) ⟨p,by trivial⟩ }
 
 theorem GridFrame.localFill_agree (D : GridFrame B n) (f : (gridLayer.{u} B n).toSSet ⟶ K)
     {a : SimplexCategoryᵒᵖ} (p : (orderedNerve.{u} (P×Fin 2)).obj a)
