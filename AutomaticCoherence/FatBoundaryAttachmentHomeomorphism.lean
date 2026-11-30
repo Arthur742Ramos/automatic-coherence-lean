@@ -31,7 +31,7 @@ theorem Subcomplex.fatRealization_range_iff {X : SSet.{u}} (A : X.Subcomplex)
     have h := A.mem_of_characteristic_positive_in_range (mk d) x p.val p.property hx
     exact ⟨A.toSSet.fatCharacteristic ⟨x,h⟩ p.val,rfl⟩
 
-private theorem ordinaryProjection_boundary_iff {d m : Nat} (f : mk d ⟶ mk m)
+theorem ordinaryProjection_boundary_iff {d m : Nat} (f : mk d ⟶ mk m)
     (p : (mk d).toTopObj) (pos : ∀ j, 0 < p.val j) :
     toTopMap f p ∈ simplexCoordinateBoundary m ↔ ¬Function.Surjective f.toOrderHom := by
   classical
@@ -64,7 +64,7 @@ theorem standardFatBoundary_range (m : Nat) :
     exact ⟨(SSet.boundary.{u} m).toSSet.characteristicMapAt (mk d) v p.val,
       characteristicMapAt_map (SSet.boundary.{u} m).ι (mk d) v p.val⟩
 
-private theorem stdFatBoundary_map_mem (m : Nat) (q : (SSet.boundary.{u} m).toSSet.fatRealization) :
+theorem stdFatBoundary_map_mem (m : Nat) (q : (SSet.boundary.{u} m).toSSet.fatRealization) :
     fatRealizationMap (SSet.boundary.{u} m).ι q ∈
       (standardFatProjection.{u} m) ⁻¹' simplexCoordinateBoundary m := by
   rw [←standardFatBoundary_range]

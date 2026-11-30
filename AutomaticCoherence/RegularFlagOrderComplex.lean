@@ -66,7 +66,7 @@ theorem nondegenerate_regularFlag_order_strict (X : SSet.{u}) {n : Nat}
     apply Set.mem_iUnion.mpr
     let N := CategoryTheory.nerve (RegularFlagFace X)
     refine ⟨i,N.δ i.succ F.val,?_⟩
-    let R := SimplexCategory.toCat.map (SimplexCategory.σ i ≫ SimplexCategory.δ i.succ)
+    let R := (SimplexCategory.toCat.map (SimplexCategory.σ i ≫ SimplexCategory.δ i.succ)).toFunctor
     change R ⋙ F.val=F.val
     have obj (j : Fin (n+2)) : (R ⋙ F.val).obj j=F.val.obj j := by
       change F.val.obj (R.obj j)=F.val.obj j
