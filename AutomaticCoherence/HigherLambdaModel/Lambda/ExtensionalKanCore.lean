@@ -250,7 +250,7 @@ theorem KanComplex.reflPath3_reflPath2_reflPath_simplex
       (K.reflPath3 (K.reflPath2 (K.reflPath b))).simplex := by
   let σ := K.degen 0 0 b
   have h01 : K.degen 1 0 σ = K.degen 1 1 σ := by
-    simpa [σ] using K.reflPath2_reflPath_simplex b
+    exact K.reflPath2_reflPath_simplex b
   calc
     K.degen 2 0 (K.reflPath2 (K.reflPath b)).simplex
         = K.degen 2 0 (K.degen 1 1 σ) := rfl
@@ -516,7 +516,7 @@ def KanComplex.invPath (K : KanComplex) {a b : K.Obj}
       source := ?_
       target := ?_ }
   · have h2 : K.face 1 2 (K.invSimplex p) = p.simplex := by
-      simpa [KanComplex.invSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 2) (by omega) (by omega))
     calc
       K.face 0 1 (K.face 1 0 (K.invSimplex p))
@@ -527,7 +527,7 @@ def KanComplex.invPath (K : KanComplex) {a b : K.Obj}
       _ = K.face 0 0 p.simplex := by rw [h2]
       _ = b := p.target
   · have h1 : K.face 1 1 (K.invSimplex p) = (K.reflPath a).simplex := by
-      simpa [KanComplex.invSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 1) (by omega) (by omega))
     calc
       K.face 0 0 (K.face 1 0 (K.invSimplex p))
@@ -548,9 +548,9 @@ def KanComplex.rightInverseTriangle (K : KanComplex) {a b : K.Obj}
       face0 := rfl
       face1 := ?_
       face2 := ?_ }
-  · simpa [KanComplex.invSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 1) (by omega) (by omega))
-  · simpa [KanComplex.invSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
 
 def KanComplex.coinvHorn (K : KanComplex) {a b : K.Obj}
@@ -579,7 +579,7 @@ def KanComplex.coinvPath (K : KanComplex) {a b : K.Obj}
       source := ?_
       target := ?_ }
   · have h1 : K.face 1 1 (K.coinvSimplex p) = (K.reflPath b).simplex := by
-      simpa [KanComplex.coinvSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 1) (by omega) (by omega))
     calc
       K.face 0 1 (K.face 1 2 (K.coinvSimplex p))
@@ -589,7 +589,7 @@ def KanComplex.coinvPath (K : KanComplex) {a b : K.Obj}
       _ = K.face 0 1 (K.reflPath b).simplex := by rw [h1]
       _ = b := (K.reflPath b).source
   · have h0 : K.face 1 0 (K.coinvSimplex p) = p.simplex := by
-      simpa [KanComplex.coinvSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 0) (by omega) (by omega))
     calc
       K.face 0 0 (K.face 1 2 (K.coinvSimplex p))
@@ -627,7 +627,7 @@ def KanComplex.compPath (K : KanComplex) {a b c : K.Obj}
       source := ?_
       target := ?_ }
   · have h2 : K.face 1 2 (K.compSimplex p q) = p.simplex := by
-      simpa [KanComplex.compSimplex, Λ] using
+      exact
       K.fill_spec Λ (i := 2) (by omega) (by omega)
     calc
       K.face 0 1 (K.face 1 1 (K.compSimplex p q))
@@ -638,7 +638,7 @@ def KanComplex.compPath (K : KanComplex) {a b c : K.Obj}
       _ = K.face 0 1 p.simplex := by rw [h2]
       _ = a := p.source
   · have h0 : K.face 1 0 (K.compSimplex p q) = q.simplex := by
-      simpa [KanComplex.compSimplex, Λ] using
+      exact
       K.fill_spec Λ (i := 0) (by omega) (by omega)
     calc
       K.face 0 0 (K.face 1 1 (K.compSimplex p q))
@@ -660,9 +660,9 @@ def KanComplex.compTriangle (K : KanComplex) {a b c : K.Obj}
       face0 := ?_
       face1 := rfl
       face2 := ?_ }
-  · simpa [KanComplex.compSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
-  · simpa [KanComplex.compSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
 
 /-- Vertical composition of semantic 2-cells, obtained by filling a 3-horn. -/
@@ -748,11 +748,11 @@ def KanComplex.transFillerTetrahedron (K : KanComplex) {a b : K.Obj}
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.transPath2 α β).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- Symmetry of semantic 2-cells, obtained by filling a 3-horn. -/
 def KanComplex.symmPath2 (K : KanComplex) {a b : K.Obj}
@@ -838,11 +838,11 @@ def KanComplex.symmTetrahedron (K : KanComplex) {a b : K.Obj}
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
   · change K.face 2 1 (K.fill Λ) = (K.symmPath2 α).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 def KanComplex.triangleComparisonHorn (K : KanComplex) {a b c : K.Obj}
     {p : K.PathSpace a b} {m n : K.PathSpace a c} {q : K.PathSpace b c}
@@ -931,7 +931,7 @@ def KanComplex.triangleComparisonTetrahedron (K : KanComplex) {a b c : K.Obj}
       face1 := rfl
       face2 := ?_
       face3 := ?_ }
-  · simpa [KanComplex.triangleComparisonSimplex, KanComplex.triangleComparisonHorn, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
   · simpa [KanComplex.triangleComparisonSimplex, KanComplex.triangleComparisonHorn, Λ] using
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
@@ -1951,7 +1951,7 @@ def KanComplex.whiskerLeftTetrahedron (K : KanComplex) {x a b : K.Obj}
       face1 := rfl
       face2 := ?_
       face3 := ?_ }
-  · simpa [KanComplex.whiskerLeftSimplex, KanComplex.whiskerLeftHorn, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
   · simpa [KanComplex.whiskerLeftSimplex, KanComplex.whiskerLeftHorn, Λ] using
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
@@ -2055,7 +2055,7 @@ def KanComplex.interchangePrimeCoreTetrahedron (K : KanComplex) {a b c : K.Obj}
       face1 := rfl
       face2 := ?_
       face3 := ?_ }
-  · simpa [KanComplex.interchangePrimeCoreSimplex, KanComplex.interchangePrimeCoreHorn, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
   · simpa [KanComplex.interchangePrimeCoreSimplex, KanComplex.interchangePrimeCoreHorn, Λ] using
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
@@ -2078,8 +2078,8 @@ def KanComplex.path2DegenerateTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using (K.face_degen_eq 1 η.simplex (i := 0) (by omega))
-  · simpa using (K.face_degen_succ 1 η.simplex (i := 0) (by omega))
+  · exact (K.face_degen_eq 1 η.simplex (i := 0) (by omega))
+  · exact (K.face_degen_succ 1 η.simplex (i := 0) (by omega))
   · calc
       K.face 2 2 (K.degen 2 0 η.simplex)
           = K.degen 1 0 (K.face 1 1 η.simplex) := by
@@ -2574,7 +2574,7 @@ def KanComplex.leftUnitorTetrahedron (K : KanComplex) {a b : K.Obj}
       face1 := rfl
       face2 := ?_
       face3 := ?_ }
-  · simpa [KanComplex.leftUnitorSimplex, KanComplex.leftUnitorHorn, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
   · simpa [KanComplex.leftUnitorSimplex, KanComplex.leftUnitorHorn, Λ] using
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
@@ -2662,9 +2662,9 @@ def KanComplex.rightUnitorTetrahedron (K : KanComplex) {a b : K.Obj}
       face1 := rfl
       face2 := ?_
       face3 := ?_ }
-  · simpa [KanComplex.rightUnitorSimplex, KanComplex.rightUnitorHorn, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
-  · simpa [KanComplex.rightUnitorSimplex, KanComplex.rightUnitorHorn, Λ] using
+  · exact
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
   · simpa [KanComplex.rightUnitorSimplex, KanComplex.rightUnitorHorn, Λ] using
       (K.fill_spec Λ (i := 3) (by omega) (by omega))
@@ -2756,11 +2756,11 @@ def KanComplex.whiskerRightTriangleFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.whiskerRightTriangle α r).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- Auxiliary front bridge for triangle coherence: it keeps the left unitor as
 both middle and second outer faces while normalizing the remaining front and
@@ -3142,11 +3142,11 @@ def KanComplex.assocTriangleFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.assocTriangle p q r).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- Composing `q` on the left with the chosen composition triangle for `(r, s)`
 produces the triangle whose outer edges are `q · r` and `s`. -/
@@ -3235,11 +3235,11 @@ def KanComplex.whiskerLeftCompTriangleFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
   · change K.face 2 1 (K.fill Λ) = (K.whiskerLeftCompTriangle q r s).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- The right-back triangle for pentagon coherence: it keeps the left edge `p`
 fixed, uses the fully right-associated tail `q · (r · s)` as the outer edge,
@@ -3330,11 +3330,11 @@ def KanComplex.pentagonRightBackFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.pentagonRightBackTriangle p q r s).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 def KanComplex.pentagonInnerBackHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
@@ -3429,11 +3429,11 @@ def KanComplex.pentagonInnerBackFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.pentagonInnerBackTriangle p q r s).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- Comparison tetrahedron between the directly whiskered back triangle and the
 canonical right-back triangle already used in the pentagon route. -/
@@ -3572,7 +3572,6 @@ def KanComplex.pentagonWhiskerFrontPath2 (K : KanComplex)
   K.trianglePath2
     (K.whiskerLeftCompTriangle q r s)
     (K.compTriangle (K.compPath q r) s)
-
 
 /-- A front-boundary tetrahedron comparing the whiskered front pentagon face with
 the reverse triangle comparison attached to the associator on `(q, r, s)`. -/
@@ -4632,8 +4631,7 @@ def KanComplex.leftUnitorSymmComparisonTetrahedron (K : KanComplex)
           (K.sourceDegenerateTriangle p)
           (K.compTriangle (K.reflPath a) p))
         (K.symmPath2 (K.leftUnitorPath2 p)) := by
-    simpa [KanComplex.leftUnitorPath2, KanComplex.leftUnitorSimplex,
-      KanComplex.leftUnitorHorn] using
+    exact
       (K.trianglePath2SymmPath3
         (K.compTriangle (K.reflPath a) p)
         (K.sourceDegenerateTriangle p))
@@ -5227,7 +5225,7 @@ def KanComplex.associatorStepMidPath2 (K : KanComplex)
       face1 := ?_
       face2 := ?_ }
   · have h0 : K.face 2 0 (K.fill Λ) = (K.whiskerLeftPath2 β η).simplex := by
-      simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+      exact K.fill_spec Λ (i := 0) (by omega) (by omega)
     calc
       K.face 1 0 (K.face 2 1 (K.fill Λ))
           = K.face 1 0 (K.face 2 0 (K.fill Λ)) := by
@@ -5236,7 +5234,7 @@ def KanComplex.associatorStepMidPath2 (K : KanComplex)
       _ = K.face 1 0 (K.whiskerLeftPath2 β η).simplex := by rw [h0]
       _ = (K.reflPath d).simplex := (K.whiskerLeftPath2 β η).face0
   · have h2 : K.face 2 2 (K.fill Λ) = (K.compTriangle α (K.compPath β δ)).simplex := by
-      simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
+      exact K.fill_spec Λ (i := 2) (by omega) (by omega)
     calc
       K.face 1 1 (K.face 2 1 (K.fill Λ))
           = K.face 1 1 (K.face 2 2 (K.fill Λ)) := by
@@ -5246,7 +5244,7 @@ def KanComplex.associatorStepMidPath2 (K : KanComplex)
       _ = K.face 1 1 (K.compTriangle α (K.compPath β δ)).simplex := by rw [h2]
       _ = (K.compPath α (K.compPath β δ)).simplex := (K.compTriangle α (K.compPath β δ)).face1
   · have h3 : K.face 2 3 (K.fill Λ) = (K.assocTriangle α β γ).simplex := by
-      simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+      exact K.fill_spec Λ (i := 3) (by omega) (by omega)
     calc
       K.face 1 2 (K.face 2 1 (K.fill Λ))
           = K.face 1 1 (K.face 2 3 (K.fill Λ)) := by
@@ -5291,11 +5289,11 @@ def KanComplex.associatorStepMidFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
   · change K.face 2 1 (K.fill Λ) = (K.associatorStepMidPath2 α β η).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- The triangle attached to `associatorStepMidPath2`. -/
 abbrev KanComplex.associatorStepMidTriangle (K : KanComplex)
@@ -5888,11 +5886,11 @@ def KanComplex.whiskerLeftWhiskerRightMidFillerTetrahedron (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
   · change K.face 2 1 (K.fill Λ) = (K.whiskerLeftWhiskerRightMidPath2 α η δ).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- Boundary-aware tetrahedron encoding the already-proved left half of the source
 square for `whiskerLeftWhiskerRight`. -/
@@ -6214,7 +6212,7 @@ def KanComplex.whiskerLeftWhiskerRightMidRightFrontPath2 (K : KanComplex)
   · have h1 :
         K.face 2 1 (K.whiskerLeftWhiskerRightMidRightSimplex α η δ) =
           ((K.symmPath2 (K.associatorPath2 α γ δ)).toTriangle).simplex := by
-      simpa [KanComplex.whiskerLeftWhiskerRightMidRightSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 1) (by omega) (by omega))
     calc
       K.face 1 0 (K.face 2 0 (K.whiskerLeftWhiskerRightMidRightSimplex α η δ))
@@ -6229,7 +6227,7 @@ def KanComplex.whiskerLeftWhiskerRightMidRightFrontPath2 (K : KanComplex)
   · have h2 :
         K.face 2 2 (K.whiskerLeftWhiskerRightMidRightSimplex α η δ) =
           ((K.whiskerRightPath2 (K.whiskerLeftPath2 α η) δ).toTriangle).simplex := by
-      simpa [KanComplex.whiskerLeftWhiskerRightMidRightSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 2) (by omega) (by omega))
     calc
       K.face 1 1 (K.face 2 0 (K.whiskerLeftWhiskerRightMidRightSimplex α η δ))
@@ -6246,7 +6244,7 @@ def KanComplex.whiskerLeftWhiskerRightMidRightFrontPath2 (K : KanComplex)
   · have h3 :
         K.face 2 3 (K.whiskerLeftWhiskerRightMidRightSimplex α η δ) =
           (K.whiskerLeftWhiskerRightMidPath2 α η δ).toTriangle.simplex := by
-      simpa [KanComplex.whiskerLeftWhiskerRightMidRightSimplex, Λ] using
+      exact
         (K.fill_spec Λ (i := 3) (by omega) (by omega))
     calc
       K.face 1 2 (K.face 2 0 (K.whiskerLeftWhiskerRightMidRightSimplex α η δ))
@@ -6278,11 +6276,11 @@ def KanComplex.whiskerLeftWhiskerRightMidRightCandidateTetrahedron
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa [KanComplex.whiskerLeftWhiskerRightMidRightSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 1) (by omega) (by omega))
-  · simpa [KanComplex.whiskerLeftWhiskerRightMidRightSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
-  · simpa [KanComplex.whiskerLeftWhiskerRightMidRightSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 3) (by omega) (by omega))
 
 /-- Contracting the direct front loop suffices to recover the reduced right-half
@@ -8065,9 +8063,9 @@ def KanComplex.leftInverseTriangleCandidate (K : KanComplex) {a b : K.Obj}
       face0 := ?_
       face1 := ?_
       face2 := rfl }
-  · simpa [KanComplex.coinvSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 0) (by omega) (by omega))
-  · simpa [KanComplex.coinvSimplex, Λ] using
+  · exact
       (K.fill_spec Λ (i := 1) (by omega) (by omega))
 
 def KanComplex.leftInverseCandidatePath2 (K : KanComplex) {a b : K.Obj}
@@ -8689,7 +8687,7 @@ def Theory3 (K : ExtensionalKanComplex) {M N : Term}
   ∀ (ρ : Valuation K.toReflexiveKanComplex), K.Path3 (η ρ) (θ ρ)
 
 /-- Reflexivity of semantic 3-conversions. -/
-def Theory3.refl (K : ExtensionalKanComplex) {M N : Term}
+noncomputable def Theory3.refl (K : ExtensionalKanComplex) {M N : Term}
     {α β : Theory1 K M N} (η : Theory2 K α β) : Theory3 K η η :=
   fun ρ => K.reflPath3 (η ρ)
 
@@ -8706,7 +8704,7 @@ noncomputable def Theory3.trans (K : ExtensionalKanComplex) {M N : Term}
   | Γ, Δ => fun ρ => K.transPath3 (Γ ρ) (Δ ρ)
 
 /-- Equality of semantic 2-conversions induces a semantic 3-conversion. -/
-def Theory3.ofEq (K : ExtensionalKanComplex) {M N : Term}
+noncomputable def Theory3.ofEq (K : ExtensionalKanComplex) {M N : Term}
     {α β : Theory1 K M N} {η θ : Theory2 K α β} (h : η = θ) :
     Theory3 K η θ := by
   cases h
@@ -9859,13 +9857,13 @@ def Theory4 (K : ExtensionalKanComplex) {M N : Term}
   ∀ (ρ : Valuation K.toReflexiveKanComplex), K.Path4 (Γ ρ) (Δ ρ)
 
 /-- Reflexivity of semantic 4-conversions. -/
-def Theory4.refl (K : ExtensionalKanComplex) {M N : Term}
+noncomputable def Theory4.refl (K : ExtensionalKanComplex) {M N : Term}
     {α β : Theory1 K M N} {η θ : Theory2 K α β}
     (Γ : Theory3 K η θ) : Theory4 K Γ Γ :=
   fun ρ => K.reflPath4 (Γ ρ)
 
 /-- Equality of semantic 3-conversions induces a semantic 4-conversion. -/
-def Theory4.ofEq (K : ExtensionalKanComplex) {M N : Term}
+noncomputable def Theory4.ofEq (K : ExtensionalKanComplex) {M N : Term}
     {α β : Theory1 K M N} {η θ : Theory2 K α β}
     {Γ Δ : Theory3 K η θ} (h : Γ = Δ) : Theory4 K Γ Δ := by
   cases h
@@ -9938,7 +9936,7 @@ theorem beta_sound_reflexive
     interpret K ρ (Term.app (Term.lam M) N) =
     interpret K ρ (M[N]) := by
   simp only [interpret, ReflexiveKanComplex.app]
-  rw [K.eta, interpret_subst]
+  erw [K.eta]; rw [interpret_subst]
   rfl
 
 /-- Proposition 2.1 at the equality-based semantic layer used in this
