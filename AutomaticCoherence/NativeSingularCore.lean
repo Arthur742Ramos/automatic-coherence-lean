@@ -19,25 +19,25 @@ def idx (bound i : Nat) : Fin (bound+1) :=
 
 theorem castSucc_val {n : Nat} (i : Fin n) : i.castSucc.val=i.val := rfl
 
-def geom {a b : SimplexCategory} (g : a ⟶ b) : C(a.toTopObj,b.toTopObj) :=
+def nativeSingularGeom {a b : SimplexCategory} (g : a ⟶ b) : C(a.toTopObj,b.toTopObj) :=
   ⟨SimplexCategory.toTopMap g,SimplexCategory.continuous_toTopMap g⟩
 
 theorem geom_comp {a b c : SimplexCategory} (f : a ⟶ b) (g : b ⟶ c) :
-    geom (f≫g) = (geom g).comp (geom f) :=
+    nativeSingularGeom (f≫g) = (nativeSingularGeom g).comp (nativeSingularGeom f) :=
   ContinuousMap.ext (SimplexCategory.toTopMap_comp_point f g)
 
-theorem geom_id (a : SimplexCategory) : geom (𝟙 a) = ContinuousMap.id _ :=
+theorem geom_id (a : SimplexCategory) : nativeSingularGeom (𝟙 a) = ContinuousMap.id _ :=
   ContinuousMap.ext (SimplexCategory.toTopMap_id_point a)
 
 theorem geom_two {a b b' c : SimplexCategory} {T : Type*} [TopologicalSpace T]
     (f : a⟶b) (g : b⟶c) (f' : a⟶b') (g' : b'⟶c) (h : f≫g=f'≫g')
     (x : C(c.toTopObj,T)) :
-    (x.comp (geom g)).comp (geom f) = (x.comp (geom g')).comp (geom f') := by
+    (x.comp (nativeSingularGeom g)).comp (nativeSingularGeom f) = (x.comp (nativeSingularGeom g')).comp (nativeSingularGeom f') := by
   rw [ContinuousMap.comp_assoc,ContinuousMap.comp_assoc,←geom_comp,←geom_comp,h]
 
 theorem geom_cancel {a b : SimplexCategory} {T : Type*} [TopologicalSpace T]
     (f : a⟶b) (g : b⟶a) (h : f≫g=𝟙 a) (x : C(a.toTopObj,T)) :
-    (x.comp (geom g)).comp (geom f) = x := by
+    (x.comp (nativeSingularGeom g)).comp (nativeSingularGeom f) = x := by
   rw [ContinuousMap.comp_assoc,←geom_comp,h,geom_id,ContinuousMap.comp_id]
 
 /-- Native singular simplices are actual continuous maps on the
@@ -45,8 +45,8 @@ standard barycentric simplices, with literal geometric face and
 degeneracy maps at all in-range indices. -/
 def nativeSingularSimplicial (T : Type) [TopologicalSpace T] : SimplicialSet where
   Simplex n := C((SimplexCategory.mk n).toTopObj,T)
-  face n i x := x.comp (geom (SimplexCategory.δ (idx (n+1) i)))
-  degen n i x := x.comp (geom (SimplexCategory.σ (idx n i)))
+  face n i x := x.comp (nativeSingularGeom (SimplexCategory.δ (idx (n+1) i)))
+  degen n i x := x.comp (nativeSingularGeom (SimplexCategory.σ (idx n i)))
   face_degen0_eq x := by
     exact geom_cancel _ _ (SimplexCategory.δ_comp_σ_self (n:=0) (i:=(0 : Fin 1))) x
   face_degen0_succ x := by

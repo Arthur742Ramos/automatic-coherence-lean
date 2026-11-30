@@ -50,7 +50,7 @@ theorem warpClock_eval_node {a b c : K.Obj} (l : Tree K a b) (r : Tree K b c) (t
     (warpClock (.node l r)).eval t =
       if t≤(duration l:ℝ) then firstHalf ((warpClock l).eval t)
       else secondHalf ((warpClock r).eval (t-duration l)) := by
-  rw [warpClock,TimedPath.append_eval]
+  erw [warpClock,TimedPath.append_eval]
   rfl
 
 theorem warp_evaluates {a b : K.Obj} (T : Tree K a b) (t : ℝ) :
@@ -58,7 +58,7 @@ theorem warp_evaluates {a b : K.Obj} (T : Tree K a b) (t : ℝ) :
   induction T generalizing t with
   | leaf p => rfl
   | node l r ihl ihr =>
-    rw [warpClock_eval_node,timedTree,TimedPath.append_eval]
+    erw [warpClock_eval_node,timedTree,TimedPath.append_eval]
     change ((geom l).trans (geom r)) _ = _
     split_ifs with ht
     · rw [firstHalf_eval,ihl]
