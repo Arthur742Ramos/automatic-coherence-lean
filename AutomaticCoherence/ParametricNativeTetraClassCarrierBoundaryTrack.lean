@@ -43,7 +43,7 @@ theorem startParameter_boundary (x : (A m)) :
       ((stageBoundaryHomeomorph.{u} (m:=m) (k+1)).symm x)))
   let p := (stageBoundaryHomeomorph.{u} (m:=m) (k+1)).symm x
   have e := congrArg (fun f => SSet.nnToTop.map f p) (markedTagMap_comm D)
-  simp only [Functor.map_comp] at e
+  simp only [Functor.map_comp,ConcreteCategory.comp_apply] at e
   change D.boundaryInclusion (SSet.nnToTop.map (markedTagMap D) p)=
     SSet.nnToTop.map (startGridMap D) (stageBoundaryInc (m:=m) (k+1) p) at e
   rw [e,stageBoundaryHomeomorph_comm]
@@ -75,8 +75,9 @@ theorem carrierBoundaryMotion_zero (x : (A m)) :
   rw [show (0:I)=(if (0:Fin 2)=0 then 0 else 1) by rfl,orderedNerveGeometricPrism_end]
   apply congrArg (standardThinBoundaryHomeomorph.{u} (m+1))
   have e := congrArg (fun f => SSet.nnToTop.map f (boundaryInput (m:=m) k x)) (D.carrierPrism_start geom)
-  simp only [Functor.map_comp] at e
-  simpa only [markedTagMap,boundaryInput,Functor.map_comp] using e
+  simp only [Functor.map_comp,ConcreteCategory.comp_apply] at e
+  simp only [markedTagMap,boundaryInput,Functor.map_comp,ConcreteCategory.comp_apply,ContinuousMap.comp_apply] at e ⊢
+  exact e
 
 theorem carrierBoundaryMotion_one (x : (A m)) :
     carrierBoundaryMotion D geom (1,x)=(endParameter.{u} (m:=m) (k+1)).boundary x := by
@@ -89,12 +90,12 @@ theorem carrierBoundaryMotion_one (x : (A m)) :
   apply congrArg (standardThinBoundaryHomeomorph.{u} (m+1))
   have e := congrArg (fun f => SSet.nnToTop.map f ((stageBoundaryHomeomorph.{u} (m:=m) (k+1)).symm x))
     (actualBoundaryGrid_canonical D geom)
-  simp only [Functor.map_comp] at e
+  simp only [Functor.map_comp,ConcreteCategory.comp_apply] at e
   exact e
 
 theorem carrierChart_zero (i : Fin (m+2)) {d : Nat}
     (p : (orderedNerve.{u} (BoundaryDescendantFace m k)).obj (op (SimplexCategory.mk d)))
-    (no : ∀ j : Fin (d+1), i∉(carrierPrismData D geom).carrier (p.down j))
+    (no : ∀ j : Fin (d+1), i∉(D.carrierPrismData geom).carrier (p.down j))
     (w : (SimplexCategory.mk d).toTopObj) (t : I) :
     ((standardThinBoundaryHomeomorph.{u} (m+1))
       (SSet.nnToTop.map (D.carrierPrism geom)
@@ -122,8 +123,8 @@ theorem carrierChart_zero (i : Fin (m+2)) {d : Nat}
   apply Finset.sum_eq_zero
   intro j hj
   have bad : f.toOrderHom j=i := (Finset.mem_filter.mp hj).2
-  have mem := (carrierPrismData D geom).standardBoundaryPrism_app_mem q j
-  change f.toOrderHom j ∈ (carrierPrismData D geom).carrier (p.down (J.down j).1) at mem
+  have mem := (D.carrierPrismData geom).standardBoundaryPrism_app_mem q j
+  change f.toOrderHom j ∈ (D.carrierPrismData geom).carrier (p.down (J.down j).1) at mem
   rw [bad] at mem
   exact False.elim (no _ mem)
 
@@ -153,7 +154,7 @@ theorem carrierBoundaryMotion_facet (t : I) (x : (A m)) (i : Fin (m+2)) (hx : x.
   let p := (actualBoundaryGrid.{u} (m:=m) k).app _ ((stageFacetIntoMarked.{u} (m:=m) (k+2) i).app _ J)
   apply carrierChart_zero D geom i p
   intro j bad
-  obtain ⟨v,hv,hp⟩ := (geometryCarrier_mem (p.down j) i).mp bad
+  obtain ⟨v,hv,hp⟩ := (ExactFacetSubdivisionTags.geometryCarrier_mem (p.down j) i).mp bad
   let h : PhysicalFace k := ((toPreviousBottom.{u} (n:=m+1) (k+1)).app _ J.val).down j
   have hv' : v.val∈h.val.val := (mem_activeFaceSet h v).mp hv
   obtain ⟨T,⟨U,hU,chain⟩,sub⟩ := J.property
