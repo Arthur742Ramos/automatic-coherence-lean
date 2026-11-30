@@ -31,7 +31,7 @@ def originalSimplexShell : (SSet.boundary.{u} (m+1)).toSSet ⟶ (Marked.{u} (m+1
     obtain ⟨t,ht⟩ := (BoundedSourcePair.pointSupport_mem _ i).mp hi
     simp only [Finset.mem_compl,Finset.mem_singleton]
     intro eq
-    exact hj t (ht.trans eq)⟩
+    exact hj t (ht.trans (Finset.mem_singleton.mp eq))⟩
   naturality _ _ _ := rfl
 
 theorem originalSimplexShell_natural :

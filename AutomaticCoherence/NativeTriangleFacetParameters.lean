@@ -31,8 +31,8 @@ def startGridFacet (i : Fin 3) : (stageFacet.{u} (k+2) i).toSSet ⟶ (D.sourceFa
     intro j
     let A : TriangleFace k := ((toPreviousBottom (k+1)).app a p.val).down j
     let W := physicalFace A
-    let v := lastInteriorFace D W
-    have vmem := (mem_activeFaceSet A v).mp (lastInteriorFace_mem D W)
+    let v := D.lastInteriorFace W
+    have vmem := (mem_activeFaceSet A v).mp (D.lastInteriorFace_mem W)
     have mark : A.val.val ∈ T :=
       sub ((SourcePair.pointSupport_mem p.val.val _).mpr ⟨j,rfl⟩)
     change v.val∈U

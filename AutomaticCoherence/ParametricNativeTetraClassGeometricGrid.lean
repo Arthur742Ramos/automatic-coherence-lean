@@ -89,7 +89,7 @@ theorem stageHomeomorph_chart (k d : Nat) (p : (Top.{u} (m+1) (k+1)).toSSet.obj 
   unfold stageHomeomorph
   change orderedGridHomeomorph (stageActiveOrder (m:=m) k)
     (SSet.nnToTop.map (toActiveGrid (m:=m) k) ((Top.{u} (m+1) (k+1)).toSSet.characteristicMapAt _ p w))=_
-  rw [orderedGridHomeomorph_toFun]
+  erw [orderedGridHomeomorph_toFun]
   rw [characteristicMapAt_map]
   exact orderedGridCoordinates_chart _ _ _
 

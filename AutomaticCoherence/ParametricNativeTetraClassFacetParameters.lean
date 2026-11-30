@@ -32,8 +32,8 @@ def startGridFacet (i : Fin (m+2)) : (stageFacet.{u} (m:=m) (k+2) i).toSSet ⟶ 
     intro j
     let A : PhysicalFace (m:=m) k := ((toPreviousBottom (k+1)).app a p.val).down j
     let W := physicalFace A
-    let v := lastInteriorFace D W
-    have vmem := (mem_activeFaceSet A v).mp (lastInteriorFace_mem D W)
+    let v := D.lastInteriorFace W
+    have vmem := (mem_activeFaceSet A v).mp (D.lastInteriorFace_mem W)
     have mark : A.val.val ∈ T :=
       sub ((BoundedSourcePair.pointSupport_mem p.val.val _).mpr ⟨j,rfl⟩)
     change v.val∈U
