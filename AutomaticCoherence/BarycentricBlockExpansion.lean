@@ -35,7 +35,7 @@ theorem blockKey_inj {n m : Nat} (f : mk n ⟶ mk m) :
 instance {n m : Nat} (f : mk n ⟶ mk m) : LinearOrder (Blocks f) :=
   LinearOrder.lift' (blockKey f) (blockKey_inj f)
 
-def expandedDimension (n m : Nat) := mk (m+1+n)
+abbrev expandedDimension (n m : Nat) := mk (m+1+n)
 
 noncomputable def blockOrder {n m : Nat} (f : mk n ⟶ mk m) :
     Fin ((expandedDimension n m).len+1) ≃o Blocks f :=

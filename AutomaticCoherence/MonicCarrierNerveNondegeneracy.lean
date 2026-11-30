@@ -66,7 +66,7 @@ private theorem collapseAdjacent_eq {n : Nat} (i : Fin (n+1)) (j : Fin (n+2)) :
 private theorem flags_collapse_when_equal_dimension {X : SSet.{u}} {n : Nat}
     (F : ComposableArrows (MonicCarrier X) (n+1)) (i : Fin (n+1))
     (h : (F.obj i.castSucc).dimension=(F.obj i.succ).dimension) :
-    (SimplexCategory.toCat.map (collapseAdjacent i)) ⋙ F = F := by
+    (SimplexCategory.toCat.map (collapseAdjacent i)).toFunctor ⋙ F = F := by
   let R := SimplexCategory.toCat.map (collapseAdjacent i)
   let G := R ⋙ F
   have Rapp (j : Fin (n+2)) : R.obj j = if j=i.succ then i.castSucc else j :=

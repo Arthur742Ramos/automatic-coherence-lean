@@ -29,7 +29,7 @@ noncomputable def singularPath3OfRelative {a b : X} {p q : Path a b}
   · exact tetrahedronOfRelativeTrack_face2 R x
   · exact tetrahedronOfRelativeTrack_face3 R x
 
-private theorem cone_fixed (u : I) (z : I×I)
+theorem cone_fixed (u : I) (z : I×I)
     (h : (path2Cone z).val (1 : Fin 3)=0) :
     tetraTrackCone (u,z) = tetraTrackCone (0,z) := by
   apply toTopObj.ext

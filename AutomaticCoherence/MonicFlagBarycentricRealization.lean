@@ -39,7 +39,7 @@ theorem monoFlagArrow_comp {X : SSet.{u}} {n : Nat}
 
 def monoRestrict {X : SSet.{u}} {a b : SimplexCategory} (φ : a ⟶ b)
     (F : ComposableArrows (MonicCarrier X) b.len) : ComposableArrows (MonicCarrier X) a.len :=
-  (SimplexCategory.toCat.map φ) ⋙ F
+  (SimplexCategory.toCat.map φ).toFunctor ⋙ F
 
 theorem monoRestrict_arrow {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (MonicCarrier X) b.len)
@@ -77,7 +77,7 @@ theorem nestedCoordinates_agree {X : SSet.{u}} {a b : SimplexCategory}
   rw [toTopMap_affineBlend,affineBlend_pushWeights]
   congr 1
   funext i
-  rw [←toTopMap_comp_point,monoRestrict_arrow]
+  erw [←toTopMap_comp_point,monoRestrict_arrow]
   change toTopMap (monoFlagArrow F (φ.toOrderHom.monotone (Fin.le_last i)) ≫
     monoFlagArrow F (Fin.le_last (φ.toOrderHom (Fin.last a.len)))) _ = _
   rw [←monoFlagArrow_comp]
@@ -108,7 +108,7 @@ noncomputable def monicFlagFatCharts (X : SSet.{u}) :
     change X.fatCharacteristicAt _ (monoTermLabel (monoRestrict φ F))
         (monicFlagNestedCoordinates (monoRestrict φ F) t) =
       X.fatCharacteristicAt _ (monoTermLabel F) (monicFlagNestedCoordinates F (toTopMap φ t))
-    rw [←terminalChange_label φ F,X.fatCharacteristicAt_mono_naturality,
+    erw [←terminalChange_label φ F,X.fatCharacteristicAt_mono_naturality,
       nestedCoordinates_agree]
 
 /-- The geometric map from injective occurrence flags into the actual

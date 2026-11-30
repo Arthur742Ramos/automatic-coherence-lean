@@ -41,7 +41,7 @@ private theorem new_push {n m : Nat} (f : mk n ⟶ mk m) (p : (mk m).toTopObj) :
   letI := blockInsertOld_mono f
   change X.fatCharacteristic (X.map (blockProject f).op y)
     (mix _ 0 (toTopMap (blockInsertOld f) q) (toTopMap (blockInsertFresh f) p)) = _
-  rw [mix_zero,←X.fatCharacteristic_mono_naturality (blockInsertOld f)]
+  rw [mix_zero,←@SSet.fatCharacteristic_mono_naturality X _ _ (blockInsertOld f) (blockInsertOld_mono f)]
   rw [←FunctorToTypes.map_comp_apply,←op_comp,blockInsertOld_project]
 
 @[simp] theorem fatBlockHomotopy_one (X : SSet.{u}) {n m : Nat}
@@ -50,7 +50,7 @@ private theorem new_push {n m : Nat} (f : mk n ⟶ mk m) (p : (mk m).toTopObj) :
   letI := blockInsertFresh_mono f
   change X.fatCharacteristic (X.map (blockProject f).op y)
     (mix _ 1 (toTopMap (blockInsertOld f) q) (toTopMap (blockInsertFresh f) p)) = _
-  rw [mix_one,←X.fatCharacteristic_mono_naturality (blockInsertFresh f)]
+  rw [mix_one,←@SSet.fatCharacteristic_mono_naturality X _ _ (blockInsertFresh f) (blockInsertFresh_mono f)]
   rw [←FunctorToTypes.map_comp_apply,←op_comp,blockInsertFresh_project,op_id,
     FunctorToTypes.map_id_apply]
 
@@ -85,6 +85,6 @@ theorem fatBlockHomotopy_naturality (X : SSet.{u}) {n n' m : Nat}
   have fresh : toTopMap (blockMap g f) (toTopMap (blockInsertFresh (g≫f)) p) =
       toTopMap (blockInsertFresh f) p := by
     rw [←toTopMap_comp_point,blockMap_fresh]
-  rw [←label,X.fatCharacteristic_mono_naturality,toTopMap_mix,old,fresh]
+  rw [←label,@SSet.fatCharacteristic_mono_naturality X _ _ (blockMap g f) (blockMap_mono g f),toTopMap_mix,old,fresh]
 
 end SSet

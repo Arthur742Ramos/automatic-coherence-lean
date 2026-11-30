@@ -14,15 +14,10 @@ open unitInterval
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private theorem singular_map_point {Y : TopCat.{u}} {a b : SimplexCategory} (f : a ⟶ b)
-    (v : (TopCat.nnToSSet.obj Y).obj (op b)) (z : a.toTopObj) :
-    Y.nnToSSetObjEquiv (op a) ((TopCat.nnToSSet.obj Y).map f.op v) z =
-      Y.nnToSSetObjEquiv (op b) v (SimplexCategory.toTopMap f z) := rfl
-
-private theorem tetraTrackCone_end (u s : I) : (tetraTrackCone (u,(s,1))).val (0 : Fin 4)=0 := by
+theorem tetraTrackCone_end (u s : I) : (tetraTrackCone (u,(s,1))).val (0 : Fin 4)=0 := by
   exact path2Cone_atEnd s
 
-private theorem tetraTrackCone_on_zero_middle (u : I) (z : I×I)
+theorem tetraTrackCone_on_zero_middle (u : I) (z : I×I)
     (h : (path2Cone z).val (1 : Fin 3)=0) :
     tetraTrackCone (u,z) = tetraTrackCone (0,z) := by
   apply SimplexCategory.toTopObj.ext
@@ -31,13 +26,13 @@ private theorem tetraTrackCone_on_zero_middle (u : I) (z : I×I)
   rw [SimplexCategory.splitTriangle_coords,SimplexCategory.splitTriangle_coords,h]
   simp
 
-private theorem middle_zero_at_target (t : I) : (path2Cone (1,t)).val (1 : Fin 3)=0 := by
+theorem middle_zero_at_target (t : I) : (path2Cone (1,t)).val (1 : Fin 3)=0 := by
   rw [path2Cone_coordinates]
   change toNNReal (symm (1 : I))*toNNReal t=0
   have h : toNNReal (symm (1 : I))=0 := by ext; simp
   rw [h,zero_mul]
 
-private theorem middle_zero_at_start (s : I) : (path2Cone (s,0)).val (1 : Fin 3)=0 := by
+theorem middle_zero_at_start (s : I) : (path2Cone (s,0)).val (1 : Fin 3)=0 := by
   rw [path2Cone_coordinates]
   change toNNReal (symm s)*toNNReal (0 : I)=0
   have h : toNNReal (0 : I)=0 := by ext; simp
