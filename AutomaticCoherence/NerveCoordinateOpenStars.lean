@@ -35,12 +35,12 @@ theorem nerveCoordinateOpenStar_isOpen (C : Type u) [Category.{v} C] (v : C) :
   isOpen_lt continuous_const ((CategoryTheory.nerve C).realizationBadMass (nerveIndicator C v)).continuous
 
 theorem nerveCoordinateOpenStar_positiveChart_iff (C : Type u) [Category.{v} C]
-    {d : Nat} (F : ComposableArrows C d) (p : (mk d).toTopObj) (pos : ∀ i, 0<p.val i)
+    {d : Nat} (F : ComposableArrows C d) (p : (mk d).toTopObj) (pos : ∀ i, 0 < p.val i)
     (v : C) :
     (CategoryTheory.nerve C).characteristicMapAt (mk d) F p ∈ nerveCoordinateOpenStar C v ↔
       ∃ i : Fin (d+1), F.obj i=v := by
   let N := CategoryTheory.nerve C
-  change 0<N.realizationBadMass (nerveIndicator C v) (N.characteristicMapAt (mk d) F p) ↔ _
+  change 0 < N.realizationBadMass (nerveIndicator C v) (N.characteristicMapAt (mk d) F p) ↔ _
   rw [realizationBadMass_chart]
   constructor
   · intro h
@@ -59,7 +59,7 @@ theorem nerveCoordinateOpenStar_positiveChart_iff (C : Type u) [Category.{v} C]
     · intro j _
       exact zero_le
     · refine ⟨i,Finset.mem_univ _,?_⟩
-      change 0<p.val i*(if nerveIndicator C v (@originalVertexAt N (mk d) F i) then 1 else 0)
+      change 0 < p.val i*(if nerveIndicator C v (@originalVertexAt N (mk d) F i) then 1 else 0)
       rw [if_pos ((nerveIndicator_apply v F i).mpr hi),mul_one]
       exact pos i
 

@@ -22,9 +22,9 @@ theorem terminal_facets_present {n : Nat} (i j : Fin (n+1))
       obtain ⟨fit,ne⟩ := (fullFacet_mem j (lowerPivot j) p).mp hp
       rw [pivotSlot_lower] at ne
       rcases fit with ⟨zero,le⟩|⟨one,_⟩
-      · exact False.elim (ne (Prod.ext (Fin.ext (by change p.1.val=j.val; have h : p.1.val≤j.val := le; omega)) zero))
+      · exact False.elim (ne (Prod.ext (Fin.ext (by change p.1.val=j.val; have h : p.1.val ≤ j.val := le; omega)) zero))
       · exact one
-    · have h : 0<j.val := Nat.pos_of_ne_zero bot
+    · have h : 0 < j.val := Nat.pos_of_ne_zero bot
       refine Or.inr (Or.inr ⟨⟨j.val-1,by omega⟩,?_,fun _ hp => lower_facet_previous j h hp⟩)
       intro eq
       have ee : j.val-1=j.val := congrArg Fin.val eq
@@ -40,10 +40,10 @@ theorem terminal_facets_present {n : Nat} (i j : Fin (n+1))
         · exact zero
         · exact False.elim (ne (Prod.ext (Fin.ext (by
             change p.1.val=j.val
-            have h : j.val≤p.1.val := le
+            have h : j.val ≤ p.1.val := le
             have := p.1.isLt
             omega)) one))
-      · have h : j.val<n := by have := j.isLt; omega
+      · have h : j.val < n := by have := j.isLt; omega
         refine Or.inr (Or.inr ⟨⟨j.val+1,by omega⟩,?_,fun _ hp => upper_facet_next j h hp⟩)
         intro eq
         have ee : j.val+1=j.val := congrArg Fin.val eq
@@ -72,9 +72,9 @@ theorem terminal_facet_absent {n : Nat} (i j : Fin (n+1))
       · exact le_antisymm ge le
     · exact False.elim ((show (0:Fin 2)≠1 by decide) e)
   rintro ((⟨x,xi,omits⟩ | ⟨t,cons⟩) | ⟨l,⟨_,jl⟩,side⟩ | ⟨l,lj,full⟩)
-  · let p : P n := (x,if x≤j then 0 else 1)
+  · let p : P n := (x,if x ≤ j then 0 else 1)
     have pfit : fits j p := by
-      by_cases h : x≤j
+      by_cases h : x ≤ j
       · exact Or.inl ⟨if_pos h,h⟩
       · exact Or.inr ⟨if_neg h,le_of_lt (lt_of_not_ge h)⟩
     have pne : p≠pivotSlot j z := fun e => xi ((congrArg Prod.fst e).trans hz)

@@ -13,15 +13,15 @@ universe u
 abbrev P (n : Nat) := Fin (n+1) × Fin 2
 
 def pivotSlot {n : Nat} (k : Fin (n+1)) (j : Fin (n+2)) : P n :=
-  if h : j.val≤k.val then (⟨j.val,by omega⟩,0) else (⟨j.val-1,by omega⟩,1)
+  if h : j.val ≤ k.val then (⟨j.val,by omega⟩,0) else (⟨j.val-1,by omega⟩,1)
 
 theorem pivotSlot_mono {n : Nat} (k : Fin (n+1)) : Monotone (pivotSlot k) := by
   intro a b le
-  have le' : a.val≤b.val := le
+  have le' : a.val ≤ b.val := le
   unfold pivotSlot
   split <;> split
   · exact ⟨le',le_rfl⟩
-  · exact ⟨by change a.val≤b.val-1; omega,by change (0 : Fin 2) ≤ 1; decide⟩
+  · exact ⟨by change a.val ≤ b.val-1; omega,by change (0 : Fin 2) ≤ 1; decide⟩
   · omega
   · exact ⟨Nat.sub_le_sub_right le' 1,le_rfl⟩
 
@@ -66,15 +66,15 @@ theorem pivotSlot_upper {n : Nat} (k : Fin (n+1)) :
   simp [pivotSlot,upperPivot]
 
 theorem pivotSlot_proj_order {n : Nat} (k : Fin (n+1)) (j : Fin (n+2)) :
-    ((pivotSlot k j).2=0 ∧ ((pivotSlot k j).1≤k)) ∨
+    ((pivotSlot k j).2=0 ∧ ((pivotSlot k j).1 ≤ k)) ∨
       ((pivotSlot k j).2=1 ∧ k≤(pivotSlot k j).1) := by
   unfold pivotSlot
   split
   · exact Or.inl ⟨rfl,by assumption⟩
-  · exact Or.inr ⟨rfl,by change k.val≤j.val-1; omega⟩
+  · exact Or.inr ⟨rfl,by change k.val ≤ j.val-1; omega⟩
 
 theorem pivotSlot_lookup {n : Nat} (k : Fin (n+1)) (p : P n)
-    (h : (p.2=0 → p.1≤k) ∧ (p.2=1 → k≤p.1)) :
+    (h : (p.2=0 → p.1 ≤ k) ∧ (p.2=1 → k ≤ p.1)) :
     ∃ j, pivotSlot k j=p := by
   have ht : p.2=0 ∨ p.2=1 := by
     have e := p.2.isLt
@@ -83,12 +83,12 @@ theorem pivotSlot_lookup {n : Nat} (k : Fin (n+1)) (p : P n)
     · exact Or.inr (Fin.ext e)
   rcases ht with z|o
   · refine ⟨⟨p.1.val,by have := p.1.isLt; omega⟩,?_⟩
-    have le : p.1.val≤k.val := h.1 z
+    have le : p.1.val ≤ k.val := h.1 z
     simp only [pivotSlot,dif_pos le]
     exact Prod.ext (Fin.ext rfl) z.symm
   · refine ⟨⟨p.1.val+1,by have := p.1.isLt; omega⟩,?_⟩
-    have le : k.val≤p.1.val := h.2 o
-    have e : ¬p.1.val+1≤k.val := by omega
+    have le : k.val ≤ p.1.val := h.2 o
+    have e : ¬p.1.val+1 ≤ k.val := by omega
     simp only [pivotSlot,dif_neg e,Nat.add_sub_cancel]
     exact Prod.ext (Fin.ext rfl) o.symm
 

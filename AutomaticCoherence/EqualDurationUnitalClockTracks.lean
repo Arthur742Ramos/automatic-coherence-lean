@@ -52,17 +52,17 @@ theorem clock_range {a b : K.Obj} (T : Expr K a b) (t : I) :
     · rw [shifted_clock_eval]
       have h := hR (⟨2*(t:ℝ)-1,by
         constructor <;> linarith [t.property.2]⟩ : I)
-      have w : (0:ℝ)≤len L := Nat.cast_nonneg _
+      have w : (0:ℝ) ≤ len L := Nat.cast_nonneg _
       exact ⟨add_nonneg w h.1,by simpa only [len,Nat.cast_add] using add_le_add_right h.2 (len L:ℝ)⟩
 
 theorem timed_left {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
-    (h : x≤len L) : (timed (.node L R)).eval x=(timed L).eval x := by
+    (h : x ≤ len L) : (timed (.node L R)).eval x=(timed L).eval x := by
   rw [timed,TimedPath.appendAny_eval,if_pos h]
 
 theorem timed_right {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
-    (h : 0≤x) : (timed (.node L R)).eval ((len L:ℝ)+x)=(timed R).eval x := by
+    (h : 0 ≤ x) : (timed (.node L R)).eval ((len L:ℝ)+x)=(timed R).eval x := by
   rw [timed,TimedPath.appendAny_eval]
-  by_cases e : ((len L:ℝ)+x)≤len L
+  by_cases e : ((len L:ℝ)+x) ≤ len L
   · have hz : x=0 := by linarith
     rw [if_pos e,hz,add_zero,TimedPath.eval_target _ le_rfl,TimedPath.eval_source _ le_rfl]
   · rw [if_neg e,add_sub_cancel_left]

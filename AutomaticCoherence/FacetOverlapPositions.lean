@@ -26,7 +26,7 @@ private theorem standardFatChart_injective {X : SSet.{u}} {m : Nat}
   exact H
 
 private theorem missing_of_positive_mapped_zero {n m : Nat}
-    (f : mk n ⟶ mk (m+1)) (p : (SimplexCategory.mk n).toTopObj) (pos : ∀ i, 0<p.val i)
+    (f : mk n ⟶ mk (m+1)) (p : (SimplexCategory.mk n).toTopObj) (pos : ∀ i, 0 < p.val i)
     (i : Fin (m+2)) (h : (toTopMap f p).val i=0) :
     ∀ j, f.toOrderHom j≠i := by
   intro j hj

@@ -12,13 +12,13 @@ open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 open NativeSubdivisionCylinder
 
 theorem faceChain_card {α : Type} (T : Finset α) (W : Finset (Finset α))
-    (h : FaceChain T W) : W.card≤T.card := by
+    (h : FaceChain T W) : W.card ≤ T.card := by
   classical
   rw [←Finset.card_range T.card]
   apply Finset.card_le_card_of_injOn (fun F : Finset α => F.card-1)
   · intro F hF
     exact Finset.mem_range.mpr (by
-      change F.card-1<T.card
+      change F.card-1 < T.card
       have ne := (h.2.1 F hF).1.card_pos
       have le := Finset.card_le_card (h.2.1 F hF).2
       omega)
@@ -32,7 +32,7 @@ theorem faceChain_card {α : Type} (T : Finset α) (W : Finset (Finset α))
     · exact (Finset.eq_of_subset_of_card_le sub same.le).symm
 
 theorem descendant_card {α : Type} (S : Finset α) (k : Nat)
-    (T : Finset (Label α k)) (h : Descendant S k T) : T.card≤S.card := by
+    (T : Finset (Label α k)) (h : Descendant S k T) : T.card ≤ S.card := by
   induction k with
   | zero =>
     change T=S at h

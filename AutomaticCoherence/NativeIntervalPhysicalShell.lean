@@ -39,7 +39,7 @@ theorem actualBoundaryGrid_canonical {X : SSet.{u}} {k : Nat}
     originalMax (k+1+1) face.val.val
   rw [D.carrierPrism_end_vertex geom actual i]
   let C : Finset (Fin 2) := Finset.univ.filter
-    (fun j => ∃ v∈activeFaceSet face, 0<v.coord.val j)
+    (fun j => ∃ v∈activeFaceSet face, 0 < v.coord.val j)
   have he : C=originalSupport (k+1+1) face.val.val := by
     ext j
     change (j∈C ↔ j∈face.val.val.biUnion (originalSupport (k+1)))
@@ -54,7 +54,7 @@ theorem actualBoundaryGrid_canonical {X : SSet.{u}} {k : Nat}
       let V := activeFaceEmbedding face ⟨v,hv⟩
       refine ⟨V,(mem_activeFaceSet face V).mpr hv,?_⟩
       have positive := (originalSupport_geometric face.property hv j).mp mem
-      rw [show 0<V.coord.val j ↔ 0<(V.coord.val j : ℝ) from Iff.rfl,V.coord_eq]
+      rw [show 0 < V.coord.val j ↔ 0<(V.coord.val j : ℝ) from Iff.rfl,V.coord_eq]
       exact positive
   have neC : C.Nonempty := by
     obtain ⟨v,hv⟩ := face.val.property

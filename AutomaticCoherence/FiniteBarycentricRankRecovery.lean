@@ -35,13 +35,13 @@ theorem tail_injective {n : Nat} : Function.Injective (@tail n) := by
     ext j
     simp [U,lt_iff_le_and_ne,ne_comm,and_comm,and_left_comm]
   have eqSum : (∑ j ∈ U.erase i, a j) = ∑ j ∈ U.erase i, b j := by
-    by_cases hn : i.val+1<n
+    by_cases hn : i.val+1 < n
     · let k : Fin n := ⟨i.val+1,hn⟩
       have eqk : U.erase i = Finset.univ.filter (k ≤ ·) := by
         rw [←eqU]
         ext j
         simp only [U,Finset.mem_filter,Finset.mem_univ,true_and]
-        change (i.val ≤ j.val ∧ i.val < j.val) ↔ i.val+1≤j.val
+        change (i.val ≤ j.val ∧ i.val < j.val) ↔ i.val+1 ≤ j.val
         omega
       rw [eqk]
       exact congrFun h k

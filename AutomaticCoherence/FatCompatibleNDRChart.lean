@@ -36,7 +36,7 @@ theorem share_group_sum (t : I) (u : (mk d).toTopObj) (i : Fin (m+1)) :
   rw [←groupMass_sum]
   change v*k/v=k
   by_cases z : v=0
-  · have kLe : k≤v := (dropMass_le_min m t p).trans (minMass_le m p i)
+  · have kLe : k ≤ v := (dropMass_le_min m t p).trans (minMass_le m p i)
     have k0 : k=0 := le_antisymm (z ▸ kLe) (dropMass_nonneg m t p)
     rw [k0]
     simp
@@ -48,7 +48,7 @@ noncomputable def radialCoord (t : I) (u : (mk d).toTopObj) (j : Fin (d+1)) : �
     normalizer m t p
 
 theorem radialCoord_nonnegative (t : I) (u : (mk d).toTopObj) (j : Fin (d+1)) :
-    0≤radialCoord g t u j := by
+    0 ≤ radialCoord g t u j := by
   unfold radialCoord
   apply div_nonneg _ (normalizer_positive _ _ _).le
   apply sub_nonneg.mpr

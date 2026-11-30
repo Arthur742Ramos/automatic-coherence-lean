@@ -10,7 +10,7 @@ namespace SSet
 universe u
 
 /-- Inclusion from the smaller of two genuine simplicial subcomplexes. -/
-def inclusionOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A≤B) :
+def inclusionOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A ≤ B) :
     A.toSSet ⟶ B.toSSet where
   app a := ↾fun x => ⟨x.val,h a x.property⟩
   naturality _ _ _ := rfl
@@ -124,7 +124,7 @@ inductive NativeHornFiltration {Y : SSet.{u}} : Y.Subcomplex → Y.Subcomplex �
       NativeHornFiltration A (B ⊔ SSet.Subcomplex.range c)
 
 theorem NativeHornFiltration.le {Y : SSet.{u}} {A B : Y.Subcomplex}
-    (F : NativeHornFiltration A B) : A≤B := by
+    (F : NativeHornFiltration A B) : A ≤ B := by
   induction F with
   | refl => rfl
   | extend _ _ _ _ _ ih => exact ih.trans le_sup_left

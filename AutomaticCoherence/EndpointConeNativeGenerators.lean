@@ -34,7 +34,7 @@ theorem coneHom_degen {n : ℕ} (i : Fin (n+1)) :
     by_cases h : i.val < j.val
     · have h' : i.castSucc < j := h
       have h'' : i.succ.castSucc < j.succ := by
-        change i.val+1<j.val+1
+        change i.val+1 < j.val+1
         omega
       rw [Fin.predAbove_of_castSucc_lt _ _ h',Fin.predAbove_of_castSucc_lt _ _ h'']
       apply Fin.ext

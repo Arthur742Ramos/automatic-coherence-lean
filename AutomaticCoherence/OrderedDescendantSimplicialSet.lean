@@ -68,7 +68,7 @@ noncomputable def descendantTagSimplicialMap {X : SSet.{u}} {n k : Nat}
     (tag : ActiveVertex n (k+1) → RegularFlagFace X)
     (compatible : ∀ (t : Finset (Label (Fin (n+1)) (k+1))),
       Descendant Finset.univ (k+1) t →
-      ∀ (v w : ActiveVertex n (k+1)), v.val∈t → w.val∈t → tag v≤tag w ∨ tag w≤tag v) :
+      ∀ (v w : ActiveVertex n (k+1)), v.val∈t → w.val∈t → tag v ≤ tag w ∨ tag w ≤ tag v) :
     orderedDescendantSSet.{u} n k (descendantTagVertexOrder tag) ⟶ RegularSecondFlagNerve X := by
   let ordering := descendantTagVertexOrder tag
   letI := ordering

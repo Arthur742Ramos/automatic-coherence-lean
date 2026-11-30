@@ -18,9 +18,9 @@ inductive Vertex (P : Type) where
 
 def below : Vertex P → Vertex P → Prop
   | .bottom a,.bottom b => a.val⊆b.val
-  | .bottom a,.top b => ∀ i∈a.val, i≤b
+  | .bottom a,.top b => ∀ i∈a.val, i ≤ b
   | .top _,.bottom _ => False
-  | .top a,.top b => a≤b
+  | .top a,.top b => a ≤ b
 
 instance : PartialOrder (Vertex P) where
   le := below

@@ -14,13 +14,13 @@ open SimplexCategory
 
 private theorem fatCharacteristicAt_positive_eq {X : SSet.{u}} {a b : SimplexCategory}
     (x : X.obj (op a)) (y : X.obj (op b)) (p : a.toTopObj) (q : b.toTopObj)
-    (pp : ∀ i, 0<p.val i) (qp : ∀ i, 0<q.val i)
+    (pp : ∀ i, 0 < p.val i) (qp : ∀ i, 0 < q.val i)
     (e : X.fatCharacteristicAt a x p = X.fatCharacteristicAt b y q) :
     ∃ h : a=b, X.map (eqToHom h).op y=x ∧ toTopMap (eqToHom h) p=q := by
   induction a using SimplexCategory.rec with
-  | h n =>
+  | mk n =>
     induction b using SimplexCategory.rec with
-    | h m =>
+    | mk m =>
       let A : FatInterior X := ⟨⟨n,x⟩,⟨p,pp⟩⟩
       let B : FatInterior X := ⟨⟨m,y⟩,⟨q,qp⟩⟩
       have ee : A=B := (X.fatInteriorEquiv).injective e
@@ -49,8 +49,9 @@ private theorem flag_transport_profile {X : SSet.{u}} {n : Nat}
         (F.map (homOfLE (Fin.le_last i)) ≫ eqToHom h)).toOrderHom),
         t.val i * ((F.obj i).dimension+1 : NNReal)⁻¹ := by
   subst z
-  simpa only [eqToHom_refl,Category.comp_id,CategoryTheory.Functor.map_id,toTopMap_id_point]
-    using flagOccurrence_scaledProfile F t j
+  simp only [eqToHom_refl,Category.comp_id]
+  erw [CategoryTheory.Functor.map_id,toTopMap_id_point]
+  exact flagOccurrence_scaledProfile F t j
 
 
 private theorem ordinal_map_eqToHom {X : SSet.{u}} {a b : MonicCarrier X} (h : a=b) :
@@ -72,7 +73,7 @@ theorem monicFlagToFat_injective (X : SSet.{u}) :
   obtain ⟨n,F,t,eu,pt⟩ := N.exists_positive_nondegenerate_characteristic_preimage u
   obtain ⟨m,G,s,ev,ps⟩ := N.exists_positive_nondegenerate_characteristic_preimage v
   rw [←eu,←ev] at e
-  rw [monicFlagToFat_characteristic,monicFlagToFat_characteristic] at e
+  erw [monicFlagToFat_characteristic,monicFlagToFat_characteristic] at e
   change X.fatCharacteristicAt (flagTerminal F.val) (flagTerminal_label F.val)
     (monicFlagNestedCoordinates F.val t) =
     X.fatCharacteristicAt (flagTerminal G.val) (flagTerminal_label G.val)
@@ -106,21 +107,21 @@ theorem monicFlagToFat_injective (X : SSet.{u}) :
       rfl
     rw [eq]
     refine ⟨flagOccurrences_last H,Finset.card_pos.mp ?_,id⟩
-    rw [flagOccurrences_card]
+    erw [flagOccurrences_card]
     omega
   obtain ⟨cl,cf,cs⟩ := transportChain F.val terminalEq
   have dl : D (Fin.last m)=Finset.univ := flagOccurrences_last G.val
-  have df : (D 0).Nonempty := Finset.card_pos.mp (by change 0 < (flagOccurrences G.val 0).card; rw [flagOccurrences_card]; omega)
+  have df : (D 0).Nonempty := Finset.card_pos.mp (by change 0 < (flagOccurrences G.val 0).card; erw [flagOccurrences_card]; omega)
   let a (i : Fin (n+1)) := t.val i * ((F.val.obj i).dimension+1 : NNReal)⁻¹
   let b (i : Fin (m+1)) := s.val i * ((G.val.obj i).dimension+1 : NNReal)⁻¹
-  have ae (i : Fin (n+1)) : 0<a i := mul_pos (pt _) (by positivity)
-  have be (i : Fin (m+1)) : 0<b i := mul_pos (ps _) (by positivity)
+  have ae (i : Fin (n+1)) : 0 < a i := mul_pos (pt _) (by positivity)
+  have be (i : Fin (m+1)) : 0 < b i := mul_pos (ps _) (by positivity)
   have profile (j : Fin ((P.obj z).len+1)) :
       (∑ i ∈ Finset.univ.filter (fun i => j ∈ C i), a i) =
        ∑ i ∈ Finset.univ.filter (fun i => j ∈ D i), b i := by
     have eq := congrArg (fun q : (P.obj z).toTopObj => q.val j) coords
     dsimp only at eq
-    rw [←trOrd,flag_transport_profile F.val terminalEq t j,
+    erw [←trOrd,flag_transport_profile F.val terminalEq t j,
       flagOccurrence_scaledProfile G.val s j] at eq
     exact eq
   obtain ⟨nm,CD,ab⟩ := FiniteBarycentricRankRecovery.weighted_nested_faces_injective (n := n) (m := m) C D cl dl
@@ -132,8 +133,9 @@ theorem monicFlagToFat_injective (X : SSet.{u}) :
       rw [Category.comp_id]
       have eq := congrArg (fun S => (S i : Set (Fin ((P.obj z).len+1)))) (eq_of_heq CD)
       change (↑(C i) : Set _) = (↑(D i) : Set (Fin ((P.obj z).len+1))) at eq
-      simpa only [C,D,flagOccurrences,Finset.coe_image,Finset.coe_univ,Set.image_univ]
-        using eq)
+      simp only [C,D,flagOccurrences,Finset.coe_image,Finset.coe_univ,Set.image_univ] at eq
+      erw [Finset.coe_image,Finset.coe_univ,Set.image_univ] at eq
+      exact eq)
   have FG : F=G := Subtype.ext fg
   subst G
   have ts : t=s := by

@@ -46,11 +46,11 @@ theorem decode_encode {n : Nat} (F : Finset (Fin (n+1))) : decodeMask n (encodeM
   ext i
   exact (decodeMask_mem i).trans (encodeMask_testBit F i)
 
-theorem encode_decode {n v : Nat} (hv : v<OrderedCylinderCertificate.base n) :
+theorem encode_decode {n v : Nat} (hv : v < OrderedCylinderCertificate.base n) :
     encodeMask (decodeMask n v)=v := by
   apply Nat.eq_of_testBit_eq
   intro i
-  by_cases hi : i<n+1
+  by_cases hi : i < n+1
   · apply Bool.eq_iff_iff.mpr
     exact (encodeMask_testBit _ ⟨i,hi⟩).trans (decodeMask_mem _)
   · have le : n+1 ≤ i := Nat.le_of_not_gt hi
@@ -59,15 +59,15 @@ theorem encode_decode {n v : Nat} (hv : v<OrderedCylinderCertificate.base n) :
       Nat.testBit_lt_two_pow (hv.trans_le powLe)]
 
 theorem encodeMask_pos {n : Nat} {F : Finset (Fin (n+1))} (ne : F.Nonempty) :
-    0<encodeMask F := by
+    0 < encodeMask F := by
   obtain ⟨i,hi⟩ := ne
   have bit := (encodeMask_testBit F i).mpr hi
   exact Nat.pos_of_ne_zero (fun zero => by rw [zero,Nat.zero_testBit] at bit; cases bit)
 
-theorem decodeMask_nonempty {n v : Nat} (pos : 0<v)
-    (lt : v<OrderedCylinderCertificate.base n) : (decodeMask n v).Nonempty := by
+theorem decodeMask_nonempty {n v : Nat} (pos : 0 < v)
+    (lt : v < OrderedCylinderCertificate.base n) : (decodeMask n v).Nonempty := by
   obtain ⟨i,hi⟩ := Nat.exists_testBit_of_ne_zero (Nat.ne_of_gt pos)
-  have bound : i<n+1 := by
+  have bound : i < n+1 := by
     apply Nat.lt_of_not_ge
     intro he
     have p : OrderedCylinderCertificate.base n≤2^i := Nat.pow_le_pow_right (by decide) he

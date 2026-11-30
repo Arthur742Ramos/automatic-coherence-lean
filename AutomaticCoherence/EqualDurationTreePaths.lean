@@ -48,7 +48,7 @@ def duration : ∀ {a b : K.Obj}, Tree K a b → Nat
   | _,_,.leaf _ => 1
   | _,_,.node l r => duration l+duration r
 
-theorem duration_pos {a b : K.Obj} (T : Tree K a b) : 0<duration T := by
+theorem duration_pos {a b : K.Obj} (T : Tree K a b) : 0 < duration T := by
   induction T with
   | leaf p => exact Nat.zero_lt_one
   | node l r L R => exact Nat.add_pos_left L _

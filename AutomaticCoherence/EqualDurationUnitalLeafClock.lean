@@ -125,7 +125,7 @@ theorem physical_evaluates {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (z 
         geomAction B (z.1,t)
       rw [←hB (z.1,t),TimedPath.appendAny_eval]
       have r := (clock_range R t).1
-      by_cases ht' : ((len L:ℝ)+clock R t)≤len L
+      by_cases ht' : ((len L:ℝ)+clock R t) ≤ len L
       · have z0 : clock R t=0 := by linarith
         rw [if_pos ht',z0,add_zero,TimedPath.eval_target _ le_rfl]
         exact (TimedPath.eval_source _ le_rfl).symm

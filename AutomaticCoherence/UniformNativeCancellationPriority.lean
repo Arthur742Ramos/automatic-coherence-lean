@@ -102,7 +102,7 @@ theorem strict_competing_coface_precedes (A : Lower n) {T : Finset (V n)}
       change v∈T.erase (pivot T h)
       exact Finset.mem_erase.mpr ⟨fun e => A.missing (e.trans piv.symm ▸ hv),sub hv⟩
     have ss : A.val⊂B.val := Finset.ssubset_iff_subset_ne.mpr ⟨sm,fun e => different (Lower.ext e.symm)⟩
-    have card : A.val.card<B.val.card := Finset.card_lt_card ss
+    have card : A.val.card < B.val.card := Finset.card_lt_card ss
     change Prod.Lex (·<·) (·<·)
       ((firstTop B.val B.new).val,_)
       ((firstTop A.val A.new).val,_)

@@ -33,7 +33,7 @@ theorem thinHeight_zero (m : Nat) (p : (mk m).toTopObj) :
     simp [h]
 
 theorem thinHeight_lt (m : Nat) (p : (mk m).toTopObj) (h : thinHeight m p<1) :
-    minMass m p<cap m := by
+    minMass m p < cap m := by
   have e : min 1 (minMass m p / cap m)<1 := h
   rw [min_lt_iff] at e
   have d := e.resolve_left (lt_irrefl _)

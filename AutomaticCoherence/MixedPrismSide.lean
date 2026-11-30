@@ -21,8 +21,8 @@ theorem skip_inj {d : Nat} (i : Fin (d+2)) : Function.Injective (skip i) := by
 
 theorem fits_skip_iff {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (p : P d) :
     fits (i.succAbove k) (skip i p) ↔ fits k p := by
-  have a : i.succAbove p.1 ≤ i.succAbove k ↔ p.1≤k := (Fin.succAboveOrderEmb i).le_iff_le
-  have b : i.succAbove k ≤ i.succAbove p.1 ↔ k≤p.1 := (Fin.succAboveOrderEmb i).le_iff_le
+  have a : i.succAbove p.1 ≤ i.succAbove k ↔ p.1 ≤ k := (Fin.succAboveOrderEmb i).le_iff_le
+  have b : i.succAbove k ≤ i.succAbove p.1 ↔ k ≤ p.1 := (Fin.succAboveOrderEmb i).le_iff_le
   change (p.2 = 0 ∧ i.succAbove p.1 ≤ i.succAbove k ∨ p.2 = 1 ∧ i.succAbove k ≤ i.succAbove p.1) ↔ _
   rw [a,b]
   rfl
@@ -44,7 +44,7 @@ private theorem side_facet {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (z : Fin (d
   rfl
 
 def sidePrior {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (l : Fin (d+2)) : Prop :=
-  i≠l ∧ i.succAbove k<l
+  i≠l ∧ i.succAbove k < l
 
 theorem side_facets_present {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (z : Fin (d+2))
     (hl : z≠lowerPivot k) :
@@ -61,14 +61,14 @@ theorem side_facets_present {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (z : Fin (
       · exact zero
       · have eq : q.1=k := by
           apply Fin.ext
-          have h : k.val≤q.1.val := le
+          have h : k.val ≤ q.1.val := le
           have := q.1.isLt
           omega
         exact False.elim (ne (Prod.ext eq one))
-    · have kn : k.val<d := by have := k.isLt; omega
+    · have kn : k.val < d := by have := k.isLt; omega
       let l : Fin (d+1) := ⟨k.val+1,by omega⟩
       refine Or.inr (Or.inl ⟨i.succAbove l,⟨Fin.ne_succAbove _ _,?_⟩,fun p hp => ?_⟩)
-      · exact (Fin.succAboveOrderEmb i).strictMono (show k<l from Nat.lt_succ_self _)
+      · exact (Fin.succAboveOrderEmb i).strictMono (show k < l from Nat.lt_succ_self _)
       · obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hp
         exact ⟨Fin.succAbove_ne _ _,(fits_skip_iff i l q).mpr (upper_facet_next k kn hq)⟩
   · refine Or.inl (Or.inl ⟨i.succAbove (pivotSlot k z).1,Fin.succAbove_ne _ _,fun p hp e => ?_⟩)
@@ -79,7 +79,7 @@ theorem side_facets_present {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (z : Fin (
     exact ((fullFacet_mem k z _).mp hq).2
       (congrArg (pivotSlot k) (pivotProjUnique k hl hu qeq))
 
-theorem side_facet_absent {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (hk : 0<k.val) :
+theorem side_facet_absent {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (hk : 0 < k.val) :
     ¬old i (sidePrior i k) (fun _ => False) ((fullFacet k (lowerPivot k)).image (skip i)) := by
   have low : ((0 : Fin (d+1)),0) ∈ fullFacet k (lowerPivot k) := by
     apply (fullFacet_mem _ _ _).mpr
@@ -101,7 +101,7 @@ theorem side_facet_absent {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (hk : 0<k.va
     · exact (not_le_of_gt kl) le
   · exact h
 
-theorem side_exact_horn {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (hk : 0<k.val)
+theorem side_exact_horn {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (hk : 0 < k.val)
     (a : SimplexCategoryᵒᵖ) (q : (Δ[d+1] : SSet.{u}).obj a) :
     (sideChart i k).app a q ∈
       (supportComplex (old i (sidePrior i k) (fun _ => False)) (old_down ..)).obj a ↔

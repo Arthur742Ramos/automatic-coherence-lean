@@ -88,9 +88,9 @@ theorem root_warp_compatibility {a b c d : K.Obj}
     rw [if_pos h₁,if_pos h,warpClock_eval_node,if_pos h,accel_left]
   · rw [if_neg h,warpClock_eval_node M N]
     by_cases h₁ : ti≤(duration L:ℝ)+(duration M:ℝ)
-    · have j : ti-(duration L:ℝ)≤duration M := by linarith
+    · have j : ti-(duration L:ℝ) ≤ duration M := by linarith
       rw [if_pos h₁,warpClock_eval_node L M,if_neg h,if_pos j,accel_middle]
-    · have j : ¬ (ti-(duration L:ℝ)≤duration M) := by linarith
+    · have j : ¬ (ti-(duration L:ℝ) ≤ duration M) := by linarith
       rw [if_neg h₁,if_neg j,accel_right]
       congr 2
       ring

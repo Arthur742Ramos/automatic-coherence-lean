@@ -35,7 +35,7 @@ def includeMarked (B : Set P) : orderedNerve.{u} ↥B ⟶ orderedNerve.{u} P :=
 def markedInclusion (B : Set P) : orderedNerve.{u} (↥B×Fin 2) ⟶
     orderedNerve.{u} (P×Fin 2) :=
   orderedNerveMap (⟨fun x => (x.1.val,x.2),fun a b h => by
-    change a.1.val≤b.1.val ∧ a.2≤b.2
+    change a.1.val ≤ b.1.val ∧ a.2 ≤ b.2
     exact ⟨h.1,h.2⟩⟩ : (↥B×Fin 2) →o (P×Fin 2))
 
 def markedPrismMap (B : Set P) : orderedNerve.{u} (↥B×Fin 2) ⟶
@@ -136,7 +136,7 @@ theorem gridBoundaryMaps
 /-- Actual extension of a supplied literal bottom/marked-boundary
 prism to every simplex in a bounded native ordered grid. -/
 theorem extendGridPrism (N : Nat)
-    (bound : ∀ a (p : (orderedNerve.{u} (P×Fin 2)).obj a), (sourceSupport p).card≤N)
+    (bound : ∀ a (p : (orderedNerve.{u} (P×Fin 2)).obj a), (sourceSupport p).card ≤ N)
     (g : orderedNerve.{u} P ⟶ K) (h : orderedNerve.{u} (↥B×Fin 2) ⟶ K)
     (overlap : OrdinalCarrierData.endpoint 0 ≫ h = includeMarked B ≫ g) :
     ∃ G : orderedNerve.{u} (P×Fin 2) ⟶ K,

@@ -51,7 +51,7 @@ theorem vertexNeighborhood_mass_pos {a : SimplexCategory} (t : unitInterval)
     simp_rw [H,mul_one]
     rw [q.property]
     exact zero_lt_one
-  · have good : ∃ i, bad i=false ∧ 0<q.val i := by
+  · have good : ∃ i, bad i=false ∧ 0 < q.val i := by
       by_contra! hA
       have e : M=1 := by
         calc
@@ -115,15 +115,15 @@ theorem vertexNeighborhoodMove_pushforward {a b : SimplexCategory} (f : a ⟶ b)
   convert reweightedSimplex_pushforward f q (vertexNeighborhoodFactor t (toTopMap f q) bad)
     (vertexNeighborhood_mass_pos t (toTopMap f q) bad) using 1
   apply congrArg (toTopMap f)
-  have helper (C D : Fin (a.len+1) → NNReal) (pC : 0<weightMass q C)
-      (pD : 0<weightMass q D) (e : C=D) :
+  have helper (C D : Fin (a.len+1) → NNReal) (pC : 0 < weightMass q C)
+      (pD : 0 < weightMass q D) (e : C=D) :
       reweightedSimplex q C pC=reweightedSimplex q D pD := by
     subst D
     rfl
   exact helper _ _ _ _ eq
 
 private theorem reweight_eq_of_products {a : SimplexCategory} (q : a.toTopObj)
-    (c : Fin (a.len+1) → NNReal) (hc : 0<weightMass q c)
+    (c : Fin (a.len+1) → NNReal) (hc : 0 < weightMass q c)
     (E : ∀ i, q.val i*c i=q.val i) :
     reweightedSimplex q c hc=q := by
   have H : weightMass q c=1 := by unfold weightMass; simp_rw [E]; exact q.property

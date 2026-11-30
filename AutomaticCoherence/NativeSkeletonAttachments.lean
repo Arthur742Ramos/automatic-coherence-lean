@@ -10,7 +10,7 @@ open CategoryTheory Opposite Limits
 namespace SSet
 open SimplexCategory
 
-theorem nativeSkeleton_mono (X : SSet.{u}) {n m : Nat} (h : n≤m) :
+theorem nativeSkeleton_mono (X : SSet.{u}) {n m : Nat} (h : n ≤ m) :
     X.nativeSkeleton n ≤ X.nativeSkeleton m := by
   intro a x hx
   obtain ⟨k,b,f,y,e⟩ := hx
@@ -43,7 +43,7 @@ theorem boundary_map_mem_previous {X : SSet.{u}} {a : SimplexCategory} {n : Nat}
     (f : a ⟶ mk (n+1)) (y : X.nonDegenerate (n+1)) :
     X.map f.op y.val ∈ (X.nativeSkeleton n).obj (op a) ↔ ¬Epi f := by
   induction a using SimplexCategory.rec with
-  | h d =>
+  | mk d =>
     constructor
     · intro v e
       letI : Epi f := e

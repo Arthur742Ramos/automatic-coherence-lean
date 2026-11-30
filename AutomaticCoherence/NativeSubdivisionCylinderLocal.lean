@@ -17,14 +17,14 @@ theorem originalSlot_footprint {n : Nat} (v : Vertex (Fin (n+1))) (j : Fin (n+1)
     OrderedCylinderCertificate.originalSlot n (ordinalEncode v).val j.val=true ↔ j∈footprint v := by
   cases v with
   | bottom F =>
-    change (if (encodeMask F.val<OrderedCylinderCertificate.base n : Bool) then
+    change (if (encodeMask F.val < OrderedCylinderCertificate.base n : Bool) then
       (encodeMask F.val).testBit j.val else _)=true ↔ j∈F.val
     have h := encodeMask_bound F.val
     simp only [h,decide_true,if_true]
     exact encodeMask_testBit F.val j
   | top i =>
     have h : ¬OrderedCylinderCertificate.base n+i.val < OrderedCylinderCertificate.base n := by omega
-    change (if (OrderedCylinderCertificate.base n+i.val<OrderedCylinderCertificate.base n : Bool)
+    change (if (OrderedCylinderCertificate.base n+i.val < OrderedCylinderCertificate.base n : Bool)
       then _ else (OrderedCylinderCertificate.base n+i.val-OrderedCylinderCertificate.base n == j.val))=true ↔
       j∈({i} : Finset (Fin (n+1)))
     simp only [h,decide_false,Bool.false_eq_true,if_false,Nat.add_sub_cancel_left,beq_iff_eq,Finset.mem_singleton]

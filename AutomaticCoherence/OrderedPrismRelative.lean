@@ -26,7 +26,7 @@ private theorem mapped_comp_point {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   rfl
 
 theorem realizePrism_marked_evaluation {X : SSet.{u}}
-    (A B : (orderedNerve.{u} P).Subcomplex) (inc : B≤A)
+    (A B : (orderedNerve.{u} P).Subcomplex) (inc : B ≤ A)
     (H : orderedNerve.{u} (P×Fin 2) ⟶ X) (g : B.toSSet ⟶ X)
     (marked : (prismOver B).ι ≫ H = prismOverFst B ≫ g)
     (t : I) (z : SSet.nnToTop.obj B.toSSet) :
@@ -45,7 +45,7 @@ theorem realizePrism_marked_evaluation {X : SSet.{u}}
 induces a continuous ordinary homotopy fixed pointwise on the entire
 realization of that subcomplex. -/
 theorem realizePrism_relative {X : SSet.{u}}
-    (A B : (orderedNerve.{u} P).Subcomplex) (inc : B≤A)
+    (A B : (orderedNerve.{u} P).Subcomplex) (inc : B ≤ A)
     (H : orderedNerve.{u} (P×Fin 2) ⟶ X)
     (f₀ f₁ : A.toSSet ⟶ X) (g : B.toSSet ⟶ X)
     (bottom : A.ι ≫ OrdinalCarrierData.endpoint 0 ≫ H = f₀)

@@ -50,20 +50,20 @@ private theorem facet_id_characteristic {n : Nat} (i : Fin (n+2)) :
     (SSet.OrdinaryBoundaryData.facetID.{0} i).val := opp_label (n+1) (δ i)
 
 private theorem facet_overlap_id {n : Nat} {i j : Fin (n+3)}
-    (ij : i<j) :
-    (∂Δ[n+2]).toSSet.map (δ (⟨i.val,by have := j.isLt; change i.val<j.val at ij; omega⟩ :
+    (ij : i < j) :
+    (∂Δ[n+2]).toSSet.map (δ (⟨i.val,by have := j.isLt; change i.val < j.val at ij; omega⟩ :
       Fin (n+2))).op (SSet.OrdinaryBoundaryData.facetID.{0} j)=
     (∂Δ[n+2]).toSSet.map (δ (⟨j.val-1,by have := j.isLt; omega⟩ :
       Fin (n+2))).op (SSet.OrdinaryBoundaryData.facetID.{0} i) := by
   apply Subtype.ext
   apply SSet.stdSimplex.objEquiv.injective
-  let a : Fin (n+2) := ⟨i.val,by have := j.isLt; have e : i.val<j.val := ij; omega⟩
+  let a : Fin (n+2) := ⟨i.val,by have := j.isLt; have e : i.val < j.val := ij; omega⟩
   let b : Fin (n+2) := ⟨j.val-1,by have := j.isLt; omega⟩
   change SSet.stdSimplex.objEquiv.{0} (SSet.stdSimplex.objEquiv.{0}.symm (δ a≫δ j))=
     SSet.stdSimplex.objEquiv.{0} (SSet.stdSimplex.objEquiv.{0}.symm (δ b≫δ i))
   have ha : a.castSucc=i := rfl
-  have hb : b.succ=j := Fin.ext (by change j.val-1+1=j.val; have e : i.val<j.val := ij; omega)
-  have ab : a≤b := by change i.val≤j.val-1; have e : i.val<j.val := ij; omega
+  have hb : b.succ=j := Fin.ext (by change j.val-1+1=j.val; have e : i.val < j.val := ij; omega)
+  have ab : a ≤ b := by change i.val ≤ j.val-1; have e : i.val < j.val := ij; omega
   rw [Equiv.apply_symm_apply,Equiv.apply_symm_apply,←ha,←hb,δ_comp_δ ab]
 
 private theorem boundary_maps_ext {X : SSet.{0}} {n : Nat} {F G : (∂Δ[n+1]).toSSet⟶X}
@@ -123,7 +123,7 @@ theorem NativeSimplicialMap.ordinary_rlp_of_boundaryLifts {S T : SimplicialSet}
           | zero => exact True.intro
           | succ m =>
             intro i j ij
-            let a : Fin (m+2) := ⟨i.val,by have := j.isLt; change i.val<j.val at ij; omega⟩
+            let a : Fin (m+2) := ⟨i.val,by have := j.isLt; change i.val < j.val at ij; omega⟩
             let b : Fin (m+2) := ⟨j.val-1,by have := j.isLt; omega⟩
             change S.face m a.val (S.ordinaryDegree (m+1) (U.app _ _))=
               S.face m b.val (S.ordinaryDegree (m+1) (U.app _ _))

@@ -35,7 +35,7 @@ theorem sourceSupport_comp {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
   exact (sourceSupport_mem _ _).mpr ⟨f.unop.toOrderHom j,hj⟩
 
 def IsChain (T : Finset P) : Prop :=
-  ∀ x∈T, ∀ y∈T, x≤y ∨ y≤x
+  ∀ x∈T, ∀ y∈T, x ≤ y ∨ y ≤ x
 
 theorem sourceSupport_chain {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P×Fin 2)).obj a) : IsChain (sourceSupport p) := by

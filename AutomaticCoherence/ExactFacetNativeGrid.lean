@@ -37,7 +37,7 @@ def sourceFacet (i : Fin (m+2)) : D.source.Subcomplex where
 theorem source_common_tags (t : Finset (Label (Fin (m+2)) (k+1)))
     (dt : Descendant Finset.univ (k+1) t)
     (v w : ActiveVertex (m+1) (k+1)) (hv : v.val∈t) (hw : w.val∈t) :
-    D.tag v≤D.tag w ∨ D.tag w≤D.tag v := by
+    D.tag v ≤ D.tag w ∨ D.tag w ≤ D.tag v := by
   let Q := X.secondFlagOrderComplexHomeomorph.symm (G v.coord)
   let A : Set (RegularFlagFace X) := {D.tag v,D.tag w}
   have H : ∀ z∈A,Q∈nerveCoordinateOpenStar _ z := by
@@ -80,7 +80,7 @@ theorem facetLiftMonotone (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
   obtain ⟨l,el⟩ := Jrange (Set.mem_range_self s)
   obtain ⟨r,er⟩ := Jrange (Set.mem_range_self v)
   have ms := (nondegenerate_regularFlag_order_strict _ J).monotone
-  have monoT : T s≤T v ∨ T v≤T s := by
+  have monoT : T s ≤ T v ∨ T v ≤ T s := by
     rw [←el,←er]
     exact (le_total l r).imp (fun h => ms h) (fun h => ms h)
   have a1 : (T s).val.dimension=(D.tag (p.val.down.val s)).val.dimension :=

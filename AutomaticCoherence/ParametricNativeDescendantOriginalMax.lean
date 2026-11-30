@@ -29,8 +29,8 @@ theorem originalMax_zero (v : L n 0) : originalMax 0 v=v := by
   simp [originalMax,originalSupport]
 
 theorem originalMax_mono_on {k : Nat} {T : Finset (L n k)}
-    (valid : supported Finset.univ k T) {x y : L n k} (hx : x∈T) (hy : y∈T) (le : x≤y) :
-    originalMax k x≤originalMax k y := by
+    (valid : supported Finset.univ k T) {x y : L n k} (hx : x∈T) (hy : y∈T) (le : x ≤ y) :
+    originalMax k x ≤ originalMax k y := by
   classical
   cases k with
   | zero =>

@@ -38,7 +38,7 @@ theorem fat_has_native_descendant_labelling (X : SSet.{u}) (n : Nat)
   obtain ⟨k,tag,common,occ⟩ := X.fat_subdivision_controlled_occurrences n F
   have C (t : Finset (Label (Fin (n+1)) (k+1))) (D : Descendant Finset.univ (k+1) t)
       (v w : ActiveVertex n (k+1)) (hv : v.val∈t) (hw : w.val∈t) :
-      tag v≤tag w ∨ tag w≤tag v := by
+      tag v ≤ tag w ∨ tag w ≤ tag v := by
     obtain ⟨d,G,g⟩ := common _ t D v.coord (v.coord_mem hv)
     obtain ⟨i,e⟩ := g v hv
     obtain ⟨j,f⟩ := g w hw

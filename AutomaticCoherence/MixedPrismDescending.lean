@@ -26,7 +26,7 @@ theorem old_down {n : Nat} (i : Fin (n+1)) (A B : Fin (n+1) → Prop) :
 
 theorem coordinate_lower_facet {n : Nat} (k x : Fin (n+1)) :
     ∃ p ∈ fullFacet k (lowerPivot k), p.1=x := by
-  by_cases hx : x<k
+  by_cases hx : x < k
   · refine ⟨(x,0),(fullFacet_mem _ _ _).mpr ⟨Or.inl ⟨rfl,hx.le⟩,?_⟩,rfl⟩
     rw [pivotSlot_lower]
     exact fun e => (ne_of_lt hx) (congrArg Prod.fst e)
@@ -36,7 +36,7 @@ theorem coordinate_lower_facet {n : Nat} (k x : Fin (n+1)) :
 
 theorem coordinate_upper_facet {n : Nat} (k x : Fin (n+1)) :
     ∃ p ∈ fullFacet k (upperPivot k), p.1=x := by
-  by_cases hx : k<x
+  by_cases hx : k < x
   · refine ⟨(x,1),(fullFacet_mem _ _ _).mpr ⟨Or.inr ⟨rfl,hx.le⟩,?_⟩,rfl⟩
     rw [pivotSlot_upper]
     exact fun e => (ne_of_gt hx) (congrArg Prod.fst e)
@@ -44,9 +44,9 @@ theorem coordinate_upper_facet {n : Nat} (k x : Fin (n+1)) :
     rw [pivotSlot_upper]
     exact fun e => (show (0 : Fin 2) ≠ 1 by decide) (congrArg Prod.snd e)
 
-theorem fullFacet_lower_not_old {n : Nat} (i k j : Fin (n+1)) (jk : j<k)
+theorem fullFacet_lower_not_old {n : Nat} (i k j : Fin (n+1)) (jk : j < k)
     (A : Fin (n+1) → Prop) :
-    ¬old i A (fun l => k<l) (fullFacet k (lowerPivot k)) := by
+    ¬old i A (fun l => k < l) (fullFacet k (lowerPivot k)) := by
   have hlow : (j,0) ∈ fullFacet k (lowerPivot k) := by
     apply (fullFacet_mem _ _ _).mpr
     rw [pivotSlot_lower]
@@ -66,9 +66,9 @@ theorem fullFacet_lower_not_old {n : Nat} (i k j : Fin (n+1)) (jk : j<k)
     · exact (show (1 : Fin 2) ≠ 0 by decide) e
     · exact (not_le_of_gt kl) le
 
-theorem fullFacet_upper_not_old {n : Nat} (i k j : Fin (n+1)) (kj : k<j)
+theorem fullFacet_upper_not_old {n : Nat} (i k j : Fin (n+1)) (kj : k < j)
     (A : Fin (n+1) → Prop) :
-    ¬old i A (fun l => l<k ∨ j<l) (fullFacet k (upperPivot k)) := by
+    ¬old i A (fun l => l < k ∨ j < l) (fullFacet k (upperPivot k)) := by
   have hupp : (j,1) ∈ fullFacet k (upperPivot k) := by
     apply (fullFacet_mem _ _ _).mpr
     rw [pivotSlot_upper]

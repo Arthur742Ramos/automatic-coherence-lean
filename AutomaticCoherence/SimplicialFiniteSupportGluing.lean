@@ -22,18 +22,18 @@ def cell (T : Finset P) : Y.Subcomplex where
   map f p h := (D.restrict f p).trans h
 
 def layer (old : Y.Subcomplex) (n : Nat) : Y.Subcomplex where
-  obj a := {p | p∈old.obj a ∨ (D.support a p).card≤n}
+  obj a := {p | p∈old.obj a ∨ (D.support a p).card ≤ n}
   map f p h := by
     rcases h with oldH | num
     · exact Or.inl (old.map f oldH)
     · exact Or.inr ((Finset.card_le_card (D.restrict f p)).trans num)
 
-theorem layer_inclusion (old : Y.Subcomplex) {n m : Nat} (h : n≤m) :
+theorem layer_inclusion (old : Y.Subcomplex) {n m : Nat} (h : n ≤ m) :
     D.layer old n ≤ D.layer old m := by
   intro a p hp
   exact hp.imp id (fun k => k.trans h)
 
-theorem layer_old (old : Y.Subcomplex) (n : Nat) : old≤D.layer old n :=
+theorem layer_old (old : Y.Subcomplex) (n : Nat) : old ≤ D.layer old n :=
   fun _ _ h => Or.inl h
 
 theorem layer_zero (old : Y.Subcomplex) (ne : ∀ a p, (D.support a p).Nonempty) :
@@ -56,9 +56,9 @@ variable {D}
 theorem new_card {old : Y.Subcomplex} {n : Nat} {a : SimplexCategoryᵒᵖ}
     {p : Y.obj a} (hi : p∈(D.layer old (n+1)).obj a)
     (lo : p∉(D.layer old n).obj a) : (D.support a p).card=n+1 := by
-  have b : (D.support a p).card≤n+1 :=
+  have b : (D.support a p).card ≤ n+1 :=
     hi.resolve_left (fun h => lo (Or.inl h))
-  have c : ¬(D.support a p).card≤n := fun h => lo (Or.inr h)
+  have c : ¬(D.support a p).card ≤ n := fun h => lo (Or.inr h)
   omega
 
 theorem new_not_old {old : Y.Subcomplex} {n : Nat} {T : Finset P}

@@ -38,7 +38,7 @@ theorem continuous_weightMass {T : Type*} [TopologicalSpace T] {a : SimplexCateg
   exact continuous_finset_sum _ (fun i _ => (((continuous_apply i).comp continuous_subtype_val).comp hq).mul (hc i))
 
 noncomputable def reweightedSimplex {a : SimplexCategory} (q : a.toTopObj)
-    (c : Fin (a.len+1) → NNReal) (pos : 0<weightMass q c) : a.toTopObj :=
+    (c : Fin (a.len+1) → NNReal) (pos : 0 < weightMass q c) : a.toTopObj :=
   ⟨fun i => (q.val i*c i)*(weightMass q c)⁻¹,by
     change (∑ i, (q.val i*c i)*(weightMass q c)⁻¹)=1
     rw [←Finset.sum_mul]
@@ -46,7 +46,7 @@ noncomputable def reweightedSimplex {a : SimplexCategory} (q : a.toTopObj)
 
 theorem continuous_reweightedSimplex {T : Type*} [TopologicalSpace T] {a : SimplexCategory}
     (q : T → a.toTopObj) (c : T → Fin (a.len+1) → NNReal)
-    (pos : ∀ t, 0<weightMass (q t) (c t))
+    (pos : ∀ t, 0 < weightMass (q t) (c t))
     (hq : Continuous q) (hc : ∀ i, Continuous (fun t => c t i)) :
     Continuous (fun t => reweightedSimplex (q t) (c t) (pos t)) := by
   unfold reweightedSimplex
@@ -55,7 +55,7 @@ theorem continuous_reweightedSimplex {T : Type*} [TopologicalSpace T] {a : Simpl
     ((continuous_weightMass q c hq hc).inv₀ (fun t => (pos t).ne'))
 
 theorem reweightedSimplex_pushforward {a b : SimplexCategory} (f : a ⟶ b) (q : a.toTopObj)
-    (c : Fin (b.len+1) → NNReal) (pos : 0<weightMass (toTopMap f q) c) :
+    (c : Fin (b.len+1) → NNReal) (pos : 0 < weightMass (toTopMap f q) c) :
     toTopMap f (reweightedSimplex q (c ∘ f.toOrderHom)
       (by rw [←weightMass_pushforward f q]; exact pos)) =
     reweightedSimplex (toTopMap f q) c pos := by

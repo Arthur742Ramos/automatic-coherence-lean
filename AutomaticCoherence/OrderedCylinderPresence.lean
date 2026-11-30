@@ -57,7 +57,7 @@ def attachedComplex (n : Nat) (prior : List Step) :
 geometric picture of reverse elementary collapse. -/
 def eligible (n : Nat) (s : Step) : Bool :=
   2 ≤ s.upper.length && s.drop < s.upper.length &&
-  s.upper.all (fun v => 0<v && v<base n+n+1) &&
+  s.upper.all (fun v => 0 < v && v < base n+n+1) &&
   (List.range s.upper.length).all (fun i => (List.range s.upper.length).all (fun j =>
     !(i < j) || ltCode n (s.upper[i]?.getD 0) (s.upper[j]?.getD 0)))
 

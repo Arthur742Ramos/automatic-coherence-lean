@@ -34,7 +34,7 @@ theorem witness_of_stars {X : SSet.{u}} {n : Nat} (p : Real X)
   have order : Monotone f := by
     intro i j ij
     by_contra! ji
-    have bad : C.val.obj (f j)<C.val.obj (f i) :=
+    have bad : C.val.obj (f j) < C.val.obj (f i) :=
       (nondegenerate_regularFlag_order_strict _ C) ji
     rw [e,e] at bad
     exact (not_lt_of_ge (leOfHom (J.map (homOfLE ij)))) bad

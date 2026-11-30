@@ -45,7 +45,7 @@ theorem lastOfFace_mono :
   letI := D.vertexOrder
   intro a b h
   change a.val⊆b.val at h
-  change a.val.max' a.property.1≤b.val.max' b.property.1
+  change a.val.max' a.property.1 ≤ b.val.max' b.property.1
   exact Finset.le_max' _ _ (h (D.lastOfFace_mem a))
 
 /-- The original globally chosen source ordering is used ONLY in
@@ -57,7 +57,7 @@ noncomputable def facePosetLastVertex :
     let V := D.lastOfFace
     let top := p.down (Fin.last a.unop.len)
     have all (i : Fin (a.unop.len+1)) : V (p.down i)∈top.val := by
-      have le : p.down i≤top := p.down.monotone (Fin.le_last i)
+      have le : p.down i ≤ top := p.down.monotone (Fin.le_last i)
       change (p.down i).val⊆top.val at le
       exact le (D.lastOfFace_mem _)
     let L : D.source.obj a := ULift.up
@@ -71,10 +71,10 @@ noncomputable def facePosetLastVertex :
 
 noncomputable def geometryCarrier (a : BoundaryDescendantFace m k) : Finset (Fin (m+2)) := by
   classical
-  exact Finset.univ.filter (fun j => ∃ v∈a.val, 0<v.coord.val j)
+  exact Finset.univ.filter (fun j => ∃ v∈a.val, 0 < v.coord.val j)
 
 theorem geometryCarrier_mem (a : BoundaryDescendantFace m k) (j : Fin (m+2)) :
-    j∈geometryCarrier a ↔ ∃ v∈a.val, 0<v.coord.val j := by
+    j∈geometryCarrier a ↔ ∃ v∈a.val, 0 < v.coord.val j := by
   classical
   simp [geometryCarrier]
 

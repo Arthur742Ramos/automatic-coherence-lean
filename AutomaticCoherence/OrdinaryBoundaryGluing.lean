@@ -16,7 +16,7 @@ structure OrdinaryBoundaryData (Y : SSet.{u}) (n : Nat) where
   facet : Fin (n+2) → Y.obj (op (SimplexCategory.mk n))
   compatible : match n with
     | 0 => True
-    | m+1 => ∀ (i j : Fin (m+3)), i<j → ∀ (i' j' : Fin (m+2)),
+    | m+1 => ∀ (i j : Fin (m+3)), i < j → ∀ (i' j' : Fin (m+2)),
       i'.val=i.val → j'.val=j.val-1 →
       Y.map (δ i').op (facet j)=Y.map (δ j').op (facet i)
 
@@ -25,7 +25,7 @@ variable {Y : SSet.{u}} {n : Nat} (B : OrdinaryBoundaryData Y n)
 
 theorem facet_values_agree {a : SimplexCategory} {i j : Fin (n+2)} {g h : a⟶SimplexCategory.mk n}
     (E : g≫δ i=h≫δ j) : Y.map g.op (B.facet i)=Y.map h.op (B.facet j) := by
-  suffices ord : ∀ (i j : Fin (n+2)), i<j → ∀ (g h : a⟶SimplexCategory.mk n),
+  suffices ord : ∀ (i j : Fin (n+2)), i < j → ∀ (g h : a⟶SimplexCategory.mk n),
       g≫δ i=h≫δ j → Y.map g.op (B.facet i)=Y.map h.op (B.facet j) by
     rcases lt_trichotomy i j with lt|eq|gt
     · exact ord i j lt g h E
@@ -45,8 +45,8 @@ theorem facet_values_agree {a : SimplexCategory} {i j : Fin (n+2)} {g h : a⟶Si
       have w := congrArg (fun f : a⟶SimplexCategory.mk 1 => f.toOrderHom 0) E
       change i.succAbove (g.toOrderHom 0)=j.succAbove (h.toOrderHom 0) at w
       rwa [at0,at0] at w
-    have i0 : i=0 := Fin.ext (by change i.val=0; have I := i.isLt; have J := j.isLt; change i.val<j.val at lt; omega)
-    have j1 : j=1 := Fin.ext (by change j.val=1; have I := i.isLt; have J := j.isLt; change i.val<j.val at lt; omega)
+    have i0 : i=0 := Fin.ext (by change i.val=0; have I := i.isLt; have J := j.isLt; change i.val < j.val at lt; omega)
+    have j1 : j=1 := Fin.ext (by change j.val=1; have I := i.isLt; have J := j.isLt; change i.val < j.val at lt; omega)
     rw [i0,j1] at e
     exact False.elim ((show (0 : Fin 2).succAbove (0 : Fin 1) ≠ (1 : Fin 2).succAbove (0 : Fin 1) by decide) e)
   | succ m =>

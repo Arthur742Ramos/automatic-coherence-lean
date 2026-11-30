@@ -25,7 +25,7 @@ def relabelVertex (f : P ↪o Q) : Vertex P →o Vertex Q where
     · exact f.monotone ab
 
 theorem relabel_order_iff (f : P ↪o Q) {a b : Vertex P} :
-    relabelVertex f a≤relabelVertex f b ↔ a≤b := by
+    relabelVertex f a ≤ relabelVertex f b ↔ a ≤ b := by
   cases a <;> cases b
   · exact Finset.map_subset_map
   · constructor

@@ -11,7 +11,7 @@ open NativeOrdinaryPrism
 universe u
 
 def fits {n : Nat} (k : Fin (n+1)) (p : P n) : Prop :=
-  (p.2=0 ∧ p.1≤k) ∨ (p.2=1 ∧ k≤p.1)
+  (p.2=0 ∧ p.1 ≤ k) ∨ (p.2=1 ∧ k ≤ p.1)
 
 private theorem slot_fit {n : Nat} (k : Fin (n+1)) (l : Fin (n+2)) :
     fits k (pivotSlot k l) := pivotSlot_proj_order k l
@@ -24,10 +24,10 @@ theorem pivot_image_iff {n : Nat} (k : Fin (n+1)) (p : P n) :
     exact slot_fit k l
   · rintro (⟨zero,le⟩ | ⟨one,le⟩)
     · exact Finset.mem_image.mpr ⟨⟨p.1.val,by omega⟩,Finset.mem_univ _,by
-        have le' : p.1.val≤k.val := le
+        have le' : p.1.val ≤ k.val := le
         simp only [pivotSlot,dif_pos le']
         exact Prod.ext (Fin.ext rfl) zero.symm⟩
-    · have lk : ¬p.1.val+1≤k.val := by have : k.val≤p.1.val := le; omega
+    · have lk : ¬p.1.val+1 ≤ k.val := by have : k.val ≤ p.1.val := le; omega
       exact Finset.mem_image.mpr ⟨⟨p.1.val+1,by omega⟩,Finset.mem_univ _,by
         simp only [pivotSlot,dif_neg lk,Nat.add_sub_cancel]
         exact Prod.ext (Fin.ext rfl) one.symm⟩
@@ -73,7 +73,7 @@ theorem fullFacet_other_initial {n : Nat} {k hole : Fin (n+1)} {z : Fin (n+2)}
     obtain ⟨l,_,rfl⟩ := Finset.mem_image.mp hp
     exact ((fullFacet_mem k z _).mp hp).2 (congrArg (pivotSlot k) (pivotProjUnique k hl hu eq))⟩
 
-theorem lower_facet_previous {n : Nat} (k : Fin (n+1)) (h : 0<k.val)
+theorem lower_facet_previous {n : Nat} (k : Fin (n+1)) (h : 0 < k.val)
     {p : P n} (hp : p ∈ fullFacet k (lowerPivot k)) :
     fits (⟨k.val-1,by omega⟩ : Fin (n+1)) p := by
   obtain ⟨hf,ne⟩ := (fullFacet_mem k (lowerPivot k) p).mp hp
@@ -82,17 +82,17 @@ theorem lower_facet_previous {n : Nat} (k : Fin (n+1)) (h : 0<k.val)
   · left; refine ⟨zero,?_⟩
     have neq : p.1 ≠ k := fun e => ne (Prod.ext e zero)
     have lt := lt_of_le_of_ne le neq
-    change p.1.val≤k.val-1
+    change p.1.val ≤ k.val-1
     exact Nat.le_sub_one_of_lt lt
-  · right; exact ⟨one,by change k.val-1≤p.1.val; have : k.val≤p.1.val := le; omega⟩
+  · right; exact ⟨one,by change k.val-1 ≤ p.1.val; have : k.val ≤ p.1.val := le; omega⟩
 
-theorem upper_facet_next {n : Nat} (k : Fin (n+1)) (h : k.val<n)
+theorem upper_facet_next {n : Nat} (k : Fin (n+1)) (h : k.val < n)
     {p : P n} (hp : p ∈ fullFacet k (upperPivot k)) :
     fits (⟨k.val+1,by omega⟩ : Fin (n+1)) p := by
   obtain ⟨hf,ne⟩ := (fullFacet_mem k (upperPivot k) p).mp hp
   rw [pivotSlot_upper] at ne
   rcases hf with ⟨zero,le⟩ | ⟨one,le⟩
-  · left; exact ⟨zero,by change p.1.val≤k.val+1; have : p.1.val≤k.val := le; omega⟩
+  · left; exact ⟨zero,by change p.1.val ≤ k.val+1; have : p.1.val ≤ k.val := le; omega⟩
   · right; refine ⟨one,?_⟩
     have neq : k ≠ p.1 := fun e => ne (Prod.ext e.symm one)
     have lt := lt_of_le_of_ne le neq

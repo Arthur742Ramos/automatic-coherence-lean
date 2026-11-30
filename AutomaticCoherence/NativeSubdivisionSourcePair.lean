@@ -56,7 +56,7 @@ def indexedFace {n : Nat} (T : Finset P) (h : T.card=n+1) : Fin (n+1) ↪o P whe
   inj' := fun _ _ e => (T.orderIsoOfFin h).injective (Subtype.ext e)
   map_rel_iff' := by
     intro a b
-    change T.orderIsoOfFin h a ≤ T.orderIsoOfFin h b ↔ a≤b
+    change T.orderIsoOfFin h a ≤ T.orderIsoOfFin h b ↔ a ≤ b
     exact (T.orderIsoOfFin h).le_iff_le
 
 theorem indexedFace_range {n : Nat} (T : Finset P) (h : T.card=n+1) (x : P) :

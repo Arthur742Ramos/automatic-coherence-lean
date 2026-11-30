@@ -25,7 +25,7 @@ theorem tower_step (n : Nat) :
   haveI := all (n+1)
   exact (tower sq all n).next_coherent sq
 
-theorem tower_compatible {n m : Nat} (le : n≤m) :
+theorem tower_compatible {n m : Nat} (le : n ≤ m) :
     inclusionOfLE (X.nativeSkeleton_mono le)≫(tower sq all m).map=(tower sq all n).map := by
   induction le with
   | refl =>
@@ -42,7 +42,7 @@ private def levelCell (a : SimplexCategoryᵒᵖ) (x : X.obj a) : (X.nativeSkele
     (SimplexCategory.ext (SimplexCategory.mk a.unop.len) a.unop rfl)).op x,by
       rw [←FunctorToTypes.map_comp_apply,←op_comp,eqToHom_trans,eqToHom_refl,op_id,FunctorToTypes.map_id_apply]⟩⟩
 
-theorem tower_eval {n m : Nat} (le : n≤m) (a : SimplexCategoryᵒᵖ)
+theorem tower_eval {n m : Nat} (le : n ≤ m) (a : SimplexCategoryᵒᵖ)
     (x : (X.nativeSkeleton n).toSSet.obj a) :
     (tower sq all m).map.app a ⟨x.val,X.nativeSkeleton_mono le a x.property⟩=
       (tower sq all n).map.app a x :=
@@ -56,8 +56,8 @@ noncomputable def full : X⟶K where
   naturality a b f := by
     ext x
     let n := max a.unop.len b.unop.len
-    have ha : a.unop.len≤n := le_max_left _ _
-    have hb : b.unop.len≤n := le_max_right _ _
+    have ha : a.unop.len ≤ n := le_max_left _ _
+    have hb : b.unop.len ≤ n := le_max_right _ _
     have e := tower_eval sq all ha a (levelCell a x)
     have e' := tower_eval sq all hb b (levelCell b (X.map f x))
     change _=(K.map f ((tower sq all a.unop.len).map.app a (levelCell a x)))

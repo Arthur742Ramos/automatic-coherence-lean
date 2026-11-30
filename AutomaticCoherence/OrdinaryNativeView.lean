@@ -12,7 +12,7 @@ open SimplexCategory
 
 private def clip (n i : Nat) : Fin (n+1) := ⟨min i n, by have := Nat.min_le_right i n; omega⟩
 
-private theorem clip_val {n i : Nat} (h : i≤n) : (clip n i).val=i := Nat.min_eq_left h
+private theorem clip_val {n i : Nat} (h : i ≤ n) : (clip n i).val=i := Nat.min_eq_left h
 
 private theorem clip_eq {n i : Nat} (j : Fin (n+1)) (h : i=j.val) : clip n i=j := by
   apply Fin.ext
@@ -41,7 +41,7 @@ def ordinaryNative (X : SSet.{0}) : SimplicialSet where
     have ej : b.val=j := clip_val hj
     rw [←FunctorToTypes.map_comp_apply,←FunctorToTypes.map_comp_apply,←op_comp,←op_comp]
     rw [clip_eq b.succ (by simp [ej]),clip_eq a.castSucc ei.symm]
-    rw [δ_comp_δ (show a≤b by change a.val≤b.val; rw [ei,ej]; exact ij)]
+    rw [δ_comp_δ (show a ≤ b by change a.val ≤ b.val; rw [ei,ej]; exact ij)]
   face_degen_lt n x i j ij hj := by
     let a := clip (n+1) i
     let b := clip n (j-1)
@@ -50,7 +50,7 @@ def ordinaryNative (X : SSet.{0}) : SimplicialSet where
     rw [←FunctorToTypes.map_comp_apply,←FunctorToTypes.map_comp_apply,←op_comp,←op_comp]
     rw [clip_eq b.succ (by change j=b.val+1; omega),clip_eq a.castSucc ei.symm]
     exact congrArg (fun f : mk (n+1) ⟶ mk (n+1) => X.map f.op x) (δ_comp_σ_of_le
-      (show a≤b.castSucc by change a.val≤b.val; omega))
+      (show a ≤ b.castSucc by change a.val ≤ b.val; omega))
   face_degen_eq n x i hi := by
     let a := clip (n+1) i
     rw [←FunctorToTypes.map_comp_apply,←op_comp,clip_eq a.castSucc (clip_val hi).symm,
@@ -67,7 +67,7 @@ def ordinaryNative (X : SSet.{0}) : SimplicialSet where
     rw [←FunctorToTypes.map_comp_apply,←FunctorToTypes.map_comp_apply,←op_comp,←op_comp]
     rw [clip_eq a.succ (by change i=a.val+1; omega),clip_eq b.castSucc ej.symm]
     exact congrArg (fun f : mk (n+1) ⟶ mk (n+1) => X.map f.op x) (δ_comp_σ_of_gt
-      (show b.castSucc<a by change b.val<a.val; omega))
+      (show b.castSucc < a by change b.val < a.val; omega))
   degen_degen n x i j ij hj := by
     let a := clip n i
     let b := clip n j
@@ -75,7 +75,7 @@ def ordinaryNative (X : SSet.{0}) : SimplicialSet where
     have ej : b.val=j := clip_val hj
     rw [←FunctorToTypes.map_comp_apply,←FunctorToTypes.map_comp_apply,←op_comp,←op_comp]
     rw [clip_eq b.succ (by change j+1=b.val+1; omega),clip_eq a.castSucc ei.symm]
-    rw [σ_comp_σ (show a≤b by change a.val≤b.val; omega)]
+    rw [σ_comp_σ (show a ≤ b by change a.val ≤ b.val; omega)]
 
 theorem ordinaryNative_face (X : SSet.{0}) (n : Nat) (i : Fin (n+2))
     (x : X.obj (op (mk (n+1)))) :

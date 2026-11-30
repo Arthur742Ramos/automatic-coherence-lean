@@ -37,7 +37,7 @@ private theorem scaledMove_fixed (E : BoundaryNDR P A) (t : I) (p : P) (h : p∈
   E.fixed _ _ h
 
 private theorem scaledMove_end (E : BoundaryNDR P A) (t : I) (p : P)
-    (order : E.height p≤t) (small : E.height p<1) :
+    (order : E.height p ≤ t) (small : E.height p<1) :
     bottomOrSideValue E (t,p)∈A := by
   by_cases h : E.height p=0
   · have hz := (E.zero_iff p).mp h

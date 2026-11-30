@@ -10,14 +10,14 @@ namespace SSet.OrderedCylinderCertificate
 /-- Actual vertices of the encoded ordinal last-vertex cylinder,
 with all ordinals and all nonempty literal subsets retained. -/
 def Vertex (n : Nat) :=
-  {v : Nat // 0<v ∧ v<base n+n+1}
+  {v : Nat // 0 < v ∧ v < base n+n+1}
 
 private def BoundLE (n x y : Nat) : Prop :=
   if y < base n then x < base n ∧ x &&& y=x
-  else if x < base n then ∀ i, i<n+1 → x.testBit i=true → i≤y-base n
-  else x≤y
+  else if x < base n then ∀ i, i < n+1 → x.testBit i=true → i ≤ y-base n
+  else x ≤ y
 
-private theorem BoundLE_num {n x y : Nat} (h : BoundLE n x y) : x≤y := by
+private theorem BoundLE_num {n x y : Nat} (h : BoundLE n x y) : x ≤ y := by
   unfold BoundLE at h
   split at h
   · exact h.2 ▸ Nat.and_le_right
@@ -36,7 +36,7 @@ private theorem BoundLE_refl (n x : Nat) : BoundLE n x x := by
 private theorem BoundLE_trans {n x y z : Nat} (a : BoundLE n x y) (b : BoundLE n y z) :
     BoundLE n x z := by
   unfold BoundLE at *
-  by_cases hz : z<base n
+  by_cases hz : z < base n
   · rw [if_pos hz] at b ⊢
     rw [if_pos b.1] at a
     refine ⟨a.1,?_⟩
@@ -45,7 +45,7 @@ private theorem BoundLE_trans {n x y z : Nat} (a : BoundLE n x y) (b : BoundLE n
       _ = x &&& (y &&& z) := Nat.and_assoc _ _ _
       _ = x := by rw [b.2,a.2]
   · rw [if_neg hz] at b ⊢
-    by_cases hy : y<base n
+    by_cases hy : y < base n
     · rw [if_pos hy] at a b
       rw [if_pos a.1]
       intro i hi hx
@@ -55,7 +55,7 @@ private theorem BoundLE_trans {n x y z : Nat} (a : BoundLE n x y) (b : BoundLE n
       rw [Nat.testBit_and,hx] at eq
       exact eq
     · rw [if_neg hy] at a b
-      by_cases hx : x<base n
+      by_cases hx : x < base n
       · rw [if_pos hx] at a ⊢
         exact fun i h bit => (a i h bit).trans (Nat.sub_le_sub_right b _)
       · rw [if_neg hx] at a ⊢
@@ -70,18 +70,18 @@ instance (n : Nat) : PartialOrder (Vertex n) where
 /-- Strict inequalities in the executable certificate exactly encode
 literal chain order in the actual cylinder poset. -/
 theorem ltCode_iff {n : Nat} (x y : Vertex n) :
-    ltCode n x.val y.val=true ↔ x<y := by
-  have ltShow : x<y ↔ x≤y ∧ x.val≠y.val := by
+    ltCode n x.val y.val=true ↔ x < y := by
+  have ltShow : x < y ↔ x ≤ y ∧ x.val≠y.val := by
     rw [lt_iff_le_and_ne]
     refine and_congr_right (fun _ => ?_)
     exact ⟨fun h e => h (Subtype.ext e),fun h e => h (congrArg Subtype.val e)⟩
   rw [ltShow]
   change ltCode n x.val y.val=true ↔ BoundLE n x.val y.val ∧ x.val≠y.val
   unfold ltCode BoundLE lower
-  by_cases hy : y.val<base n
+  by_cases hy : y.val < base n
   · simp [hy,and_comm,and_left_comm]
   · simp only [hy,decide_false,Bool.false_eq_true,if_false]
-    by_cases hx : x.val<base n
+    by_cases hx : x.val < base n
     · simp only [hx,decide_true,if_true,List.all_eq_true,List.mem_range,
         Bool.or_eq_true,Bool.not_eq_true',decide_eq_true_eq]
       constructor

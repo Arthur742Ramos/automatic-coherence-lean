@@ -54,7 +54,7 @@ structure Witness (X : SSet.{u}) (a b : Real X) where
   second : (SimplexCategory.mk carrier.1).toTopObj
   first_exact : char carrier first=a
   second_exact : char carrier second=b
-  first_positive : ∀ j, 0<first.val j
+  first_positive : ∀ j, 0 < first.val j
 
 namespace Witness
 variable {a b : Real X} (W : Witness X a b)

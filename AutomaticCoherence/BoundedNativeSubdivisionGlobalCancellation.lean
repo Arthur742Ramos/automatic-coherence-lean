@@ -22,7 +22,7 @@ theorem localOld_to_layer {n : Nat} {T : Finset P} (h : T.card=n+1) (valid : C.a
       refine Finset.ssubset_iff_subset_ne.mpr ⟨Finset.subset_univ _,fun e => ?_⟩
       exact miss (e ▸ Finset.mem_univ j)
     have num := Finset.card_lt_card hh
-    change (support ((orderedNerveMap (relabelVertex (indexedFace T h))).app a p.val)).card≤n
+    change (support ((orderedNerveMap (relabelVertex (indexedFace T h))).app a p.val)).card ≤ n
     rw [relabel_support,Finset.card_map]
     exact Nat.lt_succ_iff.mp (by simpa using num)
 
@@ -61,7 +61,7 @@ theorem old_in_chart {n : Nat} {T : Finset P} (h : T.card=n+1)
     push_neg at no
     have all : support q=Finset.univ := Finset.eq_univ_of_forall no
     have cs : (support p.val.val).card=n+1 := by rw [size,all]; simp
-    change (support p.val.val).card≤n at small
+    change (support p.val.val).card ≤ n at small
     omega
 
 theorem localExtension {n : Nat} (f : (C.datum.layer C.old n).toSSet ⟶ K)
@@ -84,7 +84,7 @@ theorem extendLayers (n : Nat) (f : C.old.toSSet ⟶ K) :
   induction n with
   | zero =>
     let g : (C.datum.layer C.old 0).toSSet ⟶ K :=
-      inclusionOfLE (show C.datum.layer C.old 0≤C.old from le_of_eq C.layer0) ≫ f
+      inclusionOfLE (show C.datum.layer C.old 0 ≤ C.old from le_of_eq C.layer0) ≫ f
     exact ⟨g,rfl⟩
   | succ n ih =>
     obtain ⟨g,hg⟩ := ih

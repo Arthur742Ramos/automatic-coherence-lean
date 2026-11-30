@@ -42,7 +42,7 @@ noncomputable def canonicalLabel : P →o Fin (m+2) where
   monotone' := fun _ _ h => Finset.max'_le _ _ _ (fun _ hx =>
     Finset.le_max' _ _ (D.mono h hx))
 
-theorem initial_le_canonical (a : P) : D.initialLabel a≤D.canonicalLabel a :=
+theorem initial_le_canonical (a : P) : D.initialLabel a ≤ D.canonicalLabel a :=
   Finset.le_max' _ _ (D.initial_mem a)
 
 private noncomputable def prismValue (p : P × Fin 2) : Fin (m+2) :=

@@ -44,7 +44,7 @@ private theorem appChart_old {a : SimplexCategory} (x : (X.nativeSkeleton n).toS
     B.appChart a ((X.nativeSkeletonStep n).app (op a) x) p =
       B.old ((X.nativeSkeleton n).toSSet.characteristicMapAt a x p) := by
   induction a using SimplexCategory.rec with
-  | h d =>
+  | mk d =>
     have H := congrArg (fun F : C((X.nativeSkeleton n).toSSet.fatRealization,T) =>
       F ((X.nativeSkeleton n).toSSet.fatCharacteristic x p)) B.fatData.descend_old
     exact H
@@ -54,7 +54,7 @@ private theorem appChart_top {a : SimplexCategory} (y : X.nonDegenerate (n+1))
     B.appChart a ((X.nativeSkeletonTopChart y).app (op a) (stdSimplex.objEquiv.symm f)) p =
       B.chart y (toTopMap f p) := by
   induction a using SimplexCategory.rec with
-  | h d =>
+  | mk d =>
     have H := congrArg (fun F : C((StdBlockSimplex (n+1)).fatRealization,T) =>
       F ((StdBlockSimplex (n+1)).fatCharacteristic (stdBlockLabel f) p)) (B.fatData.descend_top y)
     exact H
@@ -74,7 +74,7 @@ private noncomputable def chartData : RealizationChartMap (X.nativeSkeleton (n+1
       rw [eq,B.appChart_old,(X.nativeSkeleton n).toSSet.characteristicMapAt_naturality]
     · have H : ∃ (y : X.nonDegenerate (n+1)) (g : b ⟶ SimplexCategory.mk (n+1)), x.val=X.map g.op y.val := by
         induction b using SimplexCategory.rec with
-        | h k =>
+        | mk k =>
           obtain ⟨y,g,_,eq,_⟩ := X.nextNativeSkeleton_core x.val x.property h
           exact ⟨y,g,eq⟩
       obtain ⟨y,g,eq⟩ := H

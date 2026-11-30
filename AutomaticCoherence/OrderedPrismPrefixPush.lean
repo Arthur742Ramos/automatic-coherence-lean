@@ -28,14 +28,14 @@ theorem cutIndex_le {n m : ℕ} (f : Fin (n+1) →o Fin (m+1)) (k : ℕ) : cutIn
 
 theorem lt_cutIndex_iff {n m : ℕ} (f : Fin (n+1) →o Fin (m+1)) (k : ℕ)
     (i : Fin (n+1)) :
-    i.val < cutIndex f k ↔ (f i).val<k := by
+    i.val < cutIndex f k ↔ (f i).val < k := by
   classical
   unfold cutIndex
   constructor
   · intro h
     by_contra! hn
     have c : ∀ j : Fin (n+1), i.val ≤ j.val → k≤(f j).val :=
-      fun j hj => hn.trans (f.monotone (show i≤j from hj))
+      fun j hj => hn.trans (f.monotone (show i ≤ j from hj))
     exact (Nat.find_min (cut_exists f k) h) c
   · intro h
     by_contra! nh
@@ -47,19 +47,19 @@ theorem cutIndex_mono {n m : ℕ} (f : Fin (n+1) →o Fin (m+1)) : Monotone (cut
   unfold cutIndex
   exact Nat.find_min' (cut_exists f a) (fun i hi => h.trans (Nat.find_spec (cut_exists f b) i hi))
 
-private theorem sum_fin_filter_lt {N : ℕ} (r : ℕ) (h : r≤N)
+private theorem sum_fin_filter_lt {N : ℕ} (r : ℕ) (h : r ≤ N)
     (g : ℕ→ℝ) :
-    (∑ j ∈ (Finset.univ : Finset (Fin N)).filter (fun j => j.val<r), g j.val) =
+    (∑ j ∈ (Finset.univ : Finset (Fin N)).filter (fun j => j.val < r), g j.val) =
       ∑ j ∈ Finset.range r, g j := by
   classical
-  rw [Finset.sum_filter,Fin.sum_univ_eq_sum_range (f := fun i : ℕ => if i<r then g i else 0)]
-  trans (∑ j ∈ Finset.range r, if j<r then g j else 0)
+  rw [Finset.sum_filter,Fin.sum_univ_eq_sum_range (f := fun i : ℕ => if i < r then g i else 0)]
+  trans (∑ j ∈ Finset.range r, if j < r then g j else 0)
   · symm
     exact Finset.sum_subset (Finset.range_mono h) (fun j hj hnot => by simp [Finset.mem_range.mpr.mt hnot])
   · exact Finset.sum_congr rfl (fun i hi => if_pos (Finset.mem_range.mp hi))
 
 theorem prefixMass_map {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
-    (x : (mk n).toTopObj) (k : ℕ) (hk : k≤m+1) :
+    (x : (mk n).toTopObj) (k : ℕ) (hk : k ≤ m+1) :
     prefixMass (toTopMap (Hom.mk f : mk n ⟶ mk m) x) k =
       prefixMass x (cutIndex f k) := by
   classical
@@ -77,10 +77,10 @@ theorem prefixMass_map {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
   simp only [Finset.mem_filter,Finset.mem_univ,true_and,lt_cutIndex_iff]
 
 
-private theorem split_sum_prefix {n : ℕ} (z : I × (mk n).toTopObj) (r : ℕ) (h : r≤n+1) :
-    ((∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter (fun i => i.val<r), lower z.1 z.2 i)
+private theorem split_sum_prefix {n : ℕ} (z : I × (mk n).toTopObj) (r : ℕ) (h : r ≤ n+1) :
+    ((∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter (fun i => i.val < r), lower z.1 z.2 i)
       = low 0 (prefixMass z.2 r) (1-(z.1:ℝ))) ∧
-    ((∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter (fun i => i.val<r), upper z.1 z.2 i)
+    ((∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter (fun i => i.val < r), upper z.1 z.2 i)
       = high 0 (prefixMass z.2 r) (1-(z.1:ℝ))) := by
   constructor
   · unfold lower
@@ -97,8 +97,8 @@ theorem ordinalMass_fibrewise {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
   classical
   let a := cutIndex f j.val
   let b := cutIndex f (j.val+1)
-  let B : Finset (Fin (n+1)) := Finset.univ.filter (fun i => i.val<b)
-  let A : Finset (Fin (n+1)) := Finset.univ.filter (fun i => i.val<a)
+  let B : Finset (Fin (n+1)) := Finset.univ.filter (fun i => i.val < b)
+  let A : Finset (Fin (n+1)) := Finset.univ.filter (fun i => i.val < a)
   let C : Finset (Fin (n+1)) := Finset.univ.filter (fun i => f i=j)
   have dis : Disjoint A C := by
     apply Finset.disjoint_left.mpr

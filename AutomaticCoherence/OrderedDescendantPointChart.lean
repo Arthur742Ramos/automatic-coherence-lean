@@ -104,11 +104,11 @@ theorem orderedGridCoordinates_injective : Function.Injective (orderedGridCoordi
     unfold wb
     rw [dif_pos ⟨j,rfl⟩]
     exact congrArg q.val (ib (Exists.choose_spec (⟨j,rfl⟩ : ∃ l,b l=b j)))
-  have pA (z) (h : z∈sa) : 0<wa z := by
+  have pA (z) (h : z∈sa) : 0 < wa z := by
     obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp h
     rw [ea]
     exact hp j
-  have pB (z) (h : z∈sb) : 0<wb z := by
+  have pB (z) (h : z∈sb) : 0 < wb z := by
     obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp h
     rw [eb]
     exact hq j

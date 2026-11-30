@@ -22,7 +22,7 @@ def regularFlagFatSubspace (X : SSet.{u}) : Set (FirstFlagNerve X).fatRealizatio
 
 theorem regularFlagFatSubspace_positiveChart_iff (X : SSet.{u}) {n : Nat}
     (F : ComposableArrows (MonicCarrier X) n) (t : (mk n).toTopObj)
-    (pos : ∀ i, 0<t.val i) :
+    (pos : ∀ i, 0 < t.val i) :
     (FirstFlagNerve X).fatCharacteristic F t ∈ X.regularFlagFatSubspace ↔
       F ∈ (FirstFlagNerve X).nonDegenerate n := by
   let N := FirstFlagNerve X

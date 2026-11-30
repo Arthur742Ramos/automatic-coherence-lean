@@ -32,7 +32,7 @@ theorem pivotTopAbove {n : Nat} {k : Fin (n+1)} {j : Fin (n+2)} :
     · intro h
       exact False.elim ((show (0 : Fin 2)≠1 by decide) h)
     · intro _
-      change _≤j.val-1
+      change _ ≤ j.val-1
       omega
 
 theorem pivot_exact_horn {n : Nat} (k : Fin (n+1)) (a : SimplexCategoryᵒᵖ)
@@ -54,9 +54,9 @@ theorem pivot_exact_horn {n : Nat} (k : Fin (n+1)) (a : SimplexCategoryᵒᵖ)
     · obtain ⟨j,miss⟩ := missing
       by_cases eq : j=k
       · exact ⟨upperPivot k,lu,fun i e => miss i (by rw [e,pivotSlot_upper,eq])⟩
-      · have existsSlot : ∃ l, pivotSlot k l=(j,if j≤k then 0 else 1) := by
+      · have existsSlot : ∃ l, pivotSlot k l=(j,if j ≤ k then 0 else 1) := by
           apply pivotSlot_lookup
-          by_cases le : j≤k
+          by_cases le : j ≤ k
           · simp [le,show (0 : Fin 2)≠1 by decide]
           · have ge := le_of_not_ge le
             simp [le,ge,show (1 : Fin 2)≠0 by decide]
@@ -73,7 +73,7 @@ theorem pivot_exact_horn {n : Nat} (k : Fin (n+1)) (a : SimplexCategoryᵒᵖ)
 theorem finitePrism_filtration (n : Nat) :
     NativeHornFiltration (layer.{u} n (n+1))
       (⊤ : (orderedNerve.{u} (P n)).Subcomplex) := by
-  have down (d : Nat) (hd : d≤n+1) :
+  have down (d : Nat) (hd : d ≤ n+1) :
       NativeHornFiltration (layer.{u} n (n+1)) (layer n (n+1-d)) := by
     induction d with
     | zero => simpa using NativeHornFiltration.refl (layer.{u} n (n+1))

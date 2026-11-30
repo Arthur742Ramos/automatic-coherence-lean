@@ -71,7 +71,7 @@ theorem lastInteriorFace_mono :
   letI := D.vertexOrder
   intro a b h
   change a.val⊆b.val at h
-  change a.val.max' a.property.1≤b.val.max' b.property.1
+  change a.val.max' a.property.1 ≤ b.val.max' b.property.1
   exact Finset.le_max' _ _ (h (D.lastInteriorFace_mem a))
 
 noncomputable def fullFacePosetLastVertex : orderedNerve.{u} (DescendantFace m k) ⟶ D.source where

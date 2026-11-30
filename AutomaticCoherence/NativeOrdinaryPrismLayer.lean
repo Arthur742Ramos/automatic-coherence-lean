@@ -45,7 +45,7 @@ theorem layer_first {n : Nat} {a : SimplexCategoryᵒᵖ}
 theorem chartRange {n : Nat} (k : Fin (n+1)) {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P n)).obj a) :
     p∈(SSet.Subcomplex.range (pivotChart k)).obj a ↔
-      ∀ i, ((p.down i).2=0 → (p.down i).1≤k) ∧
+      ∀ i, ((p.down i).2=0 → (p.down i).1 ≤ k) ∧
         ((p.down i).2=1 → k≤(p.down i).1) := by
   change p ∈ Set.range ((pivotChart k).app a) ↔ _
   constructor
@@ -95,7 +95,7 @@ theorem layer_attach {n : Nat} (k : Fin (n+1)) :
         obtain ⟨j,hj,hj'⟩ := above
         have pivot : (p.down j).1.val=k.val := by have := threshold j hj; omega
         refine Or.inr (fun i => ⟨fun hi => ?_,threshold i⟩)
-        have ij : i≤j := by
+        have ij : i ≤ j := by
           apply le_of_not_gt
           intro ji
           have t := (p.down.monotone ji.le).2
@@ -103,7 +103,7 @@ theorem layer_attach {n : Nat} (k : Fin (n+1)) :
           exact (show ¬(1 : Fin 2) ≤ 0 by decide) t
         have v := (p.down.monotone ij).1
         change (p.down i).1.val≤(p.down j).1.val at v
-        change (p.down i).1.val≤k.val
+        change (p.down i).1.val ≤ k.val
         omega
   · rintro ((proper | higher) | chart)
     · exact Or.inl proper

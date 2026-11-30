@@ -81,13 +81,13 @@ noncomputable def nativePinchedDegree (n : ℕ) (a b : X) :
     · apply ContinuousMap.ext
       intro z
       change nativeEval (Pinched.firstVertex (nativeSingularSimplicial X) (n+1) F.val) z = _
-      rw [nativeFirstVertex_eval]
+      erw [nativeFirstVertex_eval]
       exact F.property.1
     · apply ContinuousMap.ext
       intro z
       change nativeEval ((nativeSingularSimplicial X).face n 0 F.val) z =
         nativeEval (Pinched.constant (nativeSingularSimplicial X) (nativePoint b) n) z
-      rw [nativeFaceZero_eval,nativeConstant_eval]
+      erw [nativeFaceZero_eval,nativeConstant_eval]
       exact F.property.2 z⟩
   left_inv _ := rfl
   right_inv _ := rfl

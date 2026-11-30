@@ -13,33 +13,33 @@ open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
 noncomputable section
 variable {K : KanComplex}
 
-def unitStretch (n : Nat) (h : 0<n) : TimedPath n (0:I) 1 where
+def unitStretch (n : Nat) (h : 0 < n) : TimedPath n (0:I) 1 where
   run := ⟨fun t => ⟨(t:ℝ)/(n:ℝ), ⟨div_nonneg t.property.1 (Nat.cast_nonneg _),
-    (div_le_one (by exact_mod_cast h : (0:ℝ)<n)).mpr t.property.2⟩⟩,
+    (div_le_one (by exact_mod_cast h : (0:ℝ) < n)).mpr t.property.2⟩⟩,
       (continuous_subtype_val.div_const _).subtype_mk (fun t => ⟨div_nonneg t.property.1 (Nat.cast_nonneg _),
-        (div_le_one (by exact_mod_cast h : (0:ℝ)<n)).mpr t.property.2⟩)⟩
+        (div_le_one (by exact_mod_cast h : (0:ℝ) < n)).mpr t.property.2⟩)⟩
   source := Subtype.ext (by simp [beginAt])
   target := Subtype.ext (by
     have hn : (n:ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt h
     change (n:ℝ)/(n:ℝ)=1
     exact div_self hn)
 
-def splitWarp (n m : Nat) (hn : 0<n) (hm : 0<m) : Path (0:I) 1 :=
+def splitWarp (n m : Nat) (hn : 0 < n) (hm : 0 < m) : Path (0:I) 1 :=
   (TimedPath.append (low n (unitStretch n hn)) (high m (unitStretch m hm)) hm).normalized
 
-theorem split_left {n m : Nat} {hn : 0<n} {hm : 0<m} {t : I}
-    (h : ((n+m:Nat):ℝ)*(t:ℝ)≤n) :
+theorem split_left {n m : Nat} {hn : 0 < n} {hm : 0 < m} {t : I}
+    (h : ((n+m:Nat):ℝ)*(t:ℝ) ≤ n) :
     splitWarp n m hn hm t=firstHalf ((unitStretch n hn).eval (((n+m:Nat):ℝ)*(t:ℝ))) := by
   change (TimedPath.append _ _ hm).eval (((n+m:Nat):ℝ)*(t:ℝ))=_
   rw [TimedPath.append_eval,if_pos h,low_eval]
 
-theorem split_right {n m : Nat} {hn : 0<n} {hm : 0<m} {t : I}
-    (h : ¬(((n+m:Nat):ℝ)*(t:ℝ)≤n)) :
+theorem split_right {n m : Nat} {hn : 0 < n} {hm : 0 < m} {t : I}
+    (h : ¬(((n+m:Nat):ℝ)*(t:ℝ) ≤ n)) :
     splitWarp n m hn hm t=secondHalf ((unitStretch m hm).eval (((n+m:Nat):ℝ)*(t:ℝ)-n)) := by
   change (TimedPath.append _ _ hm).eval (((n+m:Nat):ℝ)*(t:ℝ))=_
   rw [TimedPath.append_eval,if_neg h,high_eval]
 
-theorem unitStretch_mul_eq {n : Nat} (hn : 0<n) {x : ℝ} (h₀ : 0≤x) (h₁ : x≤n) :
+theorem unitStretch_mul_eq {n : Nat} (hn : 0 < n) {x : ℝ} (h₀ : 0 ≤ x) (h₁ : x ≤ n) :
     (n:ℝ)*(((unitStretch n hn).eval x):ℝ)=x := by
   let z : Clock n := ⟨x,h₀,h₁⟩
   have h := (unitStretch n hn).eval_in_range z
@@ -56,14 +56,14 @@ theorem node_reference_split {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) (
   let n := duration L
   let m := duration R
   let x : ℝ := ((n+m:Nat):ℝ)*(t:ℝ)
-  have x₀ : 0≤x := mul_nonneg (Nat.cast_nonneg _) t.property.1
+  have x₀ : 0 ≤ x := mul_nonneg (Nat.cast_nonneg _) t.property.1
   have x₁ : x≤(n:ℝ)+(m:ℝ) := by
     dsimp [x]; rw [Nat.cast_add]; nlinarith [Nat.cast_nonneg (α:=ℝ) (n+m),t.property.2]
   change ((referencePath L).trans (referencePath R))
       (splitWarp n m (duration_pos L) (duration_pos R) t)=
       (TimedPath.append (timedTree L) (timedTree R) (duration_pos R)).eval x
   rw [TimedPath.append_eval]
-  by_cases h : x≤n
+  by_cases h : x ≤ n
   · rw [split_left h,firstHalf_eval,if_pos h]
     change (timedTree L).eval ((n:ℝ)*(((unitStretch n (duration_pos L)).eval x):ℝ))=_
     rw [unitStretch_mul_eq _ x₀ h]
@@ -93,14 +93,14 @@ theorem split_dyadic_clock {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) (t 
   let n := duration L
   let m := duration R
   let x : ℝ := ((n+m:Nat):ℝ)*(t:ℝ)
-  have x₀ : 0≤x := mul_nonneg (Nat.cast_nonneg _) t.property.1
+  have x₀ : 0 ≤ x := mul_nonneg (Nat.cast_nonneg _) t.property.1
   have x₁ : x≤(n:ℝ)+(m:ℝ) := by
     dsimp [x]; rw [Nat.cast_add]; nlinarith [Nat.cast_nonneg (α:=ℝ) (n+m),t.property.2]
   change ((leg_left L).trans (leg_right R))
     (splitWarp n m (duration_pos L) (duration_pos R) t) =
     (warpClock (.node L R)).eval x
   rw [warpClock_eval_node]
-  by_cases h : x≤n
+  by_cases h : x ≤ n
   · rw [split_left h,firstHalf_eval,if_pos h]
     change firstHalf ((warpClock L).eval ((n:ℝ)*(((unitStretch n (duration_pos L)).eval x):ℝ)))=_
     rw [unitStretch_mul_eq _ x₀ h]

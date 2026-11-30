@@ -10,7 +10,7 @@ namespace SSet.MixedPrism
 open NativeOrdinaryPrism
 universe u
 
-def allSides {n : Nat} (i j l : Fin (n+1)) : Prop := i≠l ∧ j<l
+def allSides {n : Nat} (i j l : Fin (n+1)) : Prop := i≠l ∧ j < l
 
 theorem fullFacet_cut {n : Nat} {k i : Fin (n+1)} {z : Fin (n+2)}
     (hl : z ≠ lowerPivot k) (hu : z ≠ upperPivot k) (h : (pivotSlot k z).1=i) :
@@ -36,8 +36,8 @@ theorem cut_other {n : Nat} (k i : Fin (n+1)) {z : Fin (n+2)}
     rw [pivotSlot_upper]
     exact Prod.ext h' one
 
-theorem descending_facets_present {n : Nat} (i j k : Fin (n+1)) (jk : j<k) :
-    ∀ z, z≠lowerPivot k → old i (allSides i j) (fun l => k<l) (fullFacet k z) := by
+theorem descending_facets_present {n : Nat} (i j k : Fin (n+1)) (jk : j < k) :
+    ∀ z, z≠lowerPivot k → old i (allSides i j) (fun l => k < l) (fullFacet k z) := by
   intro z hl
   by_cases hu : z=upperPivot k
   · subst z
@@ -51,11 +51,11 @@ theorem descending_facets_present {n : Nat} (i j k : Fin (n+1)) (jk : j<k) :
       · exact zero
       · have eq : p.1=k := by
           apply Fin.ext
-          have h : k.val≤p.1.val := le
+          have h : k.val ≤ p.1.val := le
           have := p.1.isLt
           omega
         exact False.elim (ne (Prod.ext eq one))
-    · have kn : k.val<n := by have := k.isLt; omega
+    · have kn : k.val < n := by have := k.isLt; omega
       refine Or.inr (Or.inr ⟨⟨k.val+1,by omega⟩,?_,fun p hp => upper_facet_next k kn hp⟩)
       exact Nat.lt_succ_self _
   · by_cases h : (pivotSlot k z).1=i
@@ -64,20 +64,20 @@ theorem descending_facets_present {n : Nat} (i j k : Fin (n+1)) (jk : j<k) :
 
 /-- The descending half really meets each full pivot chart in the
 literal horn omitting the lower pivot, in every simplex degree. -/
-theorem descending_exact_horn {n : Nat} (i j k : Fin (n+1)) (jk : j<k)
+theorem descending_exact_horn {n : Nat} (i j k : Fin (n+1)) (jk : j < k)
     (a : SimplexCategoryᵒᵖ) (q : (Δ[n+1] : SSet.{u}).obj a) :
     (pivotChart k).app a q ∈
-      (supportComplex (old i (allSides i j) (fun l => k<l)) (old_down ..)).obj a ↔
+      (supportComplex (old i (allSides i j) (fun l => k < l)) (old_down ..)).obj a ↔
     q ∈ (SSet.horn (n+1) (lowerPivot k)).obj a :=
   support_horn (old_down ..) (descending_facets_present i j k jk)
     (fullFacet_lower_not_old i k j jk _) a q
 
 /-- In the ascending half, j is the very first retained abscissa,
-so there is at most one k<j, namely the omitted abscissa i=0.
+so there is at most one k < j, namely the omitted abscissa i=0.
 This is used exactly to avoid requiring an unattached side facet. -/
-theorem ascending_facets_present {n : Nat} (i j k : Fin (n+1)) (kj : k<j)
-    (first : ∀ l, l<j → l=i) :
-    ∀ z, z≠upperPivot k → old i (allSides i j) (fun l => l<k ∨ j<l) (fullFacet k z) := by
+theorem ascending_facets_present {n : Nat} (i j k : Fin (n+1)) (kj : k < j)
+    (first : ∀ l, l < j → l=i) :
+    ∀ z, z≠upperPivot k → old i (allSides i j) (fun l => l < k ∨ j < l) (fullFacet k z) := by
   intro z hu
   by_cases hl : z=lowerPivot k
   · subst z
@@ -90,13 +90,13 @@ theorem ascending_facets_present {n : Nat} (i j k : Fin (n+1)) (kj : k<j)
       rcases fit with ⟨zero,le⟩|⟨one,_⟩
       · have eq : p.1=k := by
           apply Fin.ext
-          have h : p.1.val≤k.val := le
+          have h : p.1.val ≤ k.val := le
           omega
         exact False.elim (ne (Prod.ext eq zero))
       · exact one
-    · have kn : 0<k.val := Nat.pos_of_ne_zero bot
+    · have kn : 0 < k.val := Nat.pos_of_ne_zero bot
       refine Or.inr (Or.inr ⟨⟨k.val-1,by omega⟩,Or.inl ?_,fun p hp => lower_facet_previous k kn hp⟩)
-      change k.val-1<k.val
+      change k.val-1 < k.val
       omega
   · apply Or.inl
     apply fullFacet_other_initial hl hu
@@ -104,11 +104,11 @@ theorem ascending_facets_present {n : Nat} (i j k : Fin (n+1)) (kj : k<j)
     intro e
     exact (cut_other k k hl hu e) rfl
 
-theorem ascending_exact_horn {n : Nat} (i j k : Fin (n+1)) (kj : k<j)
-    (first : ∀ l, l<j → l=i)
+theorem ascending_exact_horn {n : Nat} (i j k : Fin (n+1)) (kj : k < j)
+    (first : ∀ l, l < j → l=i)
     (a : SimplexCategoryᵒᵖ) (q : (Δ[n+1] : SSet.{u}).obj a) :
     (pivotChart k).app a q ∈
-      (supportComplex (old i (allSides i j) (fun l => l<k ∨ j<l)) (old_down ..)).obj a ↔
+      (supportComplex (old i (allSides i j) (fun l => l < k ∨ j < l)) (old_down ..)).obj a ↔
     q ∈ (SSet.horn (n+1) (upperPivot k)).obj a :=
   support_horn (old_down ..) (ascending_facets_present i j k kj first)
     (fullFacet_upper_not_old i k j kj _) a q

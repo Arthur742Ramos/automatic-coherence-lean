@@ -100,7 +100,7 @@ private theorem Subcomplex.fat_characteristic_preimage_image {X : SSet.{u}} (A :
       have lab : y.val = X.map f.op x :=
         eq_of_heq (Sigma.mk.inj_iff.mp (congrArg Sigma.fst E)).2
       exact lab ▸ y.property
-    let i : FatFaceIndex d := ⟨⟨k,by have e := len_le_of_mono f; change k≤d at e; omega⟩,⟨f,fm⟩⟩
+    let i : FatFaceIndex d := ⟨⟨k,by have e := len_le_of_mono f; change k ≤ d at e; omega⟩,⟨f,fm⟩⟩
     refine ⟨i,?_⟩
     unfold fatSubcomplexPiece
     change t ∈ (if h : X.map f.op x ∈ A.obj (op (mk k)) then

@@ -38,10 +38,10 @@ theorem mass_sum {n : ℕ} (z : I × (mk n).toTopObj) :
   exact z.2.property
 
 def positions {n : ℕ} (j : Fin (n+1)) : Finset (Fin (n+1) × Fin 2) :=
-  Finset.univ.filter fun p => (p.2=0 ∧ p.1≤j) ∨ (p.2=1 ∧ j≤p.1)
+  Finset.univ.filter fun p => (p.2=0 ∧ p.1 ≤ j) ∨ (p.2=1 ∧ j ≤ p.1)
 
 theorem mem_positions {n : ℕ} {j : Fin (n+1)} {p : Fin (n+1) × Fin 2} :
-    p∈positions j ↔ (p.2=0 ∧ p.1≤j) ∨ (p.2=1 ∧ j≤p.1) := by simp [positions]
+    p∈positions j ↔ (p.2=0 ∧ p.1 ≤ j) ∨ (p.2=1 ∧ j ≤ p.1) := by simp [positions]
 
 theorem positions_chain {n : ℕ} (j : Fin (n+1)) : IsChain (positions j) := by
   intro a ha b hb

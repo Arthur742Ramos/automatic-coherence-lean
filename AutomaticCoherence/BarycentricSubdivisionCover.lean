@@ -84,7 +84,7 @@ theorem cover_by_face_chain (P : ι → V) (s : Finset ι) (w : ι → ℝ) (hw 
         exact (lt_irrefl μ) (emin ▸ (Finset.mem_filter.mp hi).2)
       have lt : r ⊂ s := Finset.ssubset_iff_subset_ne.mpr ⟨hr,fun E => hmm (E ▸ himin)⟩
       have outside (i : ι) (hi : i ∈ s) (hout : i ∉ r) : w i=μ := by
-        have nh : ¬ μ<w i := by
+        have nh : ¬ μ < w i := by
           intro h
           exact hout (Finset.mem_filter.mpr ⟨hi,h⟩)
         exact (le_of_not_gt nh).antisymm (μle i hi)

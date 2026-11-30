@@ -22,7 +22,7 @@ def originalMonicCarrierLabel (X : SSet.{u}) (z : MonicCarrier X) : X.FatCell :=
   ⟨z.occurrence.unop.1.unop.len,z.occurrence.unop.2⟩
 
 theorem fatCellLabel_positiveChartAt (X : SSet.{u}) (z : MonicCarrier X)
-    (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0<p.val i) :
+    (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0 < p.val i) :
     X.fatCellLabel (X.fatCharacteristicAt _ z.occurrence.unop.2 p)=originalMonicCarrierLabel X z := by
   rcases z with ⟨⟨⟨a,x⟩⟩⟩
   obtain ⟨n,rfl⟩ : ∃ n, a=op (mk n) := ⟨a.unop.len,(congrArg op (mk_len a.unop)).symm⟩
@@ -97,7 +97,7 @@ theorem finite_fat_faces {X : SSet.{u}} (b : X.FatCell) :
   apply (Set.finite_range F).subset
   rintro ⟨n,x⟩ ⟨f,fm,h⟩
   letI : Mono f := fm
-  have le : n≤d := len_le_of_mono f
+  have le : n ≤ d := len_le_of_mono f
   exact ⟨⟨⟨n,Nat.lt_succ_of_le le⟩,⟨f,fm⟩⟩,by change (⟨n,X.map f.op b.2⟩ : X.FatCell)=_; rw [h]⟩
 
 /-- A compact image and any finite stock of prescribed literal carrier

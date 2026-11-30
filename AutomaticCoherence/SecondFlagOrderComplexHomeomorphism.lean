@@ -13,7 +13,7 @@ namespace SSet
 open SimplexCategory
 
 theorem fatChartAt_regular_iff (X : SSet.{u}) (z : MonicCarrier (FirstFlagNerve X))
-    (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0<p.val i) :
+    (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0 < p.val i) :
     (FirstFlagNerve X).fatCharacteristicAt z.occurrence.unop.1.unop z.occurrence.unop.2 p ∈
       X.regularFlagFatSubspace ↔ X.IsRegularFlagCarrier z := by
   rcases z with ⟨⟨⟨a,x⟩⟩⟩
@@ -24,7 +24,7 @@ theorem fatChartAt_regular_iff (X : SSet.{u}) (z : MonicCarrier (FirstFlagNerve 
     (monicFlag_nonDegenerate_iff_strict X x)
 
 theorem regularFlagRange_at_positive (X : SSet.{u}) {n : Nat}
-    (F : (FullSecondFlagNerve X).nonDegenerate n) (t : (mk n).toTopObj) (pos : ∀ j, 0<t.val j) :
+    (F : (FullSecondFlagNerve X).nonDegenerate n) (t : (mk n).toTopObj) (pos : ∀ j, 0 < t.val j) :
     (FullSecondFlagNerve X).characteristicMapAt (mk n) F.val t ∈
       Set.range (SSet.nnToTop.map (X.regularSecondFlagSubcomplex).ι) ↔
       F.val ∈ X.regularSecondFlagSubcomplex.obj (op (mk n)) := by

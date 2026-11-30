@@ -39,7 +39,7 @@ def start {n : Nat} (i : Fin (n+1)) := stage.{u} i (fun _ => False) (fun _ => Fa
 
 theorem side_filtration {d : Nat} (i : Fin (d+2)) :
     NativeHornFiltration (start.{u} i) (stage i (allSides i (i.succAbove 0)) (fun _ => False)) := by
-  have aux (m : Nat) (mle : m≤d) :
+  have aux (m : Nat) (mle : m ≤ d) :
       NativeHornFiltration (start.{u} i) (stage i (sideAt i (d+1-m)) (fun _ => False)) := by
     induction m with
     | zero =>
@@ -64,9 +64,9 @@ theorem side_filtration {d : Nat} (i : Fin (d+2)) :
 
 theorem full_descend {n : Nat} (i j : Fin (n+1)) {C : (orderedNerve.{u} (P n)).Subcomplex}
     (seed : NativeHornFiltration C (stage i (allSides i j) (fun _ => False))) :
-    NativeHornFiltration C (stage i (allSides i j) (fun l => j<l)) := by
-  have aux (m : Nat) (mle : m≤n-j.val) :
-      NativeHornFiltration C (stage i (allSides i j) (fun l => n+1-m≤l.val)) := by
+    NativeHornFiltration C (stage i (allSides i j) (fun l => j < l)) := by
+  have aux (m : Nat) (mle : m ≤ n-j.val) :
+      NativeHornFiltration C (stage i (allSides i j) (fun l => n+1-m ≤ l.val)) := by
     induction m with
     | zero =>
       rw [stage_congr i (fun _ => Iff.rfl) (B':=fun _ => False) (fun l => by
@@ -75,13 +75,13 @@ theorem full_descend {n : Nat} (i j : Fin (n+1)) {C : (orderedNerve.{u} (P n)).S
       exact seed
     | succ m ih =>
       let k : Fin (n+1) := ⟨n+1-(m+1),by omega⟩
-      have jk : j<k := by change j.val<k.val; dsimp [k]; omega
+      have jk : j < k := by change j.val < k.val; dsimp [k]; omega
       have e₁ : n+1-(m+1)=k.val := rfl
       have e₂ : n+1-m=k.val+1 := by dsimp [k]; omega
       have prior := ih (by omega)
       rw [e₂] at prior
-      rw [e₁,stage_congr i (fun _ => Iff.rfl) (B':=fun l => k<l ∨ l=k) (fun l => by
-        change k.val≤l.val ↔ k.val<l.val ∨ l=k
+      rw [e₁,stage_congr i (fun _ => Iff.rfl) (B':=fun l => k < l ∨ l=k) (fun l => by
+        change k.val ≤ l.val ↔ k.val < l.val ∨ l=k
         rw [← Fin.val_inj (a:=l) (b:=k)]
         omega),stage_full_step]
       exact .extend prior (lowerPivot k) (pivotChart k) (pivotChart_inj k) (descending_exact_horn i j k jk)
@@ -90,30 +90,30 @@ theorem full_descend {n : Nat} (i j : Fin (n+1)) {C : (orderedNerve.{u} (P n)).S
   rw [e] at last
   exact last
 
-theorem full_ascend {n : Nat} (i j : Fin (n+1)) (first : ∀ l, l<j → l=i)
+theorem full_ascend {n : Nat} (i j : Fin (n+1)) (first : ∀ l, l < j → l=i)
     {C : (orderedNerve.{u} (P n)).Subcomplex}
-    (seed : NativeHornFiltration C (stage i (allSides i j) (fun l => j<l))) :
+    (seed : NativeHornFiltration C (stage i (allSides i j) (fun l => j < l))) :
     NativeHornFiltration C (stage i (allSides i j) (fun l => l≠j)) := by
-  have aux (m : Nat) (mle : m≤j.val) :
-      NativeHornFiltration C (stage i (allSides i j) (fun l => l.val<m ∨ j<l)) := by
+  have aux (m : Nat) (mle : m ≤ j.val) :
+      NativeHornFiltration C (stage i (allSides i j) (fun l => l.val < m ∨ j < l)) := by
     induction m with
     | zero =>
-      rw [stage_congr i (fun _ => Iff.rfl) (B':=fun l => j<l) (fun _ => by simp)]
+      rw [stage_congr i (fun _ => Iff.rfl) (B':=fun l => j < l) (fun _ => by simp)]
       exact seed
     | succ m ih =>
       let k : Fin (n+1) := ⟨m,by have := j.isLt; omega⟩
-      have kj : k<j := mle
+      have kj : k < j := mle
       have prior := ih (by omega)
-      change NativeHornFiltration C (stage i (allSides i j) (fun l => l<k ∨ j<l)) at prior
-      rw [stage_congr i (fun _ => Iff.rfl) (B':=fun l => (l<k ∨ j<l) ∨ l=k) (fun l => by
-        change l.val<m+1 ∨ j<l ↔ (l.val<m ∨ j<l) ∨ l=k
+      change NativeHornFiltration C (stage i (allSides i j) (fun l => l < k ∨ j < l)) at prior
+      rw [stage_congr i (fun _ => Iff.rfl) (B':=fun l => (l < k ∨ j < l) ∨ l=k) (fun l => by
+        change l.val < m+1 ∨ j < l ↔ (l.val < m ∨ j < l) ∨ l=k
         rw [← Fin.val_inj (a:=l) (b:=k)]
-        change _ ↔ (l.val<m ∨ j<l) ∨ l.val=m
+        change _ ↔ (l.val < m ∨ j < l) ∨ l.val=m
         omega),stage_full_step]
       exact .extend prior (upperPivot k) (pivotChart k) (pivotChart_inj k) (ascending_exact_horn i j k kj first)
   have last := aux j.val le_rfl
   rw [stage_congr i (fun _ => Iff.rfl) (B':=fun l => l≠j) (fun l => by
-    change l.val<j.val ∨ j.val<l.val ↔ l≠j
+    change l.val < j.val ∨ j.val < l.val ↔ l≠j
     change _ ↔ ¬ l=j
     simp only [← Fin.val_inj (a:=l) (b:=j)]
     omega)] at last
@@ -162,16 +162,16 @@ theorem mixedPrism_filtration (d : Nat) (i : Fin (d+2)) :
     NativeHornFiltration (start.{u} i) (⊤ : (orderedNerve.{u} (P (d+1))).Subcomplex) := by
   let j := i.succAbove (0 : Fin (d+1))
   have ij : i≠j := Fin.ne_succAbove i 0
-  have first (l : Fin (d+2)) (lt : l<j) : l=i := by
+  have first (l : Fin (d+2)) (lt : l < j) : l=i := by
     by_contra ne
     obtain ⟨x,rfl⟩ := Fin.exists_succAbove_eq ne
     have e := (Fin.succAboveOrderEmb i).lt_iff_lt.mp lt
     exact (Nat.not_lt_zero _) e
   have prior := full_ascend i j first (full_descend i j (side_filtration i))
   have zdata : ∃ z : Fin (d+3), (pivotSlot j z).1=i := by
-    let p : P (d+1) := (i,if i≤j then 0 else 1)
+    let p : P (d+1) := (i,if i ≤ j then 0 else 1)
     have hf : fits j p := by
-      by_cases le : i≤j
+      by_cases le : i ≤ j
       · exact Or.inl ⟨if_pos le,le⟩
       · exact Or.inr ⟨if_neg le,le_of_lt (lt_of_not_ge le)⟩
     obtain ⟨z,_,e⟩ := Finset.mem_image.mp ((pivot_image_iff j p).mpr hf)

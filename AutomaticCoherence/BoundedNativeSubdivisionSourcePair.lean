@@ -19,7 +19,7 @@ structure BoundedSourcePair (P : Type) where
   allowed_down : ∀ {A B}, allowed B → A⊆B → allowed A
   marked_down : ∀ {A B}, marked B → A⊆B → marked A
   bound : Nat
-  dimension : ∀ A, allowed A → A.card≤bound
+  dimension : ∀ A, allowed A → A.card ≤ bound
 
 namespace BoundedSourcePair
 variable (C : BoundedSourcePair P)
@@ -40,7 +40,7 @@ def old : C.cylinder.toSSet.Subcomplex where
 
 theorem layer_bound : C.datum.layer C.old C.bound=⊤ := by
   ext a p
-  change (_ ∨ (support p.val).card≤C.bound) ↔ True
+  change (_ ∨ (support p.val).card ≤ C.bound) ↔ True
   exact ⟨fun _ => trivial,fun _ => Or.inr (C.dimension _ p.property)⟩
 
 theorem layer0 : C.datum.layer C.old 0=C.old :=
@@ -57,7 +57,7 @@ def indexedFace {n : Nat} (T : Finset P) (h : T.card=n+1) : Fin (n+1) ↪o P whe
   inj' := fun _ _ e => (T.orderIsoOfFin h).injective (Subtype.ext e)
   map_rel_iff' := by
     intro a b
-    change T.orderIsoOfFin h a ≤ T.orderIsoOfFin h b ↔ a≤b
+    change T.orderIsoOfFin h a ≤ T.orderIsoOfFin h b ↔ a ≤ b
     exact (T.orderIsoOfFin h).le_iff_le
 
 theorem indexedFace_range {n : Nat} (T : Finset P) (h : T.card=n+1) (x : P) :

@@ -12,7 +12,7 @@ namespace SSet
 open SimplexCategory
 
 private theorem bounded_nonDegenerate_dimensions (X : SSet.{u}) [Finite (InteriorCellLabel X)] :
-    ∃ N : Nat, ∀ (d : Nat), X.nonDegenerate d → d≤N := by
+    ∃ N : Nat, ∀ (d : Nat), X.nonDegenerate d → d ≤ N := by
   classical
   letI : Fintype (InteriorCellLabel X) := Fintype.ofFinite _
   let N := Finset.univ.sup (fun c : InteriorCellLabel X => c.1)
@@ -20,7 +20,7 @@ private theorem bounded_nonDegenerate_dimensions (X : SSet.{u}) [Finite (Interio
     (Finset.mem_univ ⟨d,x⟩)⟩
 
 private theorem subcomplex_below_nativeSkeleton {X : SSet.{u}} (A : X.Subcomplex)
-    (N : Nat) (bound : ∀ d, A.toSSet.nonDegenerate d → d≤N) :
+    (N : Nat) (bound : ∀ d, A.toSSet.nonDegenerate d → d ≤ N) :
     A ≤ X.nativeSkeleton N := by
   intro a x h
   let z : A.toSSet.obj a := ⟨x,h⟩
@@ -28,12 +28,12 @@ private theorem subcomplex_below_nativeSkeleton {X : SSet.{u}} (A : X.Subcomplex
   refine ⟨k,bound k y,g,y.val.val,?_⟩
   exact (congrArg Subtype.val e).symm
 
-private def subcomplexMapOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A≤B) :
+private def subcomplexMapOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A ≤ B) :
     A.toSSet ⟶ B.toSSet where
   app a := ↾fun x => ⟨x.val,h a x.property⟩
   naturality _ _ _ := rfl
 
-private theorem subcomplexMapOfLE_triangle {X : SSet.{u}} {A B : X.Subcomplex} (h : A≤B) :
+private theorem subcomplexMapOfLE_triangle {X : SSet.{u}} {A B : X.Subcomplex} (h : A ≤ B) :
     subcomplexMapOfLE h ≫ B.ι = A.ι := by
   ext a x
   rfl

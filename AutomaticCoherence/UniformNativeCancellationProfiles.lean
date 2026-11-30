@@ -15,7 +15,7 @@ abbrev I (n : Nat) := Fin (n+1)
 abbrev V (n : Nat) := Vertex (I n)
 
 def Chain (S : Finset (V n)) : Prop :=
-  ∀ ⦃x y⦄, x∈S → y∈S → x≤y ∨ y≤x
+  ∀ ⦃x y⦄, x∈S → y∈S → x ≤ y ∨ y ≤ x
 
 noncomputable def foot (S : Finset (V n)) : Finset (I n) := by
   classical
@@ -65,7 +65,7 @@ theorem firstTop_mem {S : Finset (V n)} (h : ¬Old S) : Vertex.top (firstTop S h
   mem_topIndices.mp (Finset.min'_mem _ _)
 
 theorem firstTop_le {S : Finset (V n)} (h : ¬Old S) {t : I n}
-    (mem : Vertex.top t∈S) : firstTop S h≤t :=
+    (mem : Vertex.top t∈S) : firstTop S h ≤ t :=
   Finset.min'_le _ _ (mem_topIndices.mpr mem)
 
 theorem firstTop_eq_of_same_tops {S T : Finset (V n)} (hS : ¬Old S) (hT : ¬Old T)
@@ -75,14 +75,14 @@ theorem firstTop_eq_of_same_tops {S T : Finset (V n)} (hS : ¬Old S) (hT : ¬Old
   · exact firstTop_le hT ((e _).mp (firstTop_mem hS))
 
 theorem firstTop_antitone {S T : Finset (V n)} (hS : ¬Old S) (hT : ¬Old T) (h : S⊆T) :
-    firstTop T hT≤firstTop S hS := firstTop_le hT (h (firstTop_mem hS))
+    firstTop T hT ≤ firstTop S hS := firstTop_le hT (h (firstTop_mem hS))
 
 theorem full_foot {S : Finset (V n)} (h : ¬Old S) (i : I n) : i∈foot S := by
   classical
   exact not_not.mp (fun hi => h (Or.inr ⟨i,hi⟩))
 
 theorem bottom_le_top_of_chain {S : Finset (V n)} (c : Chain S) {t : I n} {B : FaceVertex (I n)}
-    (b : Vertex.bottom B∈S) (h : Vertex.top t∈S) : ∀ i∈B.val, i≤t := by
+    (b : Vertex.bottom B∈S) (h : Vertex.top t∈S) : ∀ i∈B.val, i ≤ t := by
   rcases c b h with h|h
   · exact h
   · exact False.elim h
@@ -142,7 +142,7 @@ theorem badBase_exists {S : Finset (V n)} (c : Chain S) (t : I n) :
         cases w with
         | top _ => exact False.elim wb.1
         | bottom D =>
-          have dcard : D.val.card≤B.val.card := max _ (Finset.mem_filter.mpr ⟨ws,wb⟩)
+          have dcard : D.val.card ≤ B.val.card := max _ (Finset.mem_filter.mpr ⟨ws,wb⟩)
           rcases c ws vs with sub|sub
           · exact sub wi
           · exact (Finset.eq_of_subset_of_card_le sub dcard) ▸ wi

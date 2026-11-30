@@ -86,7 +86,7 @@ theorem recover_descendant_weights (n k : Nat)
     (C D : Finset (Label (Fin (n+1)) k)) (w v : Label (Fin (n+1)) k → NNReal)
     (dc : ∃ A, Descendant Finset.univ k A ∧ C⊆A)
     (dd : ∃ A, Descendant Finset.univ k A ∧ D⊆A)
-    (pw : ∀ a∈C, 0<w a) (pv : ∀ a∈D, 0<v a)
+    (pw : ∀ a∈C, 0 < w a) (pv : ∀ a∈D, 0 < v a)
     (eq : evaluation n k C w=evaluation n k D v) :
     C=D ∧ ∀ a∈C, w a=v a := by
   classical
@@ -110,8 +110,8 @@ theorem recover_descendant_weights (n k : Nat)
     obtain ⟨pc,nc,ec⟩ := next_faceChain dc
     obtain ⟨pd,nd,ed⟩ := next_faceChain dd
     have positive {C' : Finset (Label (Fin (n+1)) (k+1))} {w'}
-        (hp : ∀ A∈C',0<w' A) {i : Label (Fin (n+1)) k} (hi : i∈C'.biUnion id) :
-        0<profile C' w' i := by
+        (hp : ∀ A∈C',0 < w' A) {i : Label (Fin (n+1)) k} (hi : i∈C'.biUnion id) :
+        0 < profile C' w' i := by
       obtain ⟨A,hA,hi⟩ := Finset.mem_biUnion.mp hi
       exact (profile_pos_iff hp i).mpr ⟨A,hA,hi⟩
     rw [evaluation_step,evaluation_step] at eq
@@ -122,7 +122,7 @@ theorem recover_descendant_weights (n k : Nat)
       · exact ew i h
       · have hn : i∉D.biUnion id := eu ▸ h
         have nn {T : Finset (Label (Fin (n+1)) (k+1))} {f}
-            (hp : ∀ A∈T, 0<f A) (hi : i∉T.biUnion id) :
+            (hp : ∀ A∈T, 0 < f A) (hi : i∉T.biUnion id) :
             profile T f i=0 := by
           apply le_antisymm (le_of_not_gt ?_) (zero_le)
           intro pos

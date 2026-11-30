@@ -59,7 +59,7 @@ private theorem standardFatFlagBad_chart {m k : Nat}
 
 private theorem flagBadMass_zero_iff_terminal_not_surj {m k : Nat}
     (F : ComposableArrows (MonicCarrier (StdBlockSimplex.{u} m)) k) (t : (mk k).toTopObj)
-    (pos : ∀ i, 0<t.val i) :
+    (pos : ∀ i, 0 < t.val i) :
     vertexBadMass t (standardFatFlagBad.{u} m ∘ @originalVertexAt (FatStandardFlagNerve.{u} m) (mk k) F) = 0 ↔
       ¬Function.Surjective (standardCarrierOrdinal (F.obj (Fin.last k))).toOrderHom := by
   classical
@@ -90,7 +90,7 @@ private theorem standardFatProjection_characteristicAt {m : Nat} (a : SimplexCat
   exact standardFatProjection_chart _ q
 
 private theorem standard_projection_boundary_of_positive {a : SimplexCategory} {m : Nat}
-    (f : a ⟶ mk m) (q : a.toTopObj) (pos : ∀ j, 0<q.val j) :
+    (f : a ⟶ mk m) (q : a.toTopObj) (pos : ∀ j, 0 < q.val j) :
     toTopMap f q ∈ simplexCoordinateBoundary m ↔ ¬Function.Surjective f.toOrderHom := by
   classical
   rw [Function.Surjective]

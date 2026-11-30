@@ -59,19 +59,19 @@ theorem realChain_support {n : Nat} {a : SimplexCategoryᵒᵖ}
     change (p.down a).val=C[i] at ha
     change (p.down b).val=C[j] at hb
     rw [←ha,←hb] at lt ⊢
-    have code_num (x y : Vertex n) (e : x<y) : x.val<y.val := by
+    have code_num (x y : Vertex n) (e : x < y) : x.val < y.val := by
       have h := (ltCode_iff x y).2 e
       unfold ltCode lower at h
       split at h
       · simp only [Bool.and_eq_true,decide_eq_true_eq,bne_iff_ne,beq_iff_eq] at h
-        have z : x.val≤y.val := h.2 ▸ Nat.and_le_right
+        have z : x.val ≤ y.val := h.2 ▸ Nat.and_le_right
         omega
       · split at h
         · rename_i hy hx
           simp only [decide_eq_true_eq] at hx hy
           omega
         · simpa using h
-    have pos : a<b := by
+    have pos : a < b := by
       by_contra ne
       have hle := p.down.monotone (le_of_not_gt ne)
       rcases eq_or_lt_of_le hle with h | h

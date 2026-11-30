@@ -83,7 +83,7 @@ def prismChartOver (A : (orderedNerve.{u} P).Subcomplex) {n : ℕ}
 vertices: the entire geometric time-strip lies in its exact native
 product preimage. -/
 theorem realizePrism_in_marked (A B : (orderedNerve.{u} P).Subcomplex)
-    (inc : B≤A) (t : I) (z : SSet.nnToTop.obj B.toSSet) :
+    (inc : B ≤ A) (t : I) (z : SSet.nnToTop.obj B.toSSet) :
     realizePrism A (t,SSet.nnToTop.map (Subfunctor.homOfLe inc) z) ∈
       Set.range (SSet.nnToTop.map (prismOver B).ι) := by
   obtain ⟨n,x,w,rfl⟩ := B.toSSet.exists_characteristic_preimage z

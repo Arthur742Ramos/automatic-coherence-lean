@@ -26,7 +26,7 @@ theorem standardPrism_fst {n : ℕ} (z : I × (mk n).toTopObj) :
   have all : T=Finset.univ := by
     ext i
     simp only [Finset.mem_univ,iff_true]
-    by_cases h : i≤j
+    by_cases h : i ≤ j
     · exact Finset.mem_image.mpr ⟨(i,0), mem_positions.mpr (Or.inl ⟨rfl,h⟩),rfl⟩
     · exact Finset.mem_image.mpr ⟨(i,1), mem_positions.mpr (Or.inr ⟨rfl,(le_of_not_ge h)⟩),rfl⟩
   let W := push F (positions j) (mass z)

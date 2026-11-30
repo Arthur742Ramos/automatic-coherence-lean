@@ -21,12 +21,12 @@ theorem pivot_not_bad (S : Finset (V n)) (h : ¬Old S) : ¬IsBad (firstTop S h) 
   exact e.2 (Finset.mem_insert_self _ _)
 
 theorem compare_pivot {S : Finset (V n)} (c : Chain S) (h : ¬Old S) {v : V n}
-    (mem : v∈S) : v≤pivot S h ∨ pivot S h≤v := by
+    (mem : v∈S) : v ≤ pivot S h ∨ pivot S h ≤ v := by
   let t := firstTop S h
   cases v with
   | top j =>
     right
-    change ∀ i∈insert t (badBase S t), i≤j
+    change ∀ i∈insert t (badBase S t), i ≤ j
     intro i hi
     rcases Finset.mem_insert.mp hi with rfl|hi
     · exact firstTop_le h mem

@@ -24,7 +24,7 @@ def RegularFlagFace.originalCell {X : SSet.{u}} (z : RegularFlagFace X) : X.FatC
 /-- Literal incidence in the second complex induces an actual monic
 ordinal restriction between its two terminal original labels. -/
 theorem RegularFlagFace.originalCell_face {X : SSet.{u}} {a b : RegularFlagFace X}
-    (ab : a≤b) : FatCarrierFace a.originalCell b.originalCell := by
+    (ab : a ≤ b) : FatCarrierFace a.originalCell b.originalCell := by
   let N := FirstFlagNerve X
   let f : a.val ⟶ b.val := ab.some
   let g := carrierOrdinalMap f.val
@@ -40,7 +40,7 @@ theorem RegularFlagFace.originalCell_face {X : SSet.{u}} {a b : RegularFlagFace 
 
 private theorem secondPositiveChart_originalCell (X : SSet.{u}) {n : Nat}
     (F : (RegularSecondFlagNerve X).nonDegenerate n) (p : (mk n).toTopObj)
-    (pos : ∀ i, 0<p.val i) :
+    (pos : ∀ i, 0 < p.val i) :
     X.fatCellLabel (X.secondFlagOrderComplexHomeomorph
       ((RegularSecondFlagNerve X).characteristicMapAt (mk n) F.val p)) =
     (F.val.obj (Fin.last n)).originalCell := by
@@ -53,7 +53,7 @@ private theorem secondPositiveChart_originalCell (X : SSet.{u}) {n : Nat}
   have nd : z.val.occurrence.unop.2 ∈ N.nonDegenerate z.val.dimension :=
     (monicFlag_nonDegenerate_iff_strict X z.val.occurrence.unop.2).mpr z.property
   let label : N.nonDegenerate z.val.dimension := ⟨z.val.occurrence.unop.2,nd⟩
-  have wp : ∀ i, 0<w.val i := flagOccurrence_coordinate_positive G p pos
+  have wp : ∀ i, 0 < w.val i := flagOccurrence_coordinate_positive G p pos
   change X.fatCellLabel (X.monicFlagFatHomeomorph (N.characteristicMapAt
     (mk z.val.dimension) label.val w))=_
   rw [X.fatCellLabel_from_firstFlag]

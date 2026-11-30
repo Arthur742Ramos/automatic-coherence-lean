@@ -15,11 +15,11 @@ def ordinalEncode {n : Nat} : Vertex (Fin (n+1)) → Code n
   | .bottom F => ⟨encodeMask F.val,encodeMask_pos F.property,
       (encodeMask_bound F.val).trans (by omega)⟩
   | .top j => ⟨OrderedCylinderCertificate.base n+j.val,by
-      have pos : 0<OrderedCylinderCertificate.base n := Nat.two_pow_pos _
+      have pos : 0 < OrderedCylinderCertificate.base n := Nat.two_pow_pos _
       omega,by have := j.isLt; omega⟩
 
 def ordinalDecode {n : Nat} (v : Code n) : Vertex (Fin (n+1)) :=
-  if h : v.val<OrderedCylinderCertificate.base n then
+  if h : v.val < OrderedCylinderCertificate.base n then
     .bottom ⟨decodeMask n v.val,decodeMask_nonempty v.property.1 h⟩
   else .top ⟨v.val-OrderedCylinderCertificate.base n,by have := v.property.2; omega⟩
 
@@ -47,10 +47,10 @@ theorem ordinal_right_inverse {n : Nat} (v : Code n) :
     omega
 
 private theorem code_le_iff {n : Nat} (x y : Code n) :
-    x≤y ↔ if y.val<OrderedCylinderCertificate.base n then x.val<OrderedCylinderCertificate.base n ∧ x.val &&& y.val=x.val
-      else if x.val<OrderedCylinderCertificate.base n then
-        ∀ i, i<n+1 → x.val.testBit i=true → i≤y.val-OrderedCylinderCertificate.base n
-      else x.val≤y.val := Iff.rfl
+    x ≤ y ↔ if y.val < OrderedCylinderCertificate.base n then x.val < OrderedCylinderCertificate.base n ∧ x.val &&& y.val=x.val
+      else if x.val < OrderedCylinderCertificate.base n then
+        ∀ i, i < n+1 → x.val.testBit i=true → i ≤ y.val-OrderedCylinderCertificate.base n
+      else x.val ≤ y.val := Iff.rfl
 
 theorem encodeMask_subset_iff {n : Nat} (F G : Finset (Fin (n+1))) :
     encodeMask F &&& encodeMask G=encodeMask F ↔ F⊆G := by
@@ -66,7 +66,7 @@ theorem encodeMask_subset_iff {n : Nat} (F G : Finset (Fin (n+1))) :
     intro k
     rw [Nat.testBit_and]
     by_cases h : (encodeMask F).testBit k=true
-    · have kb : k<n+1 := by
+    · have kb : k < n+1 := by
         apply Nat.lt_of_not_ge
         intro he
         have big : OrderedCylinderCertificate.base n≤2^k := Nat.pow_le_pow_right (by decide) he
@@ -81,7 +81,7 @@ theorem encodeMask_subset_iff {n : Nat} (F G : Finset (Fin (n+1))) :
       rfl
 
 theorem ordinal_le {n : Nat} (x y : Vertex (Fin (n+1))) :
-    ordinalEncode x≤ordinalEncode y ↔ x≤y := by
+    ordinalEncode x ≤ ordinalEncode y ↔ x ≤ y := by
   rw [code_le_iff]
   cases x <;> cases y
   · rename_i F G
@@ -91,8 +91,8 @@ theorem ordinal_le {n : Nat} (x y : Vertex (Fin (n+1))) :
   · rename_i F j
     have notlt : ¬OrderedCylinderCertificate.base n+j.val < OrderedCylinderCertificate.base n := by omega
     simp only [ordinalEncode,if_neg notlt,if_pos (encodeMask_bound F.val)]
-    change (∀ i, i<n+1 → (encodeMask F.val).testBit i=true →
-      i≤OrderedCylinderCertificate.base n+j.val-OrderedCylinderCertificate.base n) ↔ ∀ v∈F.val, v≤j
+    change (∀ i, i < n+1 → (encodeMask F.val).testBit i=true →
+      i ≤ OrderedCylinderCertificate.base n+j.val-OrderedCylinderCertificate.base n) ↔ ∀ v∈F.val, v ≤ j
     rw [Nat.add_sub_cancel_left]
     constructor
     · intro h i hi
@@ -107,7 +107,7 @@ theorem ordinal_le {n : Nat} (x y : Vertex (Fin (n+1))) :
     have left : ¬OrderedCylinderCertificate.base n+i.val < OrderedCylinderCertificate.base n := by omega
     have right : ¬OrderedCylinderCertificate.base n+j.val < OrderedCylinderCertificate.base n := by omega
     simp only [ordinalEncode,if_neg right,if_neg left]
-    change OrderedCylinderCertificate.base n+i.val ≤ OrderedCylinderCertificate.base n+j.val ↔ i.val≤j.val
+    change OrderedCylinderCertificate.base n+i.val ≤ OrderedCylinderCertificate.base n+j.val ↔ i.val ≤ j.val
     omega
 
 def cylinderOrdinalIso (n : Nat) : Vertex (Fin (n+1)) ≃o Code n where

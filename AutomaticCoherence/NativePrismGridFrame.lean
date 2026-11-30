@@ -46,12 +46,12 @@ theorem gridFrame_new {B : Set P} {n : Nat} {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P×Fin 2)).obj a)
     (newer : p∈(gridLayer B (n+1)).obj a) (old : p∉(gridLayer B n).obj a) :
     ∃ D : GridFrame B n, D.support = sourceSupport p := by
-  have upper : (sourceSupport p).card≤n+1 := by
+  have upper : (sourceSupport p).card ≤ n+1 := by
     rcases newer with h|h|h
     · exact False.elim (old (Or.inl h))
     · exact False.elim (old (Or.inr (Or.inl h)))
     · exact h
-  have lower : ¬ (sourceSupport p).card≤n := fun h => old (Or.inr (Or.inr h))
+  have lower : ¬ (sourceSupport p).card ≤ n := fun h => old (Or.inr (Or.inr h))
   have notMarked : ¬ ∀ i, (p.down i).1∈B := fun h => old (Or.inr (Or.inl h))
   push_neg at notMarked
   obtain ⟨i,hi⟩ := notMarked

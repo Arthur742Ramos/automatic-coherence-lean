@@ -14,15 +14,15 @@ variable {P : Type} [PartialOrder P]
 prisms whose projected support has already been extended. -/
 def gridLayer (B : Set P) (n : Nat) : (orderedNerve.{u} (P×Fin 2)).Subcomplex where
   obj a := {p | (∀ i, (p.down i).2=0) ∨
-    (∀ i, (p.down i).1∈B) ∨ (sourceSupport p).card≤n}
+    (∀ i, (p.down i).1∈B) ∨ (sourceSupport p).card ≤ n}
   map f p hp := by
     rcases hp with h | h | h
     · exact Or.inl (fun i => h (f.unop.toOrderHom i))
     · exact Or.inr (Or.inl (fun i => h (f.unop.toOrderHom i)))
     · exact Or.inr (Or.inr (le_trans (Finset.card_le_card (sourceSupport_comp f p)) h))
 
-theorem gridLayer_mono (B : Set P) {a b : Nat} (h : a≤b) :
-    gridLayer.{u} B a≤gridLayer B b := by
+theorem gridLayer_mono (B : Set P) {a b : Nat} (h : a ≤ b) :
+    gridLayer.{u} B a ≤ gridLayer B b := by
   intro x p hp
   rcases hp with h₁ | h₂ | h₃
   · exact Or.inl h₁

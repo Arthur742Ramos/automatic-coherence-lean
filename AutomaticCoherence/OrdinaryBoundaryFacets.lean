@@ -49,19 +49,19 @@ theorem boundary_has_facet {a : SimplexCategoryᵒᵖ} {n : Nat}
 /-- Literal codimension-two overlap of two different omitted facets.
 No pointwise ordering choices or degeneracy exceptions enter. -/
 theorem ordinalFacet_overlap {a : SimplexCategory} {m : Nat} {i j : Fin (m+3)}
-    (lt : i<j) {G H : a⟶mk (m+1)} (E : G≫δ i=H≫δ j) :
+    (lt : i < j) {G H : a⟶mk (m+1)} (E : G≫δ i=H≫δ j) :
     ∃ (i' j' : Fin (m+2)), i'.val=i.val ∧ j'.val=j.val-1 ∧
       ∃ k : a⟶mk m, k≫δ i'=H ∧ k≫δ j'=G := by
-  let i' : Fin (m+2) := ⟨i.val,by have := j.isLt; change i.val<j.val at lt; omega⟩
+  let i' : Fin (m+2) := ⟨i.val,by have := j.isLt; change i.val < j.val at lt; omega⟩
   let j' : Fin (m+2) := ⟨j.val-1,by have := j.isLt; omega⟩
   have jc : j'.succ=j := by
     apply Fin.ext
     change j.val-1+1=j.val
-    have h : i.val<j.val := lt
+    have h : i.val < j.val := lt
     omega
   have ic : i'.castSucc=i := rfl
-  have IJ : i'≤j' := by change i.val≤j.val-1; have h : i.val<j.val := lt; omega
-  have skip : j.succAbove i'=i := (Fin.succAbove_of_castSucc_lt _ _ (show i'.castSucc<j from lt)).trans ic
+  have IJ : i' ≤ j' := by change i.val ≤ j.val-1; have h : i.val < j.val := lt; omega
+  have skip : j.succAbove i'=i := (Fin.succAbove_of_castSucc_lt _ _ (show i'.castSucc < j from lt)).trans ic
   have no (x : Fin (a.len+1)) : H.toOrderHom x≠i' := by
     intro e
     have r : (H≫δ j).toOrderHom x=i := by

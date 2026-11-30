@@ -49,7 +49,7 @@ theorem subset_order {k : Nat} {F G : Finset (L n k)} (sub : F⊆G) :
   by_cases h : F=G
   · subst G
     exact @le_rfl _ (stageOrder n (k+1)).toPreorder _
-  · change childRank n k F≤childRank n k G
+  · change childRank n k F ≤ childRank n k G
     apply le_of_lt
     apply Prod.Lex.left
     exact Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨sub,h⟩)

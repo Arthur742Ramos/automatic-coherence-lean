@@ -81,11 +81,11 @@ theorem EraseStage.geometric {X : SSet.{u}} {k : Nat} {shell : (SSet.boundary.{u
   refine ⟨T,step_boundary_point R T ?_⟩
   intro t x
   have nativeEq : (Marked.{u} (k+1)).ι ≫ L =
-      toPreviousBottomMarked k ≫ Subfunctor.homOfLe (le_top : B≤A) := rfl
+      toPreviousBottomMarked k ≫ Subfunctor.homOfLe (le_top : B ≤ A) := rfl
   have e := congrArg (fun f => SSet.nnToTop.map f x) nativeEq
   simp only [Functor.map_comp] at e
   change SSet.nnToTop.map L (stageBoundaryInc k x) =
-    SSet.nnToTop.map (Subfunctor.homOfLe (le_top : B≤A)) (SSet.nnToTop.map (toPreviousBottomMarked k) x) at e
+    SSet.nnToTop.map (Subfunctor.homOfLe (le_top : B ≤ A)) (SSet.nnToTop.map (toPreviousBottomMarked k) x) at e
   change H (t,SSet.nnToTop.map L (stageBoundaryInc k x))=H (0,SSet.nnToTop.map L (stageBoundaryInc k x))
   rw [e]
   exact (H.eq_fst t (Set.mem_range_self _)).trans ((H.apply_zero _).symm)

@@ -47,8 +47,8 @@ theorem regularFlagMass_chart_slot (X : SSet.{u}) {d : Nat}
 
 private theorem regularFlagMass_range (X : SSet.{u}) {d : Nat}
     (F : (RegularSecondFlagNerve X).nonDegenerate d) (p : (mk d).toTopObj)
-    (positive : ∀ i, 0<p.val i) (v : RegularFlagFace X) :
-    0<X.regularFlagMass v ((RegularSecondFlagNerve X).characteristicMapAt (mk d) F.val p) ↔
+    (positive : ∀ i, 0 < p.val i) (v : RegularFlagFace X) :
+    0 < X.regularFlagMass v ((RegularSecondFlagNerve X).characteristicMapAt (mk d) F.val p) ↔
       v ∈ Set.range F.val.obj := by
   change (RegularSecondFlagNerve X).characteristicMapAt (mk d) F.val p∈
     nerveCoordinateOpenStar (RegularFlagFace X) v ↔ _
