@@ -80,11 +80,11 @@ def splitTrack {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) :
   exact Path.Homotopy.cast (Path.Homotopy.reparam p w w.continuous w.source w.target).symm
     (Path.ext (funext (node_reference_split L R))) rfl
 
-def leg_left {a b : K.Obj} (L : Tree K a b) := by
+def leg_left {a b : K.Obj} (L : Tree K a b) : Path (0:I) half := by
   let v := warp L
   exact firstHalf.reparam v v.continuous v.source v.target
 
-def leg_right {a b : K.Obj} (R : Tree K a b) := by
+def leg_right {a b : K.Obj} (R : Tree K a b) : Path half (1:I) := by
   let v := warp R
   exact secondHalf.reparam v v.continuous v.source v.target
 
