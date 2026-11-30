@@ -29,7 +29,8 @@ theorem vertex_unit_natural (X : SSet.{u}) (a : X.obj (op (mk 0))) :
   apply NatTrans.ext
   funext c
   ext w
-  exact ConcreteCategory.congr_hom ((nnSSetTopAdj.unit.app X).naturality (stdSimplex.objEquiv w).op) a
+  have h := NatTrans.naturality_apply (nnSSetTopAdj.unit.app X) (stdSimplex.objEquiv w).op a
+  exact h
 
 theorem singular_vertex_map_exact {Y : TopCat.{u}}
     (σ : Δ[0]⟶TopCat.nnToSSet.obj Y) :

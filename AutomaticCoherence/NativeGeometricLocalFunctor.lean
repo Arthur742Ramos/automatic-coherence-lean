@@ -109,10 +109,10 @@ noncomputable def KanComplex.geometricLocalFunctor_fullyFaithful (a b : K.Obj) :
       (K.realizedTrackClassEquiv.symm (fundamentalHomEquiv.symm x)))=x
     change fundamentalHomEquiv (K.realizedTrackClassEquiv
       (K.realizedTrackClassEquiv.symm (fundamentalHomEquiv.symm x)))=x
-    rw [Equiv.apply_symm_apply,Equiv.apply_symm_apply]
+    erw [Equiv.apply_symm_apply,Equiv.apply_symm_apply]
   · intro p q x
     change K.realizedTrackClassEquiv.symm (fundamentalHomEquiv.symm (fundamentalHomEquiv
       (K.realizedTrackClassEquiv x)))=x
-    rw [Equiv.symm_apply_apply,Equiv.symm_apply_apply]
+    erw [Equiv.symm_apply_apply,Equiv.symm_apply_apply]
 
 end HigherLambdaModel.Lambda.ExtensionalKan

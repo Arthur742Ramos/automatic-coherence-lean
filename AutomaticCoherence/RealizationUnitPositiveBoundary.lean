@@ -127,7 +127,8 @@ theorem strict_side_of_geometric_relative_unit (X : SSet.{u}) (m : ℕ)
     change W≫eval (TopCat.nnToSSet.obj Y) 0=cellChar a≫j
     rw [e]
     apply NatTrans.ext; funext d; ext x
-    exact (ConcreteCategory.congr_hom (j.naturality (stdSimplex.objEquiv x).op) a).symm
+    have hj := NatTrans.naturality_apply j (stdSimplex.objEquiv x).op a
+    exact hj.symm
   · change W≫eval (TopCat.nnToSSet.obj Y) 1=target
     rw [←tChar]
     apply singularOrdinaryPrism_eval
