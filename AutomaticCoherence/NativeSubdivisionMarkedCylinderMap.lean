@@ -41,7 +41,7 @@ theorem oldFromCanonical_on_all_marked
       exact congrArg (C.retractTop.app a) (C.bottomCoords_back p b)
     exact e.trans (congrArg (f.app a) all)
   let h : C.old.toSSet ⟶ K :=
-    { app := C.prismOldValue g f
+    { app := fun a => ↾C.prismOldValue g f a
       naturality := by
         intro a b e
         ext p : 3

@@ -37,7 +37,7 @@ theorem oldFromCanonical
       exact congrArg (C.retractTop.app a) (C.bottomCoords_back p b)
     exact e.trans (congrArg (f.app a) all)
   let h : C.old.toSSet ⟶ K :=
-    { app := C.oldValue g f
+    { app := fun a => ↾C.oldValue g f a
       naturality := by
         intro a b e
         ext p : 3

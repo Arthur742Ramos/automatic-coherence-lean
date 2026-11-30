@@ -52,12 +52,12 @@ theorem stageLast_shell (k : Nat) :
 /-- Iterated *literal* last-vertex projection, retaining its action on
 the marked interval throughout the entire finite erasure. -/
 def toBase : (k : Nat) → (Top.{u} k).toSSet ⟶ (Top.{u} 0).toSSet
-  | 0 => 𝟙 _
-  | k+1 => stageLast k ≫ toBase k
+| 0 => 𝟙 _
+| k+1 => stageLast k ≫ toBase k
 
 def toBaseMarked : (k : Nat) → (Marked.{u} k).toSSet ⟶ (Marked.{u} 0).toSSet
-  | 0 => 𝟙 _
-  | k+1 => stageLastMarked k ≫ toBaseMarked k
+| 0 => 𝟙 _
+| k+1 => stageLastMarked k ≫ toBaseMarked k
 
 theorem toBase_marked (k : Nat) :
     (Marked.{u} k).ι ≫ toBase k = toBaseMarked k ≫ (Marked.{u} 0).ι := by

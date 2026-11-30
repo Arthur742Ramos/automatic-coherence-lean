@@ -10,8 +10,8 @@ namespace SSet.NativeSubdivisionCylinder
 universe u
 
 def IsBottom {P : Type} : Vertex P → Prop
-  | .bottom _ => True
-  | .top _ => False
+| .bottom _ => True
+| .top _ => False
 
 theorem originalSlot_footprint {n : Nat} (v : Vertex (Fin (n+1))) (j : Fin (n+1)) :
     OrderedCylinderCertificate.originalSlot n (ordinalEncode v).val j.val=true ↔ j∈footprint v := by

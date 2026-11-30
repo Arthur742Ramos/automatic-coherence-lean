@@ -125,6 +125,6 @@ theorem q₁_horn_lifts {X Y : SSet.{u}} [SSet.KanComplex X] [SSet.KanComplex Y]
   · apply pullback.hom_ext
     · simpa [lift,q₀,Category.assoc] using hx.symm
     · simpa [lift,Category.assoc] using hh
-  · simpa [lift,q₁,← Category.assoc] using hEnds 1
+  · simpa [lift,q₁,← Category.assoc,ends] using hEnds 1
 
 end SSet.OrdinaryKanMappingPath

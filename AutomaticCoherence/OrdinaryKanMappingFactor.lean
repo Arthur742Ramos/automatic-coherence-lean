@@ -51,7 +51,7 @@ theorem constantPath_eval (Y : SSet.{u}) (i : Fin 2) : constantPath Y ≫ eval Y
   simp
 
 /-- Actual ordinary simplicial mapping-path factor. -/
-noncomputable def mappingPath {X Y : SSet.{u}} (f : X ⟶ Y) : SSet.{u} := pullback f (eval Y 0)
+noncomputable abbrev mappingPath {X Y : SSet.{u}} (f : X ⟶ Y) : SSet.{u} := pullback f (eval Y 0)
 
 noncomputable def q₀ {X Y : SSet.{u}} (f : X ⟶ Y) : mappingPath f ⟶ X := pullback.fst f (eval Y 0)
 

@@ -17,21 +17,21 @@ inductive Vertex (P : Type) where
 | top : P → Vertex P
 
 def below : Vertex P → Vertex P → Prop
-  | .bottom a,.bottom b => a.val⊆b.val
-  | .bottom a,.top b => ∀ i∈a.val, i ≤ b
-  | .top _,.bottom _ => False
-  | .top a,.top b => a ≤ b
+| .bottom a,.bottom b => a.val⊆b.val
+| .bottom a,.top b => ∀ i∈a.val, i ≤ b
+| .top _,.bottom _ => False
+| .top a,.top b => a ≤ b
 
 instance : PartialOrder (Vertex P) where
   le := below
-  le_refl a := by cases a <;> first | exact le_rfl | exact Finset.Subset.rfl
+  le_refl a := by cases a <;> first | (exact le_rfl) | (exact Finset.Subset.rfl)
   le_trans a b c hab hbc := by
     cases a <;> cases b <;> cases c <;> first
-      | exact False.elim hab
-      | exact False.elim hbc
-      | exact hab.trans hbc
-      | exact fun i hi => hbc i (hab hi)
-      | exact fun i hi => (hab i hi).trans hbc
+      | (exact False.elim hab)
+      | (exact False.elim hbc)
+      | (exact hab.trans hbc)
+      | (exact fun i hi => hbc i (hab hi))
+      | (exact fun i hi => (hab i hi).trans hbc)
   le_antisymm a b hab hba := by
     cases a <;> cases b
     · exact congrArg Vertex.bottom (Subtype.ext (Finset.Subset.antisymm hab hba))
@@ -40,8 +40,8 @@ instance : PartialOrder (Vertex P) where
     · exact congrArg Vertex.top (le_antisymm hab hba)
 
 def footprint : Vertex P → Finset P
-  | .bottom a => a.val
-  | .top a => {a}
+| .bottom a => a.val
+| .top a => {a}
 
 omit [LinearOrder P] in
 theorem footprint_nonempty (p : Vertex P) : (footprint p).Nonempty := by
@@ -60,7 +60,7 @@ def lastVertex : Vertex P →o P where
       rw [Finset.max'_singleton]
       exact h _ (Finset.max'_mem _ _)
     · exact False.elim h
-    · simpa [footprint] using h
+    · simp only [footprint, Finset.max'_singleton]; exact h
 
 def bottomEmbedding : FaceVertex P →o Vertex P :=
   ⟨Vertex.bottom,fun _ _ h => h⟩

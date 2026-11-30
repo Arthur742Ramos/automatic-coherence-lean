@@ -12,9 +12,9 @@ universe u
 abbrev Code (n : Nat) := OrderedCylinderCertificate.Vertex n
 
 def ordinalEncode {n : Nat} : Vertex (Fin (n+1)) → Code n
-  | .bottom F => ⟨encodeMask F.val,encodeMask_pos F.property,
+| .bottom F => ⟨encodeMask F.val,encodeMask_pos F.property,
       (encodeMask_bound F.val).trans (by omega)⟩
-  | .top j => ⟨OrderedCylinderCertificate.base n+j.val,by
+| .top j => ⟨OrderedCylinderCertificate.base n+j.val,by
       have pos : 0 < OrderedCylinderCertificate.base n := Nat.two_pow_pos _
       omega,by have := j.isLt; omega⟩
 

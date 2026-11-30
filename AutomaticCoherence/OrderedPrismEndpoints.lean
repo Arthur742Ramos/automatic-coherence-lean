@@ -30,7 +30,7 @@ theorem mass_endpoint {n : ℕ} (x : (mk n).toTopObj) (t : Fin 2)
   rcases cases_t t with h|h <;> subst t <;> rcases cases_t p.2 with h|h
   all_goals
     apply NNReal.eq
-    simp [mass,h,w0,w1,upper_zero,lower_one]
+    simp [mass,h,w0,w1,upper_zero,lower_one] <;> rfl
 
 def endLabel (n : ℕ) (t : Fin 2) :
     (orderedNerve.{u} (Fin (n+1)×Fin 2)).obj (op (mk n)) :=
@@ -63,7 +63,7 @@ theorem standardPrism_end {n : ℕ} (t : Fin 2) (x : (mk n).toTopObj) :
     rw [mass_endpoint,if_neg ((memT p).mpr.mt hp)]
   let sum := full_sum_of_support z zero
   let ne := nonempty_of_supported_sum sum
-  erw [show standardPrism.{u} n ((if t=0 then 0 else 1),x)=chamberRealization j ⟨z,hj⟩ from
+  rw [show standardPrism.{u} n ((if t=0 then 0 else 1),x)=chamberRealization j ⟨z,hj⟩ from
     standardPrism_chart j ⟨z,hj⟩,chamber_realizes_mass]
   rw [←realizedFinMass_subset.{u} ch ne (positions_chain j) (positions_nonempty j) sub
     (mass z) sum (full_sum_of_support z (mass_supported ⟨z,hj⟩)) (fun p _ => zero p)]
@@ -93,6 +93,6 @@ theorem standardPrism_end {n : ℕ} (t : Fin 2) (x : (mk n).toTopObj) :
     change x.val a = mass ((if t=0 then 0 else 1),x) (e i).val
     rw [mass_endpoint,if_pos ((memT _).mp (e i).property)]
   unfold realizedFinMass
-  erw [←labels,(orderedNerve.{u} (Fin (n+1)×Fin 2)).characteristicMapAt_naturality,point]
+  rw [←labels,(orderedNerve.{u} (Fin (n+1)×Fin 2)).characteristicMapAt_naturality,point]
 
 end SSet.OrderedPrismMass

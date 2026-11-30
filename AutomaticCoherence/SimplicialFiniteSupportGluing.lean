@@ -98,7 +98,7 @@ theorem extendStep :
       inclusionOfLE (D.layer_inclusion old (Nat.le_succ n)) ≫ g=f := by
   classical
   let g : (D.layer old (n+1)).toSSet ⟶ K :=
-    { app := globalValue localExtension
+    { app := fun a => ↾globalValue localExtension a
       naturality := by
         intro a b e
         ext p : 3
