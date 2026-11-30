@@ -61,14 +61,17 @@ theorem ambient_leaf_naturality {a b : K.Obj} {T T' U U' : Tree K a b}
   induction R with
   | ident A => simp [sourceRoute,targetRoute,ambientRoute]
   | rotate A B C =>
-    simpa only [sourceRoute,targetRoute,ambientRoute,geometricLeafTrack,classOf_hcomp] using
-      ambient_associator_natural (geometricLeafTrack A) (geometricLeafTrack B) (geometricLeafTrack C)
+    have h := ambient_associator_natural (geometricLeafTrack A) (geometricLeafTrack B) (geometricLeafTrack C)
+    simp only [sourceRoute,targetRoute,ambientRoute,geometricLeafTrack,classOf_hcomp] at h ⊢
+    exact h
   | left R C ih =>
     simp only [sourceRoute,targetRoute,ambientRoute,geometricLeafTrack,classOf_hcomp,
       ←horizontal_comp,Category.id_comp,Category.comp_id,ih]
+    erw [classOf_hcomp,classOf_hcomp,←horizontal_comp,←horizontal_comp,Category.comp_id,Category.id_comp,ih]
   | right A R ih =>
     simp only [sourceRoute,targetRoute,ambientRoute,geometricLeafTrack,classOf_hcomp,
       ←horizontal_comp,Category.id_comp,Category.comp_id,ih]
+    erw [classOf_hcomp,classOf_hcomp,←horizontal_comp,←horizontal_comp,Category.comp_id,Category.id_comp,ih]
   | symm R ih =>
     simp only [sourceRoute,targetRoute,ambientRoute]
     apply (cancel_epi (ambientRoute (sourceRoute R))).mp
