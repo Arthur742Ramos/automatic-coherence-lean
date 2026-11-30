@@ -54,7 +54,7 @@ def pathCurry {X Y : SSet.{u}} (F : cylinder X⟶Y) : X⟶pathObject Y where
         ULift.up (time (a:=b.unop) (b:=a.unop) p))
       naturality := by
         intro b c f
-        funext p
+        ext p : 3
         let g := (projection (a:=b.unop) (b:=a.unop) p).op
         have e : (projection (a:=c.unop) (b:=a.unop) ((Prism.{u} a.unop).map f p)).op = g≫f := rfl
         change F.app c (X.map (projection (a:=c.unop) (b:=a.unop) ((Prism.{u} a.unop).map f p)).op x,_) = _

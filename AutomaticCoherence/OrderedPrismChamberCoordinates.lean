@@ -21,15 +21,18 @@ noncomputable def mass {n : ℕ} (z : I × (mk n).toTopObj) (p : Fin (n+1) × Fi
 theorem continuous_mass {n : ℕ} (p : Fin (n+1) × Fin 2) :
     Continuous (fun z : I × (mk n).toTopObj => mass z p) := by
   unfold mass
-  split
-  · exact (continuous_lower p.1).subtype_mk _
-  · exact (continuous_upper p.1).subtype_mk _
+  by_cases h : p.2 = 0
+  · simp only [h, ↓reduceIte]
+    exact (continuous_lower p.1).subtype_mk _
+  · simp only [h, ↓reduceIte]
+    exact (continuous_upper p.1).subtype_mk _
 
 theorem mass_slot_sum {n : ℕ} (z : I × (mk n).toTopObj) (i : Fin (n+1)) :
     (∑ j : Fin 2, mass z (i,j))=z.2.val i := by
   rw [Fin.sum_univ_two]
   apply NNReal.eq
-  simpa [mass,NNReal.coe_add] using split_coord z.1 z.2 i
+  rw [NNReal.coe_add]
+  exact split_coord z.1 z.2 i
 
 theorem mass_sum {n : ℕ} (z : I × (mk n).toTopObj) :
     (∑ p : Fin (n+1) × Fin 2, mass z p)=1 := by
@@ -62,11 +65,11 @@ theorem mass_supported {n : ℕ} {j : Fin (n+1)} (z : chamber j)
   rcases cases₂ with p0|p1
   · have hh : j < p.1 := lt_of_not_ge (fun h => hp (Or.inl ⟨p0,h⟩))
     unfold mass
-    rw [if_pos p0]
+    erw [if_pos p0]
     exact NNReal.eq (lower_supported z.property hh)
   · have hh : p.1 < j := lt_of_not_ge (fun h => hp (Or.inr ⟨p1,h⟩))
     unfold mass
-    rw [if_neg (by rw [p1]; decide)]
+    erw [if_neg (by rw [p1]; decide)]
     exact NNReal.eq (upper_supported z.property hh)
 
 theorem positions_nonempty {n : ℕ} (j : Fin (n+1)) : (positions j).Nonempty :=

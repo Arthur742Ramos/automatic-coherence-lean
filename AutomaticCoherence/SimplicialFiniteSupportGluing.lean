@@ -101,7 +101,7 @@ theorem extendStep :
     { app := globalValue localExtension
       naturality := by
         intro a b e
-        funext p
+        ext p : 3
         let q := (D.layer old (n+1)).toSSet.map e p
         change globalValue localExtension b q = K.map e (globalValue localExtension a p)
         by_cases oldp : p.val∈(D.layer old n).obj a

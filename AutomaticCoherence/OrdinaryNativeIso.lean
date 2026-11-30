@@ -30,11 +30,12 @@ theorem nativeDegree_natural (X : SSet.{0}) {c d : SimplexCategory} (f : c⟶d)
       (ordinaryNative X).ordinaryDegree (F.obj c).len ((ordinaryNative X).ordinary.map (F.map w).op x)=
         X.map (F.map w).op ((ordinaryNative X).ordinaryDegree (F.obj d).len x)
   have idp {k : ℕ} : P (𝟙 (SimplexCategoryGenRel.mk k)) := by
-    intro x; simp
+    intro x; simp; rfl
   have mul {c d e : SimplexCategoryGenRel} (r : c⟶d) (s : d⟶e) (hr : P r) (hs : P s) : P (r≫s) := by
     intro x
-    simp only [Functor.map_comp,op_comp,FunctorToTypes.map_comp_apply]
+    simp only [Functor.map_comp,op_comp,FunctorToTypes.map_comp_apply,ConcreteCategory.comp_apply]
     rw [hr,hs]
+    rfl
   have facep {k : ℕ} (i : Fin (k+2)) : P (SimplexCategoryGenRel.δ i) := by
     intro x
     exact ((ordinaryNative X).ordinary_face k i x).trans (ordinaryNative_face X k i _)
@@ -48,7 +49,7 @@ theorem nativeDegree_natural (X : SSet.{0}) {c d : SimplexCategory} (f : c⟶d)
 a family of degree equivalences. -/
 noncomputable def ordinaryNativeIso (X : SSet.{0}) : (ordinaryNative X).ordinary≅X :=
   NatIso.ofComponents (fun a => Equiv.toIso ((ordinaryNative X).ordinaryDegree a.unop.len))
-    (fun f => funext (nativeDegree_natural X f.unop))
+    (fun f => by ext x; exact nativeDegree_natural X f.unop x)
 
 theorem ordinaryNativeIso_map {X Y : SSet.{0}} (f : X⟶Y) :
     (ordinaryNativeMap f).ordinary≫(ordinaryNativeIso Y).hom=(ordinaryNativeIso X).hom≫f := by
@@ -71,14 +72,14 @@ theorem ordinaryNative_boundary_lifts {X Y : SSet.{0}} (p : X⟶Y)
           | zero => exact True.intro
           | succ m =>
             intro i j ij i' j' h1 h2
-            rw [←ordinaryNative_face X m i',←ordinaryNative_face X m j',h1,h2]
+            erw [←ordinaryNative_face X m i',←ordinaryNative_face X m j',h1,h2]
             exact B.compatible i j ij }
     letI := h (n+1)
     have align' (i : Fin (n+2)) : p.app _ (C.facet i)=Y.map (δ i).op y := by
-      rw [←ordinaryNative_face Y n i]
+      erw [←ordinaryNative_face Y n i]
       exact align i
-    obtain ⟨x,over,faces⟩ := SSet.OrdinaryBoundaryData.face_lift p C y align'
-    refine ⟨x,fun i => ?_,over⟩
+    obtain ⟨x,hover,faces⟩ := SSet.OrdinaryBoundaryData.face_lift p C y align'
+    refine ⟨x,fun i => ?_,hover⟩
     rw [ordinaryNative_face X n i]
     exact faces i
 

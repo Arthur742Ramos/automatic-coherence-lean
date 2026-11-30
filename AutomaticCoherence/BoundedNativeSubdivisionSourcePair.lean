@@ -89,7 +89,7 @@ noncomputable def chartInverse {n : Nat} {T : Finset P} (h : T.card=n+1) :
     (fun x hx => (indexedFace_range T h x).mpr (p.property hx))
   naturality := by
     intro a b e
-    funext p
+    ext p : 3
     exact (literalPullback_natural (indexedFace T h) e p.val.val
       (fun x hx => (indexedFace_range T h x).mpr (p.property hx))).symm
 

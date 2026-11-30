@@ -82,7 +82,7 @@ theorem markedLabel_map {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
 /-- Glue a prescribed natural boundary family of prisms with the
 literal time-zero simplex, using its endpoint agreement. -/
 noncomputable def oldPrismMap : (layer.{u} n (n+1)).toSSet ⟶ Y where
-  app := oldSlot U V
+  app a := ↾oldSlot U V a
   naturality a b f := by
     ext p
     let q := (layer.{u} n (n+1)).toSSet.map f p

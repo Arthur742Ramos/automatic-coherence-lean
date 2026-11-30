@@ -97,7 +97,7 @@ theorem gridBoundaryMaps
     { app := boundarySlot g h
       naturality := by
         intro a b e
-        funext p
+        ext p : 3
         let q := (gridLayer B 0).toSSet.map e p
         change boundarySlot g h b q = K.map e (boundarySlot g h a p)
         by_cases hp : ∀ i, (p.val.down i).2=0

@@ -40,7 +40,7 @@ theorem oldFromCanonical
     { app := C.oldValue g f
       naturality := by
         intro a b e
-        funext p
+        ext p : 3
         let q := C.old.toSSet.map e p
         change C.oldValue g f b q=K.map e (C.oldValue g f a p)
         by_cases pb : ∀ i, IsBottom (p.val.val.down i)

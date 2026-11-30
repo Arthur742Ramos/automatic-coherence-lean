@@ -24,7 +24,7 @@ noncomputable def GridFrame.localFill (D : GridFrame B n) (f : (gridLayer.{u} B 
     { app := fun a => ↾fun p => (fillExists D f).choose.app a ⟨p,by trivial⟩
       naturality := by
         intro a b e
-        funext p
+        ext p : 3
         exact ConcreteCategory.congr_hom ((fillExists D f).choose.naturality e) ⟨p,by trivial⟩ }
 
 theorem GridFrame.localFill_agree (D : GridFrame B n) (f : (gridLayer.{u} B n).toSSet ⟶ K)
@@ -74,10 +74,10 @@ theorem gridStep (f : (gridLayer.{u} B n).toSSet ⟶ K) :
       inclusionOfLE (gridLayer_mono B (Nat.le_succ n)) ≫ g=f := by
   classical
   let g : (gridLayer.{u} B (n+1)).toSSet ⟶ K :=
-    { app := gluedValue f
+    { app := fun a => ↾gluedValue f a
       naturality := by
         intro a b e
-        funext p
+        ext p : 3
         let q := (gridLayer B (n+1)).toSSet.map e p
         change gluedValue f b q = K.map e (gluedValue f a p)
         by_cases hp : p.val∈(gridLayer B n).obj a
@@ -114,7 +114,7 @@ theorem gridStep (f : (gridLayer.{u} B n).toSSet ⟶ K) :
   refine ⟨g,?_⟩
   apply NatTrans.ext
   funext a
-  ext p
+  ext p : 3
   change gluedValue f a ((inclusionOfLE (gridLayer_mono B (Nat.le_succ n))).app a p) = f.app a p
   unfold gluedValue
   have old : ((inclusionOfLE (gridLayer_mono B (Nat.le_succ n))).app a p).val∈(gridLayer B n).obj a :=

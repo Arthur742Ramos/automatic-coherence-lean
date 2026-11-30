@@ -44,7 +44,7 @@ theorem oldFromCanonical_on_all_marked
     { app := C.prismOldValue g f
       naturality := by
         intro a b e
-        funext p
+        ext p : 3
         let q := C.old.toSSet.map e p
         change C.prismOldValue g f b q=K.map e (C.prismOldValue g f a p)
         by_cases pm : C.marked (support p.val.val)

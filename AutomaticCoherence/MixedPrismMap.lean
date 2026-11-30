@@ -92,7 +92,7 @@ theorem hornLabel_map {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
 /-- The prism data prescribed on the whole spatial horn and both actual end
 simplices glue to a native map, with correct compatibility for degeneracies. -/
 noncomputable def mixedOldMap : (start.{u} i).toSSet ⟶ Y where
-  app := mixedSlot U V
+  app a := ↾mixedSlot U V a
   naturality a b f := by
     ext p
     let q := (start.{u} i).toSSet.map f p
