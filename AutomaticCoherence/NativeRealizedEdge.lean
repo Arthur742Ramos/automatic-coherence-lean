@@ -17,7 +17,7 @@ noncomputable def edgeParameter (t : I) : (SimplexCategory.mk 1).toTopObj :=
 
 private theorem toNNReal_zero : toNNReal (0 : I) = 0 := by ext; simp
 private theorem toNNReal_one : toNNReal (1 : I) = 1 := by ext; simp
-private theorem toTopObjOneHomeo_symm_coe (x : I) :
+theorem toTopObjOneHomeo_symm_coe (x : I) :
     ((SimplexCategory.toTopObjOneHomeo.symm x : (SimplexCategory.mk 1).toTopObj) :
       ToType (SimplexCategory.mk 1) → NNReal) = ![toNNReal x, toNNReal (σ x)] := rfl
 

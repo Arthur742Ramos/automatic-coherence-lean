@@ -36,12 +36,19 @@ theorem SimplicialSet.characteristicMap_degen (S : SimplicialSet) (n : Nat)
   rw [S.characteristic_degen]
   rfl
 
-private noncomputable def faceCurve (i : Fin 3) : C(I,(SimplexCategory.mk 2).toTopObj) :=
+noncomputable def faceCurve (i : Fin 3) : C(I,(SimplexCategory.mk 2).toTopObj) :=
   ⟨fun t => SimplexCategory.toTopMap (SimplexCategory.δ i) (edgeParameter t),
    (SimplexCategory.continuous_toTopMap _).comp
      (SimplexCategory.toTopObjOneHomeo.symm.continuous.comp unitInterval.continuous_symm)⟩
 
-private theorem faceCurve_source :
+theorem faceCurve_toTopMap_comp_point {a b c : SimplexCategory} (f : a ⟶ b) (g : b ⟶ c)
+    (x : a.toTopObj) :
+    SimplexCategory.toTopMap (f ≫ g) x =
+      SimplexCategory.toTopMap g (SimplexCategory.toTopMap f x) :=
+  congrArg (fun h : SimplexCategory.nnToTop₀.obj a ⟶ SimplexCategory.nnToTop₀.obj c => h x)
+    (SimplexCategory.nnToTop₀.map_comp f g)
+
+theorem faceCurve_source :
     faceCurve 2 0 = faceCurve 1 0 := by
   change SimplexCategory.toTopMap (SimplexCategory.δ (2 : Fin 3)) (edgeParameter 0) =
     SimplexCategory.toTopMap (SimplexCategory.δ (1 : Fin 3)) (edgeParameter 0)
@@ -50,24 +57,18 @@ private theorem faceCurve_source :
   let x := (default : (SimplexCategory.mk 0).toTopObj)
   calc
     _ = SimplexCategory.toTopMap (SimplexCategory.δ (1 : Fin 2) ≫ SimplexCategory.δ (2 : Fin 3)) x :=
-      (congrArg (fun f : SimplexCategory.nnToTop₀.obj (SimplexCategory.mk 0) ⟶
-        SimplexCategory.nnToTop₀.obj (SimplexCategory.mk 2) => f x)
-        (SimplexCategory.nnToTop₀.map_comp (SimplexCategory.δ (1 : Fin 2))
-          (SimplexCategory.δ (2 : Fin 3)))).symm
+      (faceCurve_toTopMap_comp_point _ _ x).symm
     _ = SimplexCategory.toTopMap (SimplexCategory.δ (1 : Fin 2) ≫ SimplexCategory.δ (1 : Fin 3)) x := by
       exact congrArg (fun f => SimplexCategory.toTopMap f x) h
-    _ = _ := congrArg (fun f : SimplexCategory.nnToTop₀.obj (SimplexCategory.mk 0) ⟶
-        SimplexCategory.nnToTop₀.obj (SimplexCategory.mk 2) => f x)
-        (SimplexCategory.nnToTop₀.map_comp (SimplexCategory.δ (1 : Fin 2))
-          (SimplexCategory.δ (1 : Fin 3)))
+    _ = _ := faceCurve_toTopMap_comp_point _ _ x
 
-private theorem faceCurve_target_in_face (i : Fin 3) (hi : i=1 ∨ i=2) :
+theorem faceCurve_target_in_face (i : Fin 3) (hi : i=1 ∨ i=2) :
     (faceCurve i 1).val (0 : Fin 3) = 0 := by
   have hz : i.succAbove (0 : Fin 2) = 0 := by rcases hi with rfl|rfl <;> decide
   change (SimplexCategory.toTopMap (SimplexCategory.δ i) (edgeParameter 1)).val (0 : Fin 3) = 0
   rw [← hz, SimplexCategory.topFace_atImage]
   apply NNReal.eq
-  simp [edgeParameter, SimplexCategory.toTopObjOneHomeo]
+  simp [edgeParameter, toTopObjOneHomeo_symm_coe]
 
 /-- The actual characteristic map of a native Path2 sends the face opposite
 its initial vertex to the original target vertex, since that face is the

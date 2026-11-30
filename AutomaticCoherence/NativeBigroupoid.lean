@@ -29,7 +29,7 @@ def localGroupoid (K : KanComplex) (a b : K.Obj) : Groupoid (K.PathSpace a b) wh
 
 namespace VerticalClasses
 
-private theorem resolveRight (K : KanComplex) {a b : K.Obj}
+theorem resolveRight (K : KanComplex) {a b : K.Obj}
     {p q r : K.PathSpace a b} (x : Hom K p q) (y : Hom K q r) (z : Hom K p r)
     (e : compose K x y=z) : x=compose K z (inverse K y) := by
   calc
@@ -38,7 +38,7 @@ private theorem resolveRight (K : KanComplex) {a b : K.Obj}
     _ = compose K (compose K x y) (inverse K y) := (assoc K x y _).symm
     _ = compose K z (inverse K y) := by rw [e]
 
-private theorem resolveLeft (K : KanComplex) {a b : K.Obj}
+theorem resolveLeft (K : KanComplex) {a b : K.Obj}
     {p q r : K.PathSpace a b} (x : Hom K p q) (y : Hom K q r) (z : Hom K p r)
     (e : compose K x y=z) : y=compose K (inverse K x) z := by
   calc
@@ -47,7 +47,7 @@ private theorem resolveLeft (K : KanComplex) {a b : K.Obj}
     _ = compose K (inverse K x) (compose K x y) := assoc K _ x y
     _ = compose K (inverse K x) z := by rw [e]
 
-private theorem leftUnitClass (K : KanComplex) {a b : K.Obj}
+theorem leftUnitClass (K : KanComplex) {a b : K.Obj}
     {p q : K.PathSpace a b} (h : Hom K p q) :
     whiskerLeft K (K.reflPath a) h =
       compose K (ofPath2 K (K.leftUnitorPath2 p))
@@ -58,10 +58,10 @@ private theorem leftUnitClass (K : KanComplex) {a b : K.Obj}
       (ofPath2 K (K.leftUnitorPath2 q)) =
       compose K (ofPath2 K (K.leftUnitorPath2 p)) (ofPath2 K η) :=
     (equal_iff_path3 K _ _).mpr ⟨K.leftUnitorNaturalityPath3 η⟩
-  rw [←assoc]
+  erw [←assoc]
   exact resolveRight K _ _ _ e
 
-private theorem rightUnitClass (K : KanComplex) {a b : K.Obj}
+theorem rightUnitClass (K : KanComplex) {a b : K.Obj}
     {p q : K.PathSpace a b} (h : Hom K p q) :
     whiskerRight K h (K.reflPath b) =
       compose K (ofPath2 K (K.rightUnitorPath2 p))
@@ -72,10 +72,10 @@ private theorem rightUnitClass (K : KanComplex) {a b : K.Obj}
       (ofPath2 K (K.rightUnitorPath2 q)) =
       compose K (ofPath2 K (K.rightUnitorPath2 p)) (ofPath2 K η) :=
     (equal_iff_path3 K _ _).mpr ⟨K.rightUnitorNaturality_native η⟩
-  rw [←assoc]
+  erw [←assoc]
   exact resolveRight K _ _ _ e
 
-private theorem assocLastClass (K : KanComplex) {a b c d : K.Obj}
+theorem assocLastClass (K : KanComplex) {a b c d : K.Obj}
     (p : K.PathSpace a b) (q : K.PathSpace b c)
     {r r' : K.PathSpace c d} (h : Hom K r r') :
     whiskerLeft K (K.compPath p q) h =
@@ -92,7 +92,7 @@ private theorem assocLastClass (K : KanComplex) {a b c d : K.Obj}
   rw [←assoc]
   exact resolveRight K _ _ _ e
 
-private theorem assocFirstClass (K : KanComplex) {a b c d : K.Obj}
+theorem assocFirstClass (K : KanComplex) {a b c d : K.Obj}
     {p p' : K.PathSpace a b} (h : Hom K p p') (q : K.PathSpace b c) (r : K.PathSpace c d) :
     whiskerRight K h (K.compPath q r) =
       compose K (inverse K (ofPath2 K (K.associatorPath2 p q r)))
@@ -107,7 +107,7 @@ private theorem assocFirstClass (K : KanComplex) {a b c d : K.Obj}
     (equal_iff_path3 K _ _).mpr ⟨K.symmPath3 (K.associatorNaturalityFirst_native η q r)⟩
   exact resolveLeft K _ _ _ e
 
-private theorem assocMiddleClass (K : KanComplex) {a b c d : K.Obj}
+theorem assocMiddleClass (K : KanComplex) {a b c d : K.Obj}
     (p : K.PathSpace a b) {q q' : K.PathSpace b c} (h : Hom K q q') (r : K.PathSpace c d) :
     whiskerRight K (whiskerLeft K p h) r =
       compose K (ofPath2 K (K.associatorPath2 p q r))
@@ -117,7 +117,7 @@ private theorem assocMiddleClass (K : KanComplex) {a b c d : K.Obj}
   intro η
   exact (equal_iff_path3 K _ _).mpr ⟨K.mixedWitness_native p η r⟩
 
-private theorem pentagonClass (K : KanComplex) {a b c d e : K.Obj}
+theorem pentagonClass (K : KanComplex) {a b c d e : K.Obj}
     (p : K.PathSpace a b) (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
     compose K (whiskerRight K (ofPath2 K (K.associatorPath2 p q r)) s)
       (compose K (ofPath2 K (K.associatorPath2 p (K.compPath q r) s))
@@ -127,7 +127,7 @@ private theorem pentagonClass (K : KanComplex) {a b c d e : K.Obj}
   rw [←assoc]
   exact (equal_iff_path3 K _ _).mpr ⟨K.symmPath3 (K.pentagonWitness_native p q r s)⟩
 
-private theorem triangleClass (K : KanComplex) {a b c : K.Obj}
+theorem triangleClass (K : KanComplex) {a b c : K.Obj}
     (p : K.PathSpace a b) (q : K.PathSpace b c) :
     compose K (ofPath2 K (K.associatorPath2 p (K.reflPath b) q))
       (whiskerLeft K p (ofPath2 K (K.leftUnitorPath2 q))) =
@@ -137,7 +137,7 @@ private theorem triangleClass (K : KanComplex) {a b c : K.Obj}
 end VerticalClasses
 
 open VerticalClasses in
-private def localIso (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
+def localIso (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     (η : K.Path2 p q) : @CategoryTheory.Iso (K.PathSpace a b) (localGroupoid K a b).toCategory p q := by
   letI : Groupoid (K.PathSpace a b) := localGroupoid K a b
   exact {

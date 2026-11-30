@@ -41,7 +41,6 @@ theorem positive_mono_rep_dim_eq {a b c : SimplexCategory} (f : a ⟶ c) (g : b 
   have e := (barycentricSupport_range_of_positive f x px).symm.trans
     (eq ▸ barycentricSupport_range_of_positive g y py)
   have h := congrArg (fun s : Set (Fin (c.len+1)) => Nat.card s) e
-  dsimp only at h
   rw [Nat.card_range_of_injective (mono_iff_injective.mp (inferInstance : Mono f)),
     Nat.card_range_of_injective (mono_iff_injective.mp (inferInstance : Mono g)),
     Nat.card_fin,Nat.card_fin] at h

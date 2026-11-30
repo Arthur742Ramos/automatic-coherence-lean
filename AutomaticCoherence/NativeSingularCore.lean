@@ -11,31 +11,31 @@ public import AutomaticCoherence.Compat.NNSimplex
 open CategoryTheory
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private def idx (bound i : Nat) : Fin (bound+1) :=
+def idx (bound i : Nat) : Fin (bound+1) :=
   if h : i≤bound then ⟨i,by omega⟩ else 0
 
-@[simp] private theorem idx_val {bound i : Nat} (h : i≤bound) :
+@[simp] theorem idx_val {bound i : Nat} (h : i≤bound) :
     (idx bound i).val=i := by simp [idx,h]
 
-private theorem castSucc_val {n : Nat} (i : Fin n) : i.castSucc.val=i.val := rfl
+theorem castSucc_val {n : Nat} (i : Fin n) : i.castSucc.val=i.val := rfl
 
-private def geom {a b : SimplexCategory} (g : a ⟶ b) : C(a.toTopObj,b.toTopObj) :=
+def geom {a b : SimplexCategory} (g : a ⟶ b) : C(a.toTopObj,b.toTopObj) :=
   ⟨SimplexCategory.toTopMap g,SimplexCategory.continuous_toTopMap g⟩
 
-private theorem geom_comp {a b c : SimplexCategory} (f : a ⟶ b) (g : b ⟶ c) :
+theorem geom_comp {a b c : SimplexCategory} (f : a ⟶ b) (g : b ⟶ c) :
     geom (f≫g) = (geom g).comp (geom f) :=
   ContinuousMap.ext (SimplexCategory.toTopMap_comp_point f g)
 
-private theorem geom_id (a : SimplexCategory) : geom (𝟙 a) = ContinuousMap.id _ :=
+theorem geom_id (a : SimplexCategory) : geom (𝟙 a) = ContinuousMap.id _ :=
   ContinuousMap.ext (SimplexCategory.toTopMap_id_point a)
 
-private theorem geom_two {a b b' c : SimplexCategory} {T : Type*} [TopologicalSpace T]
+theorem geom_two {a b b' c : SimplexCategory} {T : Type*} [TopologicalSpace T]
     (f : a⟶b) (g : b⟶c) (f' : a⟶b') (g' : b'⟶c) (h : f≫g=f'≫g')
     (x : C(c.toTopObj,T)) :
     (x.comp (geom g)).comp (geom f) = (x.comp (geom g')).comp (geom f') := by
   rw [ContinuousMap.comp_assoc,ContinuousMap.comp_assoc,←geom_comp,←geom_comp,h]
 
-private theorem geom_cancel {a b : SimplexCategory} {T : Type*} [TopologicalSpace T]
+theorem geom_cancel {a b : SimplexCategory} {T : Type*} [TopologicalSpace T]
     (f : a⟶b) (g : b⟶a) (h : f≫g=𝟙 a) (x : C(a.toTopObj,T)) :
     (x.comp (geom g)).comp (geom f) = x := by
   rw [ContinuousMap.comp_assoc,←geom_comp,h,geom_id,ContinuousMap.comp_id]
