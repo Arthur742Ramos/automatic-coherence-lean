@@ -14,7 +14,7 @@ namespace SSet
 universe u
 open SimplexCategory
 
-private noncomputable def standardThinProjectionCharts (m : Nat) :
+noncomputable def standardThinProjectionCharts (m : Nat) :
     RealizationChartMap (StdBlockSimplex.{u} m) (mk m).toTopObj where
   chart _ x := ⟨toTopMap (stdSimplex.objEquiv x),continuous_toTopMap _⟩
   agree f x p := toTopMap_comp_point f (stdSimplex.objEquiv x) p

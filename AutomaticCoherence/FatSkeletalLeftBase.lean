@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import AutomaticCoherence.Compat.FunctorToTypes
 public import AutomaticCoherence.FatSkeletalLeftStep
+public import AutomaticCoherence.NativeSkeletalLiftZero
 
 public import AutomaticCoherence.Compat.NNSimplex
 
@@ -12,18 +13,6 @@ open CategoryTheory Opposite
 open scoped unitInterval
 namespace SSet
 open SimplexCategory
-
-def zeroTo (a : SimplexCategory) : a ⟶ mk 0 :=
-  SimplexCategory.const a (mk 0) 0
-
-theorem zeroTo_unique {a : SimplexCategory} (f : a ⟶ mk 0) : f=zeroTo a := by
-  apply Hom.ext
-  apply OrderHom.ext
-  funext i
-  apply Fin.ext
-  have x : (f.toOrderHom i).val<1 := (f.toOrderHom i).isLt
-  have y : ((zeroTo a).toOrderHom i).val<1 := ((zeroTo a).toOrderHom i).isLt
-  omega
 
 def stageZeroCore (X : SSet.{u}) {a : SimplexCategory}
     (x : (X.nativeSkeleton 0).toSSet.obj (op a)) :

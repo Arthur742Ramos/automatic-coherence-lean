@@ -13,7 +13,7 @@ open SimplexCategory
 
 abbrev FirstFlagNerve (X : SSet.{u}) := CategoryTheory.nerve (MonicCarrier X)
 
-private def hasRegularFatLabel (X : SSet.{u}) (z : (FirstFlagNerve X).fatRealization) : Prop :=
+def hasRegularFatLabel (X : SSet.{u}) (z : (FirstFlagNerve X).fatRealization) : Prop :=
   let r := (FirstFlagNerve X).fatInteriorEquiv.symm z
   r.1.2 ∈ (FirstFlagNerve X).nonDegenerate r.1.1
 
@@ -30,6 +30,7 @@ theorem regularFlagFatSubspace_positiveChart_iff (X : SSet.{u}) {n : Nat}
   change hasRegularFatLabel X (N.fatInteriorEquiv p) ↔ _
   unfold hasRegularFatLabel
   rw [Equiv.symm_apply_apply]
+  exact Iff.rfl
 
 /-- Select the full-coordinate regular cell of a true first-nerve
 point. Its continuity is proved by nondegenerate face closure, not
