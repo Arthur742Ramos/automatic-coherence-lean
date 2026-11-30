@@ -88,7 +88,7 @@ private theorem edgeParameter_boundary (s : I) (h : s∈({0,1} : Set I)) :
 original native vertices is homotopic fixing both endpoints to the
 realization of a single original native edge. -/
 theorem KanComplex.realizedEdge_class_full (K : KanComplex) {a b : K.Obj}
-    (H : Path (K.toSimplicialSet.realizedVertex a) (K.toSimplicialSet.realizedVertex b)) :
+    (H : _root_.Path (K.toSimplicialSet.realizedVertex a) (K.toSimplicialSet.realizedVertex b)) :
     ∃ p : K.PathSpace a b, Nonempty (Path.Homotopy H (K.realizedEdge p)) := by
   let S := K.toSimplicialSet
   let X := S.ordinary

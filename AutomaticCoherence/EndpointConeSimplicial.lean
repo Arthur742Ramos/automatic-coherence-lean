@@ -60,8 +60,8 @@ def pinchedSingular (a b : X) : SSet.{u} where
 actual isomorphism with Mathlib's singular simplicial set, for every
 pair of points and in all dimensions. -/
 noncomputable def pinchedSingularIso (a b : X) :
-    pinchedSingular a b ≅ TopCat.nnToSSet.obj (TopCat.of (Path a b)) := by
-  let P := TopCat.of (Path a b)
+    pinchedSingular a b ≅ TopCat.nnToSSet.obj (TopCat.of (_root_.Path a b)) := by
+  let P := TopCat.of (_root_.Path a b)
   refine NatIso.ofComponents (fun c => Equiv.toIso
     ((familyEquiv c.unop.len a b).trans (P.nnToSSetObjEquiv c).symm)) ?_
   intro c d f
@@ -76,11 +76,11 @@ noncomputable def pinchedSingularIso (a b : X) :
 
 theorem pinchedSingularIso_eval (a b : X) {n : ℕ} (F : PinnedSimplex n a b)
     (z : (mk n).toTopObj) (t : I) :
-    (TopCat.of (Path a b)).nnToSSetObjEquiv _ ((pinchedSingularIso a b).hom.app (op (mk n)) F) z t =
+    (TopCat.of (_root_.Path a b)).nnToSSetObjEquiv _ ((pinchedSingularIso a b).hom.app (op (mk n)) F) z t =
       F.val (cone n (z,t)) := by
   unfold pinchedSingularIso
-  change ((TopCat.of (Path a b)).nnToSSetObjEquiv _)
-    (((TopCat.of (Path a b)).nnToSSetObjEquiv (op (mk n))).symm (toFamily F)) z t=_
+  change ((TopCat.of (_root_.Path a b)).nnToSSetObjEquiv _)
+    (((TopCat.of (_root_.Path a b)).nnToSSetObjEquiv (op (mk n))).symm (toFamily F)) z t=_
   rw [Equiv.apply_symm_apply,toFamily_eval]
 
 end SSet.EndpointCone

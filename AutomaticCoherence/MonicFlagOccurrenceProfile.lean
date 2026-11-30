@@ -51,7 +51,7 @@ theorem flagOccurrences_monotone {X : SSet.{u}} {n : Nat} (F : ComposableArrows 
   have e : flagTerminalArrow F i =
       carrierOrdinalMap (F.map (homOfLE ij)).val ≫ flagTerminalArrow F j := by
     unfold flagTerminalArrow
-    rw [←carrierOrdinalMap_comp]
+    erw [←carrierOrdinalMap_comp]
     have e : homOfLE (Fin.le_last i) = homOfLE ij ≫ homOfLE (Fin.le_last j) := Subsingleton.elim _ _
     rw [e,CategoryTheory.Functor.map_comp]
     rfl
@@ -70,7 +70,7 @@ theorem flagOccurrences_strict {X : SSet.{u}} {n : Nat}
   have dim := nondegenerate_monicFlag_dimensions_strict X F ij
   change (F.val.obj i).dimension < (F.val.obj j).dimension at dim
   have c := congrArg Finset.card e
-  rw [flagOccurrences_card,flagOccurrences_card] at c
+  erw [flagOccurrences_card,flagOccurrences_card] at c
   omega
 
 private theorem barycenter_pushFormula {a b : SimplexCategory} (f : a ⟶ b) [Mono f]
@@ -105,6 +105,7 @@ theorem flagOccurrence_scaledProfile {X : SSet.{u}} {n : Nat}
   change (∑ i : Fin (n+1), t.val i*
     (toTopMap (flagTerminalArrow F i) (standardBarycenter (F.obj i).occurrence.unop.1.unop)).val z)=_
   simp_rw [barycenter_pushFormula,mul_ite,mul_zero,flagOccurrences,MonicCarrier.dimension]
+  rfl
 
 theorem flagOccurrence_coordinate_positive {X : SSet.{u}} {n : Nat}
     (F : ComposableArrows (MonicCarrier X) n) (t : (mk n).toTopObj)

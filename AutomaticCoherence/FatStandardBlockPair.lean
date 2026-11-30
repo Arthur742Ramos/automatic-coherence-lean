@@ -18,7 +18,7 @@ abbrev StdBlockSimplex (m : Nat) := SSet.stdSimplex.{u}.obj (mk m)
 def stdBlockLabel {n m : Nat} (f : mk n ⟶ mk m) :
     (StdBlockSimplex.{u} m).obj (op (mk n)) := stdSimplex.objEquiv.symm f
 
-private theorem stdBlockLabel_comp {k n m : Nat} (g : mk k ⟶ mk n) (f : mk n ⟶ mk m) :
+theorem stdBlockLabel_comp {k n m : Nat} (g : mk k ⟶ mk n) (f : mk n ⟶ mk m) :
     (StdBlockSimplex.{u} m).map g.op (stdBlockLabel.{u} f) = stdBlockLabel.{u} (g≫f) := rfl
 
 /-- Over a standard coarse simplex, send every actual fine block tile
@@ -50,19 +50,19 @@ theorem standardFatProjection_section (m : Nat) (p : (mk m).toTopObj) :
     standardFatProjection.{u} m (standardFatSection.{u} m p) = p :=
   toTopMap_id_point _ _
 
-private noncomputable def standardBlockTrackPre (m : Nat) :
+noncomputable def standardBlockTrackPre (m : Nat) :
     FatPrepoint (StdBlockSimplex.{u} m) → C(unitInterval,(StdBlockSimplex.{u} m).fatRealization) :=
   fun z =>
     let T := (StdBlockSimplex.{u} m).fatVariableBlockHomotopy (stdSimplex.objEquiv z.1.2)
       (stdBlockLabel (𝟙 (mk m)))
     ((T.comp ⟨Prod.swap,continuous_swap⟩).curry) z.2
 
-private theorem standardBlockTrackPre_apply {n m : Nat} (f : mk n ⟶ mk m)
+theorem standardBlockTrackPre_apply {n m : Nat} (f : mk n ⟶ mk m)
     (p : (mk n).toTopObj) (t : unitInterval) :
     standardBlockTrackPre.{u} m ⟨⟨n,stdBlockLabel f⟩,p⟩ t =
       (StdBlockSimplex.{u} m).fatVariableBlockHomotopy f (stdBlockLabel (𝟙 (mk m))) (t,p) := rfl
 
-private theorem standardBlockTrackPre_rel (m : Nat) (a b : FatPrepoint (StdBlockSimplex.{u} m))
+theorem standardBlockTrackPre_rel (m : Nat) (a b : FatPrepoint (StdBlockSimplex.{u} m))
     (h : FatRel (StdBlockSimplex.{u} m) a b) :
     standardBlockTrackPre.{u} m a=standardBlockTrackPre.{u} m b := by
   cases h with
@@ -75,7 +75,7 @@ private theorem standardBlockTrackPre_rel (m : Nat) (a b : FatPrepoint (StdBlock
     rw [standardBlockTrackPre_apply,standardBlockTrackPre_apply,
       fatVariableBlockHomotopy_naturality_fine]
 
-private theorem standardBlockTrackPre_continuous (m : Nat) :
+theorem standardBlockTrackPre_continuous (m : Nat) :
     Continuous (standardBlockTrackPre.{u} m) := by
   apply continuous_sigma
   rintro ⟨n,x⟩
