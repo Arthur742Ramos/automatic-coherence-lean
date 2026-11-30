@@ -16,7 +16,7 @@ open NativeSubdivisionCylinder SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
+local instance instParametricNativeTetraClassGeometricGridLocalB1 (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
 
 def stageActiveOrder (k : Nat) : LinearOrder (ActiveVertex (m+1) (k+1)) := by
   letI : LinearOrder (Label (Fin (m+2)) (k+1)) := stageOrder (m+1) (k+1)

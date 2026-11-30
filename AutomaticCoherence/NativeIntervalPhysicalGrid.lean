@@ -13,7 +13,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeIntervalPhysicalGridLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 abbrev IntervalFace (k : Nat) := (PairAt (k+1)).BottomVertex
 

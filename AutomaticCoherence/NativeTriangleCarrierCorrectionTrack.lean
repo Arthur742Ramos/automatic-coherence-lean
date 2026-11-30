@@ -15,7 +15,7 @@ universe u
 open SimplexCategory unitInterval NativeSubdivisionCylinder OrderedPrismMass FacetTracked
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeTriangleCarrierCorrectionTrackLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 variable {X : SSet.{u}} [SSet.KanComplex X] {k : Nat}
   {G : C((SimplexCategory.mk 2).toTopObj,X.fatRealization)}
   {F : Fin 3 → (StdBlockSimplex.{u} 1 ⟶ X)} (D : ExactFacetSubdivisionTags X 1 k G F)

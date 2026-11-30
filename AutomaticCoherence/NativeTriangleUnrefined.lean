@@ -11,8 +11,8 @@ universe u
 open NativeSubdivisionCylinder SimplexCategory
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
-local instance : Fintype (L 0) := inferInstanceAs (Fintype (Fin 3))
+local instance instNativeTriangleUnrefinedLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeTriangleUnrefinedLocal1 : Fintype (L 0) := inferInstanceAs (Fintype (Fin 3))
 
 def originalTriangle : Δ[2] ⟶ (Top.{u} 0).toSSet where
   app _ := ↾fun q => ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
@@ -30,7 +30,7 @@ def originalTriangleShell : (SSet.boundary.{u} 2).toSSet ⟶ (Marked.{u} 0).toSS
     obtain ⟨t,ht⟩ := (SourcePair.pointSupport_mem _ i).mp hi
     simp only [Finset.mem_compl,Finset.mem_singleton]
     intro eq
-    exact hj t (ht.trans eq)⟩
+    exact hj t (ht.trans (Finset.mem_singleton.mp eq))⟩
   naturality _ _ _ := rfl
 
 theorem originalTriangleShell_natural :

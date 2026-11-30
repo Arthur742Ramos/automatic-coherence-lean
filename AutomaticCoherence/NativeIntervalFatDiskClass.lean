@@ -40,7 +40,7 @@ noncomputable def realizedIntervalWithShell {X : SSet.{u}} (shell : (SSet.bounda
 namespace NativeIntervalDescendants
 open NativeSubdivisionCylinder
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeIntervalFatDiskClassLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 private theorem mapPoint {W Y Z : SSet.{u}} (a : W ⟶ Y) (b : Y ⟶ Z) (w : SSet.nnToTop.obj W) :
     SSet.nnToTop.map (a≫b) w=SSet.nnToTop.map b (SSet.nnToTop.map a w) := by

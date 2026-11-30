@@ -34,7 +34,7 @@ theorem ordinaryApp_degen (p : NativeSimplicialMap S T) (n : Nat) (i : Fin (n+1)
   rw [Equiv.apply_symm_apply,T.ordinary_degen,Equiv.apply_symm_apply,S.ordinary_degen,p.degen_comm]
   exact Nat.le_of_lt_succ i.isLt
 
-local instance : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
+local instance instNativeOrdinaryMapLocalC1 : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
   SimplexCategoryGenRel.canonical_isEquivalence
 
 theorem ordinaryApp_natural (p : NativeSimplicialMap S T) {c d : SimplexCategory} (f : c⟶d)

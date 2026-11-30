@@ -37,7 +37,7 @@ noncomputable def realizedSimplexWithShell {X : SSet.{u}} (shell : (SSet.boundar
 namespace NativeParametricDescendantPairs
 open NativeSubdivisionCylinder
 noncomputable section
-local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
+local instance instParametricNativeTetraClassFatDiskClassLocalB1 (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
 
 private theorem mapPoint {W Y Z : SSet.{u}} (a : W ⟶ Y) (b : Y ⟶ Z) (w : SSet.nnToTop.obj W) :
     SSet.nnToTop.map (a≫b) w=SSet.nnToTop.map b (SSet.nnToTop.map a w) := by

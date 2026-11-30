@@ -12,8 +12,8 @@ namespace HigherLambdaModel.Lambda.ExtensionalKan
 open GeometricTrackClasses
 
 noncomputable section
-local instance (K : KanComplex) : Bicategory (NativeBigroupoidObj K) := K.nativeBicategory
-local instance {X : Type*} [TopologicalSpace X] : Bicategory (GeometricPathVertex X) := pathBicategory X
+local instance instNativeGeometricBiequivalenceLocalB1 (K : KanComplex) : Bicategory (NativeBigroupoidObj K) := K.nativeBicategory
+local instance instNativeGeometricBiequivalenceLocalC1 {X : Type*} [TopologicalSpace X] : Bicategory (GeometricPathVertex X) := pathBicategory X
 
 /-- Every geometric 1-cell in the independent ambient path
 bicategory is an adjoint equivalence, via its actual reverse path. -/

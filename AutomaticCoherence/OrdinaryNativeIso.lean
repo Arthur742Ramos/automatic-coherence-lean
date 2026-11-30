@@ -11,7 +11,7 @@ open CategoryTheory Opposite Simplicial
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory
 
-local instance : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
+local instance instOrdinaryNativeIsoLocalC1 : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
   SimplexCategoryGenRel.canonical_isEquivalence
 
 theorem nativeDegree_natural (X : SSet.{0}) {c d : SimplexCategory} (f : c⟶d)

@@ -12,7 +12,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeDescendantPhysicalTetrahedronLocalC1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 abbrev TetraFace (k : Nat) := (PairAt (k+1)).BottomVertex
 

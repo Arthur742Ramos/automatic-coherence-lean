@@ -15,7 +15,7 @@ universe u
 open SimplexCategory NativeSubdivisionCylinder OrderedPrismMass unitInterval
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeTriangleTowerGeometricTrackLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 private theorem mapPoint {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : SSet.nnToTop.obj X) :
     SSet.nnToTop.map (f≫g) x=SSet.nnToTop.map g (SSet.nnToTop.map f x) := by

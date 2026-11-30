@@ -13,8 +13,8 @@ open GeometricTrack GeometricTrackClasses
 noncomputable section
 variable (K : KanComplex)
 
-local instance : Bicategory (NativeBigroupoidObj K) := K.nativeBicategory
-local instance {X : Type*} [TopologicalSpace X] : Bicategory (GeometricPathVertex X) := pathBicategory X
+local instance instNativeGeometricPseudofunctorLocal1 : Bicategory (NativeBigroupoidObj K) := K.nativeBicategory
+local instance instNativeGeometricPseudofunctorLocalC1 {X : Type*} [TopologicalSpace X] : Bicategory (GeometricPathVertex X) := pathBicategory X
 
 def targetObj (a : NativeBigroupoidObj K) : GeometricPathVertex K.realization :=
   ⟨K.toSimplicialSet.realizedVertex a.vertex⟩

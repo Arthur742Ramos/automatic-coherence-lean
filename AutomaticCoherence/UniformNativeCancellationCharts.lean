@@ -10,7 +10,7 @@ namespace SSet.NativeSubdivisionCylinder.Uniform
 open SimplexCategory
 universe u
 variable {n : Nat}
-noncomputable local instance : DecidableEq (V n) := Classical.decEq _
+noncomputable local instance instUniformNativeCancellationChartsDecEqV : DecidableEq (V n) := Classical.decEq _
 
 noncomputable def vertices {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (V n)).obj a) : Finset (V n) := Finset.univ.image p.down

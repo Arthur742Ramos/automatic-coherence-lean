@@ -12,7 +12,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeDescendantMarkedSuccessorLocalC1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 theorem lastChild_is_marked {k : Nat} {a : SimplexCategoryᵒᵖ}
     (p : (Marked.{u} (k+1)).toSSet.obj a) :

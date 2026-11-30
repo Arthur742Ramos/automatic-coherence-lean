@@ -13,8 +13,8 @@ universe u
 open NativeSubdivisionCylinder SimplexCategory
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
-local instance : Fintype (L 0) := inferInstanceAs (Fintype (Fin 4))
+local instance instNativeDescendantOriginalTetrahedronLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeDescendantOriginalTetrahedronLocal1 : Fintype (L 0) := inferInstanceAs (Fintype (Fin 4))
 
 def originalTetrahedron : Δ[3] ⟶ (Top.{u} 0).toSSet where
   app _ := ↾fun q => ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
@@ -32,7 +32,7 @@ def originalTetrahedronShell : (SSet.boundary.{u} 3).toSSet ⟶ (Marked.{u} 0).t
     obtain ⟨t,ht⟩ := (SourcePair.pointSupport_mem _ i).mp hi
     simp only [Finset.mem_compl,Finset.mem_singleton]
     intro eq
-    exact hj t (ht.trans eq)⟩
+    exact hj t (ht.trans (Finset.mem_singleton.mp eq))⟩
   naturality _ _ _ := rfl
 
 theorem originalTetrahedronShell_natural :

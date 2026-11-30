@@ -29,11 +29,11 @@ noncomputable def compareOut (S : SimplicialSet) : NativeSimplicialMap (ordinary
   face_comm n i hi x := by
     let j : Fin (n+2) := ⟨i,by omega⟩
     change S.ordinaryDegree n ((ordinaryNative S.ordinary).face n j.val x)=S.face n j.val (S.ordinaryDegree (n+1) x)
-    rw [ordinaryNative_face,S.ordinary_face]
+    erw [ordinaryNative_face,S.ordinary_face]
   degen_comm n i hi x := by
     let j : Fin (n+1) := ⟨i,by omega⟩
     change S.ordinaryDegree (n+1) ((ordinaryNative S.ordinary).degen n j.val x)=S.degen n j.val (S.ordinaryDegree n x)
-    rw [ordinaryNative_degen,S.ordinary_degen]
+    erw [ordinaryNative_degen,S.ordinary_degen]
 
 theorem compare_out_in (S : SimplicialSet) :
     (compareOut S).comp (compareIn S)=NativeSimplicialMap.id _ := by

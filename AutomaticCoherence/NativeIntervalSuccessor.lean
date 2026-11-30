@@ -12,7 +12,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeIntervalSuccessorLocalC1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 abbrev Top (k : Nat) : (orderedNerve.{u} (L k)).Subcomplex := (PairAt k).topComplex
 abbrev Marked (k : Nat) : (Top.{u} k).toSSet.Subcomplex := (PairAt k).topMarked

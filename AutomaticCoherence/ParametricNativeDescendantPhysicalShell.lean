@@ -16,7 +16,7 @@ open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
+local instance instParametricNativeDescendantPhysicalShellLocalB1 (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
 
 theorem actualBoundaryGrid_canonical {X : SSet.{u}} {k : Nat}
     {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}

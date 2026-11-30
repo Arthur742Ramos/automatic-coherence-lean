@@ -14,7 +14,7 @@ open CategoryTheory Opposite
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-local instance : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
+local instance instOrdinarySimplicialActionLocalC1 : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
   SimplexCategoryGenRel.canonical_isEquivalence
 
 noncomputable def SimplicialSet.ordinary (S : SimplicialSet) : SSet :=

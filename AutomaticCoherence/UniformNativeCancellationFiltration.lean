@@ -10,8 +10,8 @@ namespace SSet.NativeSubdivisionCylinder.Uniform
 open SimplexCategory
 universe u
 variable {n : Nat}
-noncomputable local instance : DecidableEq (V n) := Classical.decEq _
-noncomputable local instance : DecidableEq (Lower n) := Classical.decEq _
+noncomputable local instance instUniformNativeCancellationFiltrationLocal1 : DecidableEq (V n) := Classical.decEq _
+noncomputable local instance instUniformNativeCancellationFiltrationLocal2 : DecidableEq (Lower n) := Classical.decEq _
 
 theorem Lower.upper_card (A : Lower n) : A.upper.card=A.val.card+1 :=
   Finset.card_insert_of_notMem A.missing

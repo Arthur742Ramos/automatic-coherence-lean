@@ -14,7 +14,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
+local instance instParametricNativeTetraClassStagePrismsLocalB1 (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
 
 /-- The ordinary last vertex of the actual successor stage. -/
 def stageLast (k : Nat) : (Top.{u} (m+1) (k+1)).toSSet ⟶ (Top.{u} (m+1) k).toSSet :=

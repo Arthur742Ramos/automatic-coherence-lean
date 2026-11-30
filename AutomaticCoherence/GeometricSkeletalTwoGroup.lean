@@ -66,7 +66,7 @@ def localGroupoid : Groupoid Bit where
   inv_comp f := TwoCell.ext (neg_add_cancel f.weight)
   comp_inv f := TwoCell.ext (add_neg_cancel f.weight)
 
-local instance : Groupoid Bit := localGroupoid
+local instance instGeometricSkeletalTwoGroupLocalC1 : Groupoid Bit := localGroupoid
 
 /-- The groupoid has no 2-cells across distinct 1-cells. -/
 theorem no_cross_cells {x y : Bit} (e : x≠y) : IsEmpty (x ⟶ y) :=

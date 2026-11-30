@@ -16,7 +16,7 @@ open SimplexCategory unitInterval NativeSubdivisionCylinder OrderedPrismMass Fac
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeIntervalCarrierBoundaryTrackLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 variable {X : SSet.{u}} {k : Nat}
   {G : C((SimplexCategory.mk 1).toTopObj,X.fatRealization)}
   {F : Fin 2 → (StdBlockSimplex.{u} 0 ⟶ X)} (D : ExactFacetSubdivisionTags X 0 k G F)

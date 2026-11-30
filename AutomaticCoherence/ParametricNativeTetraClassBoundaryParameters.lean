@@ -14,7 +14,7 @@ variable {m : Nat}
 open NativeSubdivisionCylinder SimplexCategory FacetTracked
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
+local instance instParametricNativeTetraClassBoundaryParametersLocalB1 (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
 
 abbrev P (m : Nat) := (mk (m+1)).toTopObj
 abbrev A (m : Nat) := simplexCoordinateBoundary (m+1)

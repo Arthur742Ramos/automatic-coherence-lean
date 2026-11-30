@@ -13,7 +13,7 @@ universe u
 open NativeSubdivisionCylinder SimplexCategory FacetTracked
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeIntervalBoundaryParametersLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 abbrev P := (mk 1).toTopObj
 abbrev A := simplexCoordinateBoundary 1

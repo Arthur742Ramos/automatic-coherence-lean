@@ -43,7 +43,7 @@ preserves every literal simplex, not just its endpoint or homotopy class. -/
 theorem singularOrdinaryPrism_realization {Y : TopCat.{u}} {n : Nat}
     (G : Prism.{u} (mk n) ⟶ TopCat.nnToSSet.obj Y) :
     singularOrdinaryPrism (singularPrismRealization G)=G := by
-  apply NatTrans.ext; funext a; ext p
+  apply NatTrans.ext; funext a; ext p : 3
   have ea : op (mk a.unop.len)=a := by simp
   generalize h : a.unop.len = d at ea
   subst a
@@ -55,5 +55,6 @@ theorem singularOrdinaryPrism_realization {Y : TopCat.{u}} {n : Nat}
   rw [Equiv.apply_symm_apply]
   change singularEvaluator G (standardPrism.{u} n (geometricPrismCoordinate p z))=_
   rw [standardPrism_coordinates,singularEvaluator_chart]
+  rfl
 
 end SSet

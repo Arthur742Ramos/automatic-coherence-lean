@@ -13,7 +13,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L n k) := stageOrder n k
+local instance instParametricNativeDescendantOriginalMaxLocalB1 (k : Nat) : LinearOrder (L n k) := stageOrder n k
 
 def originalMax (k : Nat) (v : L n k) : Fin (n+1) := (originalSupport k v).sup id
 

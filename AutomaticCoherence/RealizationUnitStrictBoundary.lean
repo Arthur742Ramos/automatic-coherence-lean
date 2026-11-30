@@ -39,8 +39,8 @@ theorem q₁_boundary_lift_of_strict_side_extension {X Y : SSet.{u}} (f : X ⟶ 
   let θ := pullback.lift a W e₀.symm
   refine ⟨⟨θ, ?_, ?_⟩⟩
   · apply pullback.hom_ext
-    · simpa only [θ,Category.assoc,pullback.lift_fst] using ha
-    · simpa only [θ,Category.assoc,pullback.lift_snd] using hW
+    · simpa only [θ,b,q₀,Category.assoc,pullback.lift_fst] using ha
+    · simpa only [θ,H,Category.assoc,pullback.lift_snd] using hW
   · simp only [θ,q₁,←Category.assoc,pullback.lift_snd,e₁]
 
 end SSet.OrdinaryKanMappingPath

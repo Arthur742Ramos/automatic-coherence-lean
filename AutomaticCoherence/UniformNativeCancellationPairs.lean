@@ -9,7 +9,7 @@ open CategoryTheory Opposite Simplicial
 namespace SSet.NativeSubdivisionCylinder.Uniform
 universe u
 variable {n : Nat}
-noncomputable local instance : DecidableEq (V n) := Classical.decEq _
+noncomputable local instance instUniformNativeCancellationPairsLocalC1 : DecidableEq (V n) := Classical.decEq _
 
 noncomputable def pivotFace (S : Finset (V n)) (h : ¬Old S) : FaceVertex (I n) :=
   ⟨insert (firstTop S h) (badBase S (firstTop S h)),Finset.insert_nonempty _ _⟩

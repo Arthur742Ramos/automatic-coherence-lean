@@ -9,7 +9,7 @@ open CategoryTheory Opposite Simplicial
 namespace SSet.NativeSubdivisionCylinder.Uniform
 universe u
 variable {n : Nat}
-noncomputable local instance : DecidableEq (V n) := Classical.decEq _
+noncomputable local instance instUniformNativeCancellationPriorityDecEqV : DecidableEq (V n) := Classical.decEq _
 
 /-- An actual valid unmarked support, with the canonical pivot absent.
 The upper partner below is a genuine coface with exactly one extra vertex. -/

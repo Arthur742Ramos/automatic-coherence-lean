@@ -12,8 +12,8 @@ variable {m : Nat}
 open NativeSubdivisionCylinder SimplexCategory
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
-local instance : Fintype (L (m+1) 0) := inferInstanceAs (Fintype (Fin (m+2)))
+local instance instParametricNativeDescendantOriginalTetrahedronLocalB1 (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
+local instance instParametricNativeDescendantOriginalTetrahedronLocal1 : Fintype (L (m+1) 0) := inferInstanceAs (Fintype (Fin (m+2)))
 
 def originalSimplex : Δ[m+1] ⟶ (Top.{u} (m+1) 0).toSSet where
   app _ := ↾fun q => ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩

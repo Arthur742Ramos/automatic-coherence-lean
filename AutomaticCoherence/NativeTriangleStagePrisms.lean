@@ -13,7 +13,7 @@ open NativeSubdivisionCylinder
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 noncomputable section
-local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+local instance instNativeTriangleStagePrismsLocalB1 (k : Nat) : LinearOrder (L k) := stageOrder k
 
 theorem literalOriginalShell_comm (k : Nat) :
     fromPreviousBottomMarked.{u} k ≫ originalShell (k+1) =
