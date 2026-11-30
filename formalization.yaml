@@ -1,0 +1,158 @@
+version: "v0.4"
+
+project:
+  name: "A Kan complex is simplicially homotopy equivalent to the singular complex of its geometric realization"
+  description: >-
+    For every Kan complex X (in any universe), the unit X → Sing|X| of Mathlib's
+    geometric-realization / singular-simplicial-set adjunction (sSetTopAdj) is a
+    simplicial homotopy equivalence: there is a simplicial map g : Sing|X| → X and
+    simplicial homotopies, in Mathlib's sense SSet.Homotopy (maps through ⊗ Δ[1]),
+    from the composite X → Sing|X| → X to the identity of X and from the composite
+    Sing|X| → X → Sing|X| to the identity of Sing|X|. This is the classical theorem
+    (going back to Milnor; Kerodon Theorem 3.6.4.1 together with Whitehead's theorem
+    for Kan complexes; Goerss–Jardine, Simplicial Homotopy Theory, §I.11) that is the
+    key step in the Quillen equivalence between simplicial sets and topological
+    spaces, and that Mathlib still lists as a TODO. The Lean proof reduces the claim
+    to a relative lifting property of the mapping-path projection of the unit against
+    all boundary inclusions ∂Δ[n] → Δ[n], and establishes that property by an
+    explicit geometric construction: every singular simplex of |X| whose boundary
+    comes from X is homotopic, relative to the whole boundary, to the image of an
+    actual simplex of X. The repository is part of a larger development on automatic
+    coherence for fixed-filler path structures on Kan complexes (higher λ-models);
+    those additional results are not part of this submission's Comparator selection.
+  authors:
+    - "Arthur Freitas Ramos"
+    - "David Barros Hulak"
+    - "Ruy de Queiroz"
+  responsible_maintainers:
+    - "Arthur Freitas Ramos"
+  license: "MIT"
+
+sources:
+  - title: "Theorem (Milnor): the unit X → Sing|X| is a weak homotopy equivalence; for a Kan complex X it is a homotopy equivalence"
+    authors: ["Jacob Lurie"]
+    id: "https://kerodon.net/tag/0141"
+    type: "book"
+    location: "Kerodon, Theorem 3.6.4.1 (Tag 0141, attributed to Milnor; weak homotopy equivalence for every simplicial set), with the Kan-complex form (homotopy equivalence) stated in the introduction to Kerodon §3.6"
+    relationship: "formalizes"
+    note: >-
+      The Lean theorem is the homotopy-equivalence form for Kan complexes. The proof in
+      Lean is not a transcription of Kerodon's argument (which uses closure of weak
+      homotopy equivalences under filtered colimits); it proceeds through a relative
+      boundary-lifting criterion, see README.md.
+    author_endorsement: "not-contacted"
+  - title: "The geometric realization of a semi-simplicial complex"
+    authors: ["John Milnor"]
+    id: "Ann. of Math. (2) 65 (1957), no. 2, 357–362"
+    type: "paper"
+    location: "Annals of Mathematics (2) 65 (1957), 357–362"
+    relationship: "background"
+    note: "Original source of the comparison between a simplicial set and the singular complex of its realization."
+    author_endorsement: "n/a"
+  - title: "Simplicial Homotopy Theory"
+    authors: ["Paul G. Goerss", "John F. Jardine"]
+    id: "Progress in Mathematics 174, Birkhäuser, Basel, 1999"
+    type: "book"
+    location: "Section I.11 (the realization–singular Quillen equivalence)"
+    relationship: "background"
+    note: "Standard textbook treatment of the Quillen equivalence of which the formalized statement is the Kan-complex form of the unit half."
+    author_endorsement: "not-contacted"
+  - title: "Automatic Coherence in Higher λ-Models: Fixed-Filler Transport and Unital Coherence"
+    authors: ["Arthur Freitas Ramos", "David Barros Hulak", "Ruy de Queiroz"]
+    type: "paper"
+    location: "unpublished manuscript (not publicly available at the time of submission)"
+    relationship: "background"
+    note: >-
+      The authors' manuscript for the larger development contained in this repository.
+      It cannot be independently consulted yet; nothing in this submission relies on it
+      for novelty, priority or notability.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Uses Mathlib's simplicial sets, Kan complexes (SSet.KanComplex), geometric
+      realization SSet.toTop, singular functor TopCat.toSSet, the adjunction sSetTopAdj
+      and simplicial homotopies SSet.Homotopy. At the pinned revision (tag v4.35.0)
+      Mathlib lists "Show the adjunction sSetTopAdj is a Quillen equivalence" as a TODO
+      in Mathlib/AlgebraicTopology/SingularSet.lean and does not contain this theorem.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "independent"
+    note: >-
+      Tau Ceti independently formalizes related facts about the realization–singular
+      adjunction (e.g. that the unit is a monomorphism and induces a bijection on π₀,
+      and that realizations of weak homotopy equivalences are homotopy equivalences);
+      as of November 2026 we did not find this theorem there. An open Tau Ceti pull
+      request (#13990) proves that singular simplicial sets are Kan complexes, a fact
+      this repository also proves for its own use.
+
+classification:
+  arxiv: ["math.AT", "math.CT"]
+  msc2020: ["55U10", "55U35", "18N40", "55P10", "68V20"]
+
+status:
+  scope: >-
+    The Comparator configuration comparator.json selects exactly one theorem,
+    AutomaticCoherence.realizationUnit_isHomotopyEquivalence, stated in Challenge.lean
+    with Mathlib definitions only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "AutomaticCoherence.realizationUnit_isHomotopyEquivalence"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI coding agents (including Claude Code)"
+      tool_setup: >-
+        The original Lean 4.24 development (proofs and most supporting definitions) was
+        written mostly by AI coding agents under the direction of the human authors,
+        who chose the mathematical route and the statements. The exact models and
+        settings were not recorded.
+    - method: "agent"
+      framework: "Claude Code"
+      tool_setup: >-
+        The port of the development to Lean 4.35.0 / Mathlib v4.35.0 (module system,
+        Mathlib API changes, the ℝ≥0-simplex compatibility layer and its comparison with
+        Mathlib's StdSimplex model, Challenge.lean, Solution.lean and this metadata file)
+        was carried out by Claude Code agents and reviewed by the maintainer.
+  notes: >-
+    Every proof is machine-checked by Lean; Comparator checks that the Solution proves
+    exactly the Challenge statement using only propext, Classical.choice and Quot.sound.
+
+fidelity:
+  divergences: >-
+    Simplicial homotopies are directed (from the first map to the second) and absolute,
+    i.e. relative to the empty subcomplex, as in Mathlib's SSet.Homotopy. The theorem is
+    the Kan-complex (homotopy-equivalence) form; the weak-equivalence statement for
+    arbitrary simplicial sets is not part of the submission. Internally the proof uses a
+    copy of an earlier Mathlib model of the topological simplex (ℝ≥0-valued barycentric
+    coordinates); it is proved isomorphic to the current Mathlib model, so the final
+    statement involves only current Mathlib definitions.
+
+review:
+  status: "author-verified"
+  reviewers: ["Arthur Freitas Ramos"]
+  notes: >-
+    The maintainer checked that the Challenge statement and its documentation express
+    the classical theorem. No independent external review has been performed.
+
+alignment:
+  namespace: "AutomaticCoherence"
+  statements:
+    - source: "Kerodon Theorem 3.6.4.1 (Kan-complex case: the unit is a homotopy equivalence)"
+      lean: "AutomaticCoherence.realizationUnit_isHomotopyEquivalence"
+      module: "Challenge.lean / Solution.lean"
+      status: "proved"
+
+acknowledgements: >-
+  Builds on Mathlib. The compatibility module AutomaticCoherence/Compat/NNSimplex.lean
+  reproduces definitions from an earlier Mathlib revision (Apache 2.0, authors credited
+  in the file header).

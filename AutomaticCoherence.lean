@@ -474,3 +474,6 @@ public import AutomaticCoherence.UniformNativeCancellationFiltration
 public import AutomaticCoherence.UniformNativeCancellationPairs
 public import AutomaticCoherence.UniformNativeCancellationPriority
 public import AutomaticCoherence.UniformNativeCancellationProfiles
+public import AutomaticCoherence.MainTheorem
+public import AutomaticCoherence.Compat.NNSimplexBridge
+public import AutomaticCoherence.Compat.HomotopyTransfer

@@ -213,7 +213,7 @@ def KanComplex.Tetrahedron.toPath3 (K : KanComplex) {a b : K.Obj}
   face2 := ω.face2
   face3 := ω.face3
 
-private theorem KanComplex.reflPath2_reflPath_simplex
+theorem KanComplex.reflPath2_reflPath_simplex
     (K : KanComplex) (b : K.Obj) :
     K.degen 1 0 (K.reflPath b).simplex = (K.reflPath2 (K.reflPath b)).simplex := by
   change K.degen 1 0 (K.degen 0 0 b) = K.degen 1 1 (K.degen 0 0 b)
@@ -244,7 +244,7 @@ def KanComplex.reflPath3 (K : KanComplex) {a b : K.Obj}
       _ = K.degen 1 1 p.simplex := by rw [α.face2]
       _ = (K.reflPath2 p).simplex := rfl
 
-private theorem KanComplex.reflPath3_reflPath2_reflPath_simplex
+theorem KanComplex.reflPath3_reflPath2_reflPath_simplex
     (K : KanComplex) (b : K.Obj) :
     K.degen 2 0 (K.reflPath2 (K.reflPath b)).simplex =
       (K.reflPath3 (K.reflPath2 (K.reflPath b))).simplex := by
@@ -482,14 +482,14 @@ def KanComplex.sourceDegenerateTriangle (K : KanComplex) {a b : K.Obj}
       _ = K.degen 0 0 a := by rw [p.source]
       _ = (K.reflPath a).simplex := rfl
 
-private theorem KanComplex.sourceDegenerateTriangle_refl_eq
+theorem KanComplex.sourceDegenerateTriangle_refl_eq
     (K : KanComplex) (b : K.Obj) :
     K.sourceDegenerateTriangle (K.reflPath b) =
       (K.reflPath2 (K.reflPath b)).toTriangle := by
   simp [KanComplex.sourceDegenerateTriangle, KanComplex.Path2.toTriangle,
     KanComplex.reflPath2, K.reflPath2_reflPath_simplex b]
 
-private def KanComplex.invHorn (K : KanComplex) {a b : K.Obj}
+def KanComplex.invHorn (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) :
     Horn K.toSimplicialSet 1 0 :=
   { missing_le := by omega
@@ -503,7 +503,7 @@ private def KanComplex.invHorn (K : KanComplex) {a b : K.Obj}
       simp
       exact p.source.trans (K.reflPath a).source.symm }
 
-private def KanComplex.invSimplex (K : KanComplex) {a b : K.Obj}
+def KanComplex.invSimplex (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.Simplex 2 :=
   K.fill (K.invHorn p)
 
@@ -553,7 +553,7 @@ def KanComplex.rightInverseTriangle (K : KanComplex) {a b : K.Obj}
   · simpa [KanComplex.invSimplex, Λ] using
       (K.fill_spec Λ (i := 2) (by omega) (by omega))
 
-private def KanComplex.coinvHorn (K : KanComplex) {a b : K.Obj}
+def KanComplex.coinvHorn (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) :
     Horn K.toSimplicialSet 1 2 :=
   { missing_le := by omega
@@ -567,11 +567,11 @@ private def KanComplex.coinvHorn (K : KanComplex) {a b : K.Obj}
       simp
       exact (K.reflPath b).target.trans p.target.symm }
 
-private def KanComplex.coinvSimplex (K : KanComplex) {a b : K.Obj}
+def KanComplex.coinvSimplex (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.Simplex 2 :=
   K.fill (K.coinvHorn p)
 
-private def KanComplex.coinvPath (K : KanComplex) {a b : K.Obj}
+def KanComplex.coinvPath (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.PathSpace b a := by
   let Λ := K.coinvHorn p
   refine
@@ -599,7 +599,7 @@ private def KanComplex.coinvPath (K : KanComplex) {a b : K.Obj}
       _ = K.face 0 1 p.simplex := by rw [h0]
       _ = a := p.source
 
-private def KanComplex.compHorn (K : KanComplex) {a b c : K.Obj}
+def KanComplex.compHorn (K : KanComplex) {a b c : K.Obj}
     (p : K.PathSpace a b) (q : K.PathSpace b c) :
     Horn K.toSimplicialSet 1 1 :=
   { missing_le := by omega
@@ -613,7 +613,7 @@ private def KanComplex.compHorn (K : KanComplex) {a b c : K.Obj}
       simp
       exact p.target.trans q.source.symm }
 
-private def KanComplex.compSimplex (K : KanComplex) {a b c : K.Obj}
+def KanComplex.compSimplex (K : KanComplex) {a b c : K.Obj}
     (p : K.PathSpace a b) (q : K.PathSpace b c) : K.Simplex 2 :=
   K.fill (K.compHorn p q)
 
@@ -844,7 +844,7 @@ def KanComplex.symmTetrahedron (K : KanComplex) {a b : K.Obj}
   · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
   · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
 
-private def KanComplex.triangleComparisonHorn (K : KanComplex) {a b c : K.Obj}
+def KanComplex.triangleComparisonHorn (K : KanComplex) {a b c : K.Obj}
     {p : K.PathSpace a b} {m n : K.PathSpace a c} {q : K.PathSpace b c}
     (τ₁ : K.Triangle p m q) (τ₂ : K.Triangle p n q) :
     Horn K.toSimplicialSet 2 1 :=
@@ -864,7 +864,7 @@ private def KanComplex.triangleComparisonHorn (K : KanComplex) {a b c : K.Obj}
       · rcases h23 with ⟨rfl, rfl⟩
         simpa using τ₁.face2.trans τ₂.face2.symm }
 
-private def KanComplex.triangleComparisonSimplex (K : KanComplex) {a b c : K.Obj}
+def KanComplex.triangleComparisonSimplex (K : KanComplex) {a b c : K.Obj}
     {p : K.PathSpace a b} {m n : K.PathSpace a c} {q : K.PathSpace b c}
     (τ₁ : K.Triangle p m q) (τ₂ : K.Triangle p n q) : K.Simplex 3 :=
   K.fill (K.triangleComparisonHorn τ₁ τ₂)
@@ -969,7 +969,7 @@ def KanComplex.reflTriangleTetrahedron (K : KanComplex) {a b c : K.Obj}
   · simpa using (K.face_degen_eq 1 τ.simplex (i := 2) (by omega))
   · simpa using (K.face_degen_succ 1 τ.simplex (i := 2) (by omega))
 
-private def KanComplex.tetrahedronPath3Horn (K : KanComplex) {a b c : K.Obj}
+def KanComplex.tetrahedronPath3Horn (K : KanComplex) {a b c : K.Obj}
     {p01 : K.PathSpace a b} {p12 p13 : K.PathSpace b c} {p02 p03 : K.PathSpace a c}
     {γ : K.Path2 p12 p13} {α β : K.Path2 p02 p03}
     {τ2 : K.Triangle p01 p03 p13} {τ3 : K.Triangle p01 p02 p12}
@@ -1008,7 +1008,7 @@ private def KanComplex.tetrahedronPath3Horn (K : KanComplex) {a b c : K.Obj}
               · rcases h34 with ⟨rfl, rfl⟩
                 simpa using ρ.face3.trans ω₁.face3.symm }
 
-private def KanComplex.tetrahedronPath3Simplex (K : KanComplex) {a b c : K.Obj}
+def KanComplex.tetrahedronPath3Simplex (K : KanComplex) {a b c : K.Obj}
     {p01 : K.PathSpace a b} {p12 p13 : K.PathSpace b c} {p02 p03 : K.PathSpace a c}
     {γ : K.Path2 p12 p13} {α β : K.Path2 p02 p03}
     {τ2 : K.Triangle p01 p03 p13} {τ3 : K.Triangle p01 p02 p12}
@@ -1340,7 +1340,7 @@ def KanComplex.tetrahedronReplaceFace1 (K : KanComplex) {a b c : K.Obj}
       _ = K.face 2 2 ρ.simplex := by rw [h4]
       _ = τ3.simplex := ρ.face2
 
-private def KanComplex.tetrahedronComparisonHorn (K : KanComplex) {a b c : K.Obj}
+def KanComplex.tetrahedronComparisonHorn (K : KanComplex) {a b c : K.Obj}
     {p01 : K.PathSpace a b} {p12 p13 : K.PathSpace b c}
     {p021 p022 p03 : K.PathSpace a c}
     {γ : K.Path2 p12 p13} {α : K.Path2 p021 p03} {β : K.Path2 p022 p03}
@@ -1382,7 +1382,7 @@ private def KanComplex.tetrahedronComparisonHorn (K : KanComplex) {a b c : K.Obj
               · rcases h34 with ⟨rfl, rfl⟩
                 simpa using κ.face3.trans ω₁.face3.symm }
 
-private def KanComplex.tetrahedronComparisonSimplex (K : KanComplex) {a b c : K.Obj}
+def KanComplex.tetrahedronComparisonSimplex (K : KanComplex) {a b c : K.Obj}
     {p01 : K.PathSpace a b} {p12 p13 : K.PathSpace b c}
     {p021 p022 p03 : K.PathSpace a c}
     {γ : K.Path2 p12 p13} {α : K.Path2 p021 p03} {β : K.Path2 p022 p03}
@@ -1866,7 +1866,7 @@ def KanComplex.rightInversePath2 (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.Path2 (K.compPath p (K.invPath p)) (K.reflPath a) :=
   K.symmPath2 (K.trianglePath2 (K.rightInverseTriangle p) (K.compTriangle p (K.invPath p)))
 
-private def KanComplex.whiskerLeftHorn (K : KanComplex) {x a b : K.Obj}
+def KanComplex.whiskerLeftHorn (K : KanComplex) {x a b : K.Obj}
     (r : K.PathSpace x a) {p q : K.PathSpace a b} (α : K.Path2 p q) :
     Horn K.toSimplicialSet 2 1 :=
   { missing_le := by omega
@@ -1886,7 +1886,7 @@ private def KanComplex.whiskerLeftHorn (K : KanComplex) {x a b : K.Obj}
       · rcases h23 with ⟨rfl, rfl⟩
         simpa using (K.compTriangle r p).face2.trans (K.compTriangle r q).face2.symm }
 
-private def KanComplex.whiskerLeftSimplex (K : KanComplex) {x a b : K.Obj}
+def KanComplex.whiskerLeftSimplex (K : KanComplex) {x a b : K.Obj}
     (r : K.PathSpace x a) {p q : K.PathSpace a b} (α : K.Path2 p q) :
     K.Simplex 3 :=
   K.fill (K.whiskerLeftHorn r α)
@@ -1958,7 +1958,7 @@ def KanComplex.whiskerLeftTetrahedron (K : KanComplex) {x a b : K.Obj}
   · simpa [KanComplex.whiskerLeftSimplex, KanComplex.whiskerLeftHorn, Λ] using
       (K.fill_spec Λ (i := 3) (by omega) (by omega))
 
-private def KanComplex.interchangePrimeCoreHorn (K : KanComplex) {a b c : K.Obj}
+def KanComplex.interchangePrimeCoreHorn (K : KanComplex) {a b c : K.Obj}
     {p q : K.PathSpace a b} (η : K.Path2 p q)
     {r s : K.PathSpace b c} (θ : K.Path2 r s) :
     Horn K.toSimplicialSet 2 1 :=
@@ -1981,7 +1981,7 @@ private def KanComplex.interchangePrimeCoreHorn (K : KanComplex) {a b c : K.Obj}
           (K.whiskerRightTriangle η r).face2.trans
             (K.whiskerRightTriangle η s).face2.symm }
 
-private def KanComplex.interchangePrimeCoreSimplex (K : KanComplex) {a b c : K.Obj}
+def KanComplex.interchangePrimeCoreSimplex (K : KanComplex) {a b c : K.Obj}
     {p q : K.PathSpace a b} (η : K.Path2 p q)
     {r s : K.PathSpace b c} (θ : K.Path2 r s) :
     K.Simplex 3 :=
@@ -2065,7 +2065,7 @@ def KanComplex.interchangePrimeCoreTetrahedron (K : KanComplex) {a b c : K.Obj}
 /-- Degenerating a semantic 2-cell along its first face keeps both the front and
 middle faces equal to the original 2-cell, while turning the two outer faces
 into source-degenerate triangles on its target and source paths. -/
-private def KanComplex.path2DegenerateTetrahedron (K : KanComplex)
+def KanComplex.path2DegenerateTetrahedron (K : KanComplex)
     {a b : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q) :
     K.Tetrahedron
       η.toTriangle
@@ -2097,7 +2097,7 @@ private def KanComplex.path2DegenerateTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron for the standard interchange route: whisker
 right along `r`, then whisker left along `q`. -/
-private def KanComplex.interchangeStandardBoundaryTetrahedron (K : KanComplex)
+def KanComplex.interchangeStandardBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q)
     {r s : K.PathSpace b c} (θ : K.Path2 r s) :
     K.Tetrahedron
@@ -2187,7 +2187,7 @@ private def KanComplex.interchangeStandardBoundaryTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron for the route that first traverses the raw
 prime-core square and then whiskers right along `s`. -/
-private def KanComplex.interchangePrimeCoreTopBoundaryTetrahedron (K : KanComplex)
+def KanComplex.interchangePrimeCoreTopBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q)
     {r s : K.PathSpace b c} (θ : K.Path2 r s) :
     K.Tetrahedron
@@ -2297,7 +2297,7 @@ def KanComplex.interchangePrimeCoreSquarePath3 (K : KanComplex)
 
 /-- Boundary-aware comparison tetrahedron relating left whiskering of a vertical
 composite to vertical composition of the left-whiskered 2-cells. -/
-private def KanComplex.whiskerLeftTransBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerLeftTransBoundaryTetrahedron (K : KanComplex)
     {x a b : K.Obj} (r : K.PathSpace x a) {p q s : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 q s) :
     K.Tetrahedron
@@ -2396,7 +2396,7 @@ def KanComplex.whiskerLeftTransPath3 (K : KanComplex) {x a b : K.Obj}
 
 /-- Boundary-aware comparison tetrahedron relating left whiskering of a 2-cell
 inverse to the inverse of the left-whiskered 2-cell. -/
-private def KanComplex.whiskerLeftSymmBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerLeftSymmBoundaryTetrahedron (K : KanComplex)
     {x a b : K.Obj} (r : K.PathSpace x a) {p q : K.PathSpace a b}
     (α : K.Path2 p q) :
     K.Tetrahedron
@@ -2493,7 +2493,7 @@ def KanComplex.whiskerLeftSymmPath3 (K : KanComplex) {x a b : K.Obj}
     (K.whiskerLeftTetrahedron r (K.symmPath2 α))
     (K.whiskerLeftSymmBoundaryTetrahedron r α)
 
-private def KanComplex.leftUnitorHorn (K : KanComplex) {a b : K.Obj}
+def KanComplex.leftUnitorHorn (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : Horn K.toSimplicialSet 2 1 :=
   { missing_le := by omega
     facet := fun i _ =>
@@ -2513,7 +2513,7 @@ private def KanComplex.leftUnitorHorn (K : KanComplex) {a b : K.Obj}
         simpa using (K.compTriangle (K.reflPath a) p).face2.trans
           (K.sourceDegenerateTriangle p).face2.symm }
 
-private def KanComplex.leftUnitorSimplex (K : KanComplex) {a b : K.Obj}
+def KanComplex.leftUnitorSimplex (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.Simplex 3 :=
   K.fill (K.leftUnitorHorn p)
 
@@ -2581,7 +2581,7 @@ def KanComplex.leftUnitorTetrahedron (K : KanComplex) {a b : K.Obj}
   · simpa [KanComplex.leftUnitorSimplex, KanComplex.leftUnitorHorn, Λ] using
       (K.fill_spec Λ (i := 3) (by omega) (by omega))
 
-private def KanComplex.rightUnitorHorn (K : KanComplex) {a b : K.Obj}
+def KanComplex.rightUnitorHorn (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : Horn K.toSimplicialSet 2 1 :=
   { missing_le := by omega
     facet := fun i _ =>
@@ -2601,7 +2601,7 @@ private def KanComplex.rightUnitorHorn (K : KanComplex) {a b : K.Obj}
       · rcases h23 with ⟨rfl, rfl⟩
         simpa using (K.compTriangle p (K.reflPath b)).face2.trans (K.reflPath2 p).face2.symm }
 
-private def KanComplex.rightUnitorSimplex (K : KanComplex) {a b : K.Obj}
+def KanComplex.rightUnitorSimplex (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.Simplex 3 :=
   K.fill (K.rightUnitorHorn p)
 
@@ -2672,7 +2672,7 @@ def KanComplex.rightUnitorTetrahedron (K : KanComplex) {a b : K.Obj}
 /-- On a reflexive 1-cell, the left and right unitors are connected by the
 common tetrahedral boundary once the source-degenerate face is identified with
 the reflexive triangle. -/
-private def KanComplex.reflUnitorsPath3 (K : KanComplex) (b : K.Obj) :
+def KanComplex.reflUnitorsPath3 (K : KanComplex) (b : K.Obj) :
     K.Path3
       (K.leftUnitorPath2 (K.reflPath b))
       (K.rightUnitorPath2 (K.reflPath b)) := by
@@ -2691,7 +2691,7 @@ private def KanComplex.reflUnitorsPath3 (K : KanComplex) (b : K.Obj) :
 /-- Degenerating the chosen composition triangle along its middle face gives an
 explicit tetrahedron whose outer boundary is the source-degenerate triangle,
 the composition triangle, and the reflexive 2-cell on the left factor. -/
-private def KanComplex.compTriangleDegenerateTetrahedron (K : KanComplex)
+def KanComplex.compTriangleDegenerateTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (r : K.PathSpace b c) :
     K.Tetrahedron
       (K.sourceDegenerateTriangle r)
@@ -2765,7 +2765,7 @@ def KanComplex.whiskerRightTriangleFillerTetrahedron (K : KanComplex)
 /-- Auxiliary front bridge for triangle coherence: it keeps the left unitor as
 both middle and second outer faces while normalizing the remaining front and
 last faces to the degenerate ones needed by a `trans` filler. -/
-private def KanComplex.triangleFrontBridgeTetrahedron (K : KanComplex)
+def KanComplex.triangleFrontBridgeTetrahedron (K : KanComplex)
     {b c : K.Obj} (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath c)).toTriangle
@@ -2781,7 +2781,7 @@ private def KanComplex.triangleFrontBridgeTetrahedron (K : KanComplex)
 /-- Boundary-aware tetrahedron packaging the left side of triangle coherence:
 associator followed by the whiskered left unitor, with the left-unitor front
 made explicit. -/
-private def KanComplex.triangleLeftBoundaryTetrahedron (K : KanComplex)
+def KanComplex.triangleLeftBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.leftUnitorPath2 q).toTriangle
@@ -2875,7 +2875,7 @@ private def KanComplex.triangleLeftBoundaryTetrahedron (K : KanComplex)
 /-- Boundary-aware tetrahedron that replaces the two source-degenerate side
 faces of `interchangePrimeCoreTetrahedron` by the corresponding chosen
 composition triangles, keeping the same front face `θ`. -/
-private def KanComplex.interchangePrimeCoreLeftBoundaryTetrahedron (K : KanComplex)
+def KanComplex.interchangePrimeCoreLeftBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q)
     {r s : K.PathSpace b c} (θ : K.Path2 r s) :
     K.Tetrahedron
@@ -2990,7 +2990,7 @@ def KanComplex.interchangePrimePath3 (K : KanComplex)
 /-- Degenerating the source-degenerate triangle along its middle face produces
 the explicit tetrahedron needed to keep the front boundary fixed while
 replacing the last face of the whiskering horn. -/
-private def KanComplex.sourceDegenerateTriangleDegenerateTetrahedron (K : KanComplex)
+def KanComplex.sourceDegenerateTriangleDegenerateTetrahedron (K : KanComplex)
     {b c : K.Obj} (r : K.PathSpace b c) :
     K.Tetrahedron
       (K.sourceDegenerateTriangle r)
@@ -3023,7 +3023,7 @@ private def KanComplex.sourceDegenerateTriangleDegenerateTetrahedron (K : KanCom
 
 /-- A normalized boundary tetrahedron for right whiskering whose last face is the
 original 2-cell rather than its symmetry. -/
-private def KanComplex.whiskerRightTriangleBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightTriangleBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b} (α : K.Path2 p q) (r : K.PathSpace b c) :
     K.Tetrahedron
       (K.sourceDegenerateTriangle r)
@@ -3150,7 +3150,7 @@ def KanComplex.assocTriangleFillerTetrahedron (K : KanComplex)
 
 /-- Composing `q` on the left with the chosen composition triangle for `(r, s)`
 produces the triangle whose outer edges are `q · r` and `s`. -/
-private def KanComplex.whiskerLeftCompHorn (K : KanComplex)
+def KanComplex.whiskerLeftCompHorn (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 1 :=
@@ -3176,7 +3176,7 @@ private def KanComplex.whiskerLeftCompHorn (K : KanComplex)
 
 /-- The left-whiskered composition triangle whose edges are `q · r`,
 `q · (r · s)`, and `s`. -/
-private def KanComplex.whiskerLeftCompTriangle (K : KanComplex)
+def KanComplex.whiskerLeftCompTriangle (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     K.Triangle
@@ -3220,7 +3220,7 @@ private def KanComplex.whiskerLeftCompTriangle (K : KanComplex)
       _ = (K.compPath q r).simplex := (K.compTriangle q r).face1
 
 /-- The raw tetrahedron filled to define `whiskerLeftCompTriangle`. -/
-private def KanComplex.whiskerLeftCompTriangleFillerTetrahedron (K : KanComplex)
+def KanComplex.whiskerLeftCompTriangleFillerTetrahedron (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -3244,7 +3244,7 @@ private def KanComplex.whiskerLeftCompTriangleFillerTetrahedron (K : KanComplex)
 /-- The right-back triangle for pentagon coherence: it keeps the left edge `p`
 fixed, uses the fully right-associated tail `q · (r · s)` as the outer edge,
 and lands at the fully left-associated composite `((p · q) · r) · s`. -/
-private def KanComplex.pentagonRightBackHorn (K : KanComplex)
+def KanComplex.pentagonRightBackHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 2 :=
@@ -3315,7 +3315,7 @@ def KanComplex.pentagonRightBackTriangle (K : KanComplex)
       _ = p.simplex := (K.compTriangle p q).face2
 
 /-- The raw tetrahedron filled to define `pentagonRightBackTriangle`. -/
-private def KanComplex.pentagonRightBackFillerTetrahedron (K : KanComplex)
+def KanComplex.pentagonRightBackFillerTetrahedron (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -3336,7 +3336,7 @@ private def KanComplex.pentagonRightBackFillerTetrahedron (K : KanComplex)
     rfl
   · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
 
-private def KanComplex.pentagonInnerBackHorn (K : KanComplex)
+def KanComplex.pentagonInnerBackHorn (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 2 :=
@@ -3414,7 +3414,7 @@ def KanComplex.pentagonInnerBackTriangle (K : KanComplex)
       _ = p.simplex := (K.compTriangle p (K.compPath q r)).face2
 
 /-- The raw tetrahedron filled to define `pentagonInnerBackTriangle`. -/
-private def KanComplex.pentagonInnerBackFillerTetrahedron (K : KanComplex)
+def KanComplex.pentagonInnerBackFillerTetrahedron (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -3544,7 +3544,7 @@ def KanComplex.pentagonBackComparisonTetrahedron (K : KanComplex)
 /-- Front bridge for pentagon coherence: it compares the reflexive front face on
 `q · (r · s)` with the actual associator `(q, r, s)`, while exposing the
 triangle comparison between the two outer triangles as the last face. -/
-private def KanComplex.pentagonFrontBridgeTetrahedron (K : KanComplex)
+def KanComplex.pentagonFrontBridgeTetrahedron (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -3576,7 +3576,7 @@ def KanComplex.pentagonWhiskerFrontPath2 (K : KanComplex)
 
 /-- A front-boundary tetrahedron comparing the whiskered front pentagon face with
 the reverse triangle comparison attached to the associator on `(q, r, s)`. -/
-private def KanComplex.pentagonFrontComparisonTetrahedron (K : KanComplex)
+def KanComplex.pentagonFrontComparisonTetrahedron (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -3673,7 +3673,7 @@ private def KanComplex.pentagonFrontComparisonTetrahedron (K : KanComplex)
 
 /-- The directly whiskered front pentagon 2-cell is 3-homotopic to the reverse
 front comparison built from the chosen associator triangle. -/
-private def KanComplex.pentagonWhiskerFrontComparisonPath3 (K : KanComplex)
+def KanComplex.pentagonWhiskerFrontComparisonPath3 (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     K.Path3
@@ -3688,7 +3688,7 @@ private def KanComplex.pentagonWhiskerFrontComparisonPath3 (K : KanComplex)
     (K.pentagonFrontComparisonTetrahedron q r s)
 
 /-- Right-side boundary tetrahedron for the triangle law. -/
-private def KanComplex.triangleRightBoundaryTetrahedron (K : KanComplex)
+def KanComplex.triangleRightBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.compTriangle (K.reflPath b) q)
@@ -3776,7 +3776,7 @@ private def KanComplex.triangleRightBoundaryTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron whose middle face is the right-unitor route in the
 triangle law. -/
-private def KanComplex.triangleBoundaryTetrahedron (K : KanComplex)
+def KanComplex.triangleBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.leftUnitorPath2 q).toTriangle
@@ -3864,7 +3864,7 @@ private def KanComplex.triangleBoundaryTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron whose second outer face is the right-unitor route
 and whose last face is the associator in the triangle law. -/
-private def KanComplex.trianglePath3Tetrahedron (K : KanComplex)
+def KanComplex.trianglePath3Tetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath c)).toTriangle
@@ -3906,7 +3906,7 @@ def KanComplex.trianglePath3 (K : KanComplex) {a b c : K.Obj}
 /-- Front bridge for the right-unitor-on-composites coherence: keep the
 right unitor visible on both front faces while normalizing the remaining outer
 faces to the degenerate ones expected by a `trans` filler. -/
-private def KanComplex.rightUnitorFrontBridgeTetrahedron (K : KanComplex)
+def KanComplex.rightUnitorFrontBridgeTetrahedron (K : KanComplex)
     {b c : K.Obj} (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath c)).toTriangle
@@ -3921,7 +3921,7 @@ private def KanComplex.rightUnitorFrontBridgeTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron packaging the left-hand route for the coherence
 `assoc ; (p ◁ ρ_q) ~ ρ_(p·q)`. -/
-private def KanComplex.rightUnitorLeftBoundaryTetrahedron (K : KanComplex)
+def KanComplex.rightUnitorLeftBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.rightUnitorPath2 q).toTriangle
@@ -4014,7 +4014,7 @@ private def KanComplex.rightUnitorLeftBoundaryTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron whose middle face is the normalized
 right-unitor-on-composites route. -/
-private def KanComplex.rightUnitorBoundaryTetrahedron (K : KanComplex)
+def KanComplex.rightUnitorBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.rightUnitorPath2 q).toTriangle
@@ -4115,7 +4115,7 @@ def KanComplex.rightUnitorCompPath3 (K : KanComplex) {a b c : K.Obj}
 
 /-- The reflexive 2-cell on `p` is connected to its chosen symmetry by a
 normalized tetrahedron. -/
-private def KanComplex.symmReflPath2BridgeTetrahedron (K : KanComplex)
+def KanComplex.symmReflPath2BridgeTetrahedron (K : KanComplex)
     {a b : K.Obj} (p : K.PathSpace a b) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath b)).toTriangle
@@ -4129,7 +4129,7 @@ private def KanComplex.symmReflPath2BridgeTetrahedron (K : KanComplex)
 /-- First auxiliary boundary replacement for `whiskerRightRefl`: keep the
 source-degenerate front face and the composition triangle fixed, but replace
 the back face `symm (refl p)` by `refl p`. -/
-private def KanComplex.whiskerRightReflAuxTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightReflAuxTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (r : K.PathSpace b c) :
     K.Tetrahedron
       (K.sourceDegenerateTriangle r)
@@ -4220,7 +4220,7 @@ private def KanComplex.whiskerRightReflAuxTetrahedron (K : KanComplex)
 previous correction to the exact tetrahedron needed as the extra boundary face
 in the 4-simplex comparison between the whiskering tetrahedron and the
 reflexive tetrahedron on the composite. -/
-private def KanComplex.whiskerRightReflBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightReflBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (r : K.PathSpace b c) :
     K.Tetrahedron
       (K.reflPath2 r).toTriangle
@@ -4324,7 +4324,7 @@ def KanComplex.whiskerRightReflPath3 (K : KanComplex) {a b c : K.Obj}
 
 /-- Auxiliary tetrahedron for symmetry of triangle comparisons: it fixes the two
 outer triangles and replaces the front reflexive face by its chosen symmetry. -/
-private def KanComplex.trianglePath2SymmAuxTetrahedron (K : KanComplex)
+def KanComplex.trianglePath2SymmAuxTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p : K.PathSpace a b} {m n : K.PathSpace a c}
     {q : K.PathSpace b c} (τ₁ : K.Triangle p m q) (τ₂ : K.Triangle p n q) :
     K.Tetrahedron
@@ -4413,7 +4413,7 @@ private def KanComplex.trianglePath2SymmAuxTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron relating comparison with the first and last
 triangle directly to the composite of the two intermediate comparison 2-cells. -/
-private def KanComplex.trianglePath2TransBoundaryTetrahedron (K : KanComplex)
+def KanComplex.trianglePath2TransBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p : K.PathSpace a b} {l m n : K.PathSpace a c}
     {q : K.PathSpace b c}
     (τ₁ : K.Triangle p l q) (τ₂ : K.Triangle p m q) (τ₃ : K.Triangle p n q) :
@@ -4505,7 +4505,7 @@ private def KanComplex.trianglePath2TransBoundaryTetrahedron (K : KanComplex)
 
 /-- Triangle comparison is compatible with vertical composition along a common
 boundary triangle, up to a semantic 3-cell. -/
-private def KanComplex.trianglePath2ReflPath3 (K : KanComplex)
+def KanComplex.trianglePath2ReflPath3 (K : KanComplex)
     {a b c : K.Obj} {p : K.PathSpace a b} {m : K.PathSpace a c}
     {q : K.PathSpace b c} (τ : K.Triangle p m q) :
     K.Path3 (K.trianglePath2 τ τ) (K.reflPath2 m) :=
@@ -4515,7 +4515,7 @@ private def KanComplex.trianglePath2ReflPath3 (K : KanComplex)
 
 /-- Triangle comparison is compatible with vertical composition along a common
 boundary triangle, up to a semantic 3-cell. -/
-private def KanComplex.trianglePath2TransPath3 (K : KanComplex)
+def KanComplex.trianglePath2TransPath3 (K : KanComplex)
     {a b c : K.Obj} {p : K.PathSpace a b} {l m n : K.PathSpace a c}
     {q : K.PathSpace b c}
     (τ₁ : K.Triangle p l q) (τ₂ : K.Triangle p m q) (τ₃ : K.Triangle p n q) :
@@ -4528,7 +4528,7 @@ private def KanComplex.trianglePath2TransPath3 (K : KanComplex)
 
 /-- Reversing the order of a triangle comparison computes the symmetry of the
 original comparison 2-cell, up to a semantic 3-cell. -/
-private def KanComplex.trianglePath2SymmPath3 (K : KanComplex)
+def KanComplex.trianglePath2SymmPath3 (K : KanComplex)
     {a b c : K.Obj} {p : K.PathSpace a b} {m n : K.PathSpace a c}
     {q : K.PathSpace b c} (τ₁ : K.Triangle p m q) (τ₂ : K.Triangle p n q) :
     K.Path3
@@ -4542,7 +4542,7 @@ private def KanComplex.trianglePath2SymmPath3 (K : KanComplex)
 
 /-- Comparing a semantic 2-cell against the reflexive triangle on its source
 path recovers the chosen symmetry of that 2-cell. -/
-private def KanComplex.trianglePath2ToReflPath3 (K : KanComplex)
+def KanComplex.trianglePath2ToReflPath3 (K : KanComplex)
     {a b : K.Obj} {p q : K.PathSpace a b} (α : K.Path2 p q) :
     K.Path3
       (K.trianglePath2 α.toTriangle (K.reflPath2 p).toTriangle)
@@ -4553,7 +4553,7 @@ private def KanComplex.trianglePath2ToReflPath3 (K : KanComplex)
 
 /-- Comparing the reflexive triangle on the source path against a semantic
 2-cell recovers that 2-cell itself. -/
-private def KanComplex.trianglePath2FromReflPath3 (K : KanComplex)
+def KanComplex.trianglePath2FromReflPath3 (K : KanComplex)
     {a b : K.Obj} {p q : K.PathSpace a b} (α : K.Path2 p q) :
     K.Path3
       (K.trianglePath2 (K.reflPath2 p).toTriangle α.toTriangle)
@@ -4564,7 +4564,7 @@ private def KanComplex.trianglePath2FromReflPath3 (K : KanComplex)
 
 /-- Comparing `α.toTriangle` against the triangle of its composite with `β`
 recovers the right factor `β`. -/
-private def KanComplex.trianglePath2ToTransPath3 (K : KanComplex)
+def KanComplex.trianglePath2ToTransPath3 (K : KanComplex)
     {a b : K.Obj} {p q r : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 q r) :
     K.Path3
@@ -4576,7 +4576,7 @@ private def KanComplex.trianglePath2ToTransPath3 (K : KanComplex)
 
 /-- Re-extending the comparison between `α.toTriangle` and a target triangle back
 along `α` recovers that target 2-cell. -/
-private def KanComplex.transFromTriangleComparisonPath3 (K : KanComplex)
+def KanComplex.transFromTriangleComparisonPath3 (K : KanComplex)
     {a b : K.Obj} {p q r : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 p r) :
     K.Path3
@@ -4590,7 +4590,7 @@ private def KanComplex.transFromTriangleComparisonPath3 (K : KanComplex)
 /-- Degenerating a triangle along its first face keeps both front faces equal to the
 original triangle, while turning the two outer faces into source-degenerate
 triangles on its middle and source edges. -/
-private def KanComplex.triangleFirstFaceDegenerateTetrahedron (K : KanComplex)
+def KanComplex.triangleFirstFaceDegenerateTetrahedron (K : KanComplex)
     {a b c : K.Obj} {u : K.PathSpace a b} {m : K.PathSpace a c}
     {v : K.PathSpace b c} (τ : K.Triangle u m v) :
     K.Tetrahedron τ τ (K.sourceDegenerateTriangle m) (K.sourceDegenerateTriangle u) := by
@@ -4619,7 +4619,7 @@ private def KanComplex.triangleFirstFaceDegenerateTetrahedron (K : KanComplex)
 
 /-- Boundary replacement turning the left unitor into its chosen symmetry while
 keeping the remaining triangle faces normalized. -/
-private def KanComplex.leftUnitorSymmComparisonTetrahedron (K : KanComplex)
+def KanComplex.leftUnitorSymmComparisonTetrahedron (K : KanComplex)
     {a b : K.Obj} (p : K.PathSpace a b) :
     K.Tetrahedron
       (K.reflPath2 p).toTriangle
@@ -4643,7 +4643,7 @@ private def KanComplex.leftUnitorSymmComparisonTetrahedron (K : KanComplex)
       (K.compTriangle (K.reflPath a) p))
 
 /-- Triangle-level right boundary for the left-unitor-on-composites coherence. -/
-private def KanComplex.leftUnitorCompTriangleBoundaryTetrahedron (K : KanComplex)
+def KanComplex.leftUnitorCompTriangleBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.whiskerRightTriangle (K.reflPath2 p) q)
@@ -4730,7 +4730,7 @@ private def KanComplex.leftUnitorCompTriangleBoundaryTetrahedron (K : KanComplex
 
 /-- Boundary-aware tetrahedron whose middle face is the normalized right-whiskered
 left-unitor route. -/
-private def KanComplex.leftUnitorCompBoundaryTetrahedron (K : KanComplex)
+def KanComplex.leftUnitorCompBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.reflPath2 (K.compPath p q)).toTriangle
@@ -4818,7 +4818,7 @@ private def KanComplex.leftUnitorCompBoundaryTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron exposing the left-unitor-on-composites coherence in
 the normalized `trans`-filler form. -/
-private def KanComplex.leftUnitorCompPath3Tetrahedron (K : KanComplex)
+def KanComplex.leftUnitorCompPath3Tetrahedron (K : KanComplex)
     {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath c)).toTriangle
@@ -4938,7 +4938,7 @@ def KanComplex.transAssocPath3 (K : KanComplex) {a b : K.Obj}
 /-- Once the triangle comparison between whiskering by `refl` and the left
 unitor is identified with the route `leftUnitor q ; symm η`, the full
 left-unitor naturality follows by associativity and left cancellation. -/
-private def KanComplex.leftUnitorNaturalityPath3FromTriangleComparison
+def KanComplex.leftUnitorNaturalityPath3FromTriangleComparison
     (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     (η : K.Path2 p q)
     (hTriangle :
@@ -4989,7 +4989,7 @@ private def KanComplex.leftUnitorNaturalityPath3FromTriangleComparison
 /-- Front bridge for left-unitor naturality: keep `η` visible on both front
 faces while normalizing the remaining boundary to the degenerate source face on
 `p`. -/
-private def KanComplex.leftUnitorNaturalityFrontBridgeTetrahedron (K : KanComplex)
+def KanComplex.leftUnitorNaturalityFrontBridgeTetrahedron (K : KanComplex)
     {a b : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath b)).toTriangle
@@ -5003,7 +5003,7 @@ private def KanComplex.leftUnitorNaturalityFrontBridgeTetrahedron (K : KanComple
 
 /-- Boundary-aware tetrahedron packaging the right-hand route in left-unitor
 naturality: first apply `leftUnitor p`, then `η`. -/
-private def KanComplex.leftUnitorNaturalityRightBoundaryTetrahedron
+def KanComplex.leftUnitorNaturalityRightBoundaryTetrahedron
     (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q) :
     K.Tetrahedron
       η.toTriangle
@@ -5091,7 +5091,7 @@ private def KanComplex.leftUnitorNaturalityRightBoundaryTetrahedron
 /-- Boundary-aware tetrahedron whose middle face is `leftUnitor q`, whose
 second outer face is the right-hand naturality route, and whose last face is
 whiskering `η` by `refl`. -/
-private def KanComplex.leftUnitorNaturalityPath3Tetrahedron (K : KanComplex)
+def KanComplex.leftUnitorNaturalityPath3Tetrahedron (K : KanComplex)
     {a b : K.Obj} {p q : K.PathSpace a b} (η : K.Path2 p q) :
     K.Tetrahedron
       (K.reflPath2 (K.reflPath b)).toTriangle
@@ -5195,7 +5195,7 @@ def KanComplex.leftUnitorNaturalityPath3 (K : KanComplex) {a b : K.Obj}
 /-- The intermediate 2-cell appearing in the recursive associator step: it keeps
 the left-associated source edge `((α · β) · γ)` fixed, replaces the right edge by
 `refl`, and lands at the rebracketed composite `α · (β · δ)`. -/
-private def KanComplex.associatorStepMidPath2 (K : KanComplex)
+def KanComplex.associatorStepMidPath2 (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
     K.Path2
@@ -5257,7 +5257,7 @@ private def KanComplex.associatorStepMidPath2 (K : KanComplex)
       _ = (K.compPath (K.compPath α β) γ).simplex := (K.assocTriangle α β γ).face1
 
 /-- The raw tetrahedron filled to define `associatorStepMidTriangle`. -/
-private def KanComplex.associatorStepMidFillerTetrahedron (K : KanComplex)
+def KanComplex.associatorStepMidFillerTetrahedron (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
     K.Tetrahedron
@@ -5298,7 +5298,7 @@ private def KanComplex.associatorStepMidFillerTetrahedron (K : KanComplex)
   · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 /-- The triangle attached to `associatorStepMidPath2`. -/
-private abbrev KanComplex.associatorStepMidTriangle (K : KanComplex)
+abbrev KanComplex.associatorStepMidTriangle (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
     K.Triangle
@@ -5309,7 +5309,7 @@ private abbrev KanComplex.associatorStepMidTriangle (K : KanComplex)
 
 /-- The comparison between the associator triangle and the recursive middle
 triangle is exactly left whiskering twice by `α` and `β`. -/
-private def KanComplex.associatorStepMidPath3 (K : KanComplex)
+def KanComplex.associatorStepMidPath3 (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
     K.Path3
@@ -5329,7 +5329,7 @@ private def KanComplex.associatorStepMidPath3 (K : KanComplex)
 /-- If the midpoint filler is compared directly against a naturality tetrahedron
 whose middle face is `whiskerLeft (α·β) η ; associator α β δ`, then the
 remaining midpoint step is reduced to that single tetrahedral comparison. -/
-private def KanComplex.associatorStepMidPath3FromNaturalityTetrahedron
+def KanComplex.associatorStepMidPath3FromNaturalityTetrahedron
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
@@ -5352,7 +5352,7 @@ private def KanComplex.associatorStepMidPath3FromNaturalityTetrahedron
 
 /-- Exact right-half comparison still needed for the recursive associator step.
 Passing it in explicitly isolates the remaining local obstruction. -/
-private def KanComplex.associatorStepMidRightPath3 (K : KanComplex)
+def KanComplex.associatorStepMidRightPath3 (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
     (hRight :
@@ -5371,7 +5371,7 @@ private def KanComplex.associatorStepMidRightPath3 (K : KanComplex)
 /-- Once the right-hand comparison from the recursive middle triangle to the
 chosen whiskered triangle is identified with the symmetric associator at `δ`,
 the full associator step follows by triangle-comparison transitivity. -/
-private def KanComplex.associatorStepPath3FromRightComparison (K : KanComplex)
+def KanComplex.associatorStepPath3FromRightComparison (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
     (hRight :
@@ -5404,7 +5404,7 @@ private def KanComplex.associatorStepPath3FromRightComparison (K : KanComplex)
 
 /-- Boundary tetrahedron whose missing middle face is exactly the comparison
 between the recursive midpoint triangle and the pentagon whisker-front triangle. -/
-private def KanComplex.associatorStepMidPentagonBoundaryTetrahedron
+def KanComplex.associatorStepMidPentagonBoundaryTetrahedron
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
@@ -5495,7 +5495,7 @@ private def KanComplex.associatorStepMidPentagonBoundaryTetrahedron
 
 /-- Comparison tetrahedron whose middle face is the desired midpoint-to-pentagon
 front 3-cell. -/
-private def KanComplex.associatorStepMidToPentagonWhiskerFrontComparisonTetrahedron
+def KanComplex.associatorStepMidToPentagonWhiskerFrontComparisonTetrahedron
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
@@ -5592,7 +5592,7 @@ private def KanComplex.associatorStepMidToPentagonWhiskerFrontComparisonTetrahed
 /-- The missing right-half midpoint/front comparison is already the middle face
 of the boundary tetrahedron built from the recursive midpoint triangle and the
 direct whisker-front pentagon triangle. -/
-private def KanComplex.associatorStepMidToPentagonWhiskerFrontPath3
+def KanComplex.associatorStepMidToPentagonWhiskerFrontPath3
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
@@ -5609,7 +5609,7 @@ private def KanComplex.associatorStepMidToPentagonWhiskerFrontPath3
 
 /-- The scratch pentagon front face `χ` is the symmetry of the ordinary
 associator `(q, r, s)` up to a semantic 3-cell. -/
-private def KanComplex.pentagonFrontSymmAssociatorPath3 (K : KanComplex)
+def KanComplex.pentagonFrontSymmAssociatorPath3 (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     K.Path3
@@ -5637,7 +5637,7 @@ def KanComplex.pentagonWhiskerFrontSymmAssociatorPath3 (K : KanComplex)
 directly to the whiskered front pentagon face. The remaining route to the
 symmetric associator at `δ` is already available from the pentagon-front
 comparison and the front/symmetric-associator identification. -/
-private def KanComplex.associatorStepMidRightPath3FromPentagonWhiskerFront
+def KanComplex.associatorStepMidRightPath3FromPentagonWhiskerFront
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
@@ -5660,7 +5660,7 @@ private def KanComplex.associatorStepMidRightPath3FromPentagonWhiskerFront
 
 /-- A midpoint-to-front comparison already suffices to recover the full reduced
 associator-step comparison. -/
-private def KanComplex.associatorStepPath3FromPentagonWhiskerFront
+def KanComplex.associatorStepPath3FromPentagonWhiskerFront
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
@@ -5683,7 +5683,7 @@ private def KanComplex.associatorStepPath3FromPentagonWhiskerFront
 /-- The older midpoint/right comparison can now be recovered directly from the
 concrete midpoint/front bridge, without introducing any separate naturality
 tetrahedron as primitive data. -/
-private def KanComplex.associatorStepMidPath3FromPentagonWhiskerFront
+def KanComplex.associatorStepMidPath3FromPentagonWhiskerFront
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
@@ -5738,7 +5738,7 @@ private def KanComplex.associatorStepMidPath3FromPentagonWhiskerFront
 
 /-- The naturality-style tetrahedron is now a consequence of the concrete
 midpoint/front comparison, rather than an independent frontier object. -/
-private def KanComplex.associatorStepMidNaturalityTetrahedronFromPentagonWhiskerFront
+def KanComplex.associatorStepMidNaturalityTetrahedronFromPentagonWhiskerFront
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
@@ -5762,7 +5762,7 @@ private def KanComplex.associatorStepMidNaturalityTetrahedronFromPentagonWhisker
 /-- Once the reduced triangle comparison for whiskering over a composite is
 identified, the full associator/whiskering comparison follows by re-extending
 along the left associator. -/
-private def KanComplex.whiskerLeftCompPath3FromTriangleComparison (K : KanComplex)
+def KanComplex.whiskerLeftCompPath3FromTriangleComparison (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ)
     (hTri :
@@ -5789,7 +5789,7 @@ private def KanComplex.whiskerLeftCompPath3FromTriangleComparison (K : KanComple
 /-- The composite-whiskering comparison follows by combining the constructive
 midpoint/front bridge with the generic re-extension from the reduced triangle
 comparison. -/
-private def KanComplex.whiskerLeftCompPath3 (K : KanComplex)
+def KanComplex.whiskerLeftCompPath3 (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b) (β : K.PathSpace b c)
     {γ δ : K.PathSpace c d} (η : K.Path2 γ δ) :
     K.Path3
@@ -5805,7 +5805,7 @@ private def KanComplex.whiskerLeftCompPath3 (K : KanComplex)
 
 /-- Midpoint horn for the source-side square comparing
 `(α ◁ η) ▷ δ` against `α ◁ (η ▷ δ)`. -/
-private def KanComplex.whiskerLeftWhiskerRightMidHorn (K : KanComplex)
+def KanComplex.whiskerLeftWhiskerRightMidHorn (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
     Horn K.toSimplicialSet 2 1 :=
@@ -5873,7 +5873,7 @@ def KanComplex.whiskerLeftWhiskerRightMidPath2 (K : KanComplex)
       _ = (K.compPath (K.compPath α β) δ).simplex := (K.assocTriangle α β δ).face1
 
 /-- The midpoint horn itself, packaged as a tetrahedron. -/
-private def KanComplex.whiskerLeftWhiskerRightMidFillerTetrahedron (K : KanComplex)
+def KanComplex.whiskerLeftWhiskerRightMidFillerTetrahedron (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
     K.Tetrahedron
@@ -5896,7 +5896,7 @@ private def KanComplex.whiskerLeftWhiskerRightMidFillerTetrahedron (K : KanCompl
 
 /-- Boundary-aware tetrahedron encoding the already-proved left half of the source
 square for `whiskerLeftWhiskerRight`. -/
-private def KanComplex.whiskerLeftWhiskerRightMidLeftComparisonTetrahedron
+def KanComplex.whiskerLeftWhiskerRightMidLeftComparisonTetrahedron
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
@@ -5912,7 +5912,7 @@ private def KanComplex.whiskerLeftWhiskerRightMidLeftComparisonTetrahedron
 
 /-- The left half of the midpoint decomposition is constructive; only the right half
 remains open. -/
-private def KanComplex.whiskerLeftWhiskerRightMidLeftPath3 (K : KanComplex)
+def KanComplex.whiskerLeftWhiskerRightMidLeftPath3 (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
     K.Path3
@@ -5962,7 +5962,7 @@ def KanComplex.whiskerLeftWhiskerRightTriangleComparisonFromMidpointRightCompari
 
 /-- Conversely, the reduced triangle comparison determines the missing
 midpoint/right comparison by cancelling the already-constructive left half. -/
-private def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromTriangleComparison
+def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromTriangleComparison
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d)
@@ -6050,7 +6050,7 @@ private def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromTriangleCompariso
 
 /-- A normalized comparison `M ; symm Aγ ~ W` already suffices to recover the
 right half of the midpoint decomposition. -/
-private def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromNormalizedComparison
+def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromNormalizedComparison
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d)
@@ -6112,7 +6112,7 @@ private def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromNormalizedCompari
 
 /-- Conversely, the WLWR right-half comparison already determines the normalized
 comparison `M ; symm Aγ ~ W`. -/
-private def KanComplex.whiskerLeftWhiskerRightNormalizedComparisonOfMidRightPath3
+def KanComplex.whiskerLeftWhiskerRightNormalizedComparisonOfMidRightPath3
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d)
@@ -6142,7 +6142,7 @@ private def KanComplex.whiskerLeftWhiskerRightNormalizedComparisonOfMidRightPath
 
 /-- The remaining right half can be reduced further to a single boundary-aware
 tetrahedron in the normalized `trans`-filler form. -/
-private def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromBoundaryTetrahedron
+def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromBoundaryTetrahedron
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d)
@@ -6167,7 +6167,7 @@ private def KanComplex.whiskerLeftWhiskerRightMidRightPath3FromBoundaryTetrahedr
 
 /-- The direct Horn[2,0]-filler whose remaining faces are the target symmetry,
 the direct right whisker, and the midpoint route. -/
-private def KanComplex.whiskerLeftWhiskerRightMidRightHorn (K : KanComplex)
+def KanComplex.whiskerLeftWhiskerRightMidRightHorn (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
     Horn K.toSimplicialSet 2 0 :=
@@ -6193,7 +6193,7 @@ private def KanComplex.whiskerLeftWhiskerRightMidRightHorn (K : KanComplex)
 
 /-- The raw 3-simplex filling the direct Horn[2,0] for the remaining right half
 of `whiskerLeftWhiskerRight`. -/
-private def KanComplex.whiskerLeftWhiskerRightMidRightSimplex (K : KanComplex)
+def KanComplex.whiskerLeftWhiskerRightMidRightSimplex (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
     K.Simplex 3 :=
@@ -6262,7 +6262,7 @@ def KanComplex.whiskerLeftWhiskerRightMidRightFrontPath2 (K : KanComplex)
 
 /-- The direct Horn[2,0]-filler already packages the three desired non-front
 faces for the right half of `whiskerLeftWhiskerRight`. -/
-private def KanComplex.whiskerLeftWhiskerRightMidRightCandidateTetrahedron
+def KanComplex.whiskerLeftWhiskerRightMidRightCandidateTetrahedron
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
@@ -6335,7 +6335,7 @@ def KanComplex.whiskerLeftWhiskerRightMidRightFrontPath3OfRightPath3
 
 /-- A contraction of the direct WLWR front loop reconstructs the exact boundary
 tetrahedron `Ω` needed by the older normalized right-half reduction. -/
-private def KanComplex.whiskerLeftWhiskerRightBoundaryTetrahedronFromFrontPath3
+def KanComplex.whiskerLeftWhiskerRightBoundaryTetrahedronFromFrontPath3
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d)
@@ -6357,7 +6357,7 @@ private def KanComplex.whiskerLeftWhiskerRightBoundaryTetrahedronFromFrontPath3
 /-- The weaker front contraction to `symm (refl (refl d))` already suffices to
 recover the WLWR boundary tetrahedron, via the standard bridge from
 `symm (refl)` back to `refl`. -/
-private def KanComplex.whiskerLeftWhiskerRightBoundaryTetrahedronFromSymmFrontPath3
+def KanComplex.whiskerLeftWhiskerRightBoundaryTetrahedronFromSymmFrontPath3
     (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d)
@@ -6515,7 +6515,7 @@ def KanComplex.whiskerLeftWhiskerRightPentagonWhiskerFrontComparisonFromTriangle
 front route and the directly whiskered back route, postponing normalization to
 the scratch `χ`-front and canonical right-back triangle to separate comparison
 steps. -/
-private def KanComplex.pentagonStep1CoreTetrahedron (K : KanComplex)
+def KanComplex.pentagonStep1CoreTetrahedron (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -6608,7 +6608,7 @@ private def KanComplex.pentagonStep1CoreTetrahedron (K : KanComplex)
 /-- The front-normalized pentagon step-1 tetrahedron: it replaces the whiskered
 front comparison by the ordinary front comparison while keeping the same
 whiskered middle face and inner back face. -/
-private def KanComplex.pentagonStep1BoundaryCoreTetrahedron (K : KanComplex)
+def KanComplex.pentagonStep1BoundaryCoreTetrahedron (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -6703,7 +6703,7 @@ private def KanComplex.pentagonStep1BoundaryCoreTetrahedron (K : KanComplex)
 /-- Corrected pentagon step-1/2 tetrahedron: after the first whiskered step, it
 adds the associator on `(p, q·r, s)` while keeping the directly whiskered front
 and back routes. -/
-private def KanComplex.pentagonStep12CoreTetrahedron (K : KanComplex)
+def KanComplex.pentagonStep12CoreTetrahedron (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -6798,7 +6798,7 @@ private def KanComplex.pentagonStep12CoreTetrahedron (K : KanComplex)
 
 /-- Boundary-aware step-1/2 tetrahedron with the normalized front face and the
 inner back face still explicit. -/
-private def KanComplex.pentagonStep12BoundaryCoreTetrahedron (K : KanComplex)
+def KanComplex.pentagonStep12BoundaryCoreTetrahedron (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     K.Tetrahedron
@@ -7100,7 +7100,7 @@ def KanComplex.pentagonRightBoundaryCoreTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron comparing a vertical composite with the symmetry of
 its right factor, while keeping the left factor explicit on the boundary. -/
-private def KanComplex.transPath2SymmBoundaryTetrahedron (K : KanComplex)
+def KanComplex.transPath2SymmBoundaryTetrahedron (K : KanComplex)
     {a b : K.Obj} {p q r : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 q r) :
     K.Tetrahedron
@@ -7189,7 +7189,7 @@ private def KanComplex.transPath2SymmBoundaryTetrahedron (K : KanComplex)
 
 /-- Boundary-aware tetrahedron relating the symmetry of a composite to the
 symmetries of its factors. -/
-private def KanComplex.symmTransBoundaryTetrahedron (K : KanComplex)
+def KanComplex.symmTransBoundaryTetrahedron (K : KanComplex)
     {a b : K.Obj} {p q r : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 q r) :
     K.Tetrahedron
@@ -7290,7 +7290,7 @@ def KanComplex.symmTransPath3 (K : KanComplex) {a b : K.Obj}
 
 /-- Boundary-aware tetrahedron fixing the source-degenerate front face while
 comparing right whiskering of a composite against the first whiskering step. -/
-private def KanComplex.whiskerRightTransTriangleBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightTransTriangleBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q s : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 q s) (r : K.PathSpace b c) :
     K.Tetrahedron
@@ -7378,7 +7378,7 @@ private def KanComplex.whiskerRightTransTriangleBoundaryTetrahedron (K : KanComp
 
 /-- Boundary-aware tetrahedron comparing the triangle bridge above with the
 normalized right-whisker tetrahedron. -/
-private def KanComplex.whiskerRightTransComparisonTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightTransComparisonTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q s : K.PathSpace a b}
     (α : K.Path2 p q) (β : K.Path2 q s) (r : K.PathSpace b c) :
     K.Tetrahedron
@@ -7492,7 +7492,7 @@ def KanComplex.whiskerRightTransPath3 (K : KanComplex) {a b c : K.Obj}
 
 /-- Boundary-aware tetrahedron relating the right-whisker filler for a symmetric
 2-cell to the original symmetric back face. -/
-private def KanComplex.whiskerRightTriangleSymmBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightTriangleSymmBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b} (α : K.Path2 p q)
     (r : K.PathSpace b c) :
     K.Tetrahedron
@@ -7580,7 +7580,7 @@ private def KanComplex.whiskerRightTriangleSymmBoundaryTetrahedron (K : KanCompl
 
 /-- Boundary-aware tetrahedron comparing right whiskering of a symmetric 2-cell
 to the reversed triangle comparison used by right whiskering. -/
-private def KanComplex.whiskerRightSymmComparisonTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightSymmComparisonTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b} (α : K.Path2 p q)
     (r : K.PathSpace b c) :
     K.Tetrahedron
@@ -7718,7 +7718,7 @@ def KanComplex.symmCongrPath3 (K : KanComplex) {a b : K.Obj}
 /-- Boundary-aware tetrahedron keeping the front face `refl (refl b)` and the
 middle face `refl p`, while changing the back face from `symm η` to `symm θ`
 along a semantic 3-cell `η ~ θ`. -/
-private def KanComplex.symmCongrBridgeTetrahedron (K : KanComplex)
+def KanComplex.symmCongrBridgeTetrahedron (K : KanComplex)
     {a b : K.Obj} {p q : K.PathSpace a b}
     {η θ : K.Path2 p q} (Κ : K.Path3 η θ) :
     K.Tetrahedron
@@ -7808,7 +7808,7 @@ private def KanComplex.symmCongrBridgeTetrahedron (K : KanComplex)
 
 /-- Replace the back face of the right-whisker filler tetrahedron for `η` by
 `symm θ`, keeping the source-degenerate and composition faces fixed. -/
-private def KanComplex.whiskerRightTriangleCongrAuxTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightTriangleCongrAuxTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b}
     (η θ : K.Path2 p q) (r : K.PathSpace b c) (Κ : K.Path3 η θ) :
     K.Tetrahedron
@@ -7899,7 +7899,7 @@ private def KanComplex.whiskerRightTriangleCongrAuxTetrahedron (K : KanComplex)
 /-- Boundary-aware tetrahedron whose visible outer faces are the two
 right-whiskered filler triangles of parallel 2-cells and whose middle face is
 the reflexive 2-cell on the composite source path. -/
-private def KanComplex.whiskerRightTriangleCongrBoundaryTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightTriangleCongrBoundaryTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b}
     (η θ : K.Path2 p q) (r : K.PathSpace b c) (Κ : K.Path3 η θ) :
     K.Tetrahedron
@@ -8004,7 +8004,7 @@ def KanComplex.whiskerRightTriangleComparisonPath3 (K : KanComplex)
 
 /-- Boundary-aware tetrahedron comparing right whiskering of parallel 2-cells with
 the residual triangle comparison between their right-whiskered fillers. -/
-private def KanComplex.whiskerRightComparisonTetrahedron (K : KanComplex)
+def KanComplex.whiskerRightComparisonTetrahedron (K : KanComplex)
     {a b c : K.Obj} {p q : K.PathSpace a b}
     (η θ : K.Path2 p q) (r : K.PathSpace b c) :
     K.Tetrahedron
@@ -8057,7 +8057,7 @@ def KanComplex.triangleComparisonPath3OfWhiskerRightPath3 (K : KanComplex)
     (K.whiskerRightComparisonTetrahedron η θ r)
     ((K.reflPath3 (K.whiskerRightPath2 θ r)).toTetrahedron)
 
-private def KanComplex.leftInverseTriangleCandidate (K : KanComplex) {a b : K.Obj}
+def KanComplex.leftInverseTriangleCandidate (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) : K.Triangle (K.coinvPath p) (K.reflPath b) p := by
   let Λ := K.coinvHorn p
   refine
@@ -8070,13 +8070,13 @@ private def KanComplex.leftInverseTriangleCandidate (K : KanComplex) {a b : K.Ob
   · simpa [KanComplex.coinvSimplex, Λ] using
       (K.fill_spec Λ (i := 1) (by omega) (by omega))
 
-private def KanComplex.leftInverseCandidatePath2 (K : KanComplex) {a b : K.Obj}
+def KanComplex.leftInverseCandidatePath2 (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) :
     K.Path2 (K.compPath (K.coinvPath p) p) (K.reflPath b) :=
   K.symmPath2
     (K.trianglePath2 (K.leftInverseTriangleCandidate p) (K.compTriangle (K.coinvPath p) p))
 
-private def KanComplex.coinvToInvPath2 (K : KanComplex) {a b : K.Obj}
+def KanComplex.coinvToInvPath2 (K : KanComplex) {a b : K.Obj}
     (p : K.PathSpace a b) :
     K.Path2 (K.coinvPath p) (K.invPath p) :=
   let q := K.coinvPath p
@@ -8244,13 +8244,13 @@ These are standard de Bruijn properties proven by careful induction
 with case analysis on variable indices. -/
 
 /-- Helper: (n : Nat) + (1 : Int) converted back to Nat equals n + 1 -/
-private theorem nat_add_one_toNat (n : Nat) : (↑n + (1 : Int)).toNat = n + 1 := by
+theorem nat_add_one_toNat (n : Nat) : (↑n + (1 : Int)).toNat = n + 1 := by
   have h : (↑n : Int) + 1 = ↑(n + 1) := by omega
   rw [h]
   exact Int.toNat_natCast (n + 1)
 
 /-- General shift lemma: shifting and adjusting valuation preserves interpretation -/
-private theorem interpret_shift_aux (K : ReflexiveKanComplex) (M : Term) :
+theorem interpret_shift_aux (K : ReflexiveKanComplex) (M : Term) :
     ∀ (ρ₁ ρ₂ : Valuation K) (c : Nat),
     (∀ n, n < c → ρ₁ n = ρ₂ n) →
     (∀ n, n ≥ c → ρ₁ (n + 1) = ρ₂ n) →
@@ -8285,7 +8285,7 @@ private theorem interpret_shift_aux (K : ReflexiveKanComplex) (M : Term) :
       | succ n => simp only [Nat.succ_sub_one]; exact h_ge n (by omega)
 
 /-- Shifting by 1 at cutoff 0 with extended valuation -/
-private theorem interpret_shift1 (K : ReflexiveKanComplex) (N : Term) (ρ : Valuation K) (f : K.Obj) :
+theorem interpret_shift1 (K : ReflexiveKanComplex) (N : Term) (ρ : Valuation K) (f : K.Obj) :
     interpret K (fun n => if n = 0 then f else ρ (n - 1)) (Term.shift1 N) =
     interpret K ρ N := by
   apply interpret_shift_aux
@@ -8299,7 +8299,7 @@ private theorem interpret_shift1 (K : ReflexiveKanComplex) (N : Term) (ρ : Valu
       simp only [h1, ↓reduceIte, h2]
 
 /-- Generalized substitution lemma -/
-private theorem interpret_subst_aux (K : ReflexiveKanComplex) (M : Term) :
+theorem interpret_subst_aux (K : ReflexiveKanComplex) (M : Term) :
     ∀ (N : Term) (ρ : Valuation K) (j : Nat),
     interpret K ρ (Term.subst j N M) =
     interpret K (fun n => if n = j then interpret K ρ N
@@ -8395,7 +8395,7 @@ theorem interpret_shift_closed (K : ReflexiveKanComplex) (M : Term) (ρ : Valuat
       simp only [h1, ↓reduceIte, h2]
 
 /-- Helper: (n : Nat) + (-1 : Int) converted to Nat when n ≥ 1 -/
-private theorem nat_sub_one_toNat (n : Nat) (h : n ≥ 1) : (↑n + (-1 : Int)).toNat = n - 1 := by
+theorem nat_sub_one_toNat (n : Nat) (h : n ≥ 1) : (↑n + (-1 : Int)).toNat = n - 1 := by
   have h' : (↑n : Int) + (-1) = ↑(n - 1) := by omega
   rw [h']
   exact Int.toNat_natCast (n - 1)
@@ -9877,7 +9877,7 @@ theorem Theory1.refl_eq_ofTheoryEq_refl
   funext ρ
   rfl
 
-private noncomputable def theoryEqTransTriangle
+noncomputable def theoryEqTransTriangle
     (K : ExtensionalKanComplex) {L M N : Term}
     (hLM : TheoryEq K L M) (hMN : TheoryEq K M N)
     (ρ : Valuation K.toReflexiveKanComplex) :

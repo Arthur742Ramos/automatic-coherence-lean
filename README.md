@@ -1,54 +1,94 @@
-# Automatic coherence: exact Lean 4.24 mathematical sources
+# Automatic coherence — Lean 4 formalization
 
-**Authors:** Arthur Freitas Ramos, David Barros Hulak, and Ruy de Queiroz. See [citation metadata](CITATION.cff).
+**Authors:** Arthur Freitas Ramos, David Barros Hulak, and Ruy de Queiroz
+([citation metadata](CITATION.cff)). **Maintainer:** Arthur Freitas Ramos.
+**Licence:** MIT ([LICENSE](LICENSE)).
 
-Source-only reproducibility bundle. Not a Palomar Challenge package, not a
-Lean 4.36 port, not a registry submission. Contains no private manuscript,
-attachments, compiled proof objects, package caches, or renderer artifacts.
+Lean 4.35.0, Mathlib tag `v4.35.0` (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
 
-## What the named audits cover
+## Palomar submission: the realization–singular unit of a Kan complex
 
-Actual all-dimensional ordinary simplicial homotopy equivalence of the
-realization–singular unit for any Kan complex, including two native inverse
-homotopies, exact source/target boundary lifting in every degree, and a
-concrete degree-three test. The ordinary left-pinched endpoint comparison for
-the actual unit is in universe zero, the scope of the original native API.
+The Comparator configuration [`comparator.json`](comparator.json) selects a single theorem,
+stated in [`Challenge.lean`](Challenge.lean) using only Mathlib definitions:
 
-Bare-Kan FS1 and FS2 for the literal fixed recipes, without front-seed
-assumptions; the actual geometric route/filler laws, nonempty and unital
-equal-duration comparisons, and the actual geometric biequivalence (local
-categorical equivalences and adjoint-equivalence essential surjectivity).
-See AUDIT_ORDER and the exact individual audit sources.
+```lean
+theorem AutomaticCoherence.realizationUnit_isHomotopyEquivalence (X : SSet.{u}) [X.KanComplex] :
+    ∃ g : TopCat.toSSet.obj (SSet.toTop.obj X) ⟶ X,
+      Nonempty (SSet.Homotopy (sSetTopAdj.unit.app X ≫ g) (𝟙 X)) ∧
+      Nonempty (SSet.Homotopy (g ≫ sSetTopAdj.unit.app X)
+        (𝟙 (TopCat.toSSet.obj (SSet.toTop.obj X))))
+```
 
-## Reproduce at the original pin
+In words: for every Kan complex `X`, the unit `η_X : X → Sing|X|` of Mathlib's adjunction
+between geometric realization and the singular simplicial set is a simplicial homotopy
+equivalence. There is a simplicial map `g : Sing|X| → X` and there are simplicial homotopies
+(Mathlib's `SSet.Homotopy`, i.e. maps through `· ⊗ Δ[1]`, absolute and directed from the first
+map to the second) from `η_X ≫ g` to `𝟙 X` and from `g ≫ η_X` to `𝟙 (Sing|X|)`.
 
-1. Verify the archive and then its INVENTORY_SHA256SUMS and SOURCE_SHA256SUMS.
-   HigherLambdaModel project provenance begins at base
-   415ef023cfb40bceec920ede661e5f2fc68ae583; the three original Core helper
-   declarations' separate visibility-only patch is recorded and already
-   reflected in the bundled source. No need to apply that patch twice.
-2. Install official Lean 4.24.0 x86-64, exact commit
-   797c613eb9b6d4ec95db23e3e00af9ac6657f24b. Check out actual Mathlib
-   f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and materialize its dependencies
-   from its unchanged revision-locked lake-manifest.json. The exact old
-   campaign lock and config are supplied for historical provenance.
-   All 69 direct external imports of this archive are from Mathlib;
-   no extra application repo is required as an external dependency.
-3. Build or obtain supported cached artifacts from that exact Mathlib pin
-   for the modules in DIRECT_EXTERNAL_IMPORTS. Do not use another pin
-   or run lake update against this archival bundle.
-4. Set UPSTREAM_MATHLIB_PROJECT to that prepared checkout and REPLAY_OUT
-   to a fresh writable directory. Run bash replay.sh. By default use the
-   exact checkout's lake env. When upstream builds are kept in a separately
-   pinned store, PINNED_UPSTREAM_BUILD_PATH may explicitly supply ONLY the
-   matching Mathlib, standard dependency, and Lean theorem artifact roots;
-   never include application proof objects in that search path. Replay
-   verifies source and pin, rebuilds 459 local modules serially from exact
-   source, and runs 15 named audit files.
-5. Inspect the printed dependencies. Expected kernel set is propext,
-   Classical.choice, Quot.sound, or a subset. The tripwire for sorryAx
-   is not a substitute for inspecting exact theorem statements and audits.
+**Mathematical context.** This is a classical theorem. Milnor's theorem (Kerodon,
+Theorem 3.6.4.1, Tag 0141) says that the unit is a weak homotopy equivalence for every simplicial
+set. For a Kan complex it is a homotopy equivalence (Kerodon, introduction to §3.6). It is the
+key ingredient of the Quillen equivalence between simplicial sets and topological spaces
+(Goerss–Jardine, *Simplicial Homotopy Theory*, §I.11). Its audience is homotopy theorists and
+people building formal libraries of homotopy theory. At the pinned revision Mathlib still lists
+"Show the adjunction `sSetTopAdj` is a Quillen equivalence" as a TODO in
+`Mathlib/AlgebraicTopology/SingularSet.lean`, and does not contain this theorem.
 
-A separate exact-toolchain Lean 4.36 port, review of the Challenge trust
-surface, the supported protected verifier, and actual Verso rendering
-are still required for any registry-readiness statement or submission.
+**Scope and limitations.**
+- Only the Kan-complex form is formalized; the weak-equivalence statement for arbitrary simplicial
+  sets is not part of the submission.
+- Homotopies are absolute (relative to the empty subcomplex) and directed, exactly as in
+  `SSet.Homotopy`.
+- The proof uses only `propext`, `Classical.choice` and `Quot.sound`.
+- We do not claim novelty for the mathematics. As far as we could find (November 2026), this is
+  the first Lean formalization of this statement. Tau Ceti independently formalizes related facts
+  (the unit is a monomorphism and a bijection on `π₀`, and an open pull request shows singular
+  sets are Kan), but not this theorem.
+
+**How the proof is organized** (see [`Solution.lean`](Solution.lean) and
+`AutomaticCoherence/MainTheorem.lean`):
+1. The development works with an earlier Mathlib model of the topological simplex, using
+   `ℝ≥0`-valued barycentric coordinates (`AutomaticCoherence/Compat/NNSimplex.lean`).
+   `AutomaticCoherence/Compat/NNSimplexBridge.lean` proves that this model is naturally
+   homeomorphic to Mathlib's current `StdSimplex ℝ` model. It deduces that the corresponding
+   singular functors, realization functors and adjunction units agree up to isomorphism, so the
+   theorem transfers to Mathlib's `sSetTopAdj`.
+2. A map between Kan complexes is a simplicial homotopy equivalence as soon as the second
+   projection `q₁` of its mapping-path factorization lifts against every boundary inclusion
+   `∂Δ[n] ⟶ Δ[n]` (`SSet.OrdinaryKanMappingPath.ordinaryHomotopyEquivalence_of_q₁_boundary_lifts`).
+3. For the unit, that lifting problem reduces to a statement about singular simplices
+   (`SSet.q₁_boundary_lift_of_strict_side_extension`, `SSet.strict_side_of_geometric_relative_unit`).
+   Every singular simplex of `|X|` whose boundary comes from `X` is homotopic, relative to its
+   whole boundary, to the realization of an actual simplex of `X`
+   (`SSet.singularUnit_simplex_class_full`). This is proved by an explicit geometric construction
+   using subdivision and approximation in the realization (the `Barycentric*`, `Fat*`, `Native*`
+   and `Parametric*` modules).
+4. The repository's own homotopies through the ordered prism are converted into Mathlib's
+   `SSet.Homotopy`, and the Kan property of the singular set (`TopCat.singular_kan`) is
+   transported along the comparison isomorphisms.
+
+## The rest of the repository
+
+The library `AutomaticCoherence` also contains the authors' larger development on automatic
+coherence for fixed-filler path structures on Kan complexes (higher λ-models). This includes
+native and geometric fundamental bigroupoids, a biequivalence between them, and equal-duration
+coherence results. Those results are **not** part of the Comparator selection above. The
+`Audit*` modules print the axioms of their main declarations. The authors' manuscript
+*Automatic Coherence in Higher λ-Models: Fixed-Filler Transport and Unital Coherence* is not
+yet public.
+
+## Production and review
+
+The original Lean 4.24 development was written mostly by AI coding agents under the direction
+of the human authors, who chose the mathematical route and the statements. Claude Code agents
+then ported it to Lean 4.35.0 / Mathlib v4.35.0. The port covers the module system, Mathlib API
+changes, the `ℝ≥0`-simplex compatibility layer and its comparison with Mathlib, the
+Challenge/Solution files and the metadata. The maintainer checked that the Challenge statement
+expresses the classical theorem. No independent external review has been performed. Every
+proof is machine-checked by Lean and the selected theorem by Comparator. The
+pre-port Lean 4.24 bundle is preserved in this repository's history at commit
+`f9ffc52e142e0e6c71976547ca2c4dac3c181cbe`.
+
+## Building
+
+See [BUILDING.md](BUILDING.md).

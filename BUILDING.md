@@ -1,22 +1,18 @@
-# Reproduce the verified Lean build
+# Building
 
-Use Linux x86-64 with Git, Bash, GNU coreutils, and Elan. The source is pinned to Lean 4.24.0 and Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Lean 4.36 and the Palomar renderer are separate validation targets.
-
-From a directory outside this repository:
-
-```bash
-git clone https://github.com/leanprover-community/mathlib4.git
-git -C mathlib4 checkout --detach f897ebcf72cd16f89ab4577d0c826cd14afaafc7
-elan toolchain install leanprover/lean4:v4.24.0
-(cd mathlib4 && lake exe cache get)
-```
-
-From the root of this repository, set the absolute path to that checkout:
+Requirements: Git and [elan](https://github.com/leanprover/elan). The toolchain is pinned in
+`lean-toolchain` (Lean 4.35.0) and Mathlib in `lake-manifest.json` (tag `v4.35.0`, commit
+`56a005855ea17e0b0958f73ec801ae140b0a1679`).
 
 ```bash
-sha256sum -c INVENTORY_SHA256SUMS
-UPSTREAM_MATHLIB_PROJECT=/absolute/path/to/mathlib4 \
-  REPLAY_OUT="$(mktemp -d)" bash replay.sh
+lake exe cache get      # download prebuilt Mathlib
+lake build              # builds AutomaticCoherence, Challenge and Solution
 ```
 
-The replay validates the upstream revision and lockfile, compiles all 459 source modules, and runs the 15 audit files. The verified cold run found no `sorryAx` or custom axioms in the audited declarations. See [README.md](README.md) for the theorem scope and alternative cache setup.
+Do not run `lake update`: the manifest is the pinned dependency record.
+
+To check the submitted theorem the way Palomar does, run the GitHub Actions workflow
+**Palomar preflight** (`.github/workflows/palomar-preflight.yml`) on the commit to be
+submitted. It calls Palomar's own pinned reusable workflow, which builds the project, runs
+Comparator on `comparator.json` (only `propext`, `Quot.sound` and `Classical.choice` are
+permitted) and checks the source and metadata rules.
