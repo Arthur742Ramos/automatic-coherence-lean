@@ -62,7 +62,7 @@ theorem nativePinchedDegree_face {n : ℕ} (a b : X) (i : Fin (n+2))
   intro z
   change nativeEval (Pinched.face _ _ _ n i.val F).val z =
     (pinchedPrecomp (δ i) (nativePinchedDegree (n+1) a b F)).val z
-  rw [Pinched.face_val _ _ _ n i.val F (by have := i.isLt; omega),pinchedPrecomp_eval,coneHom_face]
+  erw [Pinched.face_val _ _ _ n i.val F (by have := i.isLt; omega),pinchedPrecomp_eval,coneHom_face]
   exact nativeSingular_face_apply X (n+1) i.succ F.val z
 
 theorem nativePinchedDegree_degen {n : ℕ} (a b : X) (i : Fin (n+1))
@@ -74,7 +74,7 @@ theorem nativePinchedDegree_degen {n : ℕ} (a b : X) (i : Fin (n+1))
   intro z
   change nativeEval (Pinched.degen _ _ _ n i.val F).val z =
     (pinchedPrecomp (σ i) (nativePinchedDegree n a b F)).val z
-  rw [Pinched.degen_val _ _ _ n i.val F (by have := i.isLt; omega),pinchedPrecomp_eval,coneHom_degen]
+  erw [Pinched.degen_val _ _ _ n i.val F (by have := i.isLt; omega),pinchedPrecomp_eval,coneHom_degen]
   exact nativeSingular_degen_apply X (n+1) i.succ F.val z
 
 end HigherLambdaModel.Lambda.ExtensionalKan

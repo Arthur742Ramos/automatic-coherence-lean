@@ -14,11 +14,11 @@ degeneracies after geometric realization, not just at the algebraic level. -/
 open CategoryTheory Opposite
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private noncomputable def ordinaryCharacteristic (X : SSet) (a : SimplexCategory)
+noncomputable def ordinaryCharacteristic (X : SSet) (a : SimplexCategory)
     (x : X.obj (op a)) : SimplexCategory.nnToTop.obj a ⟶ SSet.nnToTop.obj X :=
   SSet.nnToTopSimplex.inv.app a ≫ SSet.nnToTop.map (SSet.yonedaEquiv.symm x)
 
-private theorem ordinaryCharacteristic_naturality (X : SSet) {a b : SimplexCategory}
+theorem ordinaryCharacteristic_naturality (X : SSet) {a b : SimplexCategory}
     (f : a ⟶ b) (x : X.obj (op b)) :
     ordinaryCharacteristic X a (X.map f.op x) =
       SimplexCategory.nnToTop.map f ≫ ordinaryCharacteristic X b x := by
@@ -51,7 +51,7 @@ theorem SimplicialSet.characteristic_face (S : SimplicialSet) (n : Nat)
     apply (S.ordinaryDegree n).injective
     rw [Equiv.apply_symm_apply, S.ordinary_face, Equiv.apply_symm_apply]
   unfold SimplicialSet.characteristic
-  rw [h, ordinaryCharacteristic_naturality]
+  rw [h, ordinaryCharacteristic_naturality]; rfl
 
 theorem SimplicialSet.characteristic_degen (S : SimplicialSet) (n : Nat)
     (i : Fin (n+1)) (x : S.Simplex n) :
@@ -62,6 +62,6 @@ theorem SimplicialSet.characteristic_degen (S : SimplicialSet) (n : Nat)
     apply (S.ordinaryDegree (n+1)).injective
     rw [Equiv.apply_symm_apply, S.ordinary_degen, Equiv.apply_symm_apply]
   unfold SimplicialSet.characteristic
-  rw [h, ordinaryCharacteristic_naturality]
+  rw [h, ordinaryCharacteristic_naturality]; rfl
 
 end HigherLambdaModel.Lambda.ExtensionalKan

@@ -80,7 +80,7 @@ def liftPinchedBoundary (S : SimplicialSet) (a b : S.Obj) {n : Nat}
           have e := congrArg Subtype.val (B.compatible i j h')
           change (Pinched.face S a b n i.val (B.facet j)).val =
             (Pinched.face S a b n (j.val-1) (B.facet i)).val at e
-          rw [Pinched.face_val _ _ _ _ _ _ (by have := i.isLt; omega),
+          erw [Pinched.face_val _ _ _ _ _ _ (by have := i.isLt; omega),
             Pinched.face_val _ _ _ _ _ _ (by have := j.isLt; omega)] at e
           change S.face (n+1) (i.val+1) (B.facet j).val =
             S.face (n+1) (j.val+1-1) (B.facet i).val
@@ -101,7 +101,7 @@ theorem lift_pinched_boundary (p : NativeSimplicialMap S T) (hp : Lifts p) (a b 
     · have e := congrArg Subtype.val (align j)
       change p.simplex (n+1) (B.facet j).val =
         (Pinched.face T _ _ n j.val y).val at e
-      rw [Pinched.face_val _ _ _ _ _ _ (by have := j.isLt; omega)] at e
+      erw [Pinched.face_val _ _ _ _ _ _ (by have := j.isLt; omega)] at e
       exact e
   obtain ⟨x,ex,px⟩ := hp.simplex (n+1) E y.val aligned
   let q : Pinched.Cell S a b (n+1) := ⟨x,by
@@ -114,7 +114,7 @@ theorem lift_pinched_boundary (p : NativeSimplicialMap S T) (hp : Lifts p) (a b 
   intro i
   apply Subtype.ext
   change (Pinched.face S a b n i.val q).val=(B.facet i).val
-  rw [Pinched.face_val _ _ _ _ _ _ (by have := i.isLt; omega)]
+  erw [Pinched.face_val _ _ _ _ _ _ (by have := i.isLt; omega)]
   exact ex i.succ
 
 /-- Native trivial-fibration boundary lifting is preserved by this

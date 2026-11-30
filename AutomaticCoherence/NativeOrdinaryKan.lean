@@ -60,6 +60,7 @@ private noncomputable def readHorn (S : SimplicialSet) {n : Nat} (k : Fin (n+2))
       have hR : readFacet S k φ i nik =
           S.ordinaryDegree (n+1) (φ.app _ (SSet.horn.face k u.castSucc hu')) := by
         convert readFacet_present S k u.castSucc φ hu' using 1
+        rfl
       change S.face n u.val (readFacet S k φ j njk) =
         S.face n v.val (readFacet S k φ i nik)
       rw [hL, hR, ←S.ordinary_face, ←S.ordinary_face]

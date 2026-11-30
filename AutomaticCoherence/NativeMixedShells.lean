@@ -7,7 +7,7 @@ public import AutomaticCoherence.NativeMixedRaw
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private def fillFourMixed (K : KanComplex) (m : Nat) (hm : m≤4)
+def fillFourMixed (K : KanComplex) (m : Nat) (hm : m≤4)
     (facets : Nat → K.Simplex 3)
     (compat : ∀ i j, i≤4 → j≤4 → i≠m → j≠m → i<j →
       K.face 2 i (facets j) = K.face 2 (j-1) (facets i)) :

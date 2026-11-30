@@ -7,7 +7,7 @@ public import AutomaticCoherence.NativePentagonRaw
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private def fillFour (K : KanComplex) (m : Nat) (hm : m≤4)
+def fillFour (K : KanComplex) (m : Nat) (hm : m≤4)
     (facets : Nat → K.Simplex 3)
     (compat : ∀ i j, i≤4 → j≤4 → i≠m → j≠m → i<j →
       K.face 2 i (facets j) = K.face 2 (j-1) (facets i)) :
@@ -19,7 +19,7 @@ private def fillFour (K : KanComplex) (m : Nat) (hm : m≤4)
   exact ⟨K.fill Λ,fun j hj h => K.fill_spec Λ (i:=j) hj h⟩
 
 /-- Duplicate the middle vertex of a genuine triangle. -/
-private def duplicatedMiddle (K : KanComplex) {a b c : K.Obj}
+def duplicatedMiddle (K : KanComplex) {a b c : K.Obj}
     {p : K.PathSpace a b} {q : K.PathSpace b c} {r : K.PathSpace a c}
     (T : K.Triangle p r q) :
     K.Tetrahedron (K.sourceDegenerateTriangle q) T T (K.reflPath2 p).toTriangle := by
@@ -51,7 +51,7 @@ def KanComplex.pentagonTransportFirst (K : KanComplex) {a b c d e : K.Obj}
     have e : (i=0 ∧ j=1) ∨ (i=0 ∧ j=3) ∨ (i=0 ∧ j=4) ∨
         (i=1 ∧ j=3) ∨ (i=1 ∧ j=4) ∨ (i=3 ∧ j=4) := by omega
     rcases e with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
-    · simpa only [f,if_pos rfl,if_neg (by decide : (1 : Nat)≠0)] using B.face0.trans A.face0.symm
+    · simpa [f] using B.face0.trans A.face0.symm
     · simpa [f] using C.face0.trans A.face2.symm
     · simpa [f] using D.face0.trans A.face3.symm
     · simpa [f] using C.face1.trans B.face2.symm
