@@ -41,7 +41,6 @@ theorem monicFlagFatHomeomorph_natural {X Y : SSet.{u}} (F : X ⟶ Y)
   erw [Y.monicFlagFatHomeomorph_apply,X.monicFlagFatHomeomorph_apply,
     monicFlagToFat_characteristic,monicFlagToFat_characteristic]
   erw [fatRealizationMap_characteristicAt]
-  rfl
 
 /-- Relabel a regular flag without changing its ordinal dimension or
 the strict increase of the original carrier dimensions. -/
