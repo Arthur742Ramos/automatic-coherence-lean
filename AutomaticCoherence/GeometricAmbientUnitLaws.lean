@@ -89,7 +89,7 @@ noncomputable def secondHalf : Path half (1:I) where
   toFun t := ⟨((t:ℝ)+1)/2,by
     constructor; · linarith [t.property.1]
     · linarith [t.property.2]⟩
-  continuous_toFun := ((continuous_subtype_val.add continuous_const).div_const _).subtype_mk (fun t => ⟨by linarith [t.property.1], by linarith [t.property.2]⟩)
+  continuous_toFun := ((continuous_subtype_val.add continuous_const).div_const _).subtype_mk (fun t => ⟨by simp only [Pi.add_apply]; linarith [t.property.1], by simp only [Pi.add_apply]; linarith [t.property.2]⟩)
   source' := Subtype.ext (by norm_num [half])
   target' := Subtype.ext (by norm_num)
 
@@ -112,8 +112,10 @@ theorem secondHalf_eval {a b c : Y} (p : Path a b) (q : Path b c) (t : I) :
   · have e : t=0 := Subtype.ext (by change (t:ℝ)=0; change ((t:ℝ)+1)/2≤1/2 at h; linarith [t.property.1])
     subst t
     rw [dif_pos h]
-    have hm : 2*(secondHalf 0 : ℝ) ∈ I := by simp [secondHalf,half]
-    have e : (⟨2*(secondHalf 0 : ℝ),hm⟩ : I)=1 := Subtype.ext (by norm_num [secondHalf,half])
+    have h0 : (secondHalf 0 : ℝ) = 1/2 := by
+      change (((0:I):ℝ)+1)/2 = 1/2; norm_num
+    have hm : 2*(secondHalf 0 : ℝ) ∈ I := by rw [h0]; exact ⟨by norm_num, by norm_num⟩
+    have e : (⟨2*(secondHalf 0 : ℝ),hm⟩ : I)=1 := Subtype.ext (by change 2*(secondHalf 0 : ℝ) = 1; rw [h0]; norm_num)
     rw [e,p.target,q.source]
   · rw [dif_neg h]
     congr 1

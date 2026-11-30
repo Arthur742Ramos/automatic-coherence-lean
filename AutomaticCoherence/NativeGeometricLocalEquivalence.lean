@@ -24,7 +24,7 @@ theorem KanComplex.geometricLocalFunctor_essSurj (a b : K.Obj) :
   intro z
   obtain ⟨p,⟨H⟩⟩ := K.realizedEdge_class_full z.as
   refine ⟨p,⟨?_⟩⟩
-  exact asIso (classOf H.symm : PObj (K.realizedEdge p) ⟶ z)
+  exact @asIso _ _ _ _ (classOf H.symm : PObj (K.realizedEdge p) ⟶ z) (IsIso.of_groupoid _)
 
 /-- The actual §3.3 geometric local functor is an equivalence. This
 works for the two fixed native endpoints without requiring strict
