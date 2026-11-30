@@ -50,7 +50,7 @@ theorem leaf_action_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K a b
       horizontal (classOf (K.realizedPath2 (leafAction F A))) (classOf (K.realizedPath2 (leafAction F B))) ≫ D at h
     change (horizontal (v F l) (v F r) ≫ C) ≫ _ =
       classOf ((geometricLeafTrack A).hcomp (geometricLeafTrack B)) ≫ (horizontal (v F l') (v F r') ≫ D)
-    rw [Category.assoc,h,←Category.assoc,←horizontal_comp,ihA,ihB,horizontal_comp,classOf_hcomp,Category.assoc]
+    erw [Category.assoc,h,←Category.assoc,←horizontal_comp,ihA,ihB,horizontal_comp,classOf_hcomp,Category.assoc]
 
 /-- Exact native leafwise gauge comparison, allowing a separate common
 final vertical filling choice and arbitrary nonstructural leaf tracks. -/
