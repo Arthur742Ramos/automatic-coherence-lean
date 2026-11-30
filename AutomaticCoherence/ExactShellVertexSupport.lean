@@ -47,7 +47,7 @@ theorem shellLabels_vertex_positive
     D.facetStar i t dt v hv v.coord V
   have inSupport := standardChart_star_lastVertex_in_support q h star
   let P := (D.facetLabels i).app (op (SimplexCategory.mk 0)) ⟨p.val,hi⟩
-  let E := CategoryTheory.nerveEquiv (RegularFlagFace (StdBlockSimplex.{u} m))
+  let E := CategoryTheory.nerveEquiv (C := RegularFlagFace (StdBlockSimplex.{u} m))
   have eq : P=E.symm h := by
     apply E.injective
     rw [E.apply_symm_apply]

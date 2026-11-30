@@ -45,10 +45,10 @@ theorem standardChart_star_lastVertex_in_support {m : Nat}
     (h : standardChartFlagLift.{u} m p ∈ nerveCoordinateOpenStar _ v) :
     let X := StdBlockSimplex.{u} m
     let w := X.secondFlagOriginalLastVertex.app (op (mk 0))
-      ((CategoryTheory.nerveEquiv (RegularFlagFace X)).symm v)
+      ((CategoryTheory.nerveEquiv (C := RegularFlagFace X)).symm v)
     0 < p.val (stdSimplex.obj₀Equiv.{u} (n := m) w) := by
   let X := StdBlockSimplex.{u} m
-  let C := (CategoryTheory.nerveEquiv (RegularFlagFace X)).symm v
+  let C := (CategoryTheory.nerveEquiv (C := RegularFlagFace X)).symm v
   let x := stdBlockLabel.{u} (𝟙 (mk m))
   let P := X.secondFlagOrderComplexHomeomorph
   let r := X.fatInteriorEquiv.symm (standardFatSection.{u} m p)

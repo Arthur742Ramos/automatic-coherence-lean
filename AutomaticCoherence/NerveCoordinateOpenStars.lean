@@ -15,7 +15,7 @@ open SimplexCategory
 
 noncomputable def nerveIndicator (C : Type u) [Category.{v} C] (v : C) :
     (CategoryTheory.nerve C).obj (op (mk 0)) → Bool := by
-  classical exact fun x => decide ((CategoryTheory.nerveEquiv C) x=v)
+  classical exact fun x => decide ((CategoryTheory.nerveEquiv (C := C)) x=v)
 
 theorem nerveIndicator_apply {C : Type u} [Category.{v} C] (v : C) {d : Nat}
     (F : ComposableArrows C d) (i : Fin (d+1)) :
@@ -41,7 +41,7 @@ theorem nerveCoordinateOpenStar_positiveChart_iff (C : Type u) [Category.{v} C]
       ∃ i : Fin (d+1), F.obj i=v := by
   let N := CategoryTheory.nerve C
   change 0 < N.realizationBadMass (nerveIndicator C v) (N.characteristicMapAt (mk d) F p) ↔ _
-  rw [realizationBadMass_chart]
+  erw [realizationBadMass_chart]
   constructor
   · intro h
     by_contra! H

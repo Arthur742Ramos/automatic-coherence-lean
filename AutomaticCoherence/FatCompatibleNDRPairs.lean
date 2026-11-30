@@ -76,7 +76,7 @@ simplex. The fat companion below is exactly over this same NDR. -/
 noncomputable def thinPair (m : Nat) : BoundaryNDR (mk m).toTopObj (simplexCoordinateBoundary m) :=
   ⟨thinHeight m,thinMove m,thinHeight_zero m,thinMove_start m,thinMove_fixed m,thinMove_end m⟩
 
-private noncomputable def fatRadialChartMap (m : Nat) :
+noncomputable def fatRadialChartMap (m : Nat) :
     FatRealizationChartMap (StdBlockSimplex.{u} m) C(I,(StdBlockSimplex.{u} m).fatRealization) where
   chart d x := (((StdBlockSimplex.{u} m).fatCharacteristic x).comp
     ((radialChart (stdSimplex.objEquiv x)).comp ⟨Prod.swap,continuous_swap⟩)).curry
