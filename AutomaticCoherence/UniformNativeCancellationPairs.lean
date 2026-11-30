@@ -71,7 +71,7 @@ theorem erase_pivot_chain {S : Finset (V n)} (c : Chain S) (h : ¬Old S) :
     Chain (S.erase (pivot S h)) := fun {_ _} hx hy => c (Finset.mem_of_mem_erase hx) (Finset.mem_of_mem_erase hy)
 
 theorem on_top_ne_pivot {S : Finset (V n)} (h : ¬Old S) (t : I n) :
-    Vertex.top t≠pivot S h := fun e => Vertex.noConfusion e
+    Vertex.top t≠pivot S h := fun e => by unfold pivot at e; cases e
 
 theorem erase_pivot_not_old {S : Finset (V n)} (h : ¬Old S) :
     ¬Old (S.erase (pivot S h)) := by

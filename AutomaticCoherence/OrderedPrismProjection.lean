@@ -44,11 +44,11 @@ theorem standardPrism_fst {n : ℕ} (z : I × (mk n).toTopObj) :
       change (∑ b : Fin 2, if a=i then mass z (a,b) else 0)=_
       by_cases h : a=i
       · subst a
-        simpa only [if_pos rfl] using mass_slot_sum z i
+        simpa only [if_pos rfl, if_true, ite_true] using mass_slot_sum z i
       · simp [h]
     simp_rw [E]
     simp
-  erw [standardPrism_chart j ⟨z,hj⟩,chamber_realizes_mass,realizedFinMass_push]
+  rw [standardPrism_chart j ⟨z,hj⟩,chamber_realizes_mass,realizedFinMass_push]
   let c : IsChain T := image_chain (F:=F) (positions_chain j)
   let h : T.Nonempty := (positions_nonempty j).image F
   let e := massIso c h
@@ -75,13 +75,13 @@ theorem standardPrism_fst {n : ℕ} (z : I × (mk n).toTopObj) :
     have hs : Finset.univ.filter (fun j => f j=i)={a} := by ext b; simp [←fa,fi.eq_iff]
     rw [hs,Finset.sum_singleton,w]
   unfold realizedFinMass
-  erw [←labels,(orderedNerve.{u} (Fin (n+1))).characteristicMapAt_naturality,pt]
+  rw [←labels,(orderedNerve.{u} (Fin (n+1))).characteristicMapAt_naturality,pt]
 
 theorem realizePrism_fst {P : Type} [PartialOrder P]
     (A : (orderedNerve.{u} P).Subcomplex) (t : I) (z : SSet.nnToTop.obj A.toSSet) :
     SSet.nnToTop.map (prismFst P) (realizePrism A (t,z))=SSet.nnToTop.map A.ι z := by
   obtain ⟨n,x,w,rfl⟩ := A.toSSet.exists_characteristic_preimage z
-  erw [realizePrism_chart]
+  rw [realizePrism_chart]
   have e : orderedNerveMap.{u} (pairOrd x.val.down) ≫ prismFst P =
       orderedNerveMap.{u} (firstOrd (Fin (n+1))) ≫ orderedNerveMap x.val.down := rfl
   have eq := congrArg (fun m => SSet.nnToTop.map m (standardPrism.{u} n (t,w))) e
@@ -96,7 +96,7 @@ theorem realizePrism_fst {P : Type} [PartialOrder P]
   rw [standardPrism_fst]
   change SSet.nnToTop.map (orderedNerveMap.{u} x.val.down)
     ((orderedNerve.{u} (Fin (n+1))).characteristicMapAt (mk n) (ULift.up OrderHom.id) w) = _
-  erw [characteristicMapAt_map]
+  rw [characteristicMapAt_map]
   exact characteristicMapAt_map (orderedNerveMap.{u} x.val.down) (mk n) (ULift.up OrderHom.id) w
 
 end SSet.OrderedPrismMass

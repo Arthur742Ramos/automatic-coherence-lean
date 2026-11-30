@@ -21,11 +21,11 @@ def cylinder (X : SSet.{u}) : SSet.{u} where
   obj a := X.obj a × ULift.{u} (Time a.unop)
   map f := ↾fun v => (X.map f v.1,ULift.up (timeMap f v.2.down))
   map_id a := by
-    ext v; apply Prod.ext
+    ext v : 3; apply Prod.ext
     · exact ConcreteCategory.congr_hom (X.map_id a) v.1
     · rfl
   map_comp f g := by
-    ext v; apply Prod.ext
+    ext v : 3; apply Prod.ext
     · exact ConcreteCategory.congr_hom (X.map_comp f g) v.1
     · rfl
 
@@ -34,13 +34,13 @@ def atTime (X : SSet.{u}) (t : Fin 2) : X⟶cylinder X where
   naturality _ _ _ := rfl
 
 def cylinderProj (X : SSet.{u}) : cylinder X⟶X where
-  app _ := Prod.fst
+  app _ := ↾Prod.fst
   naturality _ _ _ := rfl
 
 def pathUncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) : cylinder X⟶Y where
   app a := ↾fun v => (H.app a v.1).app a (prismPoint a.unop v.2.down)
   naturality a b f := by
-    ext v
+    ext v : 3
     have eq := ConcreteCategory.congr_hom (H.naturality f) v.1
     change H.app b (X.map f v.1)=prismMap f.unop≫H.app a v.1 at eq
     change (H.app b (X.map f v.1)).app b (prismPoint b.unop (timeMap f v.2.down)) =
@@ -59,11 +59,12 @@ def pathCurry {X Y : SSet.{u}} (F : cylinder X⟶Y) : X⟶pathObject Y where
         have e : (projection (a:=c.unop) (b:=a.unop) ((Prism.{u} a.unop).map f p)).op = g≫f := rfl
         change F.app c (X.map (projection (a:=c.unop) (b:=a.unop) ((Prism.{u} a.unop).map f p)).op x,_) = _
         rw [e,FunctorToTypes.map_comp_apply]
-        exact ConcreteCategory.congr_hom (F.naturality f) (X.map g x,ULift.up (time (a:=b.unop) (b:=a.unop) p)) }
+        exact ConcreteCategory.congr_hom (F.naturality f)
+          ((X.map g x,ULift.up (time (a:=b.unop) (b:=a.unop) p)) : X.obj b × ULift.{u} (Time b.unop)) }
   naturality a b f := by
-    ext x; apply NatTrans.ext
+    ext x : 3; apply NatTrans.ext
     funext c
-    ext p
+    ext p : 3
     let g := (projection (a:=c.unop) (b:=b.unop) p).op
     have e : (projection (a:=c.unop) (b:=a.unop) ((prismMap f.unop).app c p)).op=f≫g := rfl
     change F.app c (X.map g (X.map f x),_) =
@@ -76,7 +77,7 @@ theorem atTime_uncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) (t : Fin 2) :
 
 theorem curry_eval {X Y : SSet.{u}} (F : cylinder X⟶Y) (t : Fin 2) :
     pathCurry F≫eval Y t=atTime X t≫F := by
-  apply NatTrans.ext; funext a; ext x
+  apply NatTrans.ext; funext a; ext x : 3
   let p := prismPoint a.unop (timeConstant a.unop t)
   have e : (projection (a:=a.unop) (b:=a.unop) p).op=𝟙 a := rfl
   change F.app a (X.map (projection (a:=a.unop) (b:=a.unop) p).op x,
@@ -85,8 +86,8 @@ theorem curry_eval {X Y : SSet.{u}} (F : cylinder X⟶Y) (t : Fin 2) :
 
 theorem curry_uncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) :
     pathCurry (pathUncurry H)=H := by
-  apply NatTrans.ext; funext a; ext x
-  apply NatTrans.ext; funext b; ext p
+  apply NatTrans.ext; funext a; ext x : 3
+  apply NatTrans.ext; funext b; ext p : 3
   let g := (projection (a:=b.unop) (b:=a.unop) p).op
   let t := prismPoint b.unop (time (a:=b.unop) (b:=a.unop) p)
   have q := ConcreteCategory.congr_hom (H.naturality g) x
@@ -101,7 +102,7 @@ theorem curry_uncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) :
 
 theorem uncurry_curry {X Y : SSet.{u}} (F : cylinder X⟶Y) :
     pathUncurry (pathCurry F)=F := by
-  apply NatTrans.ext; funext a; ext v
+  apply NatTrans.ext; funext a; ext v : 3
   let p := prismPoint a.unop v.2.down
   have e : (projection (a:=a.unop) (b:=a.unop) p).op=𝟙 a := rfl
   change F.app a (X.map (projection (a:=a.unop) (b:=a.unop) p).op v.1,
@@ -113,8 +114,8 @@ theorem curry_post {X Y Z : SSet.{u}} (F : cylinder X⟶Y) (p : Y⟶Z) :
 
 theorem curry_const {X Y : SSet.{u}} (f : X⟶Y) :
     pathCurry (cylinderProj X≫f)=f≫constantPath Y := by
-  apply NatTrans.ext; funext a; ext x
-  apply NatTrans.ext; funext b; ext p
+  apply NatTrans.ext; funext a; ext x : 3
+  apply NatTrans.ext; funext b; ext p : 3
   let g := (projection (a:=b.unop) (b:=a.unop) p).op
   exact ConcreteCategory.congr_hom (f.naturality g) x
 

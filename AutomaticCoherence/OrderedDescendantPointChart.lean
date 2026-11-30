@@ -17,7 +17,7 @@ universe u
 
 noncomputable section
 variable {n k : Nat} (order : LinearOrder (ActiveVertex n (k+1)))
-private abbrev Y (n k : Nat) (order : LinearOrder (ActiveVertex n (k+1))) := orderedDescendantSSet.{u} n k order
+abbrev Y (n k : Nat) (order : LinearOrder (ActiveVertex n (k+1))) := orderedDescendantSSet.{u} n k order
 
 abbrev orderedGridCoordinates : C(SSet.nnToTop.obj (Y n k order),(mk n).toTopObj) :=
   (orderedDescendantCoordinates n k order).descend
