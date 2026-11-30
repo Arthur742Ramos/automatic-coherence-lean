@@ -13,17 +13,6 @@ open unitInterval
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private theorem topMap_comp_point {a b c : SimplexCategory} (f : a⟶b) (g : b⟶c)
-    (x : a.toTopObj) : SimplexCategory.toTopMap (f≫g) x =
-      SimplexCategory.toTopMap g (SimplexCategory.toTopMap f x) :=
-  congrArg (fun h : SimplexCategory.nnToTop₀.obj a ⟶ SimplexCategory.nnToTop₀.obj c => h x)
-    (SimplexCategory.nnToTop₀.map_comp f g)
-
-private theorem topMap_id_point (a : SimplexCategory) (x : a.toTopObj) :
-    SimplexCategory.toTopMap (𝟙 a) x = x :=
-  congrArg (fun h : SimplexCategory.nnToTop₀.obj a ⟶ SimplexCategory.nnToTop₀.obj a => h x)
-    (SimplexCategory.nnToTop₀.map_id a)
-
 private theorem path2Cone_eq_mix (u t : I) : path2Cone (u,t) =
     SimplexCategory.mix (SimplexCategory.mk 2) u (path2Cone (0,t)) (path2Cone (1,t)) := by
   unfold path2Cone
