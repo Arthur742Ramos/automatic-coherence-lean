@@ -24,7 +24,8 @@ noncomputable def TimedPath.unit {X : Type*} [TopologicalSpace X] {a b : X} (p :
   source := p.source
   target := by
     change p ⟨((1:Nat):ℝ),_⟩=b
-    simpa only [Nat.cast_one] using p.target
+    simp only [Nat.cast_one]
+    exact p.target
 
 noncomputable def TimedPath.normalized {X : Type*} [TopologicalSpace X] {a b : X} {n : Nat}
     (p : TimedPath n a b) : Path a b where
@@ -83,9 +84,13 @@ theorem route_timed_eval {a b : K.Obj} {T U : Tree K a b} (R : Route T U) (t : �
   | trans H J ihH ihJ => exact (ihH t).trans (ihJ t)
   | symm H ih => exact (ih t).symm
   | left H r ih =>
-    simp only [timedTree,TimedPath.append_eval,route_duration H,ih t]
+    simp only [timedTree]
+    erw [TimedPath.append_eval,TimedPath.append_eval]
+    simp only [route_duration H,ih t]
   | right l H ih =>
-    simp only [timedTree,TimedPath.append_eval,ih]
+    simp only [timedTree]
+    erw [TimedPath.append_eval,TimedPath.append_eval]
+    simp only [ih]
 
 theorem route_reference_path {a b : K.Obj} {T U : Tree K a b} (R : Route T U) :
     referencePath T=referencePath U := by
