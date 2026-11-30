@@ -1,0 +1,19 @@
+module
+
+public import Mathlib
+public import AutomaticCoherence.NativeGeometricBiequivalence
+
+@[expose] public section
+
+open HigherLambdaModel.Lambda.ExtensionalKan
+#print axioms GeometricTrack.ambient_associator_natural
+#print axioms GeometricTrack.ambient_left_natural
+#print axioms GeometricTrack.ambientPentagon
+#print axioms GeometricTrackClasses.morphism_has_track
+#print axioms GeometricTrackClasses.pathBicategory
+#print axioms GeometricTrackClasses.pathAdjointEquivalence
+#print axioms GeometricTrackClasses.pathAdjointEquivalence_hom
+#print axioms KanComplex.geometricPseudofunctor
+#print axioms KanComplex.geometricPseudofunctor_mapFunctor
+#print axioms KanComplex.geometricPseudofunctor_essential_objects
+#print axioms KanComplex.geometricBiequivalence

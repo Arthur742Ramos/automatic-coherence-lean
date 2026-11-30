@@ -1,0 +1,85 @@
+module
+
+public import Mathlib
+public import AutomaticCoherence.NativeIntervalMarkedSuccessor
+
+@[expose] public section
+
+open CategoryTheory Opposite Simplicial
+namespace SSet.NativeIntervalDescendants
+universe u
+open NativeSubdivisionCylinder
+open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
+
+noncomputable section
+local instance (k : Nat) : LinearOrder (L k) := stageOrder k
+
+def originalMax (k : Nat) (v : L k) : Fin 2 := (originalSupport k v).sup id
+
+theorem originalMax_eq_max {k : Nat} {v : L k} (h : (originalSupport k v).Nonempty) :
+    originalMax k v=(originalSupport k v).max' h := by
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro x hx
+    exact Finset.le_max' _ _ hx
+  · exact Finset.le_sup (f := id) (Finset.max'_mem _ h)
+
+theorem originalMax_zero (v : L 0) : originalMax 0 v=v := by
+  simp [originalMax,originalSupport]
+
+theorem originalMax_mono_on {k : Nat} {T : Finset (L k)}
+    (valid : supported Finset.univ k T) {x y : L k} (hx : x∈T) (hy : y∈T) (le : x≤y) :
+    originalMax k x≤originalMax k y := by
+  classical
+  cases k with
+  | zero =>
+    rw [originalMax_zero,originalMax_zero]
+    exact le
+  | succ k =>
+    obtain ⟨W,⟨V,prev,chain⟩,sub⟩ := valid
+    have cmp : childFace x ⊆ childFace y ∨ childFace y ⊆ childFace x :=
+      chain.2.2 _ (sub hx) _ (sub hy)
+    apply Finset.sup_mono
+    exact originalSupport_parent_union (order_subset_of_comp cmp le)
+
+theorem originalMax_last {k : Nat} {F : Finset (L k)} (h : F.Nonempty)
+    (valid : supported Finset.univ k F) :
+    originalMax (k+1) F=originalMax k (F.max' h) := by
+  have lastmem := Finset.max'_mem F h
+  apply le_antisymm
+  · apply Finset.sup_le
+    intro i hi
+    change i∈F.biUnion (originalSupport k) at hi
+    obtain ⟨v,hv,hi⟩ := Finset.mem_biUnion.mp hi
+    exact (Finset.le_sup (f := id) hi).trans
+      (originalMax_mono_on valid hv lastmem (Finset.le_max' _ _ hv))
+  · apply Finset.sup_mono
+    intro i hi
+    change i∈F.biUnion (originalSupport k)
+    exact Finset.mem_biUnion.mpr ⟨_,lastmem,hi⟩
+
+/-- Native original shell labelling of every marked physical grid. -/
+def originalShell (k : Nat) : (Marked.{u} k).toSSet ⟶ (SSet.boundary.{u} 1).toSSet where
+  app a p := by
+    let q := p.val.val
+    let f : Fin (a.unop.len+1) →o Fin 2 :=
+      ⟨fun i => originalMax k (q.down i),fun i j h =>
+        originalMax_mono_on p.val.property
+          ((SourcePair.pointSupport_mem q _).mpr ⟨i,rfl⟩)
+          ((SourcePair.pointSupport_mem q _).mpr ⟨j,rfl⟩) (q.down.monotone h)⟩
+    refine ⟨stdSimplex.objMk f,?_⟩
+    obtain ⟨deleted,face⟩ := p.property
+    intro all
+    obtain ⟨i,hi⟩ := all deleted
+    have hs := originalSupport_in face ((SourcePair.pointSupport_mem q _).mpr ⟨i,rfl⟩)
+    have mem : originalMax k (q.down i)∈originalSupport k (q.down i) := by
+      rw [originalMax_eq_max hs.1]
+      exact Finset.max'_mem _ _
+    have avoid := hs.2 mem
+    change originalMax k (q.down i)=deleted at hi
+    rw [hi] at avoid
+    simp at avoid
+  naturality _ _ _ := rfl
+
+end
+end SSet.NativeIntervalDescendants

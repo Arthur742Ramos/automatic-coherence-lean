@@ -1,0 +1,29 @@
+module
+
+public import Mathlib
+public import AutomaticCoherence.NativeFrontSeedUnconditional
+
+@[expose] public section
+
+open HigherLambdaModel.Lambda.ExtensionalKan
+#check KanComplex.mixedWitness_native
+#check KanComplex.pentagonWitness_native
+#check KanComplex.frontSeedFS1_native
+#check KanComplex.frontSeedFS2_native
+#check ExtensionalKanComplex.toFrontSeedCoherentNative
+#check ExtensionalKanComplex.toCoherentNative
+#print axioms KanComplex.whiskerLeftWhiskerRightMidFillerTetrahedronExact
+#print axioms KanComplex.reverseParallelTetrahedron
+#print axioms KanComplex.mixedTransportFirst
+#print axioms KanComplex.mixedTransportSecond
+#print axioms KanComplex.mixedTransportThird
+#print axioms KanComplex.mixedNormalizedBoundary_native
+#print axioms KanComplex.mixedWitness_native
+#print axioms KanComplex.frontSeedFS1_native
+#print axioms KanComplex.pentagonWitness_native
+#print axioms KanComplex.frontSeedFS2_native
+#print axioms KanComplex.fixedRecipe_nativeWitnesses
+#print axioms ExtensionalKanComplex.toFrontSeedCoherentNative
+#print axioms ExtensionalKanComplex.toFrontSeedCoherentNative_forget
+#print axioms ExtensionalKanComplex.toCoherentNative
+#print axioms ExtensionalKanComplex.toCoherentNative_forget
