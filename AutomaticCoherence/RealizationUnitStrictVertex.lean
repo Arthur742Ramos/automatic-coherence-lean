@@ -27,15 +27,17 @@ private theorem vertex_unit_natural (X : SSet.{u}) (a : X.obj (op (mk 0))) :
     vertexCharacteristic a≫nnSSetTopAdj.unit.app X=
       singularCharacteristic ((nnSSetTopAdj.unit.app X).app _ a) := by
   apply NatTrans.ext
-  funext c w
-  exact congrFun ((nnSSetTopAdj.unit.app X).naturality (stdSimplex.objEquiv w).op) a
+  funext c
+  ext w
+  exact ConcreteCategory.congr_hom ((nnSSetTopAdj.unit.app X).naturality (stdSimplex.objEquiv w).op) a
 
 private theorem singular_vertex_map_exact {Y : TopCat.{u}}
     (σ : Δ[0]⟶TopCat.nnToSSet.obj Y) :
     singularCharacteristic (σ.app (op (mk 0)) (stdSimplex.objEquiv.symm (𝟙 (mk 0))))=σ := by
   let I := stdSimplex.objEquiv.{u}.symm (𝟙 (mk 0))
   apply NatTrans.ext
-  funext a w
+  funext a
+  ext w
   let f := stdSimplex.objEquiv w
   have e : (Δ[0] : SSet.{u}).map f.op I=w := by
     apply stdSimplex.objEquiv.injective
@@ -50,7 +52,8 @@ private theorem singular_vertex_map_exact {Y : TopCat.{u}}
 private theorem ordinary_empty_boundary {Y : SSet.{u}}
     (a b : (SSet.boundary.{u} 0).toSSet⟶Y) : a=b := by
   apply NatTrans.ext
-  funext c w
+  funext c
+  ext w
   exfalso
   have absent := w.property
   change ¬Function.Surjective (stdSimplex.objEquiv w.val).toOrderHom at absent

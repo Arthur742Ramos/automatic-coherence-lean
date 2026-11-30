@@ -82,7 +82,8 @@ theorem cancellationPrism_start :
 theorem cancellationPrism_end :
     OrdinalCarrierData.endpoint 1 ≫ C.cancellationPrism=C.bottomLast ≫ C.topToCylinder := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply ULift.ext
   apply OrderHom.ext
@@ -95,7 +96,8 @@ all simplicial degrees, including all degeneracies. -/
 theorem cancellationPrism_constant_projection :
     C.cancellationPrism ≫ C.retractTop=C.bottomProjection ≫ C.bottomLast := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply ULift.ext
   apply OrderHom.ext

@@ -27,7 +27,8 @@ def constantPath (Y : SSet.{u}) : Y ⟶ pathObject Y where
   naturality a b f := by
     ext y
     apply NatTrans.ext
-    funext c p
+    funext c
+    ext p
     change Y.map (projection (a:=c.unop) (b:=b.unop) p).op (Y.map f y) =
       Y.map (projection (a:=c.unop) (b:=a.unop) ((prismMap f.unop).app c p)).op y
     have e : (projection (a:=c.unop) (b:=a.unop) ((prismMap f.unop).app c p)).op =
@@ -36,7 +37,8 @@ def constantPath (Y : SSet.{u}) : Y ⟶ pathObject Y where
 
 theorem constantPath_eval (Y : SSet.{u}) (i : Fin 2) : constantPath Y ≫ eval Y i = 𝟙 Y := by
   apply NatTrans.ext
-  funext a y
+  funext a
+  ext y
   change Y.map (projection (a:=a.unop) (b:=a.unop) (prismPoint a.unop (timeConstant a.unop i))).op y=y
   have e : projection (a:=a.unop) (b:=a.unop)
       (prismPoint a.unop (timeConstant a.unop i)) = 𝟙 _ := by

@@ -127,7 +127,8 @@ theorem extendStep :
             exact localValue_eq localExtension q oldq T new eq contained }
   refine ⟨g,?_⟩
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   change globalValue localExtension a ((inclusionOfLE (D.layer_inclusion old (Nat.le_succ n))).app a p)=_
   have pp : ((inclusionOfLE (D.layer_inclusion old (Nat.le_succ n))).app a p).val∈(D.layer old n).obj a :=
     p.property

@@ -128,7 +128,8 @@ theorem carrierPrism_start
     OrdinalCarrierData.endpoint 0 ≫ D.carrierPrism geom =
       D.facePosetLastVertex ≫ D.shellLabels geom := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply stdSimplex.objEquiv.injective
   apply SimplexCategory.Hom.ext

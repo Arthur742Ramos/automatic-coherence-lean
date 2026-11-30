@@ -52,7 +52,7 @@ def glueSides {X Y : SSet.{u}} (S : Fin 2 → (X⟶Y)) : (cylinderEnds X).toSSet
     have e : endIndex q=endIndex p := end_is_constant p (f.unop.toOrderHom 0)
     change (S (endIndex q)).app b (X.map f p.val.1)=Y.map f ((S (endIndex p)).app a p.val.1)
     rw [e]
-    exact congrFun ((S (endIndex p)).naturality f) p.val.1
+    exact ConcreteCategory.congr_hom ((S (endIndex p)).naturality f) p.val.1
 
 theorem glueSides_face {X Y : SSet.{u}} (S : Fin 2 → (X⟶Y)) (t : Fin 2) :
     endInCylinder X t≫glueSides S=S t := rfl

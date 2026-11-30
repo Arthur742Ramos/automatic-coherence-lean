@@ -72,7 +72,8 @@ theorem originalTriangle_inverse :
     originalTriangle.{u} ≫ originalTriangleInverse = 𝟙 _ ∧ originalTriangleInverse.{u} ≫ originalTriangle = 𝟙 _ := by
   constructor
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     exact stdSimplex.objEquiv.symm_apply_apply p
   · rfl
 

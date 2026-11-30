@@ -75,7 +75,8 @@ noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
 
 theorem glue_old : inclusionOfLE (B := A ⊔ SSet.Subcomplex.range c) le_sup_left ≫ D.glue = D.old := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   exact D.slot_old a p
 
 end RelativeChartRangeGluing
@@ -91,7 +92,8 @@ private theorem RelativeChartRangeGluing.glue_over {Y V K L : SSet.{u}} {A : Y.S
           V ⟶ (A ⊔ Subcomplex.range c).toSSet) ≫ v) :
     D.glue ≫ p=v := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   rcases (show x.val∈A.obj a ∨ x.val∈Set.range (c.app a) from x.property) with old|⟨t,ht'⟩
   · let z : A.toSSet.obj a := ⟨x.val,old⟩
     have e : (inclusionOfLE (B:=A ⊔ Subcomplex.range c) le_sup_left).app a z=x := Subtype.ext rfl

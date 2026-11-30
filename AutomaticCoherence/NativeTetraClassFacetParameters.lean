@@ -72,7 +72,8 @@ theorem originalTetrahedron_inverse :
     originalTetrahedron.{u} ≫ originalTetrahedronInverse = 𝟙 _ ∧ originalTetrahedronInverse.{u} ≫ originalTetrahedron = 𝟙 _ := by
   constructor
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     exact stdSimplex.objEquiv.symm_apply_apply p
   · rfl
 

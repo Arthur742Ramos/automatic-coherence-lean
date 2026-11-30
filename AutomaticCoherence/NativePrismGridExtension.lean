@@ -116,13 +116,15 @@ theorem gridBoundaryMaps
           · rw [dif_neg hq] }
   refine ⟨old,?_,?_⟩
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     change boundarySlot g h a ((bottomMap B).app a p)=g.app a p
     unfold boundarySlot
     rw [dif_pos (show ∀ i, (((bottomMap B).app a p).val.down i).2=0 from fun _ => rfl)]
     rfl
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     let q := (markedPrismMap B).app a p
     change boundarySlot g h a q=h.app a p
     have qm : ∀ i, (q.val.down i).1∈B := fun i => (p.down i).1.property

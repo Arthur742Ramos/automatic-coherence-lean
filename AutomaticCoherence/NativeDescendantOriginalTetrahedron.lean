@@ -42,7 +42,8 @@ theorem originalTetrahedronShell_natural :
 theorem originalTetrahedronShell_identity :
     originalTetrahedronShell.{u} ≫ originalShell 0=𝟙 _ := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply stdSimplex.objEquiv.injective
   apply SimplexCategory.Hom.ext

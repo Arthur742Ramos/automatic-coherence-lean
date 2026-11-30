@@ -28,7 +28,8 @@ theorem actualBoundaryGrid_canonical {X : SSet.{u}} {k : Nat}
       = originalShell (k+1+1) := by
   classical
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply stdSimplex.objEquiv.injective
   apply SimplexCategory.Hom.ext

@@ -9,7 +9,7 @@ open CategoryTheory Opposite
 namespace SSet
 open SimplexCategory
 
-private theorem nextNativeSkeleton_core_any (X : SSet.{u}) {n : Nat} {a : SimplexCategory}
+theorem nextNativeSkeleton_core_any (X : SSet.{u}) {n : Nat} {a : SimplexCategory}
     (x : X.obj (op a)) (hi : x ∈ (X.nativeSkeleton (n+1)).obj (op a))
     (lo : x ∉ (X.nativeSkeleton n).obj (op a)) :
     ∃ (y : X.nonDegenerate (n+1)) (f : a ⟶ mk (n+1)),
@@ -31,7 +31,7 @@ structure NativeSkeletonGluing (X : SSet.{u}) (n : Nat) (Y : SSet.{u}) where
 namespace NativeSkeletonGluing
 variable {X Y : SSet.{u}} {n : Nat} (B : NativeSkeletonGluing X n Y)
 
-private noncomputable def descendApp (a : SimplexCategoryᵒᵖ)
+noncomputable def descendApp (a : SimplexCategoryᵒᵖ)
     (x : (X.nativeSkeleton (n+1)).toSSet.obj a) : Y.obj a := by
   classical
   exact if h : x.val∈(X.nativeSkeleton n).obj a then B.old.app a ⟨x.val,h⟩
@@ -39,7 +39,7 @@ private noncomputable def descendApp (a : SimplexCategoryᵒᵖ)
       let core := nextNativeSkeleton_core_any X x.val x.property h
       (B.chart core.choose).app a (stdSimplex.objEquiv.symm core.choose_spec.choose)
 
-private theorem descendApp_old {a : SimplexCategoryᵒᵖ}
+theorem descendApp_old {a : SimplexCategoryᵒᵖ}
     (x : (X.nativeSkeleton n).toSSet.obj a) :
     B.descendApp a ((X.nativeSkeletonStep n).app a x)=B.old.app a x := by
   classical
@@ -48,7 +48,7 @@ private theorem descendApp_old {a : SimplexCategoryᵒᵖ}
   rw [dif_pos h]
   rfl
 
-private theorem descendApp_chart {a : SimplexCategoryᵒᵖ} (y : X.nonDegenerate (n+1))
+theorem descendApp_chart {a : SimplexCategoryᵒᵖ} (y : X.nonDegenerate (n+1))
     (z : (StdBlockSimplex.{u} (n+1)).obj a) :
     B.descendApp a ((X.nativeSkeletonTopChart y).app a z) = (B.chart y).app a z := by
   classical
@@ -73,7 +73,7 @@ private theorem descendApp_chart {a : SimplexCategoryᵒᵖ} (y : X.nonDegenerat
     rw [dif_pos h]
     have hd : z∈(SSet.boundary.{u} (n+1)).obj a :=
       fun S => epi (epi_iff_surjective.mpr S)
-    have H := congrFun (congrArg (fun G : (SSet.boundary.{u} (n+1)).toSSet ⟶ Y => G.app a)
+    have H := ConcreteCategory.congr_hom (congrArg (fun G : (SSet.boundary.{u} (n+1)).toSSet ⟶ Y => G.app a)
       (B.agree y)) ⟨z,hd⟩
     exact H.symm
 
@@ -82,7 +82,7 @@ formula does not require an arbitrary choice of non-epi attachment,
 which is handled by exact agreement on the boundary. -/
 noncomputable def descend :
     (X.nativeSkeleton (n+1)).toSSet ⟶ Y where
-  app := B.descendApp
+  app a := ↾B.descendApp a
   naturality {a b} f := by
     ext x
     change B.descendApp b ((X.nativeSkeleton (n+1)).toSSet.map f x) =
@@ -93,7 +93,7 @@ noncomputable def descend :
       rw [←e,B.descendApp_old]
       have eq : (X.nativeSkeleton (n+1)).toSSet.map f ((X.nativeSkeletonStep n).app a v) =
         (X.nativeSkeletonStep n).app b ((X.nativeSkeleton n).toSSet.map f v) :=
-        congrFun ((X.nativeSkeletonStep n).naturality f) v
+        ConcreteCategory.congr_hom ((X.nativeSkeletonStep n).naturality f) v
       rw [eq,B.descendApp_old]
       exact ConcreteCategory.congr_hom (B.old.naturality f) v
     · obtain ⟨y,g,_,eg,_⟩ := nextNativeSkeleton_core_any X x.val x.property h
@@ -102,19 +102,21 @@ noncomputable def descend :
       rw [←e,B.descendApp_chart]
       have eq : (X.nativeSkeleton (n+1)).toSSet.map f ((X.nativeSkeletonTopChart y).app a z) =
         (X.nativeSkeletonTopChart y).app b ((StdBlockSimplex.{u} (n+1)).map f z) :=
-        (congrFun ((X.nativeSkeletonTopChart y).naturality f) z).symm
+        (ConcreteCategory.congr_hom ((X.nativeSkeletonTopChart y).naturality f) z).symm
       rw [eq,B.descendApp_chart]
-      exact congrFun ((B.chart y).naturality f) z
+      exact ConcreteCategory.congr_hom ((B.chart y).naturality f) z
 
 theorem descend_old : X.nativeSkeletonStep n ≫ B.descend = B.old := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   exact B.descendApp_old x
 
 theorem descend_chart (y : X.nonDegenerate (n+1)) :
     X.nativeSkeletonTopChart y ≫ B.descend = B.chart y := by
   apply NatTrans.ext
-  funext a z
+  funext a
+  ext z
   exact B.descendApp_chart y z
 
 /-- Uniqueness for the actual attaching family, so this genuinely
@@ -124,18 +126,19 @@ theorem descend_unique (g : (X.nativeSkeleton (n+1)).toSSet ⟶ Y)
     (chart : ∀ y, X.nativeSkeletonTopChart y ≫ g=B.chart y) :
     g=B.descend := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   by_cases h : x.val∈(X.nativeSkeleton n).obj a
   · let v : (X.nativeSkeleton n).toSSet.obj a := ⟨x.val,h⟩
     have e : (X.nativeSkeletonStep n).app a v=x := Subtype.ext rfl
     rw [←e]
-    have H := congrFun (congrArg (fun f : (X.nativeSkeleton n).toSSet ⟶ Y => f.app a) old) v
+    have H := ConcreteCategory.congr_hom (congrArg (fun f : (X.nativeSkeleton n).toSSet ⟶ Y => f.app a) old) v
     exact H.trans (B.descendApp_old v).symm
   · obtain ⟨y,g',_,eg,_⟩ := nextNativeSkeleton_core_any X x.val x.property h
     let z : (StdBlockSimplex.{u} (n+1)).obj a := stdSimplex.objEquiv.symm g'
     have e : (X.nativeSkeletonTopChart y).app a z=x := Subtype.ext eg.symm
     rw [←e]
-    have H := congrFun (congrArg (fun f : StdBlockSimplex (n+1) ⟶ Y => f.app a) (chart y)) z
+    have H := ConcreteCategory.congr_hom (congrArg (fun f : StdBlockSimplex (n+1) ⟶ Y => f.app a) (chart y)) z
     exact H.trans (B.descendApp_chart y z).symm
 
 end NativeSkeletonGluing

@@ -30,7 +30,7 @@ private def toSide {m : ℕ} {a : SimplexCategory}
   naturality a c f := by
     ext p
     apply Subtype.ext
-    exact congrFun ((prismMap (stdSimplex.objEquiv b.val)).naturality f) p
+    exact ConcreteCategory.congr_hom ((prismMap (stdSimplex.objEquiv b.val)).naturality f) p
 
 private theorem toSide_uncurry {Y : SSet.{u}} {m : ℕ} {a : SimplexCategory}
     (H : (SSet.boundary.{u} (m+1)).toSSet ⟶ pathObject Y)

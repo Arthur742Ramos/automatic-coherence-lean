@@ -95,7 +95,7 @@ noncomputable def oldPrismMap : (layer.{u} n (n+1)).toSSet ⟶ Y where
       change U.app b ((SSet.boundary.{u} n).toSSet.map f (markedLabel p.val proper)) =
         prismMap f.unop ≫ U.app a (markedLabel p.val proper) at eq
       rw [eq]
-      have ev := congrFun ((U.app a (markedLabel p.val proper)).naturality f)
+      have ev := ConcreteCategory.congr_hom ((U.app a (markedLabel p.val proper)).naturality f)
         (prismPoint a.unop (time (a:=a.unop) (b:=mk n) p.val))
       exact ev
     · have h : bottomOnly q.val := fun i => bot (f.unop.toOrderHom i)

@@ -105,10 +105,10 @@ noncomputable def mixedOldMap : (start.{u} i).toSSet ⟶ Y where
       change U.app b ((SSet.horn.{u} (d+1) i).toSSet.map f (hornLabel p.val proper)) =
           prismMap f.unop ≫ U.app a (hornLabel p.val proper) at eq
       rw [eq]
-      exact congrFun ((U.app a (hornLabel p.val proper)).naturality f)
+      exact ConcreteCategory.congr_hom ((U.app a (hornLabel p.val proper)).naturality f)
         (prismPoint a.unop (time (a:=a.unop) (b:=mk (d+1)) p.val))
     · have hq : fixedTime q.val t := fun k => ht (f.unop.toOrderHom k)
       rw [mixedSlot_time U V overlap a p t ht,mixedSlot_time U V overlap b q t hq]
-      exact congrFun ((V t).naturality f) (projectedLabel p.val)
+      exact ConcreteCategory.congr_hom ((V t).naturality f) (projectedLabel p.val)
 
 end SSet.OrdinaryKanMappingPath

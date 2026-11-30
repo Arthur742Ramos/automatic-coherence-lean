@@ -20,7 +20,8 @@ theorem zeroIntoOld_eval (U : (SSet.boundary.{u} n).toSSet ⟶ pathObject Y)
     (V : Δ[n] ⟶ Y) (overlap : U ≫ eval Y 0 = (SSet.boundary.{u} n).ι ≫ V) :
     zeroIntoOld n ≫ oldPrismMap U V overlap=V := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   change oldSlot U V a ((zeroIntoOld n).app a x)=V.app a x
   rw [oldSlot_bottom U V _ _ (fun _ => rfl)]
   apply congrArg (V.app a)
@@ -49,7 +50,8 @@ theorem properIntoOld_eval (U : (SSet.boundary.{u} n).toSSet ⟶ pathObject Y)
     (a : SimplexCategoryᵒᵖ) (x : (SSet.boundary.{u} n).toSSet.obj a) :
     properIntoOld x ≫ oldPrismMap U V overlap=U.app a x := by
   apply NatTrans.ext
-  funext b p
+  funext b
+  ext p
   let q := (properIntoOld x).app b p
   let f := projection (a:=b.unop) (b:=a.unop) p
   have hp : isProper q.val := by
@@ -81,7 +83,8 @@ theorem eval_zero_boundary_lifts (Y : SSet.{u}) [SSet.KanComplex Y] (n : Nat) :
   let full := incl ≫ G
   refine ⟨⟨mapOfCell Y n full,?_,?_⟩⟩
   · apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     change prismMap (stdSimplex.objEquiv x.val) ≫ full = U.app a x
     have fact : prismMap (stdSimplex.objEquiv x.val) ≫ incl =
         properIntoOld x ≫ inclusionOfLE (finitePrism_filtration.{u} n).le := rfl

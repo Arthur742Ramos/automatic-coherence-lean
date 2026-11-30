@@ -15,7 +15,8 @@ the same vertex positions under arbitrary original relabelling. -/
 theorem monicCarrierLastVertex_natural {X Y : SSet.{u}} (F : X ⟶ Y) :
     monicFlagNerveMap F ≫ Y.monicCarrierLastVertex = X.monicCarrierLastVertex ≫ F := by
   apply NatTrans.ext
-  funext a G
+  funext a
+  ext G
   let E := G ⋙ X.monicCarrierInclusion
   let x := (E.obj (Fin.last a.unop.len)).unop.2
   let f := flagVertexMap E
@@ -27,7 +28,8 @@ theorem regularSecondFullInclusion_square {X Y : SSet.{u}} (F : X ⟶ Y) :
       (X.regularSecondFlagNerveIso).hom ≫ X.regularSecondFlagSubcomplex.ι ≫
         monicFlagNerveMap (monicFlagNerveMap F) := by
   apply NatTrans.ext
-  funext a G
+  funext a
+  ext G
   change G ⋙ (regularFlagFaceMap F).toFunctor ⋙ Y.regularFlagFaceInclusion =
     (G ⋙ X.regularFlagFaceInclusion) ⋙ MonicCarrier.mapNat (monicFlagNerveMap F)
   exact congrArg (fun A => G ⋙ A) (regularFlagFaceInclusion_natural F)

@@ -115,7 +115,8 @@ noncomputable def facetLabels (i : Fin (m+2)) :
 theorem labels_factor_facet (i : Fin (m+2)) :
     (D.sourceFacet i).ι ≫ D.globalLabels = D.facetLabels i ≫ regularSecondNerveMap (F i) := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   let U := (D.globalLabels).app a p.val
   let V := (regularSecondNerveMap (F i)).app a ((D.facetLabels i).app a p)
   change U=V

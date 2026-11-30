@@ -86,7 +86,7 @@ private noncomputable def FatChartData : FatRealizationChartMap (X.nativeSkeleto
       rw [←e,B.chartMap_old]
       have eq : H.map g.op ((X.nativeSkeletonStep n).app _ v) =
         (X.nativeSkeletonStep n).app _ ((X.nativeSkeleton n).toSSet.map g.op v) :=
-        (congrFun ((X.nativeSkeletonStep n).naturality g.op) v).symm
+        (ConcreteCategory.congr_hom ((X.nativeSkeletonStep n).naturality g.op) v).symm
       change B.chartMap k (H.map g.op ((X.nativeSkeletonStep n).app _ v)) p = _
       rw [eq,B.chartMap_old]
       exact congrArg B.old ((X.nativeSkeleton n).toSSet.fatCharacteristic_mono_naturality g v p)
@@ -95,7 +95,7 @@ private noncomputable def FatChartData : FatRealizationChartMap (X.nativeSkeleto
       rw [←e,B.chartMap_top]
       have nty : H.map g.op ((X.nativeSkeletonTopChart y).app _ (stdBlockLabel f)) =
         (X.nativeSkeletonTopChart y).app _ (stdBlockLabel (g≫f)) :=
-        (congrFun ((X.nativeSkeletonTopChart y).naturality g.op) (stdBlockLabel f)).symm
+        (ConcreteCategory.congr_hom ((X.nativeSkeletonTopChart y).naturality g.op) (stdBlockLabel f)).symm
       change B.chartMap k (H.map g.op ((X.nativeSkeletonTopChart y).app _ (stdBlockLabel f))) p = _
       rw [nty,B.chartMap_top]
       exact congrArg (B.chart y) ((StdBlockSimplex (n+1)).fatCharacteristic_mono_naturality g

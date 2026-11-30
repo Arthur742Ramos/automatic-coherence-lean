@@ -69,12 +69,14 @@ noncomputable def full : X⟶K where
 
 theorem full_old : A.ι≫full sq all=uA := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   exact (tower sq all a.unop.len).old a (levelCell a x.val) x.property
 
 theorem full_over : full sq all≫p=v := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   exact congrFun (congrArg (fun F => F.app a) (tower sq all a.unop.len).over) (levelCell a x)
 
 end RelativeSkeletalLift

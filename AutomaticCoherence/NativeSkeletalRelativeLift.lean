@@ -65,7 +65,8 @@ private theorem old_chart_coherent (y : X.nonDegenerate (n+1))
     (hy : y.val∈A.obj (op (SimplexCategory.mk (n+1)))) :
     (SSet.boundary.{u} (n+1)).ι≫(nativeCellIn A y.val hy≫uA)=X.nativeSkeletonAttach y≫f.map := by
   apply NatTrans.ext
-  funext a z
+  funext a
+  ext z
   exact (f.old a ((X.nativeSkeletonAttach y).app a z)
     (A.map (stdSimplex.objEquiv z.val).op hy)).symm
 
@@ -105,7 +106,8 @@ noncomputable def next (square : CommSq uA A.ι p v) [HasLiftingProperty (SSet.b
   map := f.nextGluing.descend
   over := by
     apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     rcases nativeSkeleton_cases x with old|⟨y,g,_,eq⟩
     · let z : (X.nativeSkeleton n).toSSet.obj a := ⟨x.val,old⟩
       have e : (X.nativeSkeletonStep n).app a z=x := Subtype.ext rfl

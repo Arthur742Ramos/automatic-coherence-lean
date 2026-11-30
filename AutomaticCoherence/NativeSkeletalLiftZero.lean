@@ -78,7 +78,8 @@ theorem vertex_surj_of_boundary_zero {K L : SSet.{u}} (p : K⟶L)
         rw [op_comp,FunctorToTypes.map_comp_apply]; rfl }
   let sq : CommSq u0 (SSet.boundary.{u} 0).ι p v0 := ⟨by
     apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     exact False.elim (absent a x)⟩
   let id := stdSimplex.objEquiv.{u}.symm (𝟙 (mk 0))
   refine ⟨sq.lift.app _ id,?_⟩
@@ -113,7 +114,8 @@ noncomputable def RelativeSkeletalLift.zero {X K L : SSet.{u}} {A : X.Subcomplex
         rw [zeroCore_natural,e,FunctorToTypes.map_comp_apply] }
   refine ⟨map₀,?_,?_⟩
   · apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     change p.app a (K.map (zeroTo a.unop).op (atVertex (zeroCore x)))=v.app a x.val
     have pp := ConcreteCategory.congr_hom (p.naturality (zeroTo a.unop).op) (atVertex (zeroCore x))
     change p.app a (K.map (zeroTo a.unop).op (atVertex (zeroCore x)))=

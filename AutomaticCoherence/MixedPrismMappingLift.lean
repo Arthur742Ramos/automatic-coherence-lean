@@ -25,7 +25,8 @@ theorem endIntoStart_map (U : (SSet.horn.{u} (d+1) i).toSSet ⟶ pathObject Y)
     (overlap : ∀ t, U ≫ eval Y t = (SSet.horn.{u} (d+1) i).ι ≫ V t) (t : Fin 2) :
     endIntoStart i t ≫ mixedOldMap U V overlap=V t := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   change mixedSlot U V a ((endIntoStart i t).app a x)=(V t).app a x
   rw [mixedSlot_time U V overlap _ _ t (fun _ => rfl)]
   apply congrArg ((V t).app a)
@@ -52,7 +53,8 @@ theorem hornIntoStart_map (U : (SSet.horn.{u} (d+1) i).toSSet ⟶ pathObject Y)
     (a : SimplexCategoryᵒᵖ) (x : (SSet.horn.{u} (d+1) i).toSSet.obj a) :
     hornIntoStart x ≫ mixedOldMap U V overlap=U.app a x := by
   apply NatTrans.ext
-  funext b p
+  funext b
+  ext p
   let q := (hornIntoStart x).app b p
   let f := projection (a:=b.unop) (b:=a.unop) p
   have hp : inSpatialHorn (i:=i) q.val := by
@@ -83,7 +85,8 @@ theorem both_eval_horn_fill [SSet.KanComplex Y]
   let full := incl ≫ G
   refine ⟨mapOfCell Y (d+1) full,?_,fun t => ?_⟩
   · apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     change prismMap (stdSimplex.objEquiv x.val) ≫ full = U.app a x
     have fact : prismMap (stdSimplex.objEquiv x.val) ≫ incl =
         hornIntoStart x ≫ inclusionOfLE (mixedPrism_filtration.{u} d i).le := rfl

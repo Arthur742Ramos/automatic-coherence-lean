@@ -88,7 +88,8 @@ private theorem ordinal_composition (n : Nat) :
     orderedNerveMap.{u} (ordinalWrite n) ≫
       orderedNerveMap (ordinalRead n) = 𝟙 _ := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply ULift.ext
   apply OrderHom.ext
   funext i
@@ -121,7 +122,8 @@ theorem extendLiteralCylinder {n : Nat} (h : n≤3) {K : SSet.{u}} [SSet.KanComp
       naturality := fun _ _ _ => rfl }
   refine ⟨write ≫ intoTop ≫ G,?_⟩
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   let c : (OrderedCylinderCertificate.attachedComplex.{u} n []).toSSet.obj a :=
     ⟨write.app a p.val,(encodedOld_iff p.val).mpr p.property⟩
   have hp : (liftOld.app a c).val=p.val :=

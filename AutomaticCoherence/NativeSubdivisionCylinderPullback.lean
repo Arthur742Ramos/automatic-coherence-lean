@@ -50,7 +50,7 @@ theorem literalPullback_natural (f : P ↪o Q) {a b : SimplexCategoryᵒᵖ} (e 
       literalPullback f ((orderedNerve (Vertex Q)).map e p)
         (fun x hx => within x (support_precompose e p hx)) := by
   apply relabel_simplex_inj f b
-  have h := congrFun ((orderedNerveMap.{u} (relabelVertex f)).naturality e)
+  have h := ConcreteCategory.congr_hom ((orderedNerveMap.{u} (relabelVertex f)).naturality e)
     (literalPullback f p within)
   change _ = (orderedNerve (Vertex Q)).map e
     ((orderedNerveMap (relabelVertex f)).app a (literalPullback f p within)) at h

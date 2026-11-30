@@ -69,7 +69,7 @@ private noncomputable def chartData : RealizationChartMap (X.nativeSkeleton (n+1
       rw [←e,B.appChart_old]
       have eq : H.map f.op ((X.nativeSkeletonStep n).app (op b) z) =
         (X.nativeSkeletonStep n).app (op a) ((X.nativeSkeleton n).toSSet.map f.op z) :=
-        (congrFun ((X.nativeSkeletonStep n).naturality f.op) z).symm
+        (ConcreteCategory.congr_hom ((X.nativeSkeletonStep n).naturality f.op) z).symm
       change B.appChart a (H.map f.op ((X.nativeSkeletonStep n).app (op b) z)) p = _
       rw [eq,B.appChart_old,(X.nativeSkeleton n).toSSet.characteristicMapAt_naturality]
     · have H : ∃ (y : X.nonDegenerate (n+1)) (g : b ⟶ SimplexCategory.mk (n+1)), x.val=X.map g.op y.val := by
@@ -87,7 +87,7 @@ private noncomputable def chartData : RealizationChartMap (X.nativeSkeleton (n+1
       have hF : (X.nativeSkeleton (n+1)).toSSet.map f.op
           ((X.nativeSkeletonTopChart y).app (op b) (stdSimplex.objEquiv.symm g)) =
         (X.nativeSkeletonTopChart y).app (op a) (stdSimplex.objEquiv.symm (f≫g)) :=
-        (congrFun ((X.nativeSkeletonTopChart y).naturality f.op) z).symm
+        (ConcreteCategory.congr_hom ((X.nativeSkeletonTopChart y).naturality f.op) z).symm
       rw [hF,B.appChart_top,B.appChart_top,toTopMap_comp_point]
 
 /-- Realization of the actual thin skeletal pushout, with exact

@@ -44,7 +44,7 @@ def standardPrismIntoSide {m : ℕ} (i : Fin (m+2)) :
   naturality a b f := by
     ext p
     apply Subtype.ext
-    exact congrFun ((prismMap (δ i)).naturality f) p
+    exact ConcreteCategory.congr_hom ((prismMap (δ i)).naturality f) p
 
 theorem standardPrismSide_range {m : ℕ} (z : I×simplexCoordinateBoundary (m+1)) :
     standardPrism.{u} (m+1) (z.1,z.2.val) ∈

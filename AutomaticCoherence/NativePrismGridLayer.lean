@@ -40,7 +40,8 @@ def ungridChart {n : Nat} {T : Finset P} (e : Fin (n+1) ≃o ↥T) :
 theorem gridChart_ungrid {n : Nat} {T : Finset P} (e : Fin (n+1) ≃o ↥T) :
     ungridChart.{u} e ≫ gridChart e = 𝟙 _ := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply ULift.ext
   apply OrderHom.ext
   funext i

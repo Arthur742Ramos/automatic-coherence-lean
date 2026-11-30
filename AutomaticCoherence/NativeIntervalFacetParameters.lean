@@ -72,7 +72,8 @@ theorem originalInterval_inverse :
     originalInterval.{u} ≫ originalIntervalInverse = 𝟙 _ ∧ originalIntervalInverse.{u} ≫ originalInterval = 𝟙 _ := by
   constructor
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     exact stdSimplex.objEquiv.symm_apply_apply p
   · rfl
 

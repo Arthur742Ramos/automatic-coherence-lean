@@ -52,7 +52,8 @@ theorem eraseMarkedSubdivision_with_prism {K : SSet.{u}} [SSet.KanComplex K]
     exact h.trans (hmarked a p m)
   refine ⟨C.topToCylinder ≫ whole,C.cancellationPrism ≫ whole,?_,?_,?_,?_⟩
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     let q := C.topToCylinder.app a p.val
     have qm : C.marked (support q.val) := by
       change C.marked (support ((orderedNerveMap topEmbedding).app a p.val.val))
@@ -64,7 +65,8 @@ theorem eraseMarkedSubdivision_with_prism {K : SSet.{u}} [SSet.KanComplex K]
     rw [e,Category.assoc,hw,hbottom]
   · rw [←Category.assoc,C.cancellationPrism_end,Category.assoc]
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     exact (markedAt (C.cancellationPrism.app a p.val) (C.markedPrism_retract p)).trans
       (congrArg (f.app a) (C.markedPrism_retract_identification p))
 

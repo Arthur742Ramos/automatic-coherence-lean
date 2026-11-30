@@ -41,7 +41,7 @@ private theorem face_range_mono {a : SimplexCategory} (s : Finset (Fin (a.len+1)
   exact Finset.range_orderEmbOfFin s h.symm
 
 private def carrierOfLabel (X : SSet.{u}) (a : SimplexCategory) (x : X.obj (op a)) :
-    MonicCarrier X := ⟨op ⟨op a,x⟩⟩
+    MonicCarrier X := ⟨op (X.elementsMk (op a) x)⟩
 
 private def carrierRestriction {X : SSet.{u}} {a b : SimplexCategory} (x : X.obj (op b))
     (f : a ⟶ b) [Mono f] :
@@ -54,10 +54,10 @@ theorem MonicCarrier.exists_occurrence_of_range {X : SSet.{u}} (z : MonicCarrier
     (s : Finset (Fin ((MonicCarrier.ordinalFunctor X).obj z).len.succ)) (non : s.Nonempty) :
     ∃ (a : MonicCarrier X) (f : a ⟶ z),
       Set.range ((MonicCarrier.ordinalFunctor X).map f).toOrderHom = ↑s := by
-  rcases z with ⟨⟨⟨b,x⟩⟩⟩
+  rcases z with ⟨⟨@⟨b,x⟩⟩⟩
   obtain ⟨a,f,mono,range⟩ := face_range_mono s non
   letI : Mono f := mono
-  exact ⟨carrierOfLabel X a (X.map f.op x),carrierRestriction x f,range⟩
+  exact ⟨carrierOfLabel X a (X.map f.op x),@carrierRestriction X a _ x f mono,range⟩
 
 /-- Nested actual occurrences over a fixed labelled terminal carrier
 factor by a uniquely determined monic occurrence. -/
@@ -73,7 +73,7 @@ theorem MonicCarrier.factor_of_range_subset {X : SSet.{u}} {a b z : MonicCarrier
   have lab : X.map k.op b.occurrence.unop.2 = a.occurrence.unop.2 := by
     have eq := carrierOrdinalMap_label f.val
     change X.map (P.map f).op z.occurrence.unop.2 = _ at eq
-    rw [←h,op_comp,FunctorToTypes.map_comp_apply] at eq
+    erw [←h,op_comp,FunctorToTypes.map_comp_apply] at eq
     rwa [show X.map (P.map g).op z.occurrence.unop.2 = b.occurrence.unop.2 from carrierOrdinalMap_label g.val] at eq
   let u : a ⟶ b := ⟨Quiver.Hom.op ⟨k.op,lab⟩,km⟩
   exact ⟨u,P.map_injective h⟩

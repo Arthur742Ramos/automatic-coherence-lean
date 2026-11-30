@@ -19,7 +19,8 @@ theorem literalOriginalShell_comm (k : Nat) :
     fromPreviousBottomMarked.{u} k ≫ originalShell (k+1) =
       (PairAt k).markedLast ≫ originalShell k := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply stdSimplex.objEquiv.injective
   apply SimplexCategory.Hom.ext

@@ -80,7 +80,8 @@ theorem stageBoundaryHomeomorph_comm (k : Nat) (x : (A m)) :
 theorem inverse_marked : (Marked.{u} (m+1) 0).ι ≫ originalSimplexInverse =
     originalShell 0 ≫ (SSet.boundary.{u} (m+1)).ι := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply stdSimplex.objEquiv.injective
   apply SimplexCategory.Hom.ext
   apply OrderHom.ext

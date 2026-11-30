@@ -24,7 +24,8 @@ def spatialProjection (n : Nat) : Prism.{u} (mk n) ⟶ Δ[n] where
 private theorem spatialProjection_end_one (n : Nat) :
     (mapOfCell (Δ[n] : SSet.{u}) n (spatialProjection n)) ≫ eval _ 1=𝟙 _ := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   change projectedLabel
     ((prismMap (stdSimplex.objEquiv x)).app a (prismPoint a.unop (timeConstant a.unop 1)))= x
   apply stdSimplex.objEquiv.injective
@@ -60,7 +61,8 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
   have top : incl≫vTop=spatialProjection n≫v := rfl
   have comm : CommSq (oldPrismMap U V compat) (inclusionOfLE R.le) p vTop := ⟨by
     apply NatTrans.ext
-    funext a q
+    funext a
+    ext q
     change p.app a (oldSlot U V a q)=v.app a (projectedLabel q.val)
     rcases oldCases q with proper|bot
     · rw [oldSlot_proper U V compat _ _ proper]
@@ -86,7 +88,8 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
   let F := mapOfCell K n (incl≫fill)
   have first : (SSet.boundary.{u} n).ι≫F=U := by
     apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     change prismMap (stdSimplex.objEquiv x.val)≫(incl≫fill)=U.app a x
     have fact : prismMap (stdSimplex.objEquiv x.val)≫incl=
         properIntoOld x≫inclusionOfLE R.le := rfl
@@ -102,7 +105,8 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
       have eq : (incl≫fill)≫p=spatialProjection n≫v := by
         rw [Category.assoc,comm.fac_right,top]
       apply NatTrans.ext
-      funext a x
+      funext a
+      ext x
       change (prismMap (stdSimplex.objEquiv x)≫(incl≫fill))≫p=_
       rw [Category.assoc,eq]
       rfl
@@ -112,7 +116,8 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     have eq : mapOfCell L n (spatialProjection n≫v)=
         mapOfCell (Δ[n] : SSet.{u}) n (spatialProjection n)≫pathObjectMap v := by
       apply NatTrans.ext
-      funext a x
+      funext a
+      ext x
       exact (Category.assoc _ _ _).symm
     rw [eq,Category.assoc,← show eval (Δ[n] : SSet.{u}) 1≫v=
       pathObjectMap v≫eval L 1 from rfl,←Category.assoc,spatialProjection_end_one,Category.id_comp]

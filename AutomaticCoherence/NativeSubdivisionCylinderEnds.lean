@@ -67,7 +67,8 @@ def retractTop : C.cylinder.toSSet ⟶ C.topComplex.toSSet where
 
 theorem topRetracts : C.topToCylinder ≫ C.retractTop=𝟙 _ := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply Subtype.ext
   apply ULift.ext
   apply OrderHom.ext

@@ -73,7 +73,8 @@ theorem originalSimplex_inverse :
     originalSimplex.{u} (m:=m) ≫ originalSimplexInverse = 𝟙 _ ∧ originalSimplexInverse.{u} (m:=m) ≫ originalSimplex = 𝟙 _ := by
   constructor
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     exact stdSimplex.objEquiv.symm_apply_apply p
   · rfl
 

@@ -82,7 +82,8 @@ noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
 
 theorem glue_old : inclusionOfLE (B := A ⊔ SSet.Subcomplex.range c) le_sup_left ≫ D.glue = D.old := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   exact D.slot_old a p
 
 end ChartRangeGluing

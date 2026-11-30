@@ -88,7 +88,7 @@ theorem gridStep (f : (gridLayer.{u} B n).toSSet ⟶ K) :
         · let D := selectedFrame p hp
           have sample : sourceSupport p.val⊆D.support := by change _⊆(selectedFrame p hp).support; rw [selected_support]
           have obs : sourceSupport q.val⊆D.support := (sourceSupport_comp e p.val).trans sample
-          have natural := congrFun ((D.localFill f).naturality e) (restrictChain p.val sample)
+          have natural := ConcreteCategory.congr_hom ((D.localFill f).naturality e) (restrictChain p.val sample)
           change (D.localFill f).app b ((orderedNerve (↥D.support×Fin 2)).map e (restrictChain p.val sample)) = _ at natural
           rw [restrictChain_natural] at natural
           change (D.localFill f).app b (restrictChain q.val obs) =
@@ -113,7 +113,8 @@ theorem gridStep (f : (gridLayer.{u} B n).toSSet ⟶ K) :
             exact localFill_congr frames f q.val _ obs }
   refine ⟨g,?_⟩
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   change gluedValue f a ((inclusionOfLE (gridLayer_mono B (Nat.le_succ n))).app a p) = f.app a p
   unfold gluedValue
   have old : ((inclusionOfLE (gridLayer_mono B (Nat.le_succ n))).app a p).val∈(gridLayer B n).obj a :=

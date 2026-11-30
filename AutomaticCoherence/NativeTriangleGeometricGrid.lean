@@ -55,7 +55,8 @@ def activeGridIso (k : Nat) : (Top.{u} (k+1)).toSSet ≅ activeGrid k where
   inv_hom_id := by
     letI := stageActiveOrder k
     apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     apply ULift.ext
     apply Subtype.ext
     apply OrderHom.ext

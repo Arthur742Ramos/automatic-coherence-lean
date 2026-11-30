@@ -79,7 +79,8 @@ theorem stageBoundaryHomeomorph_comm (k : Nat) (x : A) :
 theorem inverse_marked : (Marked.{u} 0).ι ≫ originalIntervalInverse =
     originalShell 0 ≫ (SSet.boundary.{u} 1).ι := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   apply stdSimplex.objEquiv.injective
   apply SimplexCategory.Hom.ext
   apply OrderHom.ext

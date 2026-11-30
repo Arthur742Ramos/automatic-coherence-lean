@@ -134,7 +134,7 @@ noncomputable def shellLabels
     change D.shellApp b (D.sourceBoundary.toSSet.map f p) =
       (SSet.boundary.{u} (m+1)).toSSet.map f (D.shellApp a p)
     rw [D.shellApp_eq geom _ i hm,D.shellApp_eq geom _ i hi]
-    exact congrFun ((D.localBoundary i).naturality f) ⟨p.val,hi⟩
+    exact ConcreteCategory.congr_hom ((D.localBoundary i).naturality f) ⟨p.val,hi⟩
 
 theorem shellLabels_facet
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
@@ -142,7 +142,8 @@ theorem shellLabels_facet
     (i : Fin (m+2)) :
     D.sourceFacetBoundaryInc i ≫ D.shellLabels geom = D.localBoundary i := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   change D.shellApp a ((D.sourceFacetBoundaryInc i).app a p) = (D.localBoundary i).app a p
   exact D.shellApp_eq geom _ i p.property
 
@@ -157,7 +158,8 @@ theorem nativeLabels_factor_shell
     (faced : ∀ i, standardCofaceToBoundary.{u} i≫orig=F i) :
     D.sourceBoundary.ι ≫ D.nativeLabels = D.shellLabels geom ≫ orig := by
   apply NatTrans.ext
-  funext a p
+  funext a
+  ext p
   obtain ⟨i,hi⟩ := p.property
   change D.nativeLabels.app a p.val=orig.app a (D.shellApp a p)
   rw [D.shellApp_eq geom _ i hi]

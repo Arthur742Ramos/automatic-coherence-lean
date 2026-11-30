@@ -95,7 +95,8 @@ theorem ExactFacetSubdivisionTags.facetTag_ambient_overlap
     let B := regularSecondNerveMap (SSet.stdSimplex.{u}.map fi) ≫ regularSecondNerveMap (F i)
     have e : A=B := by
       apply NatTrans.ext
-      funext u J
+      funext u
+      ext J
       apply Functor.ext_of_iso (NatIso.ofComponents (fun _ => eqToIso rfl) (fun _ => Subsingleton.elim _ _))
       exact fun _ => rfl
     change SSet.nnToTop.map A _ ∈ _

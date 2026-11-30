@@ -16,7 +16,8 @@ def cellOfMap {Y : SSet.{u}} {n : Nat} (W : Δ[n] ⟶ pathObject Y) : Prism.{u} 
 theorem mapOfCell_cellOfMap {Y : SSet.{u}} {n : Nat} (W : Δ[n] ⟶ pathObject Y) :
     mapOfCell Y n (cellOfMap W)=W := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   let k := stdSimplex.objEquiv x
   have wk := ConcreteCategory.congr_hom (W.naturality k.op) (stdSimplex.objEquiv.symm (𝟙 (mk n)))
   change W.app a ((Δ[n] : SSet.{u}).map k.op (stdSimplex.objEquiv.symm (𝟙 (mk n)))) =
@@ -31,7 +32,8 @@ theorem mapOfCell_cellOfMap {Y : SSet.{u}} {n : Nat} (W : Δ[n] ⟶ pathObject Y
 theorem mapOfCell_postcomp {K L : SSet.{u}} (p : K ⟶ L) (n : Nat) (G : Prism.{u} (mk n) ⟶ K) :
     mapOfCell K n G≫pathObjectMap p=mapOfCell L n (G≫p) := by
   apply NatTrans.ext
-  funext a x
+  funext a
+  ext x
   change (prismMap (stdSimplex.objEquiv x)≫G)≫p=_
   exact Category.assoc _ _ _
 
@@ -57,7 +59,8 @@ theorem extend_path_on_boundary_over {K L : SSet.{u}} (p : K ⟶ L)
   let vTop := drop≫G
   have comm : CommSq (oldPrismMap U V compat) (inclusionOfLE R.le) p vTop := ⟨by
     apply NatTrans.ext
-    funext a q
+    funext a
+    ext q
     change p.app a (oldSlot U V a q)=G.app a q.val
     rcases oldCases q with proper|bot
     · rw [oldSlot_proper U V compat _ _ proper]
@@ -88,7 +91,8 @@ theorem extend_path_on_boundary_over {K L : SSet.{u}} (p : K ⟶ L)
   let F := mapOfCell K n (incl≫fill)
   refine ⟨F,?_,?_,?_⟩
   · apply NatTrans.ext
-    funext a x
+    funext a
+    ext x
     change prismMap (stdSimplex.objEquiv x.val)≫(incl≫fill)=U.app a x
     have fact : prismMap (stdSimplex.objEquiv x.val)≫incl=
         properIntoOld x≫inclusionOfLE R.le := rfl

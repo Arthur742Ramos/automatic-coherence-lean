@@ -60,7 +60,8 @@ theorem oldFromCanonical
           · rw [dif_neg qb] }
   refine ⟨h,?_,?_⟩
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     let q := C.bottomIntoOld.app a p
     change C.oldValue g f a q = g.app a p
     have e : ∀ i, IsBottom (q.val.val.down i) := fun _ => trivial
@@ -68,7 +69,8 @@ theorem oldFromCanonical
     rw [dif_pos e]
     rfl
   · apply NatTrans.ext
-    funext a p
+    funext a
+    ext p
     let q := C.markedTopIntoOld.app a p
     change C.oldValue g f a q = f.app a p
     have e : ¬∀ i, IsBottom (q.val.val.down i) := fun h => h 0
