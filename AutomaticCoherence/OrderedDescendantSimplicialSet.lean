@@ -55,11 +55,11 @@ def orderedDescendantSSet (n k : Nat) (ordering : LinearOrder (ActiveVertex n (k
     obj := fun a => ULift.{u} {f : Fin (a.unop.len+1) →o ActiveVertex n (k+1) //
       ∃ t : Finset (Label (Fin (n+1)) (k+1)), Descendant Finset.univ (k+1) t ∧
         ∀ i, (f i).val∈t}
-    map := fun g f => ULift.up ⟨f.down.val.comp g.unop.toOrderHom,by
+    map := fun g => ↾fun f => ULift.up ⟨f.down.val.comp g.unop.toOrderHom,by
       obtain ⟨t,h,hf⟩ := f.down.property
       exact ⟨t,h,fun i => hf (g.unop.toOrderHom i)⟩⟩
-    map_id := by intro a; funext f; rfl
-    map_comp := by intro a b c f g; funext F; rfl }
+    map_id := by intro a; ext f; rfl
+    map_comp := by intro a b c f g; ext F; rfl }
 
 /-- The geometrically globally chosen tags extend to an actual
 simplicial map on the ordered grid, preserving every original
@@ -85,7 +85,7 @@ noncomputable def descendantTagSimplicialMap {X : SSet.{u}} {n k : Nat}
       · exact h.ge
   refine { app := fun a => ↾fun f => (T f).functor, naturality := ?_ }
   intro a b f
-  funext F
+  ext F : 3
   let L : ComposableArrows (RegularFlagFace X) b.unop.len :=
     (T (Y.map f F)).functor
   let R : ComposableArrows (RegularFlagFace X) b.unop.len :=

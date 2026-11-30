@@ -14,7 +14,7 @@ universe u
 open unitInterval
 variable {X : SSet.{u}} {n : Nat} (D : FatSkeletalProjectionTrack X n)
 
-private noncomputable def firstThinData : ThinSkeletonGluing X n C(I,X.ThinStage (n+1)) where
+noncomputable def firstThinData : ThinSkeletonGluing X n C(I,X.ThinStage (n+1)) where
   old := (((X.thinStageInclusion n).comp D.thin).comp ⟨Prod.swap,continuous_swap⟩).curry
   chart y := ((D.thinCellTrack y).comp ⟨Prod.swap,continuous_swap⟩).curry
   agree y z := by
@@ -57,7 +57,7 @@ theorem fatSecond_projects (t : I) (p : X.FatStage (n+1)) :
     change X.stageProjection (n+1) (D.cellCorrectionTrack y (1,standardFatBlockTrack (n+1) (t,q)))=_
     rw [D.cellCorrectionTrack_projection,standardFatBlockTrack_stays]
 
-private theorem thinFirst_start (p : X.ThinStage (n+1)) :
+theorem thinFirst_start (p : X.ThinStage (n+1)) :
     D.thinFirst (0,p)=p := by
   obtain ⟨q,rfl⟩ := (X.nativeSkeleton (n+1)).toSSet.fatToOrdinary_surjective p
   change D.thinFirst (0,X.stageProjection (n+1) q)=X.stageProjection (n+1) q
@@ -66,7 +66,7 @@ private theorem thinFirst_start (p : X.ThinStage (n+1)) :
 noncomputable def thinJoin : C(X.ThinStage (n+1),X.ThinStage (n+1)) :=
   D.thinFirst.comp ⟨fun q => (1,q),continuous_const.prodMk continuous_id⟩
 
-private noncomputable def thinFirstHomotopy :
+noncomputable def thinFirstHomotopy :
     (ContinuousMap.id (X.ThinStage (n+1))).Homotopy D.thinJoin :=
   ⟨D.thinFirst,D.thinFirst_start,fun _ => rfl⟩
 

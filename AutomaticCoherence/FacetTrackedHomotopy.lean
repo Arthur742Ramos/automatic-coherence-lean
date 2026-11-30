@@ -90,7 +90,7 @@ noncomputable def reparametrize (a : Map shell) (r : Reparam n) : Map shell wher
   marked x := a.marked (r.boundary x)
   facetwise x i hx := a.facetwise (r.boundary x) i (r.facetwise _ _ hx)
 
-private theorem blend_facetwise (a b : Reparam n) (t : I) (x : P n)
+theorem blend_facetwise (a b : Reparam n) (t : I) (x : P n)
     (i : Fin (n+1)) (hx : x.val i=0) :
     (mix (SimplexCategory.mk n) t (a.whole x) (b.whole x)).val i=0 := by
   change toNNReal (symm t)*(a.whole x).val i+toNNReal t*(b.whole x).val i=0
