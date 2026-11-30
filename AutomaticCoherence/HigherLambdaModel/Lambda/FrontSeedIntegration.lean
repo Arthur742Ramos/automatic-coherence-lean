@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import AutomaticCoherence.HigherLambdaModel.Lambda.ExtensionalKanHigher
+public import AutomaticCoherence.HigherLambdaModel.Lambda.ExtensionalKanHigher2
 
 @[expose] public section
 

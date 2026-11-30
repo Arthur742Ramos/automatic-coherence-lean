@@ -138,6 +138,7 @@ public import AutomaticCoherence.GeometricTrackPathSpace
 public import AutomaticCoherence.GeometricTrackTimePause
 public import AutomaticCoherence.HigherLambdaModel.Lambda.ExtensionalKanCore
 public import AutomaticCoherence.HigherLambdaModel.Lambda.ExtensionalKanHigher
+public import AutomaticCoherence.HigherLambdaModel.Lambda.ExtensionalKanHigher2
 public import AutomaticCoherence.HigherLambdaModel.Lambda.FixedRecipeBoundaries
 public import AutomaticCoherence.HigherLambdaModel.Lambda.FrontSeedIntegration
 public import AutomaticCoherence.HigherLambdaModel.Lambda.HigherTerms

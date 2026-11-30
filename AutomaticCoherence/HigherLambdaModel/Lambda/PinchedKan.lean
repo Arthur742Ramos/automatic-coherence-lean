@@ -41,7 +41,7 @@ theorem firstVertex_degen (S : SimplicialSet) (n : Nat) (x : S.Simplex n)
     by_cases eq : i = 1
     · subst i
       rw [S.face_degen_eq n x (by omega)]
-    · rw [S.face_degen_lt n x (by omega : 1<i) hn]
+    · rw [S.face_degen_lt n x (by omega : 1 < i) hn]
       exact ih (S.face n 1 x) (i := i-1) (by omega) (by omega)
 
 /-- A constant simplex formed by successive first degeneracies. -/
@@ -188,7 +188,7 @@ def liftedHorn (S : SimplicialSet) (a b : S.Obj) {n k : Nat}
           have hh := congrArg (fun x : Cell S a b n => x.val) h
           change (face S a b n i (Λ.facet j hmj')).val =
             (face S a b n (j-1) (Λ.facet i hmi')).val at hh
-          rw [face_val _ _ _ _ _ _ (by omega), face_val _ _ _ _ _ _ (by omega)] at hh
+          erw [face_val _ _ _ _ _ _ (by omega), face_val _ _ _ _ _ _ (by omega)] at hh
           change S.face (n+1) (i+1) (Λ.facet j hmj').val =
             S.face (n+1) (j+1-1) (Λ.facet i hmi').val
           rwa [show j-1+1=j+1-1 by omega] at hh
@@ -253,11 +253,11 @@ def edge (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
   refine ⟨cell, ?_, ?_⟩
   · apply Subtype.ext
     change (face K.toSimplicialSet a b 0 1 cell).val = p.simplex
-    rw [face_val _ _ _ _ _ _ (by omega)]
+    erw [face_val _ _ _ _ _ _ (by omega)]
     exact η.face2
   · apply Subtype.ext
     change (face K.toSimplicialSet a b 0 0 cell).val = q.simplex
-    rw [face_val _ _ _ _ _ _ (by omega)]
+    erw [face_val _ _ _ _ _ _ (by omega)]
     exact η.face1
 
 def fromEdge (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
@@ -265,10 +265,10 @@ def fromEdge (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
   refine ⟨η.simplex.val, η.simplex.property.2, ?_, ?_⟩
   · have h := congrArg (fun x : Cell K.toSimplicialSet a b 0 => x.val) η.target
     change (face K.toSimplicialSet a b 0 0 η.simplex).val = q.simplex at h
-    rwa [face_val _ _ _ _ _ _ (by omega)] at h
+    erw [face_val _ _ _ _ _ _ (by omega)] at h; exact h
   · have h := congrArg (fun x : Cell K.toSimplicialSet a b 0 => x.val) η.source
     change (face K.toSimplicialSet a b 0 1 η.simplex).val = p.simplex at h
-    rwa [face_val _ _ _ _ _ _ (by omega)] at h
+    erw [face_val _ _ _ _ _ _ (by omega)] at h; exact h
 
 @[simp] theorem fromEdge_edge (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     (η : K.Path2 p q) : fromEdge K (edge K η) = η := by cases η; rfl
@@ -286,7 +286,7 @@ theorem constant_two_eq_reflPath2 (K : KanComplex) (b : K.Obj) :
 theorem reflEdge_val (K : KanComplex) {a b : K.Obj} (p : K.PathSpace a b) :
     ((kan K a b).reflPath (vertex K p)).simplex.val = (K.reflPath2 p).simplex := by
   change (degen K.toSimplicialSet a b 0 0 (vertex K p)).val = _
-  rw [degen_val _ _ _ _ _ _ (by omega)]
+  erw [degen_val _ _ _ _ _ _ (by omega)]
   rfl
 
 /-- Native paper convention: the pinched triangle has faces
@@ -305,15 +305,15 @@ def triangle (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
   refine ⟨cell, ?_, ?_, ?_⟩
   · apply Subtype.ext
     change (face K.toSimplicialSet a b 1 0 cell).val = θ.simplex
-    rw [face_val _ _ _ _ _ _ (by omega)]
+    erw [face_val _ _ _ _ _ _ (by omega)]
     exact ξ.face1
   · apply Subtype.ext
     change (face K.toSimplicialSet a b 1 1 cell).val = η.simplex
-    rw [face_val _ _ _ _ _ _ (by omega)]
+    erw [face_val _ _ _ _ _ _ (by omega)]
     exact ξ.face2
   · apply Subtype.ext
     change (face K.toSimplicialSet a b 1 2 cell).val = ((kan K a b).reflPath (vertex K p)).simplex.val
-    rw [face_val _ _ _ _ _ _ (by omega), reflEdge_val]
+    erw [face_val _ _ _ _ _ _ (by omega)]; rw [reflEdge_val]
     exact ξ.face3
 
 def fromTriangle (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
@@ -321,13 +321,13 @@ def fromTriangle (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
   refine ⟨τ.simplex.val, τ.simplex.property.2.trans (constant_two_eq_reflPath2 K b), ?_, ?_, ?_⟩
   · have h := congrArg (fun x : Cell K.toSimplicialSet a b 1 => x.val) τ.face0
     change (face K.toSimplicialSet a b 1 0 τ.simplex).val = θ.simplex at h
-    rwa [face_val _ _ _ _ _ _ (by omega)] at h
+    erw [face_val _ _ _ _ _ _ (by omega)] at h; exact h
   · have h := congrArg (fun x : Cell K.toSimplicialSet a b 1 => x.val) τ.face1
     change (face K.toSimplicialSet a b 1 1 τ.simplex).val = η.simplex at h
-    rwa [face_val _ _ _ _ _ _ (by omega)] at h
+    erw [face_val _ _ _ _ _ _ (by omega)] at h; exact h
   · have h := congrArg (fun x : Cell K.toSimplicialSet a b 1 => x.val) τ.face2
     change (face K.toSimplicialSet a b 1 2 τ.simplex).val = ((kan K a b).reflPath (vertex K p)).simplex.val at h
-    rwa [face_val _ _ _ _ _ _ (by omega), reflEdge_val] at h
+    erw [face_val _ _ _ _ _ _ (by omega)] at h; rwa [reflEdge_val] at h
 
 @[simp] theorem fromTriangle_triangle (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     {η θ : K.Path2 p q} (ξ : K.Path3 η θ) : fromTriangle K (triangle K ξ) = ξ := by cases ξ; rfl
