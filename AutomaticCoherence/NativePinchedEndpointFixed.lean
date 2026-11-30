@@ -40,7 +40,7 @@ theorem pinchedFixed_comp (p : NativeSimplicialMap S T) (q : NativeSimplicialMap
       ((congrArg (q.simplex 0) ha).trans hc) ((congrArg (q.simplex 0) hb).trans hd) := by
   apply extDegree; intro n x; apply Subtype.ext
   change ((q.pinchedFixed c d e f hc hd).simplex n ((p.pinchedFixed a b c d ha hb).simplex n x)).val=_
-  rw [pinchedFixed_val,pinchedFixed_val,pinchedFixed_val]
+  erw [pinchedFixed_val,pinchedFixed_val,pinchedFixed_val]
   rfl
 
 theorem pinchedFixed_id (S : SimplicialSet) (a b : S.Obj) :

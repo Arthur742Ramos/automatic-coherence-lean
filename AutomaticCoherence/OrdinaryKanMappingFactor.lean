@@ -67,7 +67,7 @@ theorem constantSection_q₀ {X Y : SSet.{u}} (f : X ⟶ Y) :
 theorem constantSection_q₁ {X Y : SSet.{u}} (f : X ⟶ Y) :
     constantSection f ≫ q₁ f=f := by
   unfold q₁ constantSection
-  rw [← Category.assoc,pullback.lift_snd,Category.assoc,constantPath_eval,Category.comp_id]
+  erw [← Category.assoc,pullback.lift_snd,Category.assoc,constantPath_eval,Category.comp_id]
 
 /-- The genuine pullback leg q₀ has the ordinary boundary lifting
 property. No weak-equivalence class is used or supplied. -/
@@ -75,6 +75,6 @@ theorem q₀_boundary_lifts {X Y : SSet.{u}} [SSet.KanComplex Y]
     (f : X ⟶ Y) (n : Nat) : HasLiftingProperty (SSet.boundary.{u} n).ι (q₀ f) := by
   letI := eval_zero_boundary_lifts Y n
   unfold q₀
-  infer_instance
+  exact (IsPullback.of_hasPullback f (eval Y 0)).flip.hasLiftingProperty _
 
 end SSet.OrdinaryKanMappingPath

@@ -65,10 +65,10 @@ theorem NativeBoundary.Lifts.postIso {A B C : SimplicialSet} {p : NativeSimplici
       rw [h.face_comm n i.val (by omega)] at w
       have z := congrArg (fun f : NativeSimplicialMap B B => f.simplex n (p.simplex n (F.facet i))) hg
       exact z.symm.trans w
-    obtain ⟨x,faces,over⟩ := hp.simplex n F (h.simplex (n+1) y) e
+    obtain ⟨x,faces,hover⟩ := hp.simplex n F (h.simplex (n+1) y) e
     refine ⟨x,faces,?_⟩
     change g.simplex (n+1) (p.simplex (n+1) x)=y
-    rw [over]
+    rw [hover]
     exact congrArg (fun f : NativeSimplicialMap C C => f.simplex (n+1) y) gh
 
 /-- Exact §3.3 endpoint-fixed comparison for the original native

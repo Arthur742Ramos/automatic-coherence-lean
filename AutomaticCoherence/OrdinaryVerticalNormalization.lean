@@ -68,7 +68,7 @@ theorem normalize_to_vertical {K L : SSet.{u}} (p : K⟶L)
       simp [S,constantPath_post]
   have bottom : B≫p=W≫eval L 0 := by
     rw [curry_eval,←Category.assoc,max_bottom,Category.id_comp]
-  obtain ⟨F,_bottom,over,side⟩ := pathSquare_fill_over p horns B S W corners sides bottom
+  obtain ⟨F,_bottom,hover,side⟩ := pathSquare_fill_over p horns B S W corners sides bottom
   let H' := pathCurry (F≫eval K 1)
   refine ⟨H',?_,?_,?_⟩
   · rw [square_top_endpoint side]
@@ -77,7 +77,7 @@ theorem normalize_to_vertical {K L : SSet.{u}} (p : K⟶L)
   · rw [square_top_endpoint side]
     simp [S,constantPath_eval]
   · unfold H'
-    rw [←curry_post,Category.assoc,←eval_post,←Category.assoc,over]
+    rw [←curry_post,Category.assoc,←eval_post,←Category.assoc,hover]
     dsimp [W]
     rw [curry_eval,←Category.assoc,max_top,Category.assoc,←Category.assoc (atTime K 1),
       atTime_uncurry,h₁,Category.id_comp,curry_const]

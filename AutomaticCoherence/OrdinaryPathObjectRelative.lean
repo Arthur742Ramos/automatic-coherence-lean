@@ -34,12 +34,12 @@ theorem pathBundle_boundary_rlp {K L : SSet.{u}} (p : K ⟶ L)
     dsimp [W]; rw [←pathBundle_over p,←Category.assoc,sq.w,Category.assoc]
   have c'' : V≫p=W≫eval L 0 := by
     dsimp [V,W,q₀]; rw [Category.assoc,Category.assoc,pullback.condition]
-  obtain ⟨F,old,zero,over⟩ := extend_path_on_boundary_over p horns n U V W c c' c''
+  obtain ⟨F,old,zero,hover⟩ := extend_path_on_boundary_over p horns n U V W c c' c''
   refine ⟨⟨F,old,?_⟩⟩
   apply pullback.hom_ext
   · change (F≫pathBundle p)≫q₀ p=V
     rw [Category.assoc,pathBundle_start,zero]
-  · rw [Category.assoc,pathBundle_over,over]
+  · rw [Category.assoc,pathBundle_over,hover]
 
 /-- Exact one-sided homotopy lifting for an arbitrary native subcomplex.
 A prescribed base homotopy, start lift, and old subcomplex homotopy extend

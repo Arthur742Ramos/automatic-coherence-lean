@@ -94,7 +94,7 @@ theorem gridBoundaryMaps
       ULift.up ⟨fun i => (⟨(p.down i).1,mark i⟩ : ↥B),fun _ _ e => (p.down.monotone e).1⟩
     exact ConcreteCategory.congr_hom (NatTrans.congr_app overlap a) w
   let old : (gridLayer.{u} B 0).toSSet ⟶ K :=
-    { app := boundarySlot g h
+    { app := fun a => ↾boundarySlot g h a
       naturality := by
         intro a b e
         ext p : 3
@@ -117,14 +117,14 @@ theorem gridBoundaryMaps
   refine ⟨old,?_,?_⟩
   · apply NatTrans.ext
     funext a
-    ext p
+    ext p : 3
     change boundarySlot g h a ((bottomMap B).app a p)=g.app a p
     unfold boundarySlot
     rw [dif_pos (show ∀ i, (((bottomMap B).app a p).val.down i).2=0 from fun _ => rfl)]
     rfl
   · apply NatTrans.ext
     funext a
-    ext p
+    ext p : 3
     let q := (markedPrismMap B).app a p
     change boundarySlot g h a q=h.app a p
     have qm : ∀ i, (q.val.down i).1∈B := fun i => (p.down i).1.property

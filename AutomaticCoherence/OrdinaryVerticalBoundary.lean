@@ -43,7 +43,7 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     (horns : ∀ (d : Nat) (i : Fin (d+2)), HasLiftingProperty (SSet.horn.{u} (d+1) i).ι p)
     (s : L ⟶ K) (hs : s≫p=𝟙 L) (H : K ⟶ pathObject K)
     (h₀ : H≫eval K 0=p≫s) (h₁ : H≫eval K 1=𝟙 K)
-    (over : H≫pathObjectMap p=p≫constantPath L) (n : Nat) :
+    (hover : H≫pathObjectMap p=p≫constantPath L) (n : Nat) :
     HasLiftingProperty (SSet.boundary.{u} n).ι p := by
   constructor
   intro u v square
@@ -68,7 +68,7 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     · rw [oldSlot_proper U V compat _ _ proper]
       let z := markedLabel q.val proper
       let t := prismPoint a.unop (time (a:=a.unop) (b:=mk n) q.val)
-      have ge := ConcreteCategory.congr_hom (NatTrans.congr_app over a) (u.app a z)
+      have ge := ConcreteCategory.congr_hom (NatTrans.congr_app hover a) (u.app a z)
       change (H.app a (u.app a z)≫p) =
         constantCell L a.unop (p.app a (u.app a z)) at ge
       have ev := ConcreteCategory.congr_hom (NatTrans.congr_app ge a) t

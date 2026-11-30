@@ -21,7 +21,7 @@ theorem full_sum_of_support {n : ℕ} {T : Finset (Fin (n+1) × Fin 2)}
 theorem nonempty_of_supported_sum {P : Type} {T : Finset P}
     {w : P→NNReal} (h : (∑ x∈T, w x)=1) : T.Nonempty := by
   contrapose! h
-  have e := Finset.not_nonempty_iff_eq_empty.mp h
+  have e : T = ∅ := by first | exact h | exact Finset.not_nonempty_iff_eq_empty.mp h
   simp [e]
 
 theorem chamber_realizes_mass {n : ℕ} {j : Fin (n+1)} (z : chamber j) :

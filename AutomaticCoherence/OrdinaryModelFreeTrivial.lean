@@ -22,9 +22,9 @@ theorem lift_path_from_start {X K L : SSet.{u}} (p : K⟶L)
     (horns : ∀ (d : Nat) (i : Fin (d+2)), HasLiftingProperty (SSet.horn.{u} (d+1) i).ι p)
     (V : X⟶K) (W : X⟶pathObject L) (compat : V≫p=W≫eval L 0) :
     ∃ F : X⟶pathObject K, F≫eval K 0=V ∧ F≫pathObjectMap p=W := by
-  obtain ⟨F,_,start,over⟩ := extend_path_on_subcomplex_over (⊥ : X.Subcomplex) p horns
+  obtain ⟨F,_,start,hover⟩ := extend_path_on_subcomplex_over (⊥ : X.Subcomplex) p horns
     fromEmpty V W (fromEmpty_unique _ _) (fromEmpty_unique _ _) compat
-  exact ⟨F,start,over⟩
+  exact ⟨F,start,hover⟩
 
 /-- Model-free trivial fibration criterion. From the actual ordinary
 simplicial homotopy inverse data, correct the inverse to a section,
@@ -34,11 +34,11 @@ theorem boundaries_of_homotopy_equivalence {K L : SSet.{u}} [SSet.KanComplex K] 
     (he : ordinaryHomotopyEquivalence p) (n : Nat) :
     HasLiftingProperty (SSet.boundary.{u} n).ι p := by
   obtain ⟨g,gp,⟨H,h0,h1⟩⟩ := he
-  obtain ⟨F,f0,over⟩ := lift_path_from_start p horns g H h0.symm
+  obtain ⟨F,f0,hover⟩ := lift_path_from_start p horns g H h0.symm
   let s := F≫eval K 1
   have strict : s≫p=𝟙 _ := by
     dsimp [s]
-    rw [Category.assoc,←eval_post,←Category.assoc,over,h1]
+    rw [Category.assoc,←eval_post,←Category.assoc,hover,h1]
   have gs : OrdinaryHomotopic g s := ⟨F,f0,rfl⟩
   obtain ⟨G,left,right⟩ := (gs.symm.pre p).trans gp
   exact boundary_lifts_of_section_homotopy p horns s strict G left right n
