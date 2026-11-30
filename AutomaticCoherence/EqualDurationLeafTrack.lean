@@ -125,7 +125,7 @@ theorem equal_duration_geometric_leaf_naturality {a b : K.Obj} {T U : Tree K a b
     (Path.Homotopy.reparam (geom T) (warp T) (warp T).continuous (warp T).source (warp T).target).symm
     (referenceTrack T) (fun _ => rfl)
   simp only [eqToHom_refl,Category.comp_id] at k l
-  rw [←Category.assoc,←j,Category.assoc,←k,h,←Category.assoc, l,Category.assoc]
+  erw [←Category.assoc,←j,Category.assoc,←k,h,←Category.assoc, l,Category.assoc]
 
 /-- The original selected horizontal leaf action in the exact
 equal-duration reference coordinates of both leaf strings. -/

@@ -65,8 +65,14 @@ theorem route_timed {a b : K.Obj} {T U : Expr K a b} (R : Route T U) (t : ℝ) :
   induction R generalizing t with
   | id => rfl
   | assoc l m r => exact TimedPath.appendAny_assoc_eval (timed l) (timed m) (timed r) t
-  | left j r ih => simp only [timed,TimedPath.appendAny_eval,route_len j,ih t]
-  | right l j ih => simp only [timed,TimedPath.appendAny_eval,ih]
+  | left j r ih =>
+    simp only [timed]
+    erw [TimedPath.appendAny_eval,TimedPath.appendAny_eval]
+    simp only [route_len j,ih t]
+  | right l j ih =>
+    simp only [timed]
+    erw [TimedPath.appendAny_eval,TimedPath.appendAny_eval]
+    simp only [ih]
   | symm _ ih => exact (ih t).symm
   | trans _ _ ihj ihk => exact (ihj t).trans (ihk t)
   | unitL T => exact TimedPath.left_point_eval (timed T) t
