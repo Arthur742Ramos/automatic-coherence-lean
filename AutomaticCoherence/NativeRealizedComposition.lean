@@ -15,42 +15,42 @@ open unitInterval
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private noncomputable def curve (i : Fin 3) : C(I,(SimplexCategory.mk 2).toTopObj) :=
+noncomputable def curve (i : Fin 3) : C(I,(SimplexCategory.mk 2).toTopObj) :=
   ⟨fun t => SimplexCategory.toTopMap (SimplexCategory.δ i) (edgeParameter t),
     (SimplexCategory.continuous_toTopMap _).comp
       (SimplexCategory.toTopObjOneHomeo.symm.continuous.comp continuous_symm)⟩
 
-private theorem curve_m : curve 0 0 = curve 2 1 := by
+theorem curve_m : curve 0 0 = curve 2 1 := by
   change SimplexCategory.toTopMap (SimplexCategory.δ (0 : Fin 3)) (edgeParameter 0) =
     SimplexCategory.toTopMap (SimplexCategory.δ (2 : Fin 3)) (edgeParameter 1)
   rw [edgeParameter_zero,edgeParameter_one,←SimplexCategory.toTopMap_comp_point,←SimplexCategory.toTopMap_comp_point]
   apply congrArg (fun g => SimplexCategory.toTopMap g (default : (SimplexCategory.mk 0).toTopObj))
   exact (SimplexCategory.δ_comp_δ (i:=(0 : Fin 2)) (j:=(1 : Fin 2)) (by decide)).symm
 
-private theorem curve_t : curve 0 1 = curve 1 1 := by
+theorem curve_t : curve 0 1 = curve 1 1 := by
   change SimplexCategory.toTopMap (SimplexCategory.δ (0 : Fin 3)) (edgeParameter 1) =
     SimplexCategory.toTopMap (SimplexCategory.δ (1 : Fin 3)) (edgeParameter 1)
   rw [edgeParameter_one,←SimplexCategory.toTopMap_comp_point,←SimplexCategory.toTopMap_comp_point]
   apply congrArg (fun g => SimplexCategory.toTopMap g (default : (SimplexCategory.mk 0).toTopObj))
   exact (SimplexCategory.δ_comp_δ (i:=(0 : Fin 2)) (j:=(0 : Fin 2)) le_rfl).symm
 
-private theorem curve_s : curve 1 0 = curve 2 0 := by
+theorem curve_s : curve 1 0 = curve 2 0 := by
   change SimplexCategory.toTopMap (SimplexCategory.δ (1 : Fin 3)) (edgeParameter 0) =
     SimplexCategory.toTopMap (SimplexCategory.δ (2 : Fin 3)) (edgeParameter 0)
   rw [edgeParameter_zero,←SimplexCategory.toTopMap_comp_point,←SimplexCategory.toTopMap_comp_point]
   apply congrArg (fun g => SimplexCategory.toTopMap g (default : (SimplexCategory.mk 0).toTopObj))
   exact (SimplexCategory.δ_comp_δ (i:=(1 : Fin 2)) (j:=(1 : Fin 2)) le_rfl).symm
 
-private noncomputable def firstEdge : Path (curve 2 0) (curve 2 1) :=
+noncomputable def firstEdge : Path (curve 2 0) (curve 2 1) :=
   ⟨curve 2,rfl,rfl⟩
 
-private noncomputable def secondEdge : Path (curve 2 1) (curve 1 1) :=
+noncomputable def secondEdge : Path (curve 2 1) (curve 1 1) :=
   ⟨curve 0,curve_m,curve_t⟩
 
-private noncomputable def diagonal : Path (curve 2 0) (curve 1 1) :=
+noncomputable def diagonal : Path (curve 2 0) (curve 1 1) :=
   ⟨curve 1,curve_s,rfl⟩
 
-private noncomputable def triangleHomotopy : (firstEdge.trans secondEdge).Homotopy diagonal := by
+noncomputable def triangleHomotopy : (firstEdge.trans secondEdge).Homotopy diagonal := by
   let F : C(I×I,(SimplexCategory.mk 2).toTopObj) :=
     ⟨fun z => SimplexCategory.mix (SimplexCategory.mk 2) z.1
       ((firstEdge.trans secondEdge) z.2) (diagonal z.2),

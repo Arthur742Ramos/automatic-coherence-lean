@@ -16,7 +16,7 @@ namespace HigherLambdaModel.Lambda.ExtensionalKan
 private theorem edge_coords (t : I) :
     (edgeParameter t).val 0 = toNNReal (symm t) ∧
     (edgeParameter t).val 1 = toNNReal t := by
-  simp [edgeParameter, SimplexCategory.toTopObjOneHomeo]
+  simp [edgeParameter, toTopObjOneHomeo_symm_coe]
 
 private theorem curve2_coords (t : I) :
     (SimplexCategory.toTopMap (SimplexCategory.δ (2 : Fin 3)) (edgeParameter t)).val =
@@ -113,7 +113,7 @@ theorem path2Cone_surjective : Function.Surjective path2Cone := by
       exact div_mul_cancel₀ c z
 
 theorem path2Cone_quotient : Topology.IsQuotientMap path2Cone :=
-  IsQuotientMap.of_surjective_continuous path2Cone_surjective path2Cone.continuous
+  Topology.IsQuotientMap.of_surjective_continuous path2Cone_surjective path2Cone.continuous
 
 theorem path2Cone_fibers (u v : I×I) (h : path2Cone u = path2Cone v) :
     u=v ∨ (u.2=0 ∧ v.2=0) := by

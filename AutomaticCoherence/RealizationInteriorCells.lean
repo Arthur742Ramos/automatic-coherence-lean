@@ -12,17 +12,17 @@ open CategoryTheory Opposite Limits
 namespace SSet
 open SimplexCategory
 
-private noncomputable def normalizedRealizationCocone (X : SSet.{u}) :
+noncomputable def normalizedRealizationCocone (X : SSet.{u}) :
     Cocone (Presheaf.functorToRepresentables.{u} X ⋙ SSet.nnToTop ⋙ forget TopCat.{u}) where
   pt := InteriorCellPoint X
   ι := {
-    app := fun j y => X.normalizeRealizationPair j.unop.2
+    app := fun j => ↾fun y => X.normalizeRealizationPair j.unop.2
       ((SSet.nnToTopSimplex.hom.app j.unop.1.unop) y).down
     naturality := by
       intro j k f
-      funext y
-      let g : j.unop.1.unop ⟶ k.unop.1.unop := f.unop.1.unop
-      have hC : X.map g.op k.unop.2 = j.unop.2 := f.unop.2
+      ext y
+      let g : j.unop.1.unop ⟶ k.unop.1.unop := f.unop.hom.unop
+      have hC : X.map g.op k.unop.2 = j.unop.2 := f.unop.map_val
       have hc := SSet.nnToTopSimplex.hom.naturality g
       change (SSet.nnToTop.map (SSet.stdSimplex.map g)) ≫
         SSet.nnToTopSimplex.hom.app k.unop.1.unop =
@@ -39,7 +39,7 @@ private noncomputable def normalizedRealizationCocone (X : SSet.{u}) :
       exact (X.normalizeRealizationPair_naturality g k.unop.2 _).symm
   }
 
-private noncomputable def realizationCoconeIsColimit (X : SSet.{u}) :
+noncomputable def realizationCoconeIsColimit (X : SSet.{u}) :
     IsColimit (((forget TopCat.{u}).mapCocone)
       (SSet.nnToTop.mapCocone (Presheaf.coconeOfRepresentable.{u} X))) := by
   letI : SSet.nnToTop.{u}.IsLeftAdjoint := nnSSetTopAdj.isLeftAdjoint
@@ -49,7 +49,7 @@ private noncomputable def realizationCoconeIsColimit (X : SSet.{u}) :
 barycentric support, obtained by descent from the realization colimit. -/
 noncomputable def interiorRepresentative (X : SSet.{u}) :
     (SSet.nnToTop.obj X) → InteriorCellPoint X :=
-  (realizationCoconeIsColimit X).desc (normalizedRealizationCocone X)
+  fun p => (realizationCoconeIsColimit X).desc (normalizedRealizationCocone X) p
 
 theorem interiorRepresentative_characteristic (X : SSet.{u}) {a : SimplexCategory}
     (x : X.obj (op a)) (p : a.toTopObj) :
@@ -57,7 +57,7 @@ theorem interiorRepresentative_characteristic (X : SSet.{u}) {a : SimplexCategor
   let j := op (X.elementsMk (op a) x)
   let y := (SSet.nnToTopSimplex.inv.app a) (ULift.up p)
   have hh := (realizationCoconeIsColimit X).fac (normalizedRealizationCocone X) j
-  have e := congrFun hh y
+  have e := ConcreteCategory.congr_hom hh y
   change X.interiorRepresentative (X.characteristicMapAt a x p) =
     X.normalizeRealizationPair x ((SSet.nnToTopSimplex.hom.app a) y).down at e
   have hy : (SSet.nnToTopSimplex.hom.app a) y = ULift.up p := by

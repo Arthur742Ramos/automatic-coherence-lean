@@ -10,16 +10,16 @@ public import AutomaticCoherence.Compat.NNSimplex
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory
 
-private def hornMissing {X : Type} [TopologicalSpace X] {n k : Nat}
+def hornMissing {X : Type} [TopologicalSpace X] {n k : Nat}
     (H : Horn (nativeSingularSimplicial X) n k) : Fin (n+2) :=
   ⟨k,by have := H.missing_le; omega⟩
 
-private def hornGeometricFaces {X : Type} [TopologicalSpace X] {n k : Nat}
+def hornGeometricFaces {X : Type} [TopologicalSpace X] {n k : Nat}
     (H : Horn (nativeSingularSimplicial X) n k) :
     (i : {i : Fin (n+2) // i ≠ hornMissing H}) → C((mk n).toTopObj,X) :=
   fun i => H.facet i.val.val (fun h => i.property (Fin.ext h))
 
-private theorem hornGeometricFaces_agree {X : Type} [TopologicalSpace X] {n k : Nat}
+theorem hornGeometricFaces_agree {X : Type} [TopologicalSpace X] {n k : Nat}
     (H : Horn (nativeSingularSimplicial X) n k) :
     FacesAgree (hornMissing H) (hornGeometricFaces H) := by
   cases n with
@@ -41,7 +41,7 @@ private theorem hornGeometricFaces_agree {X : Type} [TopologicalSpace X] {n k : 
       (nativeSingularSimplicial X).face n i.val (H.facet (j.val+1) hj')) z =
       (show C((mk n).toTopObj,X) from
         (nativeSingularSimplicial X).face n j.val (H.facet i.val hi')) z at hpoint
-    rw [nativeSingular_face_apply X n i, nativeSingular_face_apply X n j] at hpoint
+    erw [nativeSingular_face_apply X n i, nativeSingular_face_apply X n j] at hpoint
     exact hpoint
 
 /-- The native singular Kan complex of a topological space has actual

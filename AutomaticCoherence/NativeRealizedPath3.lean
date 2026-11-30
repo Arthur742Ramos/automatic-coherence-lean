@@ -11,22 +11,22 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private theorem topMap_comp_point {a b c : SimplexCategory} (f : a⟶b) (g : b⟶c)
+theorem topMap_comp_point {a b c : SimplexCategory} (f : a⟶b) (g : b⟶c)
     (x : a.toTopObj) :
     SimplexCategory.toTopMap (f≫g) x =
       SimplexCategory.toTopMap g (SimplexCategory.toTopMap f x) :=
   congrArg (fun h : SimplexCategory.nnToTop₀.obj a ⟶ SimplexCategory.nnToTop₀.obj c => h x)
     (SimplexCategory.nnToTop₀.map_comp f g)
 
-private theorem topMap_id_point (a : SimplexCategory) (x : a.toTopObj) :
+theorem topMap_id_point (a : SimplexCategory) (x : a.toTopObj) :
     SimplexCategory.toTopMap (𝟙 a) x = x :=
   congrArg (fun h : SimplexCategory.nnToTop₀.obj a ⟶ SimplexCategory.nnToTop₀.obj a => h x)
     (SimplexCategory.nnToTop₀.map_id a)
 
-private noncomputable def tetraSide (i : Fin 4) (z : I×I) : (SimplexCategory.mk 3).toTopObj :=
+noncomputable def tetraSide (i : Fin 4) (z : I×I) : (SimplexCategory.mk 3).toTopObj :=
   SimplexCategory.toTopMap (SimplexCategory.δ i) (path2Cone z)
 
-private noncomputable def tetraMix : C(I×(I×I),(SimplexCategory.mk 3).toTopObj) :=
+noncomputable def tetraMix : C(I×(I×I),(SimplexCategory.mk 3).toTopObj) :=
   ⟨fun z => SimplexCategory.mix (SimplexCategory.mk 3) z.1 (tetraSide 2 z.2) (tetraSide 1 z.2),
     (SimplexCategory.continuous_mix _).comp
       (continuous_fst.prodMk
@@ -35,32 +35,32 @@ private noncomputable def tetraMix : C(I×(I×I),(SimplexCategory.mk 3).toTopObj
          ((SimplexCategory.continuous_toTopMap (SimplexCategory.δ (1 : Fin 4))).comp
           (path2Cone.continuous.comp continuous_snd))))⟩
 
-private theorem tetra_atTarget (t : I) : tetraSide 2 (1,t) = tetraSide 1 (1,t) := by
+theorem tetra_atTarget (t : I) : tetraSide 2 (1,t) = tetraSide 1 (1,t) := by
   unfold tetraSide
   rw [path2Cone_atTarget, ←topMap_comp_point, ←topMap_comp_point]
   apply congrArg (fun g => SimplexCategory.toTopMap g (edgeParameter t))
   exact SimplexCategory.δ_comp_δ (i:=(1 : Fin 3)) (j:=(1 : Fin 3)) le_rfl
 
-private theorem tetra_atStart (s : I) : tetraSide 2 (s,0) = tetraSide 1 (s,0) := by
+theorem tetra_atStart (s : I) : tetraSide 2 (s,0) = tetraSide 1 (s,0) := by
   unfold tetraSide
   rw [path2Cone_atStart]
   exact tetra_atTarget 0
 
-private theorem tetraSide_end_zero (i : Fin 4) (hi : i=1 ∨ i=2) (s : I) :
+theorem tetraSide_end_zero (i : Fin 4) (hi : i=1 ∨ i=2) (s : I) :
     (tetraSide i (s,1)).val (0 : Fin 4) = 0 := by
   have hz : i.succAbove (0 : Fin 3) = 0 := by rcases hi with rfl|rfl <;> decide
   unfold tetraSide
   rw [←hz, SimplexCategory.topFace_atImage]
   exact path2Cone_atEnd s
 
-private theorem tetraMix_end_zero (u s : I) :
+theorem tetraMix_end_zero (u s : I) :
     (tetraMix (u,(s,1))).val (0 : Fin 4)=0 := by
   change unitInterval.toNNReal (unitInterval.symm u) * (tetraSide 2 (s,1)).val 0 +
     unitInterval.toNNReal u * (tetraSide 1 (s,1)).val 0 = 0
   rw [tetraSide_end_zero 2 (Or.inr rfl), tetraSide_end_zero 1 (Or.inl rfl)]
   simp
 
-private theorem tetraSide_source_left (t : I) :
+theorem tetraSide_source_left (t : I) :
     tetraSide 2 (0,t) =
       SimplexCategory.toTopMap (SimplexCategory.δ (3 : Fin 4))
         (SimplexCategory.toTopMap (SimplexCategory.δ (2 : Fin 3)) (edgeParameter t)) := by
@@ -69,7 +69,7 @@ private theorem tetraSide_source_left (t : I) :
   apply congrArg (fun g => SimplexCategory.toTopMap g (edgeParameter t))
   exact (SimplexCategory.δ_comp_δ (i:=(2 : Fin 3)) (j:=(2 : Fin 3)) le_rfl).symm
 
-private theorem tetraSide_source_right (t : I) :
+theorem tetraSide_source_right (t : I) :
     tetraSide 1 (0,t) =
       SimplexCategory.toTopMap (SimplexCategory.δ (3 : Fin 4))
         (SimplexCategory.toTopMap (SimplexCategory.δ (1 : Fin 3)) (edgeParameter t)) := by
@@ -78,7 +78,7 @@ private theorem tetraSide_source_right (t : I) :
   apply congrArg (fun g => SimplexCategory.toTopMap g (edgeParameter t))
   exact (SimplexCategory.δ_comp_δ (i:=(1 : Fin 3)) (j:=(2 : Fin 3)) (by decide)).symm
 
-private theorem fullyDegenerate2_characteristic (K : KanComplex) (b : K.Obj)
+theorem fullyDegenerate2_characteristic (K : KanComplex) (b : K.Obj)
     (z : (SimplexCategory.mk 2).toTopObj) :
     K.toSimplicialSet.characteristicMap 2 (K.reflPath2 (K.reflPath b)).simplex z =
       K.toSimplicialSet.realizedVertex b := by
@@ -98,7 +98,7 @@ private theorem fullyDegenerate2_characteristic (K : KanComplex) (b : K.Obj)
   rw [hv]
   rfl
 
-private theorem tetraMix_source_deg (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
+theorem tetraMix_source_deg (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     {η θ : K.Path2 p q} (ξ : K.Path3 η θ) (u t : I) :
     K.toSimplicialSet.characteristicMap 3 ξ.simplex (tetraMix (u,(0,t))) = K.realizedEdge p t := by
   let S := K.toSimplicialSet
