@@ -25,7 +25,7 @@ structure FatStageTimeGluing (X : SSet.{u}) (n : Nat) (T : Type*) [TopologicalSp
 namespace FatStageTimeGluing
 variable {X : SSet.{u}} {n : Nat} {T : Type*} [TopologicalSpace T] (D : FatStageTimeGluing X n T)
 
-private noncomputable def curryData : FatSkeletonGluing X n C(unitInterval,T) where
+noncomputable def curryData : FatSkeletonGluing X n C(unitInterval,T) where
   old := (D.old.comp ⟨Prod.swap,continuous_swap⟩).curry
   chart y := ((D.chart y).comp ⟨Prod.swap,continuous_swap⟩).curry
   agree y p := by
@@ -64,7 +64,7 @@ theorem fatStage_point_cases (X : SSet.{u}) (n : Nat) (q : X.FatStage (n+1)) :
 namespace FatSkeletalLeftData
 variable {X : SSet.{u}} {n : Nat} (D : FatSkeletalLeftData X n)
 
-private noncomputable def nextThinMapData : ThinSkeletonGluing X n (X.FatStage (n+1)) where
+noncomputable def nextThinMapData : ThinSkeletonGluing X n (X.FatStage (n+1)) where
   old := (X.fatStageInclusion n).comp D.retract
   chart y := (D.correctedCell y).comp (standardFatSection (n+1))
   agree y z := by
@@ -78,12 +78,12 @@ private noncomputable def nextThinMapData : ThinSkeletonGluing X n (X.FatStage (
       X.fatStageInclusion n (D.retract (X.thinStageAttaching y z))
     rw [D.correctedCell_boundary_equal y q _ P,D.correctedCell_boundary,hq]
 
-private noncomputable def stageFirst : FatStageTimeGluing X n (X.FatStage (n+1)) where
+noncomputable def stageFirst : FatStageTimeGluing X n (X.FatStage (n+1)) where
   old := (X.fatStageInclusion n).comp D.track
   chart := D.cellCorrectionTrack
   agree := D.cellCorrectionTrack_boundary
 
-private noncomputable def stageSecond : FatStageTimeGluing X n (X.FatStage (n+1)) where
+noncomputable def stageSecond : FatStageTimeGluing X n (X.FatStage (n+1)) where
   old := (((X.fatStageInclusion n).comp D.retract).comp (X.stageProjection n)).comp
     ⟨Prod.snd,continuous_snd⟩
   chart y := (D.correctedCell y).comp (standardFatBlockTrack (n+1))
@@ -93,10 +93,10 @@ private noncomputable def stageSecond : FatStageTimeGluing X n (X.FatStage (n+1)
     have E := standardFatBlockTrack_stays (n+1) t (fatStandardBoundaryInclusion (n+1) q)
     rw [D.correctedCell_boundary_equal y q _ E,D.correctedCell_boundary,X.stageProjection_attach]
 
-private noncomputable def joinPoint : C(X.FatStage (n+1),X.FatStage (n+1)) :=
+noncomputable def joinPoint : C(X.FatStage (n+1),X.FatStage (n+1)) :=
   D.stageFirst.descend.comp ⟨fun q => (1,q),continuous_const.prodMk continuous_id⟩
 
-private theorem first_start (q : X.FatStage (n+1)) :
+theorem first_start (q : X.FatStage (n+1)) :
     D.stageFirst.descend (0,q)=q := by
   rcases X.fatStage_point_cases n q with ⟨v,rfl⟩|⟨y,p,rfl⟩
   · rw [FatStageTimeGluing.descend_old]
@@ -104,7 +104,7 @@ private theorem first_start (q : X.FatStage (n+1)) :
   · rw [FatStageTimeGluing.descend_cell]
     exact D.cellCorrectionTrack_zero y p
 
-private theorem second_start (q : X.FatStage (n+1)) :
+theorem second_start (q : X.FatStage (n+1)) :
     D.stageSecond.descend (0,q)=D.joinPoint q := by
   change D.stageSecond.descend (0,q)=D.stageFirst.descend (1,q)
   rcases X.fatStage_point_cases n q with ⟨v,rfl⟩|⟨y,p,rfl⟩
@@ -118,7 +118,7 @@ private theorem second_start (q : X.FatStage (n+1)) :
     rw [standardFatBlockTrack_zero]
     rfl
 
-private theorem second_end (q : X.FatStage (n+1)) :
+theorem second_end (q : X.FatStage (n+1)) :
     D.stageSecond.descend (1,q)=D.nextThinMapData.descend (X.stageProjection (n+1) q) := by
   rcases X.fatStage_point_cases n q with ⟨v,rfl⟩|⟨y,p,rfl⟩
   · rw [FatStageTimeGluing.descend_old,X.stageProjection_inclusion]

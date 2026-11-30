@@ -47,7 +47,7 @@ theorem secondFlagOrderComplexHomeomorph_characteristic (X : SSet.{u}) {n : Nat}
         z.occurrence.unop.1.unop z.occurrence.unop.2 (monicFlagNestedCoordinates G t)) := by
   dsimp only
   rw [secondFlag_image_formula]
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   change X.monicFlagFatHomeomorph ((FirstFlagNerve X).fatToOrdinary
     ((FirstFlagNerve X).monicFlagFatHomeomorph ((FullSecondFlagNerve X).characteristicMapAt
       (mk n) (F ⋙ X.regularFlagFaceInclusion) t))) = _
