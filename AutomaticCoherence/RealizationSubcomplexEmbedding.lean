@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 public import AutomaticCoherence.RealizationCompactSubcomplex
 
 public import AutomaticCoherence.Compat.NNSimplex

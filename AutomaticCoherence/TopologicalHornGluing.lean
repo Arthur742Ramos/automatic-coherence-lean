@@ -46,13 +46,13 @@ def FacesAgree {n : Nat} {X : Type*} [TopologicalSpace X] (k : Fin (n+2))
     (face : (i : {i : Fin (n+2) // i≠k}) → C((mk n).toTopObj,X)) : Prop :=
   ∀ i j x y, toTopMap (δ i.val) x = toTopMap (δ j.val) y → face i x = face j y
 
-private noncomputable def boundaryEval {n : Nat} {X : Type*} [TopologicalSpace X] (k : Fin (n+2))
+noncomputable def boundaryEval {n : Nat} {X : Type*} [TopologicalSpace X] (k : Fin (n+2))
     (face : (i : {i : Fin (n+2) // i≠k}) → C((mk n).toTopObj,X))
     (z : geometricHorn k) : X :=
   let i := z.property.choose
   face ⟨i,z.property.choose_spec.1⟩ (removeZeroCoord i ⟨z.val,z.property.choose_spec.2⟩)
 
-private theorem boundaryEval_facet {n : Nat} {X : Type*} [TopologicalSpace X]
+theorem boundaryEval_facet {n : Nat} {X : Type*} [TopologicalSpace X]
     (k : Fin (n+2)) (face : (i : {i : Fin (n+2) // i≠k}) → C((mk n).toTopObj,X))
     (agree : FacesAgree k face) (i : {i : Fin (n+2) // i≠k})
     (z : geometricHorn k) (hz : z.val.val i.val=0) :

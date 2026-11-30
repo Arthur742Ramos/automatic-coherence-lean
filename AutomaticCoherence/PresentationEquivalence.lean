@@ -66,6 +66,6 @@ generator interpretation, not by an unrelated equivalence. -/
 theorem canonical_isEquivalence : toSimplexCategory.IsEquivalence where
   full := ⟨fun {x y} h => ordinary_map_surjective x y h⟩
   faithful := ⟨fun {_ _} {_ _} h => ordinary_map_injective _ _ h⟩
-  essSurj := ⟨fun θ => ⟨mk θ.len, ⟨eqToIso (SimplexCategory.ext _ _ rfl)⟩⟩⟩
+  essSurj := ⟨fun θ => ⟨mk θ.len, ⟨eqToIso (SimplexCategory.ext rfl)⟩⟩⟩
 
 end SimplexCategoryGenRel

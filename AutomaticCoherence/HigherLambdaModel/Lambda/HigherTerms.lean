@@ -727,9 +727,8 @@ theorem globular_source : {n : Nat} → (x : Cell (n + 2)) →
   | 0, ⟨M, N, p, q, α⟩ => by
       -- A 2-cell ⟨M, N, p, q, α⟩ has source = ⟨M,N,p⟩, target = ⟨M,N,q⟩
       let cell : Cell 2 := ⟨M, N, p, q, α⟩
-      calc
-        source (source cell) = M := by rfl
-        _ = source (target cell) := by rfl
+      show source (source cell) = source (target cell)
+      exact (rfl : source (source cell) = (M : Cell 0)).trans rfl
   | 1, ⟨M, N, p, q, α, β, η⟩ => by
       let cell : Cell 3 := ⟨M, N, p, q, α, β, η⟩
       let boundary : Cell 1 := ⟨M, N, p⟩
@@ -745,9 +744,8 @@ theorem globular_target : {n : Nat} → (x : Cell (n + 2)) →
     target (source x) = target (target x)
   | 0, ⟨M, N, p, q, α⟩ => by
       let cell : Cell 2 := ⟨M, N, p, q, α⟩
-      calc
-        target (source cell) = N := by rfl
-        _ = target (target cell) := by rfl
+      show target (source cell) = target (target cell)
+      exact (rfl : target (source cell) = (N : Cell 0)).trans rfl
   | 1, ⟨M, N, p, q, α, β, η⟩ => by
       let cell : Cell 3 := ⟨M, N, p, q, α, β, η⟩
       let boundary : Cell 1 := ⟨M, N, q⟩

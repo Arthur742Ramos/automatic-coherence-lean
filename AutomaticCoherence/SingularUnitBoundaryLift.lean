@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 public import AutomaticCoherence.CompactRelativeFatFilling
 public import AutomaticCoherence.RealizationUnitFaithfulSimplex
 

@@ -29,8 +29,10 @@ theorem descendant_constant (P : ι → V) (L : V →ₗ[ℝ] ℝ) {s : Finset �
     obtain ⟨p,pr,hC⟩ := D
     intro i hi
     obtain ⟨non,sub⟩ := hC.2.1 i hi
-    have hnum : (i.card : ℝ) ≠ 0 := by exact_mod_cast non.card_ne_zero
     change L (center (point P k) i)=a
+    obtain ⟨u, hu⟩ : ∃ u : Finset (Label ι k), u = i := ⟨i, rfl⟩
+    subst hu
+    have hnum : (u.card : ℝ) ≠ 0 := by exact_mod_cast non.card_ne_zero
     rw [center,map_smul,map_sum,Finset.sum_congr rfl (fun j hj => ih pr j (sub hj)),
       Finset.sum_const,nsmul_eq_mul,smul_eq_mul]
     rw [←mul_assoc,inv_mul_cancel₀ hnum,one_mul]
@@ -48,6 +50,8 @@ theorem descendant_nonnegative (P : ι → V) (L : V →ₗ[ℝ] ℝ) {s : Finse
     intro i hi
     obtain ⟨_,sub⟩ := hC.2.1 i hi
     change 0≤ L (center (point P k) i)
+    obtain ⟨u, hu⟩ : ∃ u : Finset (Label ι k), u = i := ⟨i, rfl⟩
+    subst hu
     rw [center,map_smul,map_sum,smul_eq_mul]
     exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _))
       (Finset.sum_nonneg (fun j hj => ih pr j (sub hj)))
@@ -141,7 +145,7 @@ theorem exists_relative_standard_descendant (n : ℕ) (p : (SimplexCategory.mk n
           (fun b _ h => by simp [e,Ne.symm h])]
         simp [e]) Dt i hi
     let q : (SimplexCategory.mk n).toTopObj := ⟨fun j => ⟨point (e n) k i j,nn j⟩,
-      NNReal.eq (by rw [NNReal.coe_sum]; exact sum)⟩
+      NNReal.eq (by erw [NNReal.coe_sum]; exact sum)⟩
     refine ⟨q,fun _ => rfl,?_⟩
     intro j hj
     apply NNReal.eq

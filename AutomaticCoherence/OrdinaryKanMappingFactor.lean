@@ -2,6 +2,7 @@ module
 
 public import AutomaticCoherence.OrdinaryKanPathEvalLift
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 
 @[expose] public section
 

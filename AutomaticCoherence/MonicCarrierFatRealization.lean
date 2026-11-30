@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 public import AutomaticCoherence.TopologicalSimplicialBarRealization
 public import AutomaticCoherence.RealizationCanonicalNormalization
 

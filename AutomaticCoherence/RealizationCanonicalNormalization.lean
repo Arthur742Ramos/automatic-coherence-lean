@@ -2,6 +2,7 @@ module
 
 public import AutomaticCoherence.RealizationPositiveNormalization
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 
 public import AutomaticCoherence.Compat.NNSimplex
 

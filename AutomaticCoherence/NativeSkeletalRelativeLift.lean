@@ -2,6 +2,7 @@ module
 
 public import AutomaticCoherence.NativeSkeletonSimplicialPushout
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 
 @[expose] public section
 

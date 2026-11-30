@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import AutomaticCoherence.Compat.FunctorToTypes
 
 @[expose] public section
 
@@ -12,11 +13,11 @@ open SimplexCategory
 not just the relation in the face poset. -/
 def carrierOrdinalMap {X : SSet.{u}} {x y : X.Elementsᵒᵖ} (f : x ⟶ y) :
     x.unop.1.unop ⟶ y.unop.1.unop :=
-  f.unop.val.unop
+  f.unop.hom.unop
 
 theorem carrierOrdinalMap_label {X : SSet.{u}} {x y : X.Elementsᵒᵖ} (f : x ⟶ y) :
     X.map (carrierOrdinalMap f).op y.unop.2 = x.unop.2 :=
-  f.unop.property
+  f.unop.map_val
 
 theorem carrierOrdinalMap_comp {X : SSet.{u}} {x y z : X.Elementsᵒᵖ}
     (f : x ⟶ y) (g : y ⟶ z) :
@@ -53,12 +54,12 @@ def flagVertexMap {X : SSet.{u}} {n : Nat} (F : ComposableArrows (X.Elementsᵒ�
 private theorem edgeOfFlag_whisker {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (X.Elementsᵒᵖ) b.len)
     {i j : Fin (a.len+1)} (h : i≤j) :
-    edgeOfFlag ((SimplexCategory.toCat.map φ) ⋙ F) h =
+    edgeOfFlag ((SimplexCategory.toCat.map φ).toFunctor ⋙ F) h =
       edgeOfFlag F (φ.toOrderHom.monotone h) := rfl
 
 private theorem flagVertexMap_naturality {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (X.Elementsᵒᵖ) b.len) :
-    flagVertexMap ((SimplexCategory.toCat.map φ) ⋙ F) ≫ edgeOfFlag F (Fin.le_last (φ.toOrderHom (Fin.last a.len))) =
+    flagVertexMap ((SimplexCategory.toCat.map φ).toFunctor ⋙ F) ≫ edgeOfFlag F (Fin.le_last (φ.toOrderHom (Fin.last a.len))) =
       φ ≫ flagVertexMap F := by
   apply SimplexCategory.Hom.ext
   apply OrderHom.ext
@@ -66,12 +67,18 @@ private theorem flagVertexMap_naturality {X : SSet.{u}} {a b : SimplexCategory}
   have h := edgeOfFlag_comp F (φ.toOrderHom.monotone (Fin.le_last i))
     (Fin.le_last (φ.toOrderHom (Fin.last a.len)))
   change (edgeOfFlag F (Fin.le_last (φ.toOrderHom (Fin.last a.len)))).toOrderHom
-    ((edgeOfFlag ((SimplexCategory.toCat.map φ) ⋙ F) (Fin.le_last i)).toOrderHom
+    ((edgeOfFlag ((SimplexCategory.toCat.map φ).toFunctor ⋙ F) (Fin.le_last i)).toOrderHom
       (Fin.last (F.obj (φ.toOrderHom i)).unop.1.unop.len)) =
     (edgeOfFlag F (Fin.le_last (φ.toOrderHom i))).toOrderHom
       (Fin.last (F.obj (φ.toOrderHom i)).unop.1.unop.len)
   rw [edgeOfFlag_whisker]
   exact (congrArg (fun g => g.toOrderHom (Fin.last (F.obj (φ.toOrderHom i)).unop.1.unop.len)) h).symm
+
+private theorem map_map_of_comp_eq (X : SSet.{u}) {A B C D : SimplexCategory}
+    {u' : A ⟶ B} {w : B ⟶ C} {φ : A ⟶ D} {t : D ⟶ C} (h : u' ≫ w = φ ≫ t)
+    (v : X.obj (op C)) :
+    X.map u'.op (X.map w.op v) = X.map φ.op (X.map t.op v) := by
+  rw [← FunctorToTypes.map_comp_apply, ← FunctorToTypes.map_comp_apply, ← op_comp, ← op_comp, h]
 
 /-- The genuine last-vertex simplicial map from the nerve of the
 category of actual simplex occurrences. Keeping ordinal maps makes
@@ -82,7 +89,7 @@ def carrierFlagLastVertex (X : SSet.{u}) : CategoryTheory.nerve (X.Elementsᵒ�
   naturality {a b} f := by
     ext F
     let φ := f.unop
-    let G : ComposableArrows (X.Elementsᵒᵖ) b.unop.len := (SimplexCategory.toCat.map φ) ⋙ F
+    let G : ComposableArrows (X.Elementsᵒᵖ) b.unop.len := (SimplexCategory.toCat.map φ).toFunctor ⋙ F
     let p := edgeOfFlag F (Fin.le_last (φ.toOrderHom (Fin.last b.unop.len)))
     have h := flagVertexMap_naturality φ F
     have label :
@@ -91,8 +98,8 @@ def carrierFlagLastVertex (X : SSet.{u}) : CategoryTheory.nerve (X.Elementsᵒ�
       carrierOrdinalMap_label (F.map (homOfLE (Fin.le_last (φ.toOrderHom (Fin.last b.unop.len)))))
     change X.map (flagVertexMap G).op (G.obj (Fin.last b.unop.len)).unop.2 =
       X.map f (X.map (flagVertexMap F).op (F.obj (Fin.last a.unop.len)).unop.2)
-    rw [←label,←FunctorToTypes.map_comp_apply,←op_comp,h,op_comp,FunctorToTypes.map_comp_apply]
-    rfl
+    rw [←label]
+    exact map_map_of_comp_eq X h _
 
 /-- The monotone inclusion of an initial ordinal segment. -/
 def prefixMap {m n : Nat} (h : m≤n) : mk m ⟶ mk n :=
@@ -113,11 +120,11 @@ def prefixFlag (X : SSet.{u}) {n : Nat} (x : X.obj (op (mk n))) :
     let ab : i.val≤j.val := leOfHom f
     let ni : i.val≤n := Nat.le_of_lt_succ i.isLt
     let nj : j.val≤n := Nat.le_of_lt_succ j.isLt
-    refine (Functor.Elements.homMk _ _ (prefixMap ab).op ?_).op
+    refine (Functor.Elements.homMk (prefixMap ab).op ?_).op
     change X.map (prefixMap ab).op (X.map (prefixMap nj).op x) = X.map (prefixMap ni).op x
     rw [←FunctorToTypes.map_comp_apply,←op_comp,prefixMap_comp]
-  map_id _ := Quiver.Hom.unop_inj (Functor.Elements.hom_ext _ _ _ (by rfl))
-  map_comp _ _ := Quiver.Hom.unop_inj (Functor.Elements.hom_ext _ _ _ (by rfl))
+  map_id _ := Quiver.Hom.unop_inj (Functor.Elements.hom_ext (by rfl))
+  map_comp _ _ := Quiver.Hom.unop_inj (Functor.Elements.hom_ext (by rfl))
 
 /-- Every original simplex is recovered by applying the actual
 last-vertex map to its prefix flag. This proves degreewise surjectivity,
