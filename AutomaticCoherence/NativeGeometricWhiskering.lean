@@ -19,7 +19,7 @@ theorem GeometricTrack.ambientTriangleAt {X : Type*} [TopologicalSpace X] {a b c
   subst e
   exact (by
     have h := (classOf_eq_iff _ _).mpr (ambientTriangle p q)
-    simpa only [classOf_trans,classOf_hcomp,classOf_refl,leftUnitAt,rightUnitAt] using h)
+    (simp only [classOf_trans,classOf_hcomp,classOf_refl,leftUnitAt,rightUnitAt] at h ⊢; exact h))
 
 variable (K : KanComplex)
 
@@ -55,7 +55,7 @@ theorem KanComplex.realized_left_whisker_transport {x a b : K.Obj}
   simp only [classOf_hcomp,classOf_refl] at u
   rw [u] at h
   apply (cancel_epi (classOf U)).mp
-  simpa only [Category.assoc,Category.id_comp] using h
+  simp only [Category.assoc,Category.id_comp] at h ⊢; exact h
 
 /-- Right whiskering transports to the actual horizontal product in
 the same literal target and with the chosen compositors. -/
@@ -80,7 +80,7 @@ theorem KanComplex.realized_right_whisker_transport {a b c : K.Obj}
   rw [ambientTriangleAt Q E R hE,←Category.id_comp (𝟙 (PObj R)),horizontal_comp] at h
   have j : horizontal (Groupoid.inv H) (𝟙 (PObj R)) ≫ F=W := by
     apply (cancel_epi B).mp
-    simpa only [Category.assoc,Category.id_comp] using h
+    simp only [Category.assoc,Category.id_comp] at h ⊢; exact h
   have j' : F = horizontal H (𝟙 (PObj R)) ≫ W := by
     rw [←j,←Category.assoc,←horizontal_comp,Groupoid.comp_inv,Category.id_comp,horizontal_id,Category.id_comp]
   change F ≫ classOf (K.realizedPath2 (K.trianglePath2 (K.whiskerRightTriangle η r) (K.compTriangle q r))) = _

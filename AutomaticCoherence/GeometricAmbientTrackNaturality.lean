@@ -132,7 +132,7 @@ theorem ambient_left_natural {a b : X} {p q : Path a b} (H : p.Homotopy q) :
     funext t
     rfl
   have h := family_naturality F left_continuous (asPath H) hleft (Path.map_id _).symm
-  simpa only [F,classOf_hcomp,classOf_refl] using h
+  simp only [F,classOf_hcomp,classOf_refl] at h ⊢; exact h
 
 end
 end HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack
