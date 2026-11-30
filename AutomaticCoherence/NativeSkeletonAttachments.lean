@@ -25,7 +25,7 @@ private theorem not_epi_composite_image_len_lt {a b : SimplexCategory} (f : a �
     (he : ¬Epi f) : (image f).len < b.len := by
   have d := len_le_of_mono (image.ι f)
   refine lt_of_le_of_ne d (fun dim => ?_)
-  have eq : image f=b := SimplexCategory.ext _ _ dim
+  have eq : image f=b := SimplexCategory.ext dim
   have ei : Epi (image.ι f) := by
     have ident : ∀ (m n : SimplexCategory) (q : m ⟶ n), Mono q → m=n → Epi q := by
       intro m n q mono same
@@ -52,7 +52,7 @@ theorem boundary_map_mem_previous {X : SSet.{u}} {a : SimplexCategory} {n : Nat}
     · intro h
       have d := not_epi_composite_image_len_lt f h
       let k := (image f).len
-      have E : image f=mk k := SimplexCategory.ext _ _ rfl
+      have E : image f=mk k := SimplexCategory.ext rfl
       refine ⟨k,by exact Nat.le_of_lt_succ d,factorThruImage f≫eqToHom E,
         X.map (eqToHom E.symm ≫ image.ι f).op y.val,?_⟩
       rw [←FunctorToTypes.map_comp_apply,←op_comp,Category.assoc,←Category.assoc (eqToHom E),

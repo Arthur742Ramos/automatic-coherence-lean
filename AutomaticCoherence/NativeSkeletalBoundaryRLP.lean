@@ -38,7 +38,7 @@ theorem tower_compatible {n m : Nat} (le : n≤m) :
     rw [e,Category.assoc,tower_step,ih]
 
 private def levelCell (a : SimplexCategoryᵒᵖ) (x : X.obj a) : (X.nativeSkeleton a.unop.len).toSSet.obj a :=
-  ⟨x,⟨a.unop.len,le_rfl,eqToHom (SimplexCategory.ext _ _ rfl),X.map (eqToHom
+  ⟨x,⟨a.unop.len,le_rfl,eqToHom (SimplexCategory.ext rfl),X.map (eqToHom
     (SimplexCategory.ext (SimplexCategory.mk a.unop.len) a.unop rfl)).op x,by
       rw [←FunctorToTypes.map_comp_apply,←op_comp,eqToHom_trans,eqToHom_refl,op_id,FunctorToTypes.map_id_apply]⟩⟩
 

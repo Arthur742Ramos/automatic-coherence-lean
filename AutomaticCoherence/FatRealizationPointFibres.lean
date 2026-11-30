@@ -72,7 +72,7 @@ canonical original carrier. This is not yet a continuous
 family in its starting point. -/
 noncomputable def fatFibrePathToNormal (X : SSet.{u}) (p : SSet.nnToTop.obj X)
     (z : FatFibre X p) :
-    Path z (⟨X.fatCharacteristic (X.interiorRepresentative p).2.1.val
+    _root_.Path z (⟨X.fatCharacteristic (X.interiorRepresentative p).2.1.val
       (X.interiorRepresentative p).2.2.val,
       X.interiorCellEquiv.apply_symm_apply p⟩ : FatFibre X p) := by
   let r := X.interiorRepresentative p

@@ -107,7 +107,7 @@ theorem realizationUnit_characteristic (X : SSet.{u}) (n : ℕ)
     (SSet.nnToTop.obj X).nnToSSetObjEquiv _ ((nnSSetTopAdj.unit.app X).app (op (mk n)) x) =
       X.characteristicMapAt (mk n) x := by
   unfold nnSSetTopAdj
-  rw [Presheaf.uliftYonedaAdjunction_unit_app_app]
+  erw [Presheaf.uliftYonedaAdjunction_unit_app_app]
   rfl
 
 /-- The actual singular-realization unit is a monomorphism of ordinary
@@ -131,7 +131,7 @@ theorem toTop_faithful : SSet.nnToTop.{u}.Faithful where
     funext d
     obtain ⟨n,rfl⟩ : ∃ n, d=op (mk n) :=
       ⟨d.unop.len,(congrArg op (mk_len d.unop)).symm⟩
-    funext x
+    ext x
     apply Y.characteristicMapAt_injective n
     apply ContinuousMap.ext
     intro t

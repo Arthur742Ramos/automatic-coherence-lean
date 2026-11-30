@@ -31,24 +31,24 @@ theorem MonicCarrier.arrow_eqToHom_of_dim_eq {X : SSet.{u}} {a b : MonicCarrier 
   let a' := a.occurrence.unop
   let b' := b.occurrence.unop
   letI : Mono (carrierOrdinalMap f.val) := f.property
-  have h : a'.1.unop=b'.1.unop := SimplexCategory.ext _ _ dim
+  have h : a'.1.unop=b'.1.unop := SimplexCategory.ext dim
   have h' : b'.1=a'.1 := congrArg op h.symm
   have F : carrierOrdinalMap f.val=eqToHom h := ordinal_mono_eqToHom _ h
-  have ord : f.val.unop.val = eqToHom h' := by
+  have ord : f.val.unop.hom = eqToHom h' := by
     have E := congrArg Quiver.Hom.op F
-    change f.val.unop.val = (eqToHom h).op at E
+    change f.val.unop.hom = (eqToHom h).op at E
     exact E.trans (by
       have e := CategoryTheory.eqToHom_op h
       exact e)
-  have lab : X.map (eqToHom h') b'.2=a'.2 := ord ▸ f.val.unop.property
+  have lab : X.map (eqToHom h') b'.2=a'.2 := ord ▸ f.val.unop.map_val
   have e : a=b :=
     congrArg MonicCarrier.mk (congrArg op (Functor.Elements.ext b' a' h' lab).symm)
   subst b
   refine ⟨rfl,?_⟩
   apply Subtype.ext
   apply Quiver.Hom.unop_inj
-  apply Functor.Elements.hom_ext X
-  change f.val.unop.val = 𝟙 a'.1
+  apply Functor.Elements.hom_ext
+  change f.val.unop.hom = 𝟙 a'.1
   exact ord.trans (congrArg eqToHom (Subsingleton.elim h' rfl))
 
 private def collapseAdjacent {n : Nat} (i : Fin (n+1)) : mk (n+1) ⟶ mk (n+1) :=
@@ -67,7 +67,7 @@ private theorem flags_collapse_when_equal_dimension {X : SSet.{u}} {n : Nat}
     (F : ComposableArrows (MonicCarrier X) (n+1)) (i : Fin (n+1))
     (h : (F.obj i.castSucc).dimension=(F.obj i.succ).dimension) :
     (SimplexCategory.toCat.map (collapseAdjacent i)).toFunctor ⋙ F = F := by
-  let R := SimplexCategory.toCat.map (collapseAdjacent i)
+  let R := (SimplexCategory.toCat.map (collapseAdjacent i)).toFunctor
   let G := R ⋙ F
   have Rapp (j : Fin (n+2)) : R.obj j = if j=i.succ then i.castSucc else j :=
     collapseAdjacent_eq i j
@@ -93,12 +93,12 @@ private theorem flags_collapse_when_equal_dimension {X : SSet.{u}} {n : Nat}
       G.map f ≫ move b = move a ≫ F.map f := by
     change F.map (R.map f) ≫ F.map (homOfLE (leJ b)) =
       F.map (homOfLE (leJ a)) ≫ F.map f
-    rw [←Functor.map_comp,←Functor.map_comp]
+    erw [←Functor.map_comp,←Functor.map_comp]
     exact congrArg F.map (Subsingleton.elim _ _)
   let E : G ≅ F := NatIso.ofComponents (fun j => eqToIso (eqObj j)) (by
     intro a b f
     change G.map f ≫ eqToHom (eqObj b)=eqToHom (eqObj a) ≫ F.map f
-    rw [←homEq,←homEq]
+    erw [←homEq,←homEq]
     exact nat a b f)
   exact Functor.ext_of_iso E eqObj
 

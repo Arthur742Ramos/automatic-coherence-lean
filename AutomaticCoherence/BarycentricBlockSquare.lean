@@ -10,14 +10,14 @@ open scoped unitInterval
 namespace SimplexCategory
 
 
-private def blockSquareTag {n n' m m' : Nat}
+def blockSquareTag {n n' m m' : Nat}
     (f : mk n ⟶ mk m) (f' : mk n' ⟶ mk m')
     (g : mk n' ⟶ mk n) (h : mk m' ⟶ mk m) :
     Blocks f' → Blocks f
   | Blocks.mk (.inl j) => Blocks.mk (.inl (h.toOrderHom j))
   | Blocks.mk (.inr i) => Blocks.mk (.inr (g.toOrderHom i))
 
-private theorem blockSquareTag_monotone {n n' m m' : Nat}
+theorem blockSquareTag_monotone {n n' m m' : Nat}
     (f : mk n ⟶ mk m) (f' : mk n' ⟶ mk m')
     (g : mk n' ⟶ mk n) (h : mk m' ⟶ mk m) [Mono h] (comm : f'≫h=g≫f) :
     Monotone (blockSquareTag f f' g h) := by

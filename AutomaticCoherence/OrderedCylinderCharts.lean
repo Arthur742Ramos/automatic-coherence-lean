@@ -10,7 +10,7 @@ namespace SSet.OrderedCylinderCertificate
 universe u
 
 theorem eligible_data {n : Nat} {s : Step} (h : eligible n s=true) :
-    2≤s.upper.length ∧ s.drop<s.upper.length ∧
+    2 ≤ s.upper.length ∧ s.drop<s.upper.length ∧
     (∀ v∈s.upper, 0<v ∧ v<base n+n+1) ∧
     ∀ (i j : Fin s.upper.length), i<j → ltCode n s.upper[i] s.upper[j]=true := by
   simp only [eligible,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,List.mem_range,

@@ -60,7 +60,7 @@ theorem MonicCarrier.recover_occurrence_from_range {X : SSet.{u}} {a b z : Monic
   have hc := congrArg (fun s : Set (Fin ((P.obj z).len+1)) => Nat.card s) e
   dsimp only at hc
   rw [Nat.card_range_of_injective fi,Nat.card_range_of_injective gi,Nat.card_fin,Nat.card_fin] at hc
-  have od : P.obj a = P.obj b := SimplexCategory.ext _ _ (Nat.succ.inj hc)
+  have od : P.obj a = P.obj b := SimplexCategory.ext (Nat.succ.inj hc)
   have ord : P.map f = eqToHom od ≫ P.map g := by
     let k : P.obj a ⟶ P.obj z := eqToHom od ≫ P.map g
     have rk := eqToHom_precomp_range od (P.map g)

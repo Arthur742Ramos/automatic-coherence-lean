@@ -58,7 +58,7 @@ theorem cone_surjective (n : ℕ) : Function.Surjective (cone n) := by
     · rw [cone_tail]
       have tz : toNNReal t=0 := by change s=0; exact h
       rw [tz,zero_mul]
-      have upper : y.val j.succ≤s := Finset.single_le_sum (f := fun i : Fin (n+1) => y.val i.succ) (fun _ _ => zero_le) (Finset.mem_univ j)
+      have upper : y.val j.succ ≤ s := Finset.single_le_sum (f := fun i : Fin (n+1) => y.val i.succ) (fun _ _ => zero_le) (Finset.mem_univ j)
       exact (le_antisymm (h ▸ upper) (zero_le)).symm
   · let x : (mk n).toTopObj :=
       ⟨fun j => y.val j.succ/s,by

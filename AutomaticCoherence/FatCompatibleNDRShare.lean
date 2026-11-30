@@ -16,7 +16,7 @@ defined as zero; the inequalities below force the share to vanish. -/
 noncomputable def share (own group amount : ℝ) : ℝ := own*amount/group
 
 theorem share_nonnegative {own group amount : ℝ} (o : 0≤own)
-    (g : 0≤group) (a : 0≤amount) : 0≤share own group amount :=
+    (g : 0≤group) (a : 0≤amount) : 0 ≤ share own group amount :=
   div_nonneg (mul_nonneg o a) g
 
 theorem share_le_own {own group amount : ℝ} (o : 0≤own)
