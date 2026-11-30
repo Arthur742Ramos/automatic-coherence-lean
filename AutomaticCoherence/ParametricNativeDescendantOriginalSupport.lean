@@ -51,8 +51,10 @@ theorem originalSupport_geometric {S : Finset (Fin (n+1))} {k : Nat} {A : Finset
     i ∈ originalSupport k v ↔ 0 < point (e n) k v i := by
   induction k with
   | zero =>
-    change i∈({v} : Finset (Fin (n+1))) ↔ 0< e n v i
-    by_cases he : i=v <;> simp [e,he,eq_comm]
+    obtain ⟨w, hw⟩ : ∃ w : Fin (n+1), w = v := ⟨v, rfl⟩
+    subst hw
+    change i∈({w} : Finset (Fin (n+1))) ↔ 0< e n w i
+    by_cases he : i=w <;> simp [e,he,eq_comm]
   | succ k ih =>
     obtain ⟨W,⟨B,bprev,chain⟩,sub⟩ := h
     have vp := chain.2.1 v (sub hv)
@@ -63,6 +65,8 @@ theorem originalSupport_geometric {S : Finset (Fin (n+1))} {k : Nat} {A : Finset
     have factor : 0 < ((v.card : ℝ)⁻¹) := inv_pos.mpr (by exact_mod_cast vp.1.card_pos)
     rw [show center (point (e n) k) v i =
       (v.card : ℝ)⁻¹ * ∑ j ∈ v, point (e n) k j i by
+      obtain ⟨w, hw⟩ : ∃ w : Finset (L n k), w = v := ⟨v, rfl⟩
+      subst hw
       simp [center,Finset.sum_apply]]
     rw [mul_pos_iff_of_pos_left factor]
     constructor
