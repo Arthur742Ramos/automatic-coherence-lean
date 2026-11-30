@@ -14,7 +14,7 @@ def orderedNerveVertex {P : Type} [PartialOrder P] (p : P) :
     (orderedNerve.{u} P).obj (op (mk 0)) :=
   ULift.up (OrderHom.const _ p)
 
-private def orderedNerveEdge {P : Type} [PartialOrder P] {a b : P} (h : a ≤ b) :
+def orderedNerveEdge {P : Type} [PartialOrder P] {a b : P} (h : a ≤ b) :
     (orderedNerve.{u} P).obj (op (mk 1)) := ULift.up
   ⟨![a,b],by
     apply Fin.monotone_iff_le_succ.mpr
@@ -22,7 +22,7 @@ private def orderedNerveEdge {P : Type} [PartialOrder P] {a b : P} (h : a ≤ b)
     fin_cases i
     exact h⟩
 
-private def boundaryVertexValue {m : Nat}
+def boundaryVertexValue {m : Nat}
     (x : (SSet.boundary.{u} (m+1)).toSSet.obj (op (mk 0))) : Fin (m+2) :=
   stdSimplex.obj₀Equiv.{u} (n := m+1) x.val
 

@@ -21,12 +21,12 @@ noncomputable def facetAmbientLabels (i : Fin (m+2)) :
     (D.sourceFacet i).toSSet ⟶ RegularSecondFlagNerve (StdBlockSimplex.{u} (m+1)) :=
   D.facetLabels i ≫ regularSecondNerveMap (SSet.stdSimplex.{u}.map (δ i))
 
-private noncomputable def ambientApp (a : SimplexCategoryᵒᵖ)
+noncomputable def ambientApp (a : SimplexCategoryᵒᵖ)
     (p : D.sourceBoundary.toSSet.obj a) :
     (RegularSecondFlagNerve (StdBlockSimplex.{u} (m+1))).obj a :=
   (D.facetAmbientLabels p.property.choose).app a ⟨p.val,p.property.choose_spec⟩
 
-private theorem ambientApp_eq
+theorem ambientApp_eq
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p))
     {a : SimplexCategoryᵒᵖ} (p : D.sourceBoundary.toSSet.obj a) (i : Fin (m+2))
@@ -42,15 +42,15 @@ noncomputable def boundaryAmbientLabels
     D.sourceBoundary.toSSet ⟶ RegularSecondFlagNerve (StdBlockSimplex.{u} (m+1)) where
   app a := ↾D.ambientApp a
   naturality a b f := by
-    ext p
+    ext p : 3
     obtain ⟨i,hi⟩ := p.property
     have hm : (D.sourceBoundary.toSSet.map f p).val∈(D.sourceFacet i).obj b :=
       (D.sourceFacet i).map f hi
     change D.ambientApp b (D.sourceBoundary.toSSet.map f p) =
       (RegularSecondFlagNerve (StdBlockSimplex.{u} (m+1))).map f (D.ambientApp a p)
     rw [D.ambientApp_eq geom _ i hm,D.ambientApp_eq geom _ i hi]
-    exact ConcreteCategory.congr_hom ((D.facetAmbientLabels i).naturality f) ⟨p.val,hi⟩
-
+    have := NatTrans.naturality_apply (D.facetAmbientLabels i) f ⟨p.val,hi⟩
+    exact (congrArg _ (Subtype.ext rfl)).trans this
 theorem boundaryAmbientLabels_facet
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p))
@@ -58,7 +58,7 @@ theorem boundaryAmbientLabels_facet
     D.sourceFacetBoundaryInc i ≫ D.boundaryAmbientLabels geom = D.facetAmbientLabels i := by
   apply NatTrans.ext
   funext a
-  ext p
+  ext p : 3
   change D.ambientApp a ((D.sourceFacetBoundaryInc i).app a p) = (D.facetAmbientLabels i).app a p
   exact D.ambientApp_eq geom ((D.sourceFacetBoundaryInc i).app a p) i p.property
 
@@ -69,7 +69,7 @@ theorem boundaryAmbientLabels_lastVertex
       D.shellLabels geom ≫ (SSet.boundary.{u} (m+1)).ι := by
   apply NatTrans.ext
   funext a
-  ext p
+  ext p : 3
   obtain ⟨i,hi⟩ := p.property
   let q : (D.sourceFacet i).toSSet.obj a := ⟨p.val,hi⟩
   change (StdBlockSimplex.{u} (m+1)).secondFlagOriginalLastVertex.app a (D.ambientApp a p) = _
