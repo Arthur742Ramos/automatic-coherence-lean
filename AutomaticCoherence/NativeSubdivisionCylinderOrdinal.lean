@@ -28,11 +28,11 @@ theorem ordinal_left_inverse {n : Nat} (v : Vertex (Fin (n+1))) :
   cases v with
   | bottom F =>
     simp only [ordinalDecode,ordinalEncode]
-    rw [dif_pos (encodeMask_bound F.val)]
+    erw [dif_pos (encodeMask_bound F.val)]
     exact congrArg Vertex.bottom (Subtype.ext (decode_encode F.val))
   | top j =>
     simp only [ordinalDecode,ordinalEncode]
-    rw [dif_neg (by omega)]
+    erw [dif_neg (show ¬OrderedCylinderCertificate.base n+j.val < OrderedCylinderCertificate.base n by omega)]
     exact congrArg Vertex.top (Fin.ext (by simp))
 
 theorem ordinal_right_inverse {n : Nat} (v : Code n) :
@@ -90,7 +90,8 @@ theorem ordinal_le {n : Nat} (x y : Vertex (Fin (n+1))) :
     exact encodeMask_subset_iff F.val G.val
   · rename_i F j
     have notlt : ¬OrderedCylinderCertificate.base n+j.val < OrderedCylinderCertificate.base n := by omega
-    simp only [ordinalEncode,if_neg notlt,if_pos (encodeMask_bound F.val)]
+    simp only [ordinalEncode]
+    erw [if_neg notlt,if_pos (encodeMask_bound F.val)]
     change (∀ i, i < n+1 → (encodeMask F.val).testBit i=true →
       i ≤ OrderedCylinderCertificate.base n+j.val-OrderedCylinderCertificate.base n) ↔ ∀ v∈F.val, v ≤ j
     rw [Nat.add_sub_cancel_left]
@@ -106,7 +107,8 @@ theorem ordinal_le {n : Nat} (x y : Vertex (Fin (n+1))) :
   · rename_i i j
     have left : ¬OrderedCylinderCertificate.base n+i.val < OrderedCylinderCertificate.base n := by omega
     have right : ¬OrderedCylinderCertificate.base n+j.val < OrderedCylinderCertificate.base n := by omega
-    simp only [ordinalEncode,if_neg right,if_neg left]
+    simp only [ordinalEncode]
+    erw [if_neg right,if_neg left]
     change OrderedCylinderCertificate.base n+i.val ≤ OrderedCylinderCertificate.base n+j.val ↔ i.val ≤ j.val
     omega
 

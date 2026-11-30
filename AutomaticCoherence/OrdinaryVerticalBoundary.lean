@@ -18,14 +18,14 @@ def pathObjectMap {K L : SSet.{u}} (p : K ⟶ L) : pathObject K ⟶ pathObject L
     exact Category.assoc _ _ _
 
 def spatialProjection (n : Nat) : Prism.{u} (mk n) ⟶ Δ[n] where
-  app _ := projectedLabel
+  app _ := ↾projectedLabel
   naturality _ _ _ := rfl
 
 theorem spatialProjection_end_one (n : Nat) :
     (mapOfCell (Δ[n] : SSet.{u}) n (spatialProjection n)) ≫ eval _ 1=𝟙 _ := by
   apply NatTrans.ext
   funext a
-  ext x
+  ext x : 3
   change projectedLabel
     ((prismMap (stdSimplex.objEquiv x)).app a (prismPoint a.unop (timeConstant a.unop 1)))= x
   apply stdSimplex.objEquiv.injective
@@ -57,7 +57,7 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     { app := fun _ => ↾fun p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   let vTop : (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet ⟶ L :=
     { app := fun a => ↾fun q => v.app a (projectedLabel q.val)
-      naturality := fun _ _ f => funext fun q => ConcreteCategory.congr_hom (v.naturality f) (projectedLabel q.val) }
+      naturality := fun _ _ f => by ext q; exact ConcreteCategory.congr_hom (v.naturality f) (projectedLabel q.val) }
   have top : incl≫vTop=spatialProjection n≫v := rfl
   have comm : CommSq (oldPrismMap U V compat) (inclusionOfLE R.le) p vTop := ⟨by
     apply NatTrans.ext
