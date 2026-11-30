@@ -42,7 +42,7 @@ theorem projectionTrack_natural {X Y : SSet.{u}} {P Q : Type v}
     (last : SSet.nnToTop.map (regularSecondNerveMap f) (M x)=M' y) (t : I) :
     SSet.nnToTop.map f (projectionTrack H (t,x))=projectionTrack K (t,y) := by
   unfold projectionTrack
-  simp only [ContinuousMap.Homotopy.trans_apply]
+  erw [ContinuousMap.Homotopy.trans_apply,ContinuousMap.Homotopy.trans_apply]
   split_ifs
   · change SSet.nnToTop.map f (projection X (H (_,x)))=projection Y (K (_,y))
     rw [←first,projection_natural]

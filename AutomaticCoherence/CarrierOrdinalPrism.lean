@@ -45,16 +45,16 @@ noncomputable def canonicalLabel : P →o Fin (m+2) where
 theorem initial_le_canonical (a : P) : D.initialLabel a ≤ D.canonicalLabel a :=
   Finset.le_max' _ _ (D.initial_mem a)
 
-private noncomputable def prismValue (p : P × Fin 2) : Fin (m+2) :=
+noncomputable def prismValue (p : P × Fin 2) : Fin (m+2) :=
   if p.2=0 then D.initialLabel p.1 else D.canonicalLabel p.1
 
-private theorem prismValue_mem (p : P × Fin 2) : D.prismValue p ∈ D.carrier p.1 := by
+theorem prismValue_mem (p : P × Fin 2) : D.prismValue p ∈ D.carrier p.1 := by
   unfold prismValue
   split
   · exact D.initial_mem _
   · exact Finset.max'_mem (D.carrier p.1) (D.nonempty p.1)
 
-private theorem prismValue_mono : Monotone D.prismValue := by
+theorem prismValue_mono : Monotone D.prismValue := by
   intro a b le
   unfold prismValue
   by_cases ah : a.2=0 <;> by_cases bh : b.2=0
