@@ -85,13 +85,13 @@ theorem root_warp_compatibility {a b c d : K.Obj}
   simp only [duration,Nat.cast_add]
   by_cases h : ti≤(duration L:ℝ)
   · have h₁ : ti≤(duration L:ℝ)+(duration M:ℝ) := by linarith [Nat.cast_nonneg (α:=ℝ) (duration M)]
-    rw [if_pos h₁,if_pos h,warpClock_eval_node,if_pos h,accel_left]
-  · rw [if_neg h,warpClock_eval_node M N]
+    erw [if_pos h₁,if_pos h,warpClock_eval_node,if_pos h,accel_left]
+  · erw [if_neg h,warpClock_eval_node M N]
     by_cases h₁ : ti≤(duration L:ℝ)+(duration M:ℝ)
     · have j : ti-(duration L:ℝ) ≤ duration M := by linarith
-      rw [if_pos h₁,warpClock_eval_node L M,if_neg h,if_pos j,accel_middle]
+      erw [if_pos h₁,warpClock_eval_node L M,if_neg h,if_pos j,accel_middle]
     · have j : ¬ (ti-(duration L:ℝ) ≤ duration M) := by linarith
-      rw [if_neg h₁,if_neg j,accel_right]
+      erw [if_neg h₁,if_neg j,accel_right]
       congr 2
       ring
 
@@ -147,7 +147,7 @@ theorem root_reference_class {a b c d : K.Obj}
       classOf (Path.Homotopy.transAssoc (geom L) (geom M) (geom N)) =
     classOf (Path.Homotopy.cast (referenceTrack (.node L (.node M N)))
       (route_reference_path (Route.rotate L M N)).symm rfl) := by
-  rw [←classOf_trans]
+  erw [←classOf_trans]
   exact (classOf_eq_iff _ _).mpr (root_reference_relation L M N)
 
 end
