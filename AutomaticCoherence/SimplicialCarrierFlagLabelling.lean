@@ -78,9 +78,9 @@ category of actual simplex occurrences. Keeping ordinal maps makes
 this well-defined across all faces, degeneracies and identified
 carrier occurrences. No arbitrary choice of occurrence is used. -/
 def carrierFlagLastVertex (X : SSet.{u}) : CategoryTheory.nerve (X.Elementsᵒᵖ) ⟶ X where
-  app n F := X.map (flagVertexMap F).op (F.obj (Fin.last n.unop.len)).unop.2
+  app n := ↾fun F => X.map (flagVertexMap F).op (F.obj (Fin.last n.unop.len)).unop.2
   naturality {a b} f := by
-    funext F
+    ext F
     let φ := f.unop
     let G : ComposableArrows (X.Elementsᵒᵖ) b.unop.len := (SimplexCategory.toCat.map φ) ⋙ F
     let p := edgeOfFlag F (Fin.le_last (φ.toOrderHom (Fin.last b.unop.len)))

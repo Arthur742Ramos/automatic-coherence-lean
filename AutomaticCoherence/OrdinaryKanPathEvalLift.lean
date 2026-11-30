@@ -13,7 +13,7 @@ universe u
 variable {Y : SSet.{u}} {n : Nat}
 
 def zeroIntoOld (n : Nat) : Δ[n] ⟶ (layer.{u} n (n+1)).toSSet where
-  app a x := ⟨(zeroPrism n).app a x,(layer_first _).mpr (Or.inr (fun _ => rfl))⟩
+  app a := ↾fun x => ⟨(zeroPrism n).app a x,(layer_first _).mpr (Or.inr (fun _ => rfl))⟩
   naturality _ _ _ := rfl
 
 theorem zeroIntoOld_eval (U : (SSet.boundary.{u} n).toSSet ⟶ pathObject Y)
@@ -34,7 +34,7 @@ theorem zeroIntoOld_eval (U : (SSet.boundary.{u} n).toSSet ⟶ pathObject Y)
 
 def properIntoOld {a : SimplexCategoryᵒᵖ} (x : (SSet.boundary.{u} n).toSSet.obj a) :
     Prism.{u} a.unop ⟶ (layer.{u} n (n+1)).toSSet where
-  app b p := ⟨(prismMap (stdSimplex.objEquiv x.val)).app b p,by
+  app b := ↾fun p => ⟨(prismMap (stdSimplex.objEquiv x.val)).app b p,by
     apply (layer_first _).mpr
     left
     have non : ¬Function.Surjective (stdSimplex.objEquiv x.val).toOrderHom := x.property

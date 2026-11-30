@@ -61,7 +61,7 @@ theorem chainLabel_range (S : Finset (V n)) (c : Chain S) {d : Nat}
 
 noncomputable def ordinalChart {d : Nat} (f : Fin (d+1) →o V n) :
     Δ[d]⟶orderedNerve.{u} (V n) where
-  app _ p := ULift.up (f.comp (stdSimplex.objEquiv p).toOrderHom)
+  app _ := ↾fun p => ULift.up (f.comp (stdSimplex.objEquiv p).toOrderHom)
   naturality _ _ _ := rfl
 
 theorem ordinalChart_inj {d : Nat} (f : Fin (d+1) →o V n) (inj : Function.Injective f) :

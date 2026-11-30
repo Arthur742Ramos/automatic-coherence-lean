@@ -14,7 +14,7 @@ variable {V : Type*} [DecidableEq V] [Fintype V] {n : Nat}
 
 include last
 
-private theorem hit_nonempty (x : V) : (Finset.univ.filter (fun i => x ∈ C i)).Nonempty :=
+theorem hit_nonempty (x : V) : (Finset.univ.filter (fun i => x ∈ C i)).Nonempty :=
   ⟨Fin.last n,by simp [last]⟩
 
 /-- The unique entry index of a vertex of the terminal carrier in a
@@ -45,7 +45,7 @@ theorem entryRank_surj (strict : StrictMono C) (first : (C 0).Nonempty) :
       have hn : i.val ≠ 0 := fun h => e (Fin.ext h)
       omega
     let prev : Fin (n+1) := ⟨i.val-1,by have z := i.isLt; omega⟩
-    have prev_lt : prev < i := by change i.val-1<i.val; omega
+    have prev_lt : prev < i := by change i.val - 1 < i.val; omega
     have proper := strict prev_lt
     have hx : ∃ x ∈ C i, x ∉ C prev := by
       by_contra! all

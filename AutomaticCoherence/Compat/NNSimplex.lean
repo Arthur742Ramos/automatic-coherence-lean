@@ -7,7 +7,15 @@ licence. Original authors: Johan Commelin, Adam Topaz, Kim Morrison.
 -/
 module
 
-public import Mathlib
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+public import Mathlib.CategoryTheory.Limits.Presheaf
+public import Mathlib.Topology.Category.TopCat.Limits.Basic
+public import Mathlib.Topology.Category.TopCat.ULift
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.Instances.NNReal.Lemmas
 
 /-!
 # The `ℝ≥0`-coordinate model of topological simplices, singular sets and realization

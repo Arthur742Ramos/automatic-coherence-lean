@@ -12,9 +12,9 @@ universe u
 
 def constantCell (Y : SSet.{u}) (a : SimplexCategory) (y : Y.obj (op a)) :
     Prism.{u} a ⟶ Y where
-  app b p := Y.map (projection (a:=b.unop) (b:=a) p).op y
+  app b := ↾fun p => Y.map (projection (a:=b.unop) (b:=a) p).op y
   naturality b c f := by
-    funext p
+    ext p
     change Y.map (projection (a:=c.unop) (b:=a) ((Prism.{u} a).map f p)).op y =
       Y.map f (Y.map (projection (a:=b.unop) (b:=a) p).op y)
     have e : (projection (a:=c.unop) (b:=a) ((Prism.{u} a).map f p)).op =
@@ -22,9 +22,9 @@ def constantCell (Y : SSet.{u}) (a : SimplexCategory) (y : Y.obj (op a)) :
     rw [e,FunctorToTypes.map_comp_apply]
 
 def constantPath (Y : SSet.{u}) : Y ⟶ pathObject Y where
-  app a y := constantCell Y a.unop y
+  app a := ↾fun y => constantCell Y a.unop y
   naturality a b f := by
-    funext y
+    ext y
     apply NatTrans.ext
     funext c p
     change Y.map (projection (a:=c.unop) (b:=b.unop) p).op (Y.map f y) =

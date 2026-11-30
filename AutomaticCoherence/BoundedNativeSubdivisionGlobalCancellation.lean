@@ -28,7 +28,7 @@ theorem localOld_to_layer {n : Nat} {T : Finset P} (h : T.card=n+1) (valid : C.a
 
 def oldRestriction {n : Nat} {T : Finset P} (h : T.card=n+1) (valid : C.allowed T) :
     (nativeOld.{u} n).toSSet ⟶ (C.datum.layer C.old n).toSSet where
-  app a p := ⟨((C.chart h valid).app a p.val).val,C.localOld_to_layer h valid p⟩
+  app a := ↾fun p => ⟨((C.chart h valid).app a p.val).val,C.localOld_to_layer h valid p⟩
   naturality _ _ _ := rfl
 
 theorem old_in_chart {n : Nat} {T : Finset P} (h : T.card=n+1)

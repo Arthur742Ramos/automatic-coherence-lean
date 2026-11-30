@@ -18,18 +18,18 @@ def timeMap {a b : SimplexCategoryᵒᵖ} (f : a⟶b) (t : Time a.unop) : Time b
 /-- Native objectwise product with the ordered simplicial interval. -/
 def cylinder (X : SSet.{u}) : SSet.{u} where
   obj a := X.obj a × ULift.{u} (Time a.unop)
-  map f v := (X.map f v.1,ULift.up (timeMap f v.2.down))
+  map f := ↾fun v => (X.map f v.1,ULift.up (timeMap f v.2.down))
   map_id a := by
-    funext v; apply Prod.ext
+    ext v; apply Prod.ext
     · exact congrFun (X.map_id a) v.1
     · rfl
   map_comp f g := by
-    funext v; apply Prod.ext
+    ext v; apply Prod.ext
     · exact congrFun (X.map_comp f g) v.1
     · rfl
 
 def atTime (X : SSet.{u}) (t : Fin 2) : X⟶cylinder X where
-  app a x := (x,ULift.up (timeConstant a.unop t))
+  app a := ↾fun x => (x,ULift.up (timeConstant a.unop t))
   naturality _ _ _ := rfl
 
 def cylinderProj (X : SSet.{u}) : cylinder X⟶X where
@@ -37,9 +37,9 @@ def cylinderProj (X : SSet.{u}) : cylinder X⟶X where
   naturality _ _ _ := rfl
 
 def pathUncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) : cylinder X⟶Y where
-  app a v := (H.app a v.1).app a (prismPoint a.unop v.2.down)
+  app a := ↾fun v => (H.app a v.1).app a (prismPoint a.unop v.2.down)
   naturality a b f := by
-    funext v
+    ext v
     have eq := congrFun (H.naturality f) v.1
     change H.app b (X.map f v.1)=prismMap f.unop≫H.app a v.1 at eq
     change (H.app b (X.map f v.1)).app b (prismPoint b.unop (timeMap f v.2.down)) =
@@ -48,7 +48,7 @@ def pathUncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) : cylinder X⟶Y where
     exact congrFun ((H.app a v.1).naturality f) (prismPoint a.unop v.2.down)
 
 def pathCurry {X Y : SSet.{u}} (F : cylinder X⟶Y) : X⟶pathObject Y where
-  app a x :=
+  app a := ↾fun x =>
     { app := fun b p => F.app b (X.map (projection (a:=b.unop) (b:=a.unop) p).op x,
         ULift.up (time (a:=b.unop) (b:=a.unop) p))
       naturality := by
@@ -60,7 +60,7 @@ def pathCurry {X Y : SSet.{u}} (F : cylinder X⟶Y) : X⟶pathObject Y where
         rw [e,FunctorToTypes.map_comp_apply]
         exact congrFun (F.naturality f) (X.map g x,ULift.up (time (a:=b.unop) (b:=a.unop) p)) }
   naturality a b f := by
-    funext x; apply NatTrans.ext
+    ext x; apply NatTrans.ext
     funext c p
     let g := (projection (a:=c.unop) (b:=b.unop) p).op
     have e : (projection (a:=c.unop) (b:=a.unop) ((prismMap f.unop).app c p)).op=f≫g := rfl

@@ -15,11 +15,11 @@ local instance (k : Nat) : LinearOrder (L k) := stageOrder k
 local instance : Fintype (L 0) := inferInstanceAs (Fintype (Fin 3))
 
 def originalTriangle : Δ[2] ⟶ (Top.{u} 0).toSSet where
-  app _ q := ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
+  app _ := ↾fun q => ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
   naturality _ _ _ := rfl
 
 def originalTriangleShell : (SSet.boundary.{u} 2).toSSet ⟶ (Marked.{u} 0).toSSet where
-  app a p := ⟨originalTriangle.app a p.val,by
+  app a := ↾fun p => ⟨originalTriangle.app a p.val,by
     classical
     have notAll : ¬Function.Surjective (stdSimplex.objEquiv p.val).toOrderHom := p.property
     unfold Function.Surjective at notAll

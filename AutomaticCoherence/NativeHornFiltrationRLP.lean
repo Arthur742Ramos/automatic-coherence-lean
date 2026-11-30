@@ -54,7 +54,7 @@ theorem slot_top (a : SimplexCategoryᵒᵖ) (p : V.obj a) :
 noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
   app := D.glueSlot
   naturality a b f := by
-    funext p
+    ext p
     let B := A ⊔ SSet.Subcomplex.range c
     change D.glueSlot b (B.toSSet.map f p)=K.map f (D.glueSlot a p)
     by_cases h : p.val∈A.obj a

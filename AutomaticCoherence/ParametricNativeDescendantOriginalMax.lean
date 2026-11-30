@@ -61,7 +61,7 @@ theorem originalMax_last {k : Nat} {F : Finset (L n k)} (h : F.Nonempty)
 
 /-- Native original shell labelling of every marked physical grid. -/
 def originalShell (k : Nat) : (Marked.{u} n k).toSSet ⟶ (SSet.boundary.{u} n).toSSet where
-  app a p := by
+  app a := ↾fun p => by
     let q := p.val.val
     let f : Fin (a.unop.len+1) →o Fin (n+1) :=
       ⟨fun i => originalMax k (q.down i),fun i j h =>

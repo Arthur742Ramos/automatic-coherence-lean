@@ -84,7 +84,7 @@ noncomputable def descend :
     (X.nativeSkeleton (n+1)).toSSet ⟶ Y where
   app := B.descendApp
   naturality {a b} f := by
-    funext x
+    ext x
     change B.descendApp b ((X.nativeSkeleton (n+1)).toSSet.map f x) =
       Y.map f (B.descendApp a x)
     by_cases h : x.val∈(X.nativeSkeleton n).obj a

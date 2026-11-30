@@ -16,11 +16,11 @@ local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k
 local instance : Fintype (L (m+1) 0) := inferInstanceAs (Fintype (Fin (m+2)))
 
 def originalSimplex : Δ[m+1] ⟶ (Top.{u} (m+1) 0).toSSet where
-  app _ q := ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
+  app _ := ↾fun q => ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
   naturality _ _ _ := rfl
 
 def originalSimplexShell : (SSet.boundary.{u} (m+1)).toSSet ⟶ (Marked.{u} (m+1) 0).toSSet where
-  app a p := ⟨originalSimplex.app a p.val,by
+  app a := ↾fun p => ⟨originalSimplex.app a p.val,by
     classical
     have notAll : ¬Function.Surjective (stdSimplex.objEquiv p.val).toOrderHom := p.property
     unfold Function.Surjective at notAll

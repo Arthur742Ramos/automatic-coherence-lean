@@ -75,7 +75,7 @@ private theorem lastInteriorFace_mono :
   exact Finset.le_max' _ _ (h (D.lastInteriorFace_mem a))
 
 noncomputable def fullFacePosetLastVertex : orderedNerve.{u} (DescendantFace m k) ⟶ D.source where
-  app a p := by
+  app a := ↾fun p => by
     letI := D.vertexOrder
     let top := p.down (Fin.last a.unop.len)
     have all (i : Fin (a.unop.len+1)) : D.lastInteriorFace (p.down i)∈top.val := by

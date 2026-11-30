@@ -17,7 +17,7 @@ theorem nativeSkeleton_mono (X : SSet.{u}) {n m : Nat} (h : n≤m) :
 
 def nativeSkeletonStep (X : SSet.{u}) (n : Nat) :
     (X.nativeSkeleton n).toSSet ⟶ (X.nativeSkeleton (n+1)).toSSet where
-  app a x := ⟨x.val,(X.nativeSkeleton_mono (Nat.le_succ n) a x.property)⟩
+  app a := ↾fun x => ⟨x.val,(X.nativeSkeleton_mono (Nat.le_succ n) a x.property)⟩
   naturality _ _ _ := rfl
 
 private theorem not_epi_composite_image_len_lt {a b : SimplexCategory} (f : a ⟶ b)
@@ -61,10 +61,10 @@ theorem boundary_map_mem_previous {X : SSet.{u}} {a : SimplexCategory} {n : Nat}
 in the next skeleton, via actual ordinal composition. -/
 def nativeSkeletonTopChart (X : SSet.{u}) {n : Nat} (y : X.nonDegenerate (n+1)) :
     StdBlockSimplex (n+1) ⟶ (X.nativeSkeleton (n+1)).toSSet where
-  app a f := ⟨X.map (stdSimplex.objEquiv f).op y.val,
+  app a := ↾fun f => ⟨X.map (stdSimplex.objEquiv f).op y.val,
     ⟨n+1,le_rfl,stdSimplex.objEquiv f,y.val,rfl⟩⟩
   naturality a b q := by
-    funext f
+    ext f
     apply Subtype.ext
     change X.map (q.unop≫stdSimplex.objEquiv f).op y.val =
       X.map q (X.map (stdSimplex.objEquiv f).op y.val)
@@ -76,13 +76,13 @@ to the previous skeleton. In the interior Eilenberg–Zilber fixes the
 unique new label. -/
 def nativeSkeletonAttach (X : SSet.{u}) {n : Nat} (y : X.nonDegenerate (n+1)) :
     (SSet.boundary.{u} (n+1)).toSSet ⟶ (X.nativeSkeleton n).toSSet where
-  app a f := ⟨X.map (stdSimplex.objEquiv f.val).op y.val,by
+  app a := ↾fun f => ⟨X.map (stdSimplex.objEquiv f.val).op y.val,by
     have h : ¬Epi (stdSimplex.objEquiv f.val) :=
       fun E => f.property (epi_iff_surjective.mp E)
     have K := (boundary_map_mem_previous (stdSimplex.objEquiv f.val) y).mpr h
     exact K⟩
   naturality a b q := by
-    funext f
+    ext f
     apply Subtype.ext
     change X.map (q.unop≫stdSimplex.objEquiv f.val).op y.val =
       X.map q (X.map (stdSimplex.objEquiv f.val).op y.val)

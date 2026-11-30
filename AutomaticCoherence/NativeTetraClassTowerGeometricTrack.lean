@@ -23,7 +23,7 @@ private theorem mapPoint {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : SSe
   rfl
 
 private def intoFull (W : SSet.{u}) : W ⟶ (⊤ : W.Subcomplex).toSSet where
-  app _ x := ⟨x,trivial⟩
+  app _ := ↾fun x => ⟨x,trivial⟩
   naturality _ _ _ := rfl
 
 private theorem full_left (W : SSet.{u}) : intoFull W ≫ (⊤ : W.Subcomplex).ι=𝟙 _ := rfl

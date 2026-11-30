@@ -49,7 +49,7 @@ theorem chartOrdinal_injective {n : Nat} {s : Step} (h : eligible n s=true) :
 
 def cylinderChart {n : Nat} {s : Step} (h : eligible n s=true) :
     Δ[chartDim s+1] ⟶ orderedNerve.{u} (Vertex n) where
-  app _ p := ULift.up ((chartOrdinal h).comp (stdSimplex.objEquiv p).toOrderHom)
+  app _ := ↾fun p => ULift.up ((chartOrdinal h).comp (stdSimplex.objEquiv p).toOrderHom)
   naturality _ _ _ := rfl
 
 theorem cylinderChart_injective {n : Nat} {s : Step} (h : eligible n s=true) :

@@ -14,9 +14,9 @@ open SimplexCategory
 universe u
 
 private def vertexCharacteristic {X : SSet.{u}} (a : X.obj (op (mk 0))) : Δ[0]⟶X where
-  app c w := X.map (stdSimplex.objEquiv w).op a
+  app c := ↾fun w => X.map (stdSimplex.objEquiv w).op a
   naturality c d f := by
-    funext w
+    ext w
     change X.map (f.unop≫stdSimplex.objEquiv w).op a =
       X.map f (X.map (stdSimplex.objEquiv w).op a)
     rw [op_comp,FunctorToTypes.map_comp_apply]

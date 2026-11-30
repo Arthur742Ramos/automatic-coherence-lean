@@ -15,20 +15,20 @@ zero. No hypothesis on the topological target is needed. -/
 def geometricHorn {n : Nat} (k : Fin (n+2)) : Set (mk (n+1)).toTopObj :=
   {x | ∃ i : Fin (n+2), i≠k ∧ x.val i = 0}
 
-private def remaining {n : Nat} (k : Fin (n+2)) : Finset (Fin (n+2)) := Finset.univ.erase k
+def remaining {n : Nat} (k : Fin (n+2)) : Finset (Fin (n+2)) := Finset.univ.erase k
 
-private theorem remaining_nonempty {n : Nat} (k : Fin (n+2)) : (remaining k).Nonempty :=
+theorem remaining_nonempty {n : Nat} (k : Fin (n+2)) : (remaining k).Nonempty :=
   ⟨k.succAbove 0, by simp [remaining]⟩
 
-private noncomputable def minRemaining {n : Nat} (k : Fin (n+2)) (x : (mk (n+1)).toTopObj) : NNReal :=
+noncomputable def minRemaining {n : Nat} (k : Fin (n+2)) (x : (mk (n+1)).toTopObj) : NNReal :=
   (remaining k).inf' (remaining_nonempty k) x.val
 
-private theorem minRemaining_le {n : Nat} (k i : Fin (n+2)) (hi : i≠k)
+theorem minRemaining_le {n : Nat} (k i : Fin (n+2)) (hi : i≠k)
     (x : (mk (n+1)).toTopObj) :
     minRemaining k x ≤ x.val i :=
   Finset.inf'_le _ (by simp [remaining,hi])
 
-private theorem minRemaining_continuous {n : Nat} (k : Fin (n+2)) :
+theorem minRemaining_continuous {n : Nat} (k : Fin (n+2)) :
     Continuous (minRemaining k) := by
   apply Continuous.finset_inf'_apply (remaining_nonempty k)
   intro i _

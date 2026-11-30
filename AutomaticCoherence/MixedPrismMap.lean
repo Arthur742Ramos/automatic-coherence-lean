@@ -94,7 +94,7 @@ simplices glue to a native map, with correct compatibility for degeneracies. -/
 noncomputable def mixedOldMap : (start.{u} i).toSSet ⟶ Y where
   app := mixedSlot U V
   naturality a b f := by
-    funext p
+    ext p
     let q := (start.{u} i).toSSet.map f p
     change mixedSlot U V b q=Y.map f (mixedSlot U V a p)
     rcases start_cases p with proper|⟨t,ht⟩

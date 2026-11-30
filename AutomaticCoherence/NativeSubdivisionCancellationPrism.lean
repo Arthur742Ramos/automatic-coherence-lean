@@ -66,7 +66,7 @@ theorem prism_footprint {a : SimplexCategoryᵒᵖ}
 subdivided bottom; its time-one top vertex is exactly max of the same
 physical original face. -/
 noncomputable def cancellationPrism : orderedNerve.{u} (C.BottomVertex×Fin 2) ⟶ C.cylinder.toSSet where
-  app a p := ⟨(orderedNerveMap C.prismCoord).app a p,
+  app a := ↾fun p => ⟨(orderedNerveMap C.prismCoord).app a p,
     C.allowed_down ((p.down (Fin.last a.unop.len)).1.property) (C.prism_footprint p)⟩
   naturality _ _ _ := rfl
 

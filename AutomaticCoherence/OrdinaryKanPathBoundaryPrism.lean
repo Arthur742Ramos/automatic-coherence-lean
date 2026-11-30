@@ -84,7 +84,7 @@ literal time-zero simplex, using its endpoint agreement. -/
 noncomputable def oldPrismMap : (layer.{u} n (n+1)).toSSet ⟶ Y where
   app := oldSlot U V
   naturality a b f := by
-    funext p
+    ext p
     let q := (layer.{u} n (n+1)).toSSet.map f p
     change oldSlot U V b q=Y.map f (oldSlot U V a p)
     rcases oldCases p with proper|bot

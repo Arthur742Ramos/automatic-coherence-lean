@@ -38,8 +38,7 @@ noncomputable def simplexHomotopyRel (n : SimplexCategory)
       rw [Finset.sum_add_distrib, ←Finset.mul_sum, ←Finset.mul_sum, hf, hg, mul_one, mul_one]
       exact hsum z.1⟩
   refine { toHomotopy := ⟨⟨H, ?_⟩, ?_, ?_⟩, prop' := ?_ }
-  · dsimp [H, SimplexCategory.toTopObj]
-    fun_prop
+  · exact Continuous.subtype_mk (by fun_prop) _
   · intro x
     apply Subtype.ext
     funext i

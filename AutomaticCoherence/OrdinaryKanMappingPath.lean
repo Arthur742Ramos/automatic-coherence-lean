@@ -20,14 +20,14 @@ def prismMap {a b : SimplexCategory} (f : a ⟶ b) : Prism.{u} a ⟶ Prism.{u} b
 presentation. Its operators precompose the true ordered ordinal product. -/
 def pathObject (Y : SSet.{u}) : SSet.{u} where
   obj a := Prism.{u} a.unop ⟶ Y
-  map f H := prismMap f.unop ≫ H
+  map f := ↾fun H => prismMap f.unop ≫ H
   map_id a := by
-    funext H
+    ext H
     have e : prismMap.{u} (𝟙 a.unop) = 𝟙 _ := rfl
     change prismMap (𝟙 a.unop) ≫ H = H
     rw [e,Category.id_comp]
   map_comp f g := by
-    funext H
+    ext H
     change prismMap (g.unop ≫ f.unop) ≫ H = prismMap g.unop ≫ (prismMap f.unop ≫ H)
     have e : prismMap.{u} (g.unop ≫ f.unop)=prismMap g.unop ≫ prismMap f.unop := rfl
     rw [e,Category.assoc]
@@ -41,9 +41,9 @@ def timeConstant (a : SimplexCategory) (t : Fin 2) : Fin (a.len+1) →o Fin 2 :=
 
 /-- Literal endpoint evaluation on the same original standard prism. -/
 def eval (Y : SSet.{u}) (t : Fin 2) : pathObject Y ⟶ Y where
-  app a H := H.app a (prismPoint a.unop (timeConstant a.unop t))
+  app a := ↾fun H => H.app a (prismPoint a.unop (timeConstant a.unop t))
   naturality a b f := by
-    funext H
+    ext H
     exact congrFun (H.naturality f) (prismPoint a.unop (timeConstant a.unop t))
 
 def projection {a b : SimplexCategory} (p : (Prism.{u} b).obj (op a)) : a ⟶ b :=
@@ -53,14 +53,14 @@ def time {a b : SimplexCategory} (p : (Prism.{u} b).obj (op a)) : Fin (a.len+1) 
   ⟨fun i => (p.down i).2,fun _ _ h => (p.down.monotone h).2⟩
 
 def zeroPrism (n : Nat) : Δ[n] ⟶ Prism.{u} (mk n) where
-  app a x := (prismMap (stdSimplex.objEquiv x)).app a (prismPoint a.unop (timeConstant a.unop 0))
+  app a := ↾fun x => (prismMap (stdSimplex.objEquiv x)).app a (prismPoint a.unop (timeConstant a.unop 0))
   naturality _ _ _ := rfl
 
 /-- Characteristic map for an actual cell of the path object. -/
 def mapOfCell (Y : SSet.{u}) (n : Nat) (G : Prism.{u} (mk n) ⟶ Y) : Δ[n] ⟶ pathObject Y where
-  app _ x := prismMap (stdSimplex.objEquiv x) ≫ G
+  app _ := ↾fun x => prismMap (stdSimplex.objEquiv x) ≫ G
   naturality a b f := by
-    funext x
+    ext x
     change (prismMap (stdSimplex.objEquiv ((Δ[n] : SSet.{u}).map f x))) ≫ G =
       prismMap f.unop ≫ (prismMap (stdSimplex.objEquiv x) ≫ G)
     rw [←Category.assoc]

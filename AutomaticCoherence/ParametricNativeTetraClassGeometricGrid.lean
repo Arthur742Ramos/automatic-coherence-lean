@@ -26,7 +26,7 @@ def stageActiveOrder (k : Nat) : LinearOrder (ActiveVertex (m+1) (k+1)) := by
 def activeGrid (k : Nat) : SSet.{u} := orderedDescendantSSet (m+1) k (stageActiveOrder (m:=m) k)
 
 def toActiveGrid (k : Nat) : (Top.{u} (m+1) (k+1)).toSSet ⟶ activeGrid (m:=m) k where
-  app a p := by
+  app a := ↾fun p => by
     classical
     letI := stageActiveOrder (m:=m) k
     let T := p.property.choose
@@ -38,7 +38,7 @@ def toActiveGrid (k : Nat) : (Top.{u} (m+1) (k+1)).toSSet ⟶ activeGrid (m:=m) 
   naturality _ _ _ := rfl
 
 def fromActiveGrid (k : Nat) : activeGrid.{u} (m:=m) k ⟶ (Top.{u} (m+1) (k+1)).toSSet where
-  app a p := by
+  app a := ↾fun p => by
     letI := stageActiveOrder (m:=m) k
     let q : (orderedNerve.{u} (L (m+1) (k+1))).obj a :=
       ULift.up ⟨fun j => (p.down.val j).val,p.down.val.monotone⟩
@@ -79,7 +79,7 @@ def stageFacet (k : Nat) (i : Fin (m+2)) : (Top.{u} (m+1) k).toSSet.Subcomplex w
 
 def stageFacetIntoMarked (k : Nat) (i : Fin (m+2)) :
     (stageFacet.{u} (m:=m) k i).toSSet ⟶ (Marked.{u} (m+1) k).toSSet where
-  app _ p := ⟨p.val,⟨i,p.property⟩⟩
+  app _ := ↾fun p => ⟨p.val,⟨i,p.property⟩⟩
   naturality _ _ _ := rfl
 
 theorem stageHomeomorph_chart (k d : Nat) (p : (Top.{u} (m+1) (k+1)).toSSet.obj (op (mk d)))

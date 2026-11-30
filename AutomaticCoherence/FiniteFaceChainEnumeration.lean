@@ -27,16 +27,16 @@ private theorem faceChain_card_succ : C.card = faceChainSteps C+1 :=
   (Nat.sub_add_cancel (Finset.card_pos.mpr H.1)).symm
 
 omit [DecidableEq ι] in
-private theorem faceChain_image_card :
+theorem faceChain_image_card :
     (C.image Finset.card).card = faceChainSteps C+1 := by
   rw [Finset.card_image_of_injOn (faceChain_card_inj H)]
   exact faceChain_card_succ H
 
-private noncomputable def orderedFaceSize :=
+noncomputable def orderedFaceSize :=
   (C.image Finset.card).orderEmbOfFin (faceChain_image_card H)
 
 omit [DecidableEq ι] in
-private theorem exists_face_of_ordered_size (i : Fin (faceChainSteps C+1)) :
+theorem exists_face_of_ordered_size (i : Fin (faceChainSteps C+1)) :
     ∃ f ∈ C, f.card = orderedFaceSize H i := by
   exact Finset.mem_image.mp (Finset.orderEmbOfFin_mem _ (faceChain_image_card H) i)
 
@@ -75,7 +75,7 @@ theorem orderedFaces_range : Set.range (orderedFaces H) = ↑C := by
   · intro hf
     have cf : f.card ∈ C.image Finset.card := Finset.mem_image.mpr ⟨f,hf,rfl⟩
     have mem : f.card ∈ Set.range (orderedFaceSize H) := by
-      simpa only [orderedFaceSize,Finset.range_orderEmbOfFin] using cf
+      rw [orderedFaceSize, Finset.range_orderEmbOfFin]; exact cf
     obtain ⟨i,ei⟩ := mem
     exact ⟨i,faceChain_card_inj H (orderedFaces_mem H i) hf ((orderedFaces_card H i).trans ei)⟩
 
@@ -85,8 +85,9 @@ theorem orderedFaces_sum {M : Type*} [AddCommMonoid M] (f : Finset ι → M) :
   rw [←Finset.sum_image (f := f) (g := orderedFaces H) (fun _ _ _ _ e => inj e)]
   congr 1
   ext x
-  simpa only [Finset.mem_image,Finset.mem_univ,true_and] using
-    (Set.ext_iff.mp (orderedFaces_range H) x)
+  have := Set.ext_iff.mp (orderedFaces_range H) x
+  simp only [Set.mem_range, Finset.mem_coe] at this
+  simpa only [Finset.mem_image,Finset.mem_univ,true_and] using this
 
 end
 end HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision

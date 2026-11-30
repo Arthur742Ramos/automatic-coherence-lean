@@ -43,7 +43,7 @@ noncomputable def boundaryAmbientLabels
     D.sourceBoundary.toSSet ⟶ RegularSecondFlagNerve (StdBlockSimplex.{u} (m+1)) where
   app := D.ambientApp
   naturality a b f := by
-    funext p
+    ext p
     obtain ⟨i,hi⟩ := p.property
     have hm : (D.sourceBoundary.toSSet.map f p).val∈(D.sourceFacet i).obj b :=
       (D.sourceFacet i).map f hi

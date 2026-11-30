@@ -12,7 +12,7 @@ universe u
 /-- Inclusion from the smaller of two genuine simplicial subcomplexes. -/
 def inclusionOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A≤B) :
     A.toSSet ⟶ B.toSSet where
-  app a x := ⟨x.val,h a x.property⟩
+  app a := ↾fun x => ⟨x.val,h a x.property⟩
   naturality _ _ _ := rfl
 
 private structure ChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex) (c : V ⟶ Y) where
@@ -61,7 +61,7 @@ theorem slot_top (a : SimplexCategoryᵒᵖ) (p : V.obj a) :
 noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
   app := D.glueSlot
   naturality a b f := by
-    funext p
+    ext p
     let B := A ⊔ SSet.Subcomplex.range c
     change D.glueSlot b (B.toSSet.map f p)=K.map f (D.glueSlot a p)
     by_cases h : p.val∈A.obj a

@@ -60,18 +60,18 @@ def projectedMarkedTop {a : SimplexCategoryᵒᵖ} (p : C.cylinder.toSSet.obj a)
 
 /-- Original canonical last vertex on the subdivided marked boundary. -/
 def markedLast : C.BottomMarked.toSSet ⟶ C.topMarked.toSSet where
-  app a p := C.projectedMarkedTop (C.bottomToCylinder.app a p.val) (by
+  app a := ↾fun p => C.projectedMarkedTop (C.bottomToCylinder.app a p.val) (by
     change C.marked (support ((orderedNerveMap C.bottomVertex).app a p.val))
     rw [C.bottom_support]
     exact p.property)
   naturality _ _ _ := rfl
 
 def bottomIntoOld : orderedNerve.{u} C.BottomVertex ⟶ C.old.toSSet where
-  app a p := ⟨C.bottomToCylinder.app a p,Or.inl (fun _ => trivial)⟩
+  app a := ↾fun p => ⟨C.bottomToCylinder.app a p,Or.inl (fun _ => trivial)⟩
   naturality _ _ _ := rfl
 
 def markedTopIntoOld : C.topMarked.toSSet ⟶ C.old.toSSet where
-  app a p := ⟨C.topToCylinder.app a p.val,Or.inr (by
+  app a := ↾fun p => ⟨C.topToCylinder.app a p.val,Or.inr (by
     change C.marked (support ((orderedNerveMap topEmbedding).app a p.val.val))
     rw [top_support]
     exact p.property)⟩

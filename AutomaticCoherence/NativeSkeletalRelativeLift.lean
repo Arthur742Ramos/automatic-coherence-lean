@@ -12,9 +12,9 @@ universe u
 
 def nativeCellIn {X : SSet.{u}} (A : X.Subcomplex) {n : Nat}
     (y : X.obj (op (mk n))) (hy : y∈ A.obj (op (mk n))) : StdBlockSimplex n ⟶ A.toSSet where
-  app a z := ⟨X.map (stdSimplex.objEquiv z).op y,A.map _ hy⟩
+  app a := ↾fun z => ⟨X.map (stdSimplex.objEquiv z).op y,A.map _ hy⟩
   naturality a b f := by
-    funext z
+    ext z
     apply Subtype.ext
     change X.map (f.unop≫stdSimplex.objEquiv z).op y=X.map f (X.map (stdSimplex.objEquiv z).op y)
     rw [op_comp,FunctorToTypes.map_comp_apply]

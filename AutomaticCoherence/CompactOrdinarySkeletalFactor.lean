@@ -30,7 +30,7 @@ private theorem subcomplex_below_nativeSkeleton {X : SSet.{u}} (A : X.Subcomplex
 
 private def subcomplexMapOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A≤B) :
     A.toSSet ⟶ B.toSSet where
-  app a x := ⟨x.val,h a x.property⟩
+  app a := ↾fun x => ⟨x.val,h a x.property⟩
   naturality _ _ _ := rfl
 
 private theorem subcomplexMapOfLE_triangle {X : SSet.{u}} {A B : X.Subcomplex} (h : A≤B) :

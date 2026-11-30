@@ -29,7 +29,7 @@ def supportComplex {n : Nat} (good : Finset (P n) → Prop)
 
 def ordinalChart {n d : Nat} (labels : Fin (d+1) → P n) (mon : Monotone labels) :
     Δ[d] ⟶ orderedNerve.{u} (P n) where
-  app _ q := ULift.up ((⟨labels,mon⟩ : Fin (d+1) →o P n).comp
+  app _ := ↾fun q => ULift.up ((⟨labels,mon⟩ : Fin (d+1) →o P n).comp
     (stdSimplex.objEquiv q).toOrderHom)
   naturality _ _ _ := rfl
 

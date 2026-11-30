@@ -17,7 +17,7 @@ open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 simplicial boundary. Its literal ordinal never collapses. -/
 def standardCofaceToBoundary {m : Nat} (i : Fin (m+2)) :
     StdBlockSimplex.{u} m ⟶ (SSet.boundary.{u} (m+1)).toSSet where
-  app a x := ⟨(SSet.stdSimplex.{u}.map (δ i)).app a x,fun h => by
+  app a := ↾fun x => ⟨(SSet.stdSimplex.{u}.map (δ i)).app a x,fun h => by
     obtain ⟨j,hj⟩ := h i
     exact Fin.succAbove_ne i _ hj⟩
   naturality _ _ _ := rfl
@@ -78,7 +78,7 @@ def sourceBoundary : D.source.Subcomplex where
 
 def sourceFacetBoundaryInc (i : Fin (m+2)) :
     (D.sourceFacet i).toSSet ⟶ D.sourceBoundary.toSSet where
-  app _ p := ⟨p.val,⟨i,p.property⟩⟩
+  app _ := ↾fun p => ⟨p.val,⟨i,p.property⟩⟩
   naturality _ _ _ := rfl
 
 private noncomputable def localBoundary (i : Fin (m+2)) :
@@ -128,7 +128,7 @@ noncomputable def shellLabels
     D.sourceBoundary.toSSet ⟶ (SSet.boundary.{u} (m+1)).toSSet where
   app := D.shellApp
   naturality a b f := by
-    funext p
+    ext p
     obtain ⟨i,hi⟩ := p.property
     have hm : (D.sourceBoundary.toSSet.map f p).val∈(D.sourceFacet i).obj b :=
       (D.sourceFacet i).map f hi

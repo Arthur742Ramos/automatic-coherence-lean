@@ -22,13 +22,13 @@ noncomputable def realizeSingularBoundarySide {Y : TopCat.{u}} {m : ℕ}
 private def toSide {m : ℕ} {a : SimplexCategory}
     (b : (SSet.boundary.{u} (m+1)).toSSet.obj (op a)) :
     Prism.{u} a ⟶ (ordinaryPrismSide.{u} (m+1)).toSSet where
-  app c p := ⟨(prismMap (stdSimplex.objEquiv b.val)).app c p,by
+  app c := ↾fun p => ⟨(prismMap (stdSimplex.objEquiv b.val)).app c p,by
     have hb := b.property
     change ¬ Function.Surjective (stdSimplex.objEquiv b.val).toOrderHom at hb
     intro surj
     exact hb (fun y => let ⟨i,e⟩ := surj y; ⟨(p.down i).1,e⟩)⟩
   naturality a c f := by
-    funext p
+    ext p
     apply Subtype.ext
     exact congrFun ((prismMap (stdSimplex.objEquiv b.val)).naturality f) p
 

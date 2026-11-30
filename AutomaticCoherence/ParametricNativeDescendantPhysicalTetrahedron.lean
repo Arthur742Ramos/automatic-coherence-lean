@@ -64,7 +64,7 @@ def actualGrid (k : Nat) : (Top.{u} (m+1) (k+1+1)).toSSet ⟶ orderedNerve.{u} (
 
 def actualBoundaryGrid (k : Nat) :
     (Marked.{u} (m+1) (k+1+1)).toSSet ⟶ orderedNerve.{u} (BoundaryDescendantFace m k) where
-  app a p := by
+  app a := ↾fun p => by
     let q := (toPreviousBottomMarked (k+1)).app a p
     have mark (i : Fin (a.unop.len+1)) : (PairAt (m+1) (k+1)).marked (q.val.down i).val.val :=
       (PairAt (m+1) (k+1)).marked_down q.property (q.val.down.monotone (Fin.le_last i))

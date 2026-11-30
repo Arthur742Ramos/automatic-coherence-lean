@@ -51,9 +51,9 @@ theorem tower_eval {n m : Nat} (le : n≤m) (a : SimplexCategoryᵒᵖ)
 Each point is evaluated at its finite dimension, with the max of the
 two dimensions used solely to verify naturality. -/
 noncomputable def full : X⟶K where
-  app a x := (tower sq all a.unop.len).map.app a (levelCell a x)
+  app a := ↾fun x => (tower sq all a.unop.len).map.app a (levelCell a x)
   naturality a b f := by
-    funext x
+    ext x
     let n := max a.unop.len b.unop.len
     have ha : a.unop.len≤n := le_max_left _ _
     have hb : b.unop.len≤n := le_max_right _ _

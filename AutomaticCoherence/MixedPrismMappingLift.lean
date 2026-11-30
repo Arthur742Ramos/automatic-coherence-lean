@@ -13,11 +13,11 @@ universe u
 variable {Y : SSet.{u}} {d : Nat} {i : Fin (d+2)}
 
 def endPrism (d : Nat) (t : Fin 2) : Δ[d+1] ⟶ Prism.{u} (mk (d+1)) where
-  app a x := (prismMap (stdSimplex.objEquiv x)).app a (prismPoint a.unop (timeConstant a.unop t))
+  app a := ↾fun x => (prismMap (stdSimplex.objEquiv x)).app a (prismPoint a.unop (timeConstant a.unop t))
   naturality _ _ _ := rfl
 
 def endIntoStart (i : Fin (d+2)) (t : Fin 2) : Δ[d+1] ⟶ (start.{u} i).toSSet where
-  app a x := ⟨(endPrism d t).app a x,start_time (fun _ => rfl)⟩
+  app a := ↾fun x => ⟨(endPrism d t).app a x,start_time (fun _ => rfl)⟩
   naturality _ _ _ := rfl
 
 theorem endIntoStart_map (U : (SSet.horn.{u} (d+1) i).toSSet ⟶ pathObject Y)
@@ -39,7 +39,7 @@ theorem endIntoStart_map (U : (SSet.horn.{u} (d+1) i).toSSet ⟶ pathObject Y)
 
 def hornIntoStart {a : SimplexCategoryᵒᵖ} (x : (SSet.horn.{u} (d+1) i).toSSet.obj a) :
     Prism.{u} a.unop ⟶ (start.{u} i).toSSet where
-  app b p := ⟨(prismMap (stdSimplex.objEquiv x.val)).app b p,start_horn (by
+  app b := ↾fun p => ⟨(prismMap (stdSimplex.objEquiv x.val)).app b p,start_horn (by
     have h := x.property
     rw [OrderedCylinderCertificate.hornSlots] at h
     obtain ⟨j,ne,omits⟩ := h

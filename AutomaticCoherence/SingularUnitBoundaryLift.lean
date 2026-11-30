@@ -62,9 +62,9 @@ noncomputable def singularUnitBoundaryLift (X : SSet.{u}) {m : Nat}
     (faces : ∀ i, (TopCat.nnToSSet.obj (SSet.nnToTop.obj X)).map (δ i).op T =
       (nnSSetTopAdj.unit.app X).app _ (label i)) :
     (SSet.boundary.{u} (m+1)).toSSet ⟶ X where
-  app a x := (singularShellLift_exists X T label faces a x).choose
+  app a := ↾fun x => (singularShellLift_exists X T label faces a x).choose
   naturality a b f := by
-    funext s
+    ext s
     let Y := TopCat.nnToSSet.obj (SSet.nnToTop.obj X)
     let U := nnSSetTopAdj.unit.app X
     let v := (SSet.boundary.{u} (m+1)).toSSet.map f s

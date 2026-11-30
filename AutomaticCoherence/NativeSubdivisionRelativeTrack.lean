@@ -15,7 +15,7 @@ def cancellationMarked : (orderedNerve.{u} (C.BottomVertex×Fin 2)).Subcomplex w
   map e p hp := C.marked_down hp ((p.down.monotone (Fin.le_last (e.unop.toOrderHom _))).1)
 
 def markedPrismProjection : C.cancellationMarked.toSSet ⟶ C.BottomMarked.toSSet where
-  app a p := ⟨C.bottomProjection.app a p.val,p.property⟩
+  app a := ↾fun p => ⟨C.bottomProjection.app a p.val,p.property⟩
   naturality _ _ _ := rfl
 
 theorem markedPrism_retract {a : SimplexCategoryᵒᵖ} (p : C.cancellationMarked.toSSet.obj a) :

@@ -61,9 +61,9 @@ simplicial prism in the singular object. This works in every standard
 simplex dimension and every domain simplicial degree. -/
 noncomputable def singularOrdinaryPrism {Y : TopCat.{u}} {n : Nat}
     (H : C(I × (mk n).toTopObj,Y)) : Prism.{u} (mk n)⟶TopCat.nnToSSet.obj Y where
-  app a p := (Y.nnToSSetObjEquiv a).symm (H.comp (geometricPrismCoordinate p))
+  app a := ↾fun p => (Y.nnToSSetObjEquiv a).symm (H.comp (geometricPrismCoordinate p))
   naturality a b f := by
-    funext p
+    ext p
     apply (Y.nnToSSetObjEquiv b).injective
     apply ContinuousMap.ext; intro x
     change (Y.nnToSSetObjEquiv b) ((Y.nnToSSetObjEquiv b).symm

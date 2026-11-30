@@ -17,7 +17,7 @@ def cylinderEnds (X : SSet.{u}) : (cylinder X).Subcomplex where
     exact ⟨t,fun i => h (f.unop.toOrderHom i)⟩
 
 def endInCylinder (X : SSet.{u}) (t : Fin 2) : X⟶(cylinderEnds X).toSSet where
-  app a x := ⟨(atTime X t).app a x,⟨t,fun _ => rfl⟩⟩
+  app a := ↾fun x => ⟨(atTime X t).app a x,⟨t,fun _ => rfl⟩⟩
   naturality _ _ _ := rfl
 
 def endIndex {X : SSet.{u}} {a : SimplexCategoryᵒᵖ} (p : (cylinderEnds X).toSSet.obj a) : Fin 2 :=
@@ -45,9 +45,9 @@ theorem end_maps_ext {X Y : SSet.{u}} {f g : (cylinderEnds X).toSSet⟶Y}
   exact q
 
 def glueSides {X Y : SSet.{u}} (S : Fin 2 → (X⟶Y)) : (cylinderEnds X).toSSet⟶Y where
-  app a p := (S (endIndex p)).app a p.val.1
+  app a := ↾fun p => (S (endIndex p)).app a p.val.1
   naturality a b f := by
-    funext p
+    ext p
     let q := (cylinderEnds X).toSSet.map f p
     have e : endIndex q=endIndex p := end_is_constant p (f.unop.toOrderHom 0)
     change (S (endIndex q)).app b (X.map f p.val.1)=Y.map f ((S (endIndex p)).app a p.val.1)
@@ -98,7 +98,7 @@ theorem uncurry_const {X Y : SSet.{u}} (f : X⟶Y) :
 /-- Native pointwise maximum of both interval coordinates. This is
 an actual simplicial map, not reparameterization of geometric tracks. -/
 def cylinderMax (X : SSet.{u}) : cylinder (cylinder X)⟶cylinder X where
-  app _ q := (q.1.1,ULift.up ⟨fun k => max (q.1.2.down k) (q.2.down k),
+  app _ := ↾fun q => (q.1.1,ULift.up ⟨fun k => max (q.1.2.down k) (q.2.down k),
     fun _ _ h => max_le_max (q.1.2.down.monotone h) (q.2.down.monotone h)⟩)
   naturality _ _ _ := rfl
 
@@ -119,9 +119,9 @@ theorem max_top (X : SSet.{u}) :
     exact max_eq_right (show q.2.down k≤1 from Fin.le_last _)
 
 def cylinderMap {X Y : SSet.{u}} (f : X⟶Y) : cylinder X⟶cylinder Y where
-  app a q := (f.app a q.1,q.2)
+  app a := ↾fun q => (f.app a q.1,q.2)
   naturality a b g := by
-    funext q; apply Prod.ext
+    ext q; apply Prod.ext
     · exact congrFun (f.naturality g) q.1
     · rfl
 

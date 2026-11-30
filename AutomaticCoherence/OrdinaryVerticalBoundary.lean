@@ -11,9 +11,9 @@ open SimplexCategory NativeOrdinaryPrism
 universe u
 
 def pathObjectMap {K L : SSet.{u}} (p : K ⟶ L) : pathObject K ⟶ pathObject L where
-  app _ H := H≫p
+  app _ := ↾fun H => H≫p
   naturality a b f := by
-    funext H
+    ext H
     change (prismMap f.unop≫H)≫p=prismMap f.unop≫(H≫p)
     exact Category.assoc _ _ _
 

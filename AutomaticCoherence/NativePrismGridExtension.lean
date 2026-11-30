@@ -26,7 +26,7 @@ theorem gridSteps (N : Nat) (f : (gridLayer.{u} B 0).toSSet ⟶ K) :
     rw [e,Category.assoc,hj,hg]
 
 def bottomMap (B : Set P) : orderedNerve.{u} P ⟶ (gridLayer.{u} B 0).toSSet where
-  app a p := ⟨(OrdinalCarrierData.endpoint 0).app a p,Or.inl (fun _ => rfl)⟩
+  app a := ↾fun p => ⟨(OrdinalCarrierData.endpoint 0).app a p,Or.inl (fun _ => rfl)⟩
   naturality _ _ _ := rfl
 
 def includeMarked (B : Set P) : orderedNerve.{u} ↥B ⟶ orderedNerve.{u} P :=
@@ -40,7 +40,7 @@ def markedInclusion (B : Set P) : orderedNerve.{u} (↥B×Fin 2) ⟶
 
 def markedPrismMap (B : Set P) : orderedNerve.{u} (↥B×Fin 2) ⟶
     (gridLayer.{u} B 0).toSSet where
-  app a p := ⟨(markedInclusion B).app a p,Or.inr (Or.inl (fun i => (p.down i).1.property))⟩
+  app a := ↾fun p => ⟨(markedInclusion B).app a p,Or.inr (Or.inl (fun i => (p.down i).1.property))⟩
   naturality _ _ _ := rfl
 
 private def projectedBase {a : SimplexCategoryᵒᵖ}

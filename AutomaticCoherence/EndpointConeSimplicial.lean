@@ -36,9 +36,9 @@ simplex presentation. The simplicial operators adjoin and fix ordinal
 vertex zero, irrespective of whether the remaining map is injective. -/
 def pinchedSingular (a b : X) : SSet.{u} where
   obj c := PinnedSimplex c.unop.len a b
-  map f F := pinchedPrecomp f.unop F
+  map f := ↾fun F => pinchedPrecomp f.unop F
   map_id c := by
-    funext F
+    ext F
     apply Subtype.ext
     apply ContinuousMap.ext
     intro z
@@ -47,7 +47,7 @@ def pinchedSingular (a b : X) : SSet.{u} where
     exact congrArg F.val (CategoryTheory.congr_fun
       (SimplexCategory.nnToTop₀.map_id (mk (c.unop.len+1))) z)
   map_comp f g := by
-    funext F
+    ext F
     apply Subtype.ext
     apply ContinuousMap.ext
     intro z

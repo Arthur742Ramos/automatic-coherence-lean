@@ -68,7 +68,7 @@ private theorem ordinaryApp_natural (p : NativeSimplicialMap S T) {c d : Simplex
 /-- A genuinely natural ordinary map induced by the given native
 simplicial map, matching every original degree, face, and degeneracy. -/
 noncomputable def ordinary (p : NativeSimplicialMap S T) : S.ordinary⟶T.ordinary where
-  app a x := ordinaryApp p a.unop.len x
+  app a := ↾fun x => ordinaryApp p a.unop.len x
   naturality _ _ f := funext (ordinaryApp_natural p f.unop)
 
 theorem ordinary_degree (p : NativeSimplicialMap S T) (n : Nat)

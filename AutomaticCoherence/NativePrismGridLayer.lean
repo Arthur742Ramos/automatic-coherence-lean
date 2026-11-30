@@ -70,7 +70,7 @@ theorem localProper {B : Set P} {n : Nat} {T : Finset P}
 
 def localOldMap (B : Set P) {n : Nat} {T : Finset P} (e : Fin (n+1) ≃o ↥T) :
     (layer.{u} n (n+1)).toSSet ⟶ (gridLayer B n).toSSet where
-  app a p := ⟨(includeChain T).app a ((gridChart e).app a p.val),localProper e _ p.property⟩
+  app a := ↾fun p => ⟨(includeChain T).app a ((gridChart e).app a p.val),localProper e _ p.property⟩
   naturality _ _ _ := rfl
 
 end SSet.NativeOrdinaryPrism

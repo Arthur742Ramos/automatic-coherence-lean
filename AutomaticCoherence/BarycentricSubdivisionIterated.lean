@@ -92,7 +92,7 @@ theorem Descendant.mesh (N : Gauge V) (P : ι → V) {s : Finset ι}
   | zero =>
     change t=s at dt
     subst t
-    exact ⟨vertices,by simpa [point] using diam⟩
+    exact ⟨vertices,by simp only [point, pow_zero, one_mul]; exact diam⟩
   | succ k ih =>
     obtain ⟨p,prev,hC⟩ := dt
     obtain ⟨hpc,diamP⟩ := ih prev
@@ -123,7 +123,7 @@ theorem exists_descendant_cover_mesh (N : Gauge V) (P : ι → V)
   induction k with
   | zero =>
     refine ⟨s,w,rfl,hw,rfl,vertices,?_⟩
-    simpa [point] using diam
+    simp only [point, pow_zero, one_mul]; exact diam
   | succ k ih =>
     obtain ⟨p,l,prev,hp,e,hpc,diamP⟩ := ih
     obtain ⟨C,l',hC,lw,ec⟩ := cover_by_face_chain (point P k) p l hp

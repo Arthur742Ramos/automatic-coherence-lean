@@ -12,8 +12,8 @@ open scoped SSet.modelCategoryQuillen
 universe u
 
 def fromEmpty {X Y : SSet.{u}} : (⊥ : X.Subcomplex).toSSet⟶Y where
-  app _ x := False.elim x.property
-  naturality _ _ _ := by funext x; exact False.elim x.property
+  app _ := ↾fun x => False.elim x.property
+  naturality _ _ _ := by ext x; exact False.elim x.property
 
 theorem fromEmpty_unique {X Y : SSet.{u}} (a b : (⊥:X.Subcomplex).toSSet⟶Y) : a=b := by
   apply NatTrans.ext; funext _ x; exact False.elim x.property

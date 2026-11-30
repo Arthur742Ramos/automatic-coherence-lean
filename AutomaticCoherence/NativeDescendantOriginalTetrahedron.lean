@@ -17,11 +17,11 @@ local instance (k : Nat) : LinearOrder (L k) := stageOrder k
 local instance : Fintype (L 0) := inferInstanceAs (Fintype (Fin 4))
 
 def originalTetrahedron : Δ[3] ⟶ (Top.{u} 0).toSSet where
-  app _ q := ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
+  app _ := ↾fun q => ⟨ULift.up (stdSimplex.objEquiv q).toOrderHom,⟨Finset.univ,rfl,Finset.subset_univ _⟩⟩
   naturality _ _ _ := rfl
 
 def originalTetrahedronShell : (SSet.boundary.{u} 3).toSSet ⟶ (Marked.{u} 0).toSSet where
-  app a p := ⟨originalTetrahedron.app a p.val,by
+  app a := ↾fun p => ⟨originalTetrahedron.app a p.val,by
     classical
     have notAll : ¬Function.Surjective (stdSimplex.objEquiv p.val).toOrderHom := p.property
     unfold Function.Surjective at notAll

@@ -13,7 +13,7 @@ universe u
 def point : SSet.{u} := (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u+1}
 
 def toPoint (K : SSet.{u}) : K⟶point.{u} where
-  app _ _ := PUnit.unit
+  app _ := ↾fun _ => PUnit.unit
   naturality _ _ _ := rfl
 
 theorem intoPoint_unique {X : SSet.{u}} (f g : X⟶point.{u}) : f=g := by

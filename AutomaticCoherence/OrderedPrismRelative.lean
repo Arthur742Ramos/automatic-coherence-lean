@@ -16,7 +16,7 @@ variable {P : Type} [PartialOrder P]
 
 def prismOverFst (A : (orderedNerve.{u} P).Subcomplex) :
     (prismOver A).toSSet ⟶ A.toSSet where
-  app a p := ⟨(prismFst P).app a p.val,p.property⟩
+  app a := ↾fun p => ⟨(prismFst P).app a p.val,p.property⟩
   naturality _ _ _ := rfl
 
 private theorem mapped_comp_point {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)

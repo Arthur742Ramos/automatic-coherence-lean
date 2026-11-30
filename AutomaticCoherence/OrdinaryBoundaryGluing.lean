@@ -68,7 +68,7 @@ the actual standard boundary, in every simplex degree. -/
 noncomputable def glueMap : (SSet.boundary.{u} (n+1)).toSSet⟶Y where
   app := B.glueApp
   naturality a b f := by
-    funext x
+    ext x
     obtain ⟨i,g,e⟩ := boundary_has_facet x
     let y := (SSet.boundary.{u} (n+1)).toSSet.map f x
     have e' : (f.unop≫g)≫δ i=stdSimplex.objEquiv y.val := by

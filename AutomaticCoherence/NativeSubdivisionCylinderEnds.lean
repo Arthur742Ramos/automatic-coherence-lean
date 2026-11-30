@@ -46,7 +46,7 @@ theorem top_support {a : SimplexCategoryᵒᵖ} (p : (orderedNerve.{u} P).obj a)
   exact ⟨fun ⟨i,h⟩ => ⟨i,h.symm⟩,fun ⟨i,h⟩ => ⟨i,h.symm⟩⟩
 
 def topToCylinder : C.topComplex.toSSet ⟶ C.cylinder.toSSet where
-  app a p := ⟨(orderedNerveMap topEmbedding).app a p.val,by
+  app a := ↾fun p => ⟨(orderedNerveMap topEmbedding).app a p.val,by
     change C.allowed (support ((orderedNerveMap topEmbedding).app a p.val))
     rw [top_support]
     exact p.property⟩
@@ -61,7 +61,7 @@ theorem lastVertex_support {a : SimplexCategoryᵒᵖ}
   exact (mem_support p x).mpr ⟨i,e ▸ Finset.max'_mem _ (footprint_nonempty (p.down i))⟩
 
 def retractTop : C.cylinder.toSSet ⟶ C.topComplex.toSSet where
-  app a p := ⟨(orderedNerveMap lastVertex).app a p.val,
+  app a := ↾fun p => ⟨(orderedNerveMap lastVertex).app a p.val,
     C.allowed_down p.property (lastVertex_support p.val)⟩
   naturality _ _ _ := rfl
 
@@ -89,7 +89,7 @@ theorem bottom_support {a : SimplexCategoryᵒᵖ}
   · exact fun h => ⟨_,h⟩
 
 def bottomToCylinder : orderedNerve.{u} C.BottomVertex ⟶ C.cylinder.toSSet where
-  app a p := ⟨(orderedNerveMap C.bottomVertex).app a p,by
+  app a := ↾fun p => ⟨(orderedNerveMap C.bottomVertex).app a p,by
     change C.allowed (support ((orderedNerveMap C.bottomVertex).app a p))
     rw [C.bottom_support p]
     exact (p.down (Fin.last a.unop.len)).property⟩

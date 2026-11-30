@@ -34,7 +34,7 @@ private theorem simplexParent {k : Nat} {a : SimplexCategoryᵒᵖ}
 /-- Actual successor grid regarded as the ordered face-poset subdivision
 of the previous grid. The finite label set at a vertex is untouched. -/
 noncomputable def toPreviousBottom (k : Nat) : (Top.{u} (k+1)).toSSet ⟶ Bottom k where
-  app a p := by
+  app a := ↾fun p => by
     have par := simplexParent p
     have ne (i : Fin (a.unop.len+1)) : (childFace (p.val.down i)).Nonempty :=
       (par.choose_spec.2.1 i).1
@@ -71,7 +71,7 @@ private theorem bottomSlots_supported {k : Nat} {a : SimplexCategoryᵒᵖ}
     exact (le_total i j).imp (fun h => p.down.monotone h) (fun h => p.down.monotone h)
 
 noncomputable def fromPreviousBottom (k : Nat) : Bottom.{u} k ⟶ (Top (k+1)).toSSet where
-  app a p := by
+  app a := ↾fun p => by
     let q : (orderedNerve.{u} (L (k+1))).obj a :=
       ULift.up ⟨fun i => (p.down i).val.val,fun _ _ h => subset_order (p.down.monotone h)⟩
     exact ⟨q,bottomSlots_supported p Finset.univ (p.down (Fin.last a.unop.len)).property q (fun _ => rfl)⟩

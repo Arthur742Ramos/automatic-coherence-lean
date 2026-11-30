@@ -24,9 +24,9 @@ def ordinaryPrismSide (n : ℕ) : (Prism.{u} (mk n)).Subcomplex where
 
 def ordinaryPrismSideToCylinder (n : ℕ) :
     (ordinaryPrismSide.{u} n).toSSet ⟶ cylinder (SSet.boundary.{u} n).toSSet where
-  app a p := (markedLabel p.val p.property,ULift.up (time (a:=a.unop) (b:=mk n) p.val))
+  app a := ↾fun p => (markedLabel p.val p.property,ULift.up (time (a:=a.unop) (b:=mk n) p.val))
   naturality a b f := by
-    funext p
+    ext p
     apply Prod.ext
     · apply Subtype.ext; apply stdSimplex.objEquiv.injective
       change stdSimplex.objEquiv (projectedLabel ((Prism.{u} (mk n)).map f p.val)) =
@@ -37,12 +37,12 @@ def ordinaryPrismSideToCylinder (n : ℕ) :
 
 def standardPrismIntoSide {m : ℕ} (i : Fin (m+2)) :
     Prism.{u} (mk m) ⟶ (ordinaryPrismSide.{u} (m+1)).toSSet where
-  app a p := ⟨(prismMap (δ i)).app a p,by
+  app a := ↾fun p => ⟨(prismMap (δ i)).app a p,by
     intro h
     obtain ⟨k,e⟩ := h i
     exact ordinalFactor_missed (projection p) i k e⟩
   naturality a b f := by
-    funext p
+    ext p
     apply Subtype.ext
     exact congrFun ((prismMap (δ i)).naturality f) p
 

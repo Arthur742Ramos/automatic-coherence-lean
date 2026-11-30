@@ -74,7 +74,7 @@ def prismOver (A : (orderedNerve.{u} P).Subcomplex) : (orderedNerve.{u} (P×Fin 
 def prismChartOver (A : (orderedNerve.{u} P).Subcomplex) {n : ℕ}
     (x : A.toSSet.obj (op (mk n))) :
     orderedNerve.{u} (Fin (n+1)×Fin 2) ⟶ (prismOver A).toSSet where
-  app a p := ⟨(orderedNerveMap.{u} (pairOrd x.val.down)).app a p,by
+  app a := ↾fun p => ⟨(orderedNerveMap.{u} (pairOrd x.val.down)).app a p,by
     let f : a.unop ⟶ mk n := Hom.mk ⟨fun i => (p.down i).1,fun _ _ h => (p.down.monotone h).1⟩
     exact A.map f.op x.property⟩
   naturality _ _ _ := rfl

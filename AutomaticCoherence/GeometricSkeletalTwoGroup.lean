@@ -72,7 +72,7 @@ local instance : Groupoid Bit := localGroupoid
 theorem no_cross_cells {x y : Bit} (e : x≠y) : IsEmpty (x ⟶ y) :=
   ⟨fun h => e h.same⟩
 
-private def weightedIso {p q : Bit} (e : p=q) (a : Bit) : p ≅ q where
+def weightedIso {p q : Bit} (e : p=q) (a : Bit) : p ≅ q where
   hom := ⟨e,a⟩
   inv := ⟨e.symm,-a⟩
   hom_inv_id := TwoCell.ext (add_neg_cancel a)
@@ -80,7 +80,7 @@ private def weightedIso {p q : Bit} (e : p=q) (a : Bit) : p ≅ q where
 
 private theorem weight_cancel (x y : Bit) : x+y-y=x := add_sub_cancel_right x y
 
-private theorem pentagon_weights (g h k l : Bit) :
+theorem pentagon_weights (g h k l : Bit) :
     omega g h k + (omega g (h+k) l + omega h k l) =
       omega (g+h) k l + omega g h (k+l) := by
   fin_cases g <;> fin_cases h <;> fin_cases k <;> fin_cases l <;> decide

@@ -40,7 +40,7 @@ theorem pivotSlot_inj {n : Nat} (k : Fin (n+1)) : Function.Injective (pivotSlot 
     omega
 
 def pivotChart {n : Nat} (k : Fin (n+1)) : Δ[n+1] ⟶ orderedNerve.{u} (P n) where
-  app _ q := ULift.up ((⟨pivotSlot k,pivotSlot_mono k⟩ : Fin (n+2) →o P n).comp
+  app _ := ↾fun q => ULift.up ((⟨pivotSlot k,pivotSlot_mono k⟩ : Fin (n+2) →o P n).comp
     (stdSimplex.objEquiv q).toOrderHom)
   naturality _ _ _ := rfl
 

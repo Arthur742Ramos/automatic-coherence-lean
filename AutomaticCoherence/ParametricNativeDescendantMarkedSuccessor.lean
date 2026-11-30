@@ -26,7 +26,7 @@ private theorem lastChild_is_marked {k : Nat} {a : SimplexCategoryᵒᵖ}
 
 def toPreviousBottomMarked (k : Nat) :
     (Marked.{u} n (k+1)).toSSet ⟶ (BottomMarked n k).toSSet where
-  app a p := ⟨(toPreviousBottom k).app a p.val,lastChild_is_marked p⟩
+  app a := ↾fun p => ⟨(toPreviousBottom k).app a p.val,lastChild_is_marked p⟩
   naturality _ _ _ := rfl
 
 private theorem markedFromBottom {k : Nat} {a : SimplexCategoryᵒᵖ}
@@ -54,7 +54,7 @@ private theorem markedFromBottom {k : Nat} {a : SimplexCategoryᵒᵖ}
 
 def fromPreviousBottomMarked (k : Nat) :
     (BottomMarked.{u} n k).toSSet ⟶ (Marked n (k+1)).toSSet where
-  app a p := ⟨(fromPreviousBottom k).app a p.val,markedFromBottom p⟩
+  app a := ↾fun p => ⟨(fromPreviousBottom k).app a p.val,markedFromBottom p⟩
   naturality _ _ _ := rfl
 
 theorem previousBottomMarked_iso (k : Nat) :

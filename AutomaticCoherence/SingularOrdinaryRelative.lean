@@ -17,9 +17,9 @@ universe u
 
 noncomputable def singularCharacteristic {Y : TopCat.{u}} {n : Nat}
     (T : (TopCat.nnToSSet.obj Y).obj (op (mk n))) : Δ[n]⟶TopCat.nnToSSet.obj Y where
-  app _ x := (TopCat.nnToSSet.obj Y).map (stdSimplex.objEquiv x).op T
+  app _ := ↾fun x => (TopCat.nnToSSet.obj Y).map (stdSimplex.objEquiv x).op T
   naturality a b f := by
-    funext x
+    ext x
     change (TopCat.nnToSSet.obj Y).map (f.unop≫stdSimplex.objEquiv x).op T =
       (TopCat.nnToSSet.obj Y).map f ((TopCat.nnToSSet.obj Y).map _ T)
     rw [op_comp,FunctorToTypes.map_comp_apply]

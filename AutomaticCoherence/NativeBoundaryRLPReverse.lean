@@ -32,9 +32,9 @@ private theorem eq_on_characteristic {X : SSet.{0}} {n : Nat} {F G : Δ[n]⟶X}
   exact f'.trans g'.symm
 
 private def fromLabel {Y : SSet.{0}} {n : Nat} (y : Y.obj (op (SimplexCategory.mk n))) : Δ[n]⟶Y where
-  app _ x := Y.map (SSet.stdSimplex.objEquiv x).op y
+  app _ := ↾fun x => Y.map (SSet.stdSimplex.objEquiv x).op y
   naturality a b f := by
-    funext x
+    ext x
     change Y.map (f.unop≫SSet.stdSimplex.objEquiv x).op y=Y.map f (Y.map _ y)
     rw [op_comp,FunctorToTypes.map_comp_apply]; rfl
 

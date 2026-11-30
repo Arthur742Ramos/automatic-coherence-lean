@@ -101,9 +101,9 @@ private theorem facetLiftMonotone (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
 labels into its own exact standard label space. -/
 noncomputable def facetLabels (i : Fin (m+2)) :
     (D.sourceFacet i).toSSet ⟶ RegularSecondFlagNerve (StdBlockSimplex.{u} m) where
-  app _ p := (D.facetLiftMonotone i p).functor
+  app _ := ↾fun p => (D.facetLiftMonotone i p).functor
   naturality a b f := by
-    funext p
+    ext p
     let U := (D.facetLiftMonotone i ((D.sourceFacet i).toSSet.map f p)).functor
     let V := (RegularSecondFlagNerve (StdBlockSimplex.{u} m)).map f ((D.facetLiftMonotone i p).functor)
     change U=V

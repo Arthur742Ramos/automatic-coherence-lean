@@ -19,9 +19,9 @@ universe u
 
 private noncomputable def cellChar {X : SSet.{u}} {n : ℕ} (T : X.obj (op (mk n))) :
     Δ[n] ⟶ X where
-  app _ x := X.map (stdSimplex.objEquiv x).op T
+  app _ := ↾fun x => X.map (stdSimplex.objEquiv x).op T
   naturality a b f := by
-    funext x
+    ext x
     change X.map (f.unop≫stdSimplex.objEquiv x).op T =
       X.map f (X.map _ T)
     rw [op_comp,FunctorToTypes.map_comp_apply]

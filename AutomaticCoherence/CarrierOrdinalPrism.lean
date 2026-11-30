@@ -15,13 +15,13 @@ monotone ordinal lists. This concrete form makes carrier and boundary
 equations explicit. -/
 def orderedNerve (P : Type) [PartialOrder P] : SSet.{u} where
   obj a := ULift.{u} (Fin (a.unop.len+1) →o P)
-  map f x := ULift.up (x.down.comp f.unop.toOrderHom)
-  map_id _ := by funext p; rfl
-  map_comp _ _ := by funext p; rfl
+  map f := ↾fun x => ULift.up (x.down.comp f.unop.toOrderHom)
+  map_id _ := by ext p; rfl
+  map_comp _ _ := by ext p; rfl
 
 def orderedNerveMap {P Q : Type} [PartialOrder P] [PartialOrder Q] (f : P→o Q) :
     orderedNerve.{u} P ⟶ orderedNerve.{u} Q where
-  app _ p := ULift.up (f.comp p.down)
+  app _ := ↾fun p => ULift.up (f.comp p.down)
   naturality _ _ _ := rfl
 
 /-- Every image-value of this prism lies in the actual original
@@ -72,7 +72,7 @@ literal standard boundary because the entire original maximal carrier
 for each input flag omits a real original vertex. -/
 noncomputable def standardBoundaryPrism :
     orderedNerve.{u} (P × Fin 2) ⟶ (SSet.boundary.{u} (m+1)).toSSet where
-  app a p := ⟨stdSimplex.objMk ⟨D.prismValue ∘ p.down,D.prismValue_mono.comp p.down.monotone⟩,by
+  app a := ↾fun p => ⟨stdSimplex.objMk ⟨D.prismValue ∘ p.down,D.prismValue_mono.comp p.down.monotone⟩,by
     obtain ⟨j,hj⟩ := D.proper (p.down (Fin.last a.unop.len)).1
     intro surj
     obtain ⟨i,hi⟩ := surj j

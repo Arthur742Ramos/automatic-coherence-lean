@@ -52,7 +52,7 @@ private theorem lastOfFace_mono :
 this exact last-vertex map from the inclusion face poset. -/
 noncomputable def facePosetLastVertex :
     orderedNerve.{u} (BoundaryDescendantFace m k) ⟶ D.sourceBoundary.toSSet where
-  app a p := by
+  app a := ↾fun p => by
     letI := D.vertexOrder
     let V := D.lastOfFace
     let top := p.down (Fin.last a.unop.len)

@@ -78,13 +78,13 @@ theorem relabelWithin {n : Nat} (T : Finset P) (h : T.card=n+1)
 
 def chart {n : Nat} {T : Finset P} (h : T.card=n+1) (valid : C.allowed T) :
     orderedNerve.{u} (Vertex (Fin (n+1))) ⟶ (C.datum.cell T).toSSet where
-  app a p := ⟨⟨(orderedNerveMap (relabelVertex (indexedFace T h))).app a p,
+  app a := ↾fun p => ⟨⟨(orderedNerveMap (relabelVertex (indexedFace T h))).app a p,
     C.allowed_down valid (relabelWithin T h p)⟩,relabelWithin T h p⟩
   naturality _ _ _ := rfl
 
 noncomputable def chartInverse {n : Nat} {T : Finset P} (h : T.card=n+1) :
     (C.datum.cell T).toSSet ⟶ orderedNerve.{u} (Vertex (Fin (n+1))) where
-  app a p := literalPullback (indexedFace T h) p.val.val
+  app a := ↾fun p => literalPullback (indexedFace T h) p.val.val
     (fun x hx => (indexedFace_range T h x).mpr (p.property hx))
   naturality := by
     intro a b e

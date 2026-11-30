@@ -26,7 +26,7 @@ def startGridMap : (Top.{u} (k+2)).toSSet ⟶ D.source :=
   actualGrid k ≫ D.fullFacePosetLastVertex
 
 def startGridFacet (i : Fin 2) : (stageFacet.{u} (k+2) i).toSSet ⟶ (D.sourceFacet i).toSSet where
-  app a p := ⟨(startGridMap D).app a p.val,by
+  app a := ↾fun p => ⟨(startGridMap D).app a p.val,by
     obtain ⟨T,⟨U,dU,chain⟩,sub⟩ := p.property
     refine ⟨U,dU,?_⟩
     intro j
@@ -66,7 +66,7 @@ def startParameter : Reparam 1 where
     exact D.facet_coordinate_zero i _
 
 def originalIntervalInverse : (Top.{u} 0).toSSet ⟶ Δ[1] where
-  app _ p := stdSimplex.objMk p.val.down
+  app _ := ↾fun p => stdSimplex.objMk p.val.down
   naturality _ _ _ := rfl
 
 theorem originalInterval_inverse :
