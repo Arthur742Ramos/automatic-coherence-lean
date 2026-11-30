@@ -15,7 +15,7 @@ def inclusionOfLE {X : SSet.{u}} {A B : X.Subcomplex} (h : A ≤ B) :
   app a := ↾fun x => ⟨x.val,h a x.property⟩
   naturality _ _ _ := rfl
 
-private structure ChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex) (c : V ⟶ Y) where
+structure ChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex) (c : V ⟶ Y) where
   injective : ∀ a, Function.Injective (c.app a)
   old : A.toSSet ⟶ K
   top : V ⟶ K
@@ -24,14 +24,14 @@ private structure ChartRangeGluing (Y V K : SSet.{u}) (A : Y.Subcomplex) (c : V 
 namespace ChartRangeGluing
 variable {Y V K : SSet.{u}} {A : Y.Subcomplex} {c : V ⟶ Y} (D : ChartRangeGluing Y V K A c)
 
-private theorem chosen_of_new {a : SimplexCategoryᵒᵖ}
+theorem chosen_of_new {a : SimplexCategoryᵒᵖ}
     (v : (A ⊔ SSet.Subcomplex.range c).toSSet.obj a) (h : v.val∉A.obj a) :
     ∃ s : V.obj a, c.app a s=v.val := by
   rcases (show v.val∈A.obj a ∨ v.val∈Set.range (c.app a) from v.property) with e|e
   · exact False.elim (h e)
   · exact e
 
-private noncomputable def glueSlot (a : SimplexCategoryᵒᵖ)
+noncomputable def glueSlot (a : SimplexCategoryᵒᵖ)
     (v : (A ⊔ SSet.Subcomplex.range c).toSSet.obj a) : K.obj a := by
   classical
   exact if h : v.val∈A.obj a then D.old.app a ⟨v.val,h⟩
@@ -76,7 +76,7 @@ noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
       have pe : (⟨c.app a x,Or.inr (Set.mem_range_self x)⟩ : B.toSSet.obj a)=p := Subtype.ext hx
       have new : B.toSSet.map f (⟨c.app a x,Or.inr (Set.mem_range_self x)⟩ : B.toSSet.obj a) =
           ⟨c.app b (V.map f x),Or.inr (Set.mem_range_self _)⟩ :=
-        Subtype.ext ((ConcreteCategory.congr_hom (c.naturality f) x).symm)
+        Subtype.ext (by exact (NatTrans.naturality_apply c f x).symm)
       rw [←pe,new,D.slot_top,D.slot_top]
       exact ConcreteCategory.congr_hom (D.top.naturality f) x
 
@@ -102,7 +102,7 @@ theorem KanComplex.extend_of_exact_horn_intersection {Y K : SSet.{u}} [SSet.KanC
     { app := fun a => ↾fun x => ⟨c.app a x.val,(inter a x.val).mpr x.property⟩
       naturality := by
         intro a b e
-        funext x
+        ext x : 3
         apply Subtype.ext
         exact ConcreteCategory.congr_hom (c.naturality e) x.val }
   obtain ⟨fill,he⟩ := SSet.KanComplex.hornFilling (fromHorn ≫ f)
@@ -117,8 +117,8 @@ theorem KanComplex.extend_of_exact_horn_intersection {Y K : SSet.{u}} [SSet.KanC
 The data are not accepted based merely on a claimed combinatorial
 collapse count. -/
 inductive NativeHornFiltration {Y : SSet.{u}} : Y.Subcomplex → Y.Subcomplex → Prop
-  | refl (A) : NativeHornFiltration A A
-  | extend {A B : Y.Subcomplex} {d : Nat} (F : NativeHornFiltration A B)
+| refl (A : SSet.Subcomplex Y) : NativeHornFiltration A A
+| extend {A B : Y.Subcomplex} {d : Nat} (F : NativeHornFiltration A B)
       (i : Fin (d+2)) (c : Δ[d+1] ⟶ Y)
       (inj : ∀ a, Function.Injective (c.app a))
       (inter : ∀ a p, c.app a p∈B.obj a ↔ p∈(SSet.horn (d+1) i).obj a) :

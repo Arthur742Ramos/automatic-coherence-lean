@@ -41,7 +41,7 @@ private theorem gridChart_strict {d : Nat}
     apply lt_of_le_of_ne (p.val.down.val.monotone i.castSucc_le_succ)
     intro e
     have nd := p.property
-    rw [SSet.mem_nonDegenerate_iff_notMem_degenerate,SSet.degenerate_eq_iUnion_range_σ] at nd
+    erw [SSet.mem_nonDegenerate_iff_notMem_degenerate,SSet.degenerate_eq_iUnion_range_σ] at nd
     apply nd
     apply Set.mem_iUnion.mpr
     refine ⟨i,(Y n k order).δ i.succ p.val,?_⟩

@@ -90,10 +90,10 @@ private theorem witness_relabel {Y Z : SSet.{u}} {a b : Real Y} (f : Y ⟶ Z)
       StrictMono (fun i : Fin (n+1) => E.obj i) →
       E ∈ (RegularSecondFlagNerve Z).nonDegenerate n := by
     cases n with
-    | zero => simp
+    | zero => intro E _; erw [SSet.nonDegenerate_zero]; trivial
     | succ n =>
       intro C SC
-      rw [SSet.mem_nonDegenerate_iff_notMem_degenerate, SSet.degenerate_eq_iUnion_range_σ]
+      erw [SSet.mem_nonDegenerate_iff_notMem_degenerate, SSet.degenerate_eq_iUnion_range_σ]
       intro he
       obtain ⟨i,j,h⟩ := Set.mem_iUnion.mp he
       have hi := congrArg (fun (x : ComposableArrows (RegularFlagFace Z) (n+1)) => x.obj i.castSucc) h

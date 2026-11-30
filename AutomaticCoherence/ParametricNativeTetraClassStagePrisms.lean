@@ -90,8 +90,8 @@ theorem erase_stage {X : SSet.{u}} [SSet.KanComplex X] (k : Nat)
 still available, one per finite subdivision level. -/
 inductive EraseTower {X : SSet.{u}} (shell : (SSet.boundary.{u} (m+1)).toSSet ⟶ X) :
     ∀ k, ((Top.{u} (m+1) k).toSSet ⟶ X) → ((Top.{u} (m+1) 0).toSSet ⟶ X) → Type (u+1)
-  | base (map) : EraseTower shell 0 map map
-  | succ {k map out} (stage : EraseStage k shell map)
+| base (map) : EraseTower shell 0 map map
+| succ {k map out} (stage : EraseStage k shell map)
       (rest : EraseTower shell k stage.out out) : EraseTower shell (k+1) map out
 
 theorem erase_tower {X : SSet.{u}} [SSet.KanComplex X] (k : Nat)

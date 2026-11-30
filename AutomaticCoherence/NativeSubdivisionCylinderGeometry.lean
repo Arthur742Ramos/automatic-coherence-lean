@@ -13,8 +13,8 @@ variable {P : Type} [LinearOrder P]
 abbrev FaceVertex (P : Type) := {T : Finset P // T.Nonempty}
 
 inductive Vertex (P : Type) where
-  | bottom : FaceVertex P → Vertex P
-  | top : P → Vertex P
+| bottom : FaceVertex P → Vertex P
+| top : P → Vertex P
 
 def below : Vertex P → Vertex P → Prop
   | .bottom a,.bottom b => a.val⊆b.val
