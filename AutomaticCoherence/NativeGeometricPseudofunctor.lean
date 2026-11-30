@@ -64,7 +64,7 @@ def KanComplex.geometricPseudofunctor :
         horizontal (𝟙 (PObj (K.realizedEdge r))) (classOf (K.realizedPath2 t)) ≫
           classOf (K.realizedCompHomotopy r q)
     apply (cancel_epi (classOf (K.realizedCompHomotopy r p))).mp
-    rw [←Category.assoc,Groupoid.comp_inv,Category.id_comp,K.realized_left_whisker_transport]
+    erw [←Category.assoc,Groupoid.comp_inv,Category.id_comp,K.realized_left_whisker_transport]
   map₂_whisker_right := by
     intro a b c p q η s
     refine Quotient.inductionOn η ?_
@@ -74,7 +74,7 @@ def KanComplex.geometricPseudofunctor :
         horizontal (classOf (K.realizedPath2 t)) (𝟙 (PObj (K.realizedEdge s))) ≫
           classOf (K.realizedCompHomotopy q s)
     apply (cancel_epi (classOf (K.realizedCompHomotopy p s))).mp
-    rw [←Category.assoc,Groupoid.comp_inv,Category.id_comp,K.realized_right_whisker_transport]
+    erw [←Category.assoc,Groupoid.comp_inv,Category.id_comp,K.realized_right_whisker_transport]
   map₂_associator := by
     intro a b c d p q r
     let A := classOf (Path.Homotopy.transAssoc (K.realizedEdge p) (K.realizedEdge q) (K.realizedEdge r))

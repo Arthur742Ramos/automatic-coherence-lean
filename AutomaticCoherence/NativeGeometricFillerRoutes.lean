@@ -47,6 +47,16 @@ noncomputable def ambientRoute :
   | _,_,_,_,.left H _ => horizontal (ambientRoute H) (𝟙 _)
   | _,_,_,_,.right _ H => horizontal (𝟙 _) (ambientRoute H)
 
+/-- Purely categorical reassociation step used in `pushAssoc` (stated generically so that it
+applies regardless of how the category instance on path classes is presented). -/
+theorem pushAssoc_helper {C : Type*} [Category C] {s t t' u v w y z : C}
+    {X : s ⟶ t} {P : t ⟶ u} {Q : u ⟶ v} {J : v ⟶ w} {A' : t ⟶ t'} {Z : t' ⟶ z} {W : z ⟶ w}
+    {A : s ⟶ y} {Y : y ⟶ t'}
+    (H : (P ≫ Q) ≫ J = (A' ≫ Z) ≫ W) (nat : X ≫ A' = A ≫ Y) :
+    ((X ≫ P) ≫ Q) ≫ J = A ≫ (Y ≫ Z) ≫ W := by
+  simp only [Category.assoc] at H ⊢
+  rw [H, ← Category.assoc X, nat, Category.assoc]
+
 theorem pushAssoc (F : NewFillers K) {a b c d : K.Obj}
     (l : Tree K a b) (m : Tree K b c) (r : Tree K c d) :
     v F (.node (.node l m) r) ≫ classOf (K.realizedPath2 (chosenRoute F (.rotate l m r))) =
@@ -77,10 +87,8 @@ theorem pushAssoc (F : NewFillers K) {a b c d : K.Obj}
   have splitL := horizontal_comp (horizontal L M) cLM R (𝟙 _)
   have splitR := horizontal_comp L (𝟙 _) (horizontal M R) cMR
   rw [Category.comp_id] at splitL splitR
-  rw [splitL,splitR]
-  simp only [Category.assoc] at H ⊢
-  rw [H,←Category.assoc (horizontal (horizontal L M) R) A',nat]
-  simp only [Category.assoc]
+  erw [splitL,splitR]
+  exact pushAssoc_helper H nat
 
 /-- Original route transport for arbitrary contexts and arbitrary
 route lengths, relative to the actual ambient structural route. -/
@@ -98,7 +106,8 @@ theorem route_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K a b} (R :
     change _ ≫ classOf (F.model.realizedPath2 (F.model.transPath2
       (F.path2 (chosenRoute F H)) (F.path2 (chosenRoute F J))))=
       (ambientRoute H ≫ ambientRoute J) ≫ _
-    rw [←e,←Category.assoc,ihH,Category.assoc,ihJ,Category.assoc]
+    erw [←e,←Category.assoc,ihH,Category.assoc,ihJ,Category.assoc]
+    rfl
   | symm H ih =>
     have e := F.model.realized_symm_transport (F.path2 (chosenRoute F H))
     change _ ≫ classOf (F.model.realizedPath2 (F.model.symmPath2 (F.path2 (chosenRoute F H)))) =
@@ -106,7 +115,7 @@ theorem route_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K a b} (R :
     rw [realized_path2_same F (chosenRoute F H)] at e
     rw [e]
     apply (cancel_mono (classOf (K.realizedPath2 (chosenRoute F H)))).mp
-    rw [Category.assoc,Groupoid.inv_comp,Category.comp_id,Category.assoc,ih,
+    erw [Category.assoc,Groupoid.inv_comp,Category.comp_id,Category.assoc,ih,
       ←Category.assoc,Groupoid.inv_comp,Category.id_comp]
   | rotate l m r => exact pushAssoc F l m r
   | @left a b c l l' H r ih =>
@@ -117,10 +126,11 @@ theorem route_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K a b} (R :
         classOf (K.realizedTriangleHomotopy (triangle F (eval F l') (eval F r))) at h
     change (horizontal (v F l) (v F r) ≫ C) ≫ _ =
       horizontal (ambientRoute H) (𝟙 _) ≫ (horizontal (v F l') (v F r) ≫ _)
-    rw [Category.assoc,h,←Category.assoc,←horizontal_comp,Category.comp_id,ih]
+    erw [Category.assoc,h,←Category.assoc,←horizontal_comp,Category.comp_id,ih]
     have split := horizontal_comp (ambientRoute H) (v F l') (𝟙 (PObj (geom r))) (v F r)
     rw [Category.id_comp] at split
-    rw [split,Category.assoc]
+    erw [split,Category.assoc]
+    try rfl
   | @right a b c l r r' H ih =>
     let C := classOf (K.realizedTriangleHomotopy (triangle F (eval F l) (eval F r)))
     have h := F.model.realized_left_whisker_transport (F.path (eval F l)) (F.path2 (chosenRoute F H))
@@ -129,10 +139,11 @@ theorem route_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K a b} (R :
         classOf (K.realizedTriangleHomotopy (triangle F (eval F l) (eval F r'))) at h
     change (horizontal (v F l) (v F r) ≫ C) ≫ _ =
       horizontal (𝟙 _) (ambientRoute H) ≫ (horizontal (v F l) (v F r') ≫ _)
-    rw [Category.assoc,h,←Category.assoc,←horizontal_comp,Category.comp_id,ih]
+    erw [Category.assoc,h,←Category.assoc,←horizontal_comp,Category.comp_id,ih]
     have split := horizontal_comp (𝟙 (PObj (geom l))) (v F l) (ambientRoute H) (v F r')
     rw [Category.id_comp] at split
-    rw [split,Category.assoc]
+    erw [split,Category.assoc]
+    try rfl
 
 /-- Arbitrary routes have exactly the gauge comparison prescribed by
 their actual ambient track, and the output is a single original Path3
