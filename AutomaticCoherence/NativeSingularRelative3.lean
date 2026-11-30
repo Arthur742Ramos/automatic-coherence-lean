@@ -23,22 +23,6 @@ theorem KanComplex.triangleOfTrack_realizedPath2 (K : KanComplex) {a b : K.Obj}
       K.toSimplicialSet.characteristicMap 2 η.simplex :=
   (triangleOfTrack_unique _ _ (fun z => (K.realizedPath2_apply η z).symm)).symm
 
-theorem fullyDegenerate2_characteristic (K : KanComplex) (b : K.Obj)
-    (z : (SimplexCategory.mk 2).toTopObj) :
-    K.toSimplicialSet.characteristicMap 2 (K.reflPath2 (K.reflPath b)).simplex z =
-      K.toSimplicialSet.realizedVertex b := by
-  let S := K.toSimplicialSet
-  have h := S.characteristicMap_degen 1 (1 : Fin 2) (K.degen 0 0 b) z
-  change S.characteristicMap 2 (K.reflPath2 (K.reflPath b)).simplex z = _ at h
-  rw [h]
-  have h' := S.characteristicMap_degen 0 (0 : Fin 1) b
-    (SimplexCategory.toTopMap (SimplexCategory.σ (1 : Fin 2)) z)
-  change S.characteristicMap 1 (K.degen 0 0 b)
-    (SimplexCategory.toTopMap (SimplexCategory.σ (1 : Fin 2)) z) = _ at h'
-  rw [h']
-  apply congrArg (S.characteristicMap 0 b)
-  apply Subsingleton.elim
-
 /-- The exact reverse geometry lives in the singular complex: a relative
 continuous homotopy between two original realized tracks yields one
 genuine singular tetrahedron with the four exact Path3 unit-image faces. -/

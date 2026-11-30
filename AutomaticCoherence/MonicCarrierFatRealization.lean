@@ -88,7 +88,7 @@ the original simplex label even if it is a degeneracy. -/
 def FatInterior (X : SSet.{u}) :=
   Σ c : FatCell X, {q : (mk c.1).toTopObj // ∀ j, 0<q.val j}
 
-private noncomputable def fatPositive (X : SSet.{u}) (P : FatPrepoint X) : FatInterior X := by
+noncomputable def fatPositive (X : SSet.{u}) (P : FatPrepoint X) : FatInterior X := by
   let e := barycentricPositiveFace P.2
   let n := e.choose
   let i := e.choose_spec.choose
@@ -96,7 +96,7 @@ private noncomputable def fatPositive (X : SSet.{u}) (P : FatPrepoint X) : FatIn
   have pos := e.choose_spec.choose_spec.choose_spec.choose_spec.2.1
   exact ⟨⟨n,X.map i.op P.1.2⟩,⟨q,pos⟩⟩
 
-private theorem fatPositive_of_face (X : SSet.{u}) {m n : Nat}
+theorem fatPositive_of_face (X : SSet.{u}) {m n : Nat}
     (x : X.obj (op (mk n))) (p : (mk n).toTopObj)
     (f : mk m ⟶ mk n) [Mono f] (q : (mk m).toTopObj)
     (pos : ∀ j, 0<q.val j) (e : toTopMap f q=p) :
@@ -117,7 +117,7 @@ private theorem fatPositive_of_face (X : SSet.{u}) {m n : Nat}
   subst q
   rfl
 
-private theorem fatPositive_naturality (X : SSet.{u}) (a b : FatPrepoint X)
+theorem fatPositive_naturality (X : SSet.{u}) (a b : FatPrepoint X)
     (h : FatRel X a b) : fatPositive X a = fatPositive X b := by
   cases h with
   | @glue m n f mono x q =>

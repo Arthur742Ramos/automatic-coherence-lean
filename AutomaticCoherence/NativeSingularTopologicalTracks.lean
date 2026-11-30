@@ -33,18 +33,18 @@ def singularObjEquiv : X ≃ (nativeSingularKan X).Obj where
     rw [e]
     rfl
 
-private noncomputable def edgeParamMap : C(I,(mk 1).toTopObj) :=
+noncomputable def edgeParamMap : C(I,(mk 1).toTopObj) :=
   ⟨edgeParameter,toTopObjOneHomeo.symm.continuous.comp continuous_symm⟩
 
-private noncomputable def edgeParamInverse : C((mk 1).toTopObj,I) :=
+noncomputable def edgeParamInverse : C((mk 1).toTopObj,I) :=
   ⟨fun x => symm (toTopObjOneHomeo x),continuous_symm.comp toTopObjOneHomeo.continuous⟩
 
-private theorem edgeParam_apply_inverse (x : (mk 1).toTopObj) :
+theorem edgeParam_apply_inverse (x : (mk 1).toTopObj) :
     edgeParameter (edgeParamInverse x) = x := by
   change toTopObjOneHomeo.symm (symm (symm (toTopObjOneHomeo x)))=x
   rw [symm_symm,toTopObjOneHomeo.symm_apply_apply]
 
-private theorem edgeParam_inverse_apply (t : I) : edgeParamInverse (edgeParameter t)=t := by
+theorem edgeParam_inverse_apply (t : I) : edgeParamInverse (edgeParameter t)=t := by
   change symm (toTopObjOneHomeo (toTopObjOneHomeo.symm (symm t)))=t
   rw [toTopObjOneHomeo.apply_symm_apply,symm_symm]
 
@@ -105,12 +105,12 @@ noncomputable def nativeSingularPathEquiv (a b : X) :
       rfl
     exact ext' _ _ E
 
-private theorem singularPathOfTop_eval {a b : X} (p : Path a b) (t : I) :
+theorem singularPathOfTop_eval {a b : X} (p : Path a b) (t : I) :
     (show C((mk 1).toTopObj,X) from (singularPathOfTop p).simplex) (edgeParameter t) = p t := by
   change p (edgeParamInverse (edgeParameter t)) = p t
   rw [edgeParam_inverse_apply]
 
-private theorem singular_refl_edge_constant (b : X) (t : (mk 1).toTopObj) :
+theorem singular_refl_edge_constant (b : X) (t : (mk 1).toTopObj) :
     (show C((mk 1).toTopObj,X) from
       (nativeSingularKan X).reflPath (singularObj b) |>.simplex) t = b := rfl
 
