@@ -23,7 +23,7 @@ theorem realizedIntervalStandardMap_chart {X : SSet.{u}} {n : Nat}
   apply ContinuousMap.ext
   intro p
   change SSet.nnToTop.map F ((StdBlockSimplex.{u} n).characteristicMapAt _ (stdBlockLabel (𝟙 _)) p)=_
-  erw [characteristicMapAt_map]
+  rw [characteristicMapAt_map]
 
 /-- A singular interval with two literal original native faces is
 homotopic RELATIVE TO THE WHOLE STANDARD BOUNDARY to one actual
@@ -43,7 +43,7 @@ theorem singularUnit_interval_class_full (X : SSet.{u}) [SSet.KanComplex X]
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} 0 p) := by
     change G (toTopMap (δ i) p)=fatRealizationMap (F i)
       ((StdBlockSimplex.{u} 0).fatCharacteristic (stdBlockLabel (𝟙 _)) p)
-    erw [geom,fatRealizationMap_chart]
+    rw [geom,fatRealizationMap_chart]
     have app : (F i).app (op (mk 0)) (stdBlockLabel (𝟙 _)) = label i := by
       have coface_eval : (standardCofaceToBoundary.{u} i).app (op (mk 0)) (stdBlockLabel (𝟙 _)) =
           standardBoundaryFacet i := by
@@ -112,7 +112,7 @@ theorem KanComplex.realizedEdge_class_full (K : KanComplex) {a b : K.Obj}
     change S.realization.nnToSSetObjEquiv _ T (toTopMap (δ i) zz) =
       S.realization.nnToSSetObjEquiv _ ((nnSSetTopAdj.unit.app S.ordinary).app _
         ((S.ordinaryDegree 0).symm (native i))) zz
-    erw [S.singularUnit_characteristic]
+    rw [S.singularUnit_characteristic]
     fin_cases i
     · change S.realization.nnToSSetObjEquiv _ T (toTopMap (δ (0 : Fin 2)) zz) = S.realizedVertex b
       rw [←edgeParameter_one,eval,H.target]

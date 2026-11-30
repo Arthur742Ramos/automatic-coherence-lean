@@ -31,7 +31,7 @@ theorem singularEvaluator_chart {Y : TopCat.{u}} {X : SSet.{u}}
   rw [←e']
   change singularEvaluator G (X.characteristicMapAt _ q z) =
     F ((SSet.nnToTop.obj X).nnToSSetObjEquiv _ T z)
-  erw [X.realizationUnit_characteristic d q]
+  rw [X.realizationUnit_characteristic d q]
   rfl
 
 noncomputable def singularPrismRealization {Y : TopCat.{u}} {n : Nat}
@@ -54,6 +54,6 @@ theorem singularOrdinaryPrism_realization {Y : TopCat.{u}} {n : Nat}
     ((singularPrismRealization G).comp (geometricPrismCoordinate p))) z=_
   rw [Equiv.apply_symm_apply]
   change singularEvaluator G (standardPrism.{u} n (geometricPrismCoordinate p z))=_
-  erw [standardPrism_coordinates,singularEvaluator_chart]
+  rw [standardPrism_coordinates,singularEvaluator_chart]
 
 end SSet

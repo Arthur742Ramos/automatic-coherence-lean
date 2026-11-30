@@ -33,7 +33,7 @@ theorem singularUnit_simplex_class_full (X : SSet.{u}) [SSet.KanComplex X] (m : 
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p) := by
     change G (toTopMap (δ i) p)=fatRealizationMap (F i)
       ((StdBlockSimplex.{u} m).fatCharacteristic (stdBlockLabel (𝟙 _)) p)
-    erw [geom,fatRealizationMap_chart]
+    rw [geom,fatRealizationMap_chart]
     have app : (F i).app (op (mk m)) (stdBlockLabel (𝟙 _)) = label i := by
       have coface_eval : (standardCofaceToBoundary.{u} i).app (op (mk m)) (stdBlockLabel (𝟙 _)) =
           standardBoundaryFacet i := by

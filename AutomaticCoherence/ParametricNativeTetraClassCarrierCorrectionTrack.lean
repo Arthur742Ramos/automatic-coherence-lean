@@ -104,7 +104,7 @@ theorem correctedCarrierTrack
       (SSet.nnToTop.map (actualGrid.{u} (m:=m) k) (physicalStageInput (m:=m) k x)) =
       SSet.nnToTop.map D.nativeLabels (D.coordinateHomeomorph.symm
         (D.coordinateMap (SSet.nnToTop.map (startGridMap D) (physicalStageInput (m:=m) k x))))
-    erw [←D.coordinateHomeomorph_apply,D.coordinateHomeomorph.symm_apply_apply,mapPoint,startGridMap,mapPoint]
+    rw [←D.coordinateHomeomorph_apply,D.coordinateHomeomorph.symm_apply_apply,mapPoint,startGridMap,mapPoint]
   let out : FacetTracked.Map (realizedShellMap shell) :=
     ⟨physicalStageMap map,(endParameter.{u} (m:=m) (k+1)).boundary,fun x => by
       rw [←fin x.val,mark 1 x,carrierBoundaryMotion_one D geom],

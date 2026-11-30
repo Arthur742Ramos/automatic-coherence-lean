@@ -25,7 +25,8 @@ theorem originalMax_eq_max {k : Nat} {v : L k} (h : (originalSupport k v).Nonemp
   · exact Finset.le_sup (f := id) (Finset.max'_mem _ h)
 
 theorem originalMax_zero (v : L 0) : originalMax 0 v=v := by
-  simp [originalMax,originalSupport]
+  simp only [originalMax,originalSupport]
+  exact Finset.sup_singleton
 
 theorem originalMax_mono_on {k : Nat} {T : Finset (L k)}
     (valid : supported Finset.univ k T) {x y : L k} (hx : x∈T) (hy : y∈T) (le : x ≤ y) :

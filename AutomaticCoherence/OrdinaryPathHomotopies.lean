@@ -70,7 +70,7 @@ theorem symm [SSet.KanComplex Y] (h : OrdinaryHomotopic a b) : OrdinaryHomotopic
       simp only [B,←Category.assoc,fac,Category.id_comp]
     rw [e]
     fin_cases t
-    · simpa only [S,ite_true] using ha
+    · simpa [S] using ha
     · simp [S,constantPath_eval]
   obtain ⟨F,_,s⟩ := absoluteSquare B S corner
   refine ⟨pathCurry (F≫eval Y 1),?_,?_⟩ <;> rw [square_top_endpoint s]

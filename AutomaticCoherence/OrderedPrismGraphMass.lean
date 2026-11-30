@@ -44,7 +44,7 @@ theorem prefix_eq_filter {n : ℕ} (x : (mk n).toTopObj) (l : ℕ) (hl : l ≤ n
       rw [← Fin.sum_univ_eq_sum_range (f:=f)]
       apply Finset.sum_congr rfl
       intro i hi
-      simp [f,weight,i.isLt]
+      simp [f,weight,i.isLt,Fin.is_le]
 
 /-- On the graph of a monotone two-valued time map the ordinary clamp-split
 has exactly the old barycentric mass, and no mass on the opposite choices. -/

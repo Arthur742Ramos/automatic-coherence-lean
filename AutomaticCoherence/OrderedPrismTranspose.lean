@@ -86,10 +86,10 @@ theorem standardPrism_graph {n : ℕ} (s : Fin (n+1) →o Fin 2) (x : (mk n).toT
     (fun p _ => zt p)
   have right := realizedFinMass_subset.{u} ch ne (positions_chain j) (positions_nonempty j)
     Finset.inter_subset_right (mass z) sum (full_sum_of_support z zj) (fun p _ => zt p)
-  erw [standardPrism_chart j ⟨z,hj⟩,chamber_realizes_mass]
+  rw [standardPrism_chart j ⟨z,hj⟩,chamber_realizes_mass]
   refine right.symm.trans (left.trans ?_)
   change N.characteristicMapAt _ (finMassLabel G gn) (finMassPoint G gn (mass z) sumG)=_
-  erw [←la,N.characteristicMapAt_naturality,pt]
+  rw [←la,N.characteristicMapAt_naturality,pt]
 
 /-- Arbitrary monotone charts, including degenerate and repeated vertices,
 round-trip literally through the ordered geometric prism. -/
@@ -105,7 +105,7 @@ theorem standardPrism_coordinates {n d : ℕ} (p : (Prism.{u} (mk n)).obj (op (m
     (intervalRead (toTopMap (Hom.mk s : mk d ⟶ mk 1) x),x)
   change SSet.nnToTop.map (orderedNerveMap.{u} (ordinalProduct f.toOrderHom))
     (standardPrism.{u} d (intervalRead (toTopMap (Hom.mk s : mk d ⟶ mk 1) x),x)) = _ at E
-  erw [←E,standardPrism_graph,characteristicMapAt_map]
+  rw [←E,standardPrism_graph,characteristicMapAt_map]
   rfl
 
 end SSet.OrderedPrismMass

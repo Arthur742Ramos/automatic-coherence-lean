@@ -30,7 +30,7 @@ theorem vertices_chain {a : SimplexCategoryᵒᵖ}
   exact (le_total i j).imp (fun h => p.down.monotone h) (fun h => p.down.monotone h)
 
 noncomputable def chainOrder (S : Finset (V n)) (c : Chain S) : LinearOrder ↥S where
-  __ := inferInstanceAs (PartialOrder ↥S)
+  __ := (inferInstance : PartialOrder ↥S)
   le_total a b := c a.property b.property
   toDecidableLE _ _ := Classical.propDecidable _
 

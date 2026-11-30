@@ -43,7 +43,7 @@ theorem stage_boundary_iff (k : Nat) (p : SSet.nnToTop.obj (Top.{u} (k+1)).toSSe
       change SSet.nnToTop.map (stageFacet.{u} (k+1) i).ι
         ((stageFacet.{u} (k+1) i).toSSet.characteristicMapAt _ ⟨F.val,hi⟩ w) =
         SSet.nnToTop.map (Marked.{u} (k+1)).ι ((Marked.{u} (k+1)).toSSet.characteristicMapAt _ F w)
-      erw [characteristicMapAt_map,characteristicMapAt_map]
+      rw [characteristicMapAt_map,characteristicMapAt_map]
       rfl
     exact ⟨i,by rw [←vq]; exact stageHomeomorph_on_facet k i v⟩
 

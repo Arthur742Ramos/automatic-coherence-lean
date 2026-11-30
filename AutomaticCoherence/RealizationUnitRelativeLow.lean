@@ -38,7 +38,7 @@ theorem realizationUnit_vertex_homotopy_lift (X : SSet.{u})
   · apply singularOrdinaryPrism_eval (t:=0)
     intro y
     change c (mix (mk n) 0 p₀ t)=Y.nnToSSetObjEquiv _ ((nnSSetTopAdj.unit.app X).app _ a) y
-    erw [mix_zero,X.realizationUnit_characteristic]
+    rw [mix_zero,X.realizationUnit_characteristic]
     have e : y=(default : (mk 0).toTopObj) := Subsingleton.elim _ _
     rw [e]
     exact (X.characteristicMapAt_naturality b x _).symm

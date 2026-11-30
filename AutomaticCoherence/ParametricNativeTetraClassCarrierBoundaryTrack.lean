@@ -99,7 +99,7 @@ theorem carrierChart_zero (i : Fin (m+2)) {d : Nat}
     ((standardThinBoundaryHomeomorph.{u} (m+1))
       (SSet.nnToTop.map (D.carrierPrism geom)
         (orderedNerveGeometricPrism _ (t,(orderedNerve.{u} _).characteristicMapAt _ p w)))).val.val i=0 := by
-  erw [orderedNerveGeometricPrism_chart]
+  rw [orderedNerveGeometricPrism_chart]
   obtain ⟨r,J,z,eq⟩ := (orderedNerve.{u} (Fin (d+1)×Fin 2)).exists_characteristic_preimage
     (standardPrism.{u} d (t,w))
   let M := orderedNerveMap.{u} (pairOrd p.down)
@@ -110,14 +110,14 @@ theorem carrierChart_zero (i : Fin (m+2)) {d : Nat}
     (congrArg (fun s => SSet.nnToTop.map M s) eq.symm).trans (characteristicMapAt_map M _ _ _)
   change ((standardThinBoundaryHomeomorph.{u} (m+1))
     (SSet.nnToTop.map (D.carrierPrism geom) (SSet.nnToTop.map M (standardPrism.{u} d (t,w))))).val.val i=0
-  erw [eq1,characteristicMapAt_map]
+  rw [eq1,characteristicMapAt_map]
   change (standardThinProjection.{u} (m+1)
     (SSet.nnToTop.map (SSet.boundary.{u} (m+1)).ι ((SSet.boundary.{u} (m+1)).toSSet.characteristicMapAt _ v z))).val i=0
-  erw [characteristicMapAt_map]
+  rw [characteristicMapAt_map]
   let f := stdSimplex.objEquiv v.val
   change ((standardThinProjection.{u} (m+1)) ((StdBlockSimplex.{u} (m+1)).characteristicMapAt _
       (stdSimplex.objEquiv.symm f) z)).val i=0
-  erw [standardThinProjection_chart]
+  rw [standardThinProjection_chart]
   change (∑ j ∈ Finset.univ.filter (fun j => f.toOrderHom j=i), z.val j)=0
   apply Finset.sum_eq_zero
   intro j hj
@@ -149,7 +149,7 @@ theorem carrierBoundaryMotion_facet (t : I) (x : (A m)) (i : Fin (m+2)) (hx : x.
         (orderedNerveGeometricPrism _ (t,SSet.nnToTop.map (actualBoundaryGrid.{u} (m:=m) k) y)))).val.val i=0
   rw [←marked]
   obtain ⟨d,J,w,rfl⟩ := (stageFacet.{u} (m:=m) (k+2) i).toSSet.exists_characteristic_preimage q
-  erw [characteristicMapAt_map,characteristicMapAt_map]
+  rw [characteristicMapAt_map,characteristicMapAt_map]
   let p := (actualBoundaryGrid.{u} (m:=m) k).app _ ((stageFacetIntoMarked.{u} (m:=m) (k+2) i).app _ J)
   apply carrierChart_zero D geom i p
   intro j bad
