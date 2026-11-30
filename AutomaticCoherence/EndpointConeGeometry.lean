@@ -96,7 +96,7 @@ theorem cone_fibres (n : ℕ) (x y : (mk n).toTopObj × I) (h : cone n x=cone n 
 
 theorem cone_quotient (n : ℕ) : Topology.IsQuotientMap (cone n) := by
   letI := toTopObj_compact (mk n)
-  exact IsQuotientMap.of_surjective_continuous (cone_surjective n) (cone n).continuous
+  exact Topology.IsQuotientMap.of_surjective_continuous (cone_surjective n) (cone n).continuous
 
 theorem cone_one (n : ℕ) (p : (mk n).toTopObj) :
     cone n (p,1)=toTopMap (δ (0 : Fin (n+2))) p := by

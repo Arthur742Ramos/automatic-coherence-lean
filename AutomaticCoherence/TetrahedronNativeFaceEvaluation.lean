@@ -33,7 +33,7 @@ variable {a b c : K.Obj} {p : K.PathSpace a b} {q : K.PathSpace a c} {r : K.Path
 variable (τ : K.Triangle p q r) (nativeTet : K.Simplex 3) (i : Fin 4)
 variable (face : K.face 2 i.val nativeTet=τ.simplex)
 
-private noncomputable abbrev charTet := K.toSimplicialSet.characteristicMap 3 nativeTet
+noncomputable abbrev charTet := K.toSimplicialSet.characteristicMap 3 nativeTet
 
 include face
 theorem face_characteristic (z : (mk 2).toTopObj) :

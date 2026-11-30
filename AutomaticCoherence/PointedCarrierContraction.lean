@@ -13,7 +13,7 @@ open SimplexCategory
 
 variable {X : SSet.{u}} {p : SSet.nnToTop.obj X}
 
-private def fromNormalIndex (q : {r : InteriorCellPoint X // X.interiorCellEquiv r=p}) :
+def fromNormalIndex (q : {r : InteriorCellPoint X // X.interiorCellEquiv r=p}) :
     PointedCarrier X p :=
   ⟨SimplexCategory.mk q.val.1,q.val.2.1.val,q.val.2.2.val,q.property⟩
 
@@ -45,7 +45,7 @@ theorem positiveArrow_nonempty {a : PointedCarrier X p} (pos : a.Positive) :
   let f : a ⟶ c := ⟨g,ey.symm,rfl⟩
   exact ⟨E ▸ f⟩
 
-private theorem epi_to_positive {a b : PointedCarrier X p}
+theorem epi_to_positive {a b : PointedCarrier X p}
     (hb : b.Positive) (f : a ⟶ b) : Epi f.ord := by
   apply epi_iff_surjective.mpr
   intro i
@@ -64,8 +64,8 @@ theorem toNormal_subsingleton (a : PointedCarrier X p) :
     haveI : Epi g.ord := epi_to_positive (normalCarrier_positive X p) g
     apply Arrow.ext
     let y := (X.interiorRepresentative p).2.1
-    exact X.unique_nonDegenerate_map (n:=a.dim.len) a.label
-      f.ord y f.label.symm g.ord y g.label.symm
+    exact @SSet.unique_nonDegenerate_map X a.dim.len a.label _
+      f.ord (epi_to_positive (normalCarrier_positive X p) f) y f.label.symm g.ord y g.label.symm
 
 noncomputable def toNormal {a : PointedCarrier X p} (pos : a.Positive) : a ⟶ normalCarrier X p :=
   Classical.choice (positiveArrow_nonempty pos)

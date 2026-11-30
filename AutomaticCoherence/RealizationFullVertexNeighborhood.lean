@@ -26,7 +26,7 @@ theorem originalVertexAt_naturality {X : SSet.{u}} {a b : SimplexCategory}
   unfold originalVertexAt
   rw [←FunctorToTypes.map_comp_apply,←op_comp,SimplexCategory.const_comp]
 
-private noncomputable def realizationBadMassCharts (X : SSet.{u})
+noncomputable def realizationBadMassCharts (X : SSet.{u})
     (bad : X.obj (op (mk 0)) → Bool) : RealizationChartMap X NNReal where
   chart a x := ⟨fun p => vertexBadMass p (bad ∘ originalVertexAt x),continuous_vertexBadMass _⟩
   agree {a b} f x p := by
@@ -49,14 +49,14 @@ theorem realizationBadMass_chart (X : SSet.{u}) (bad : X.obj (op (mk 0)) → Boo
     vertexBadMass p (bad ∘ originalVertexAt x) :=
   (realizationBadMassCharts X bad).descend_characteristic _ _ _
 
-private noncomputable def realizationVertexMoveChart (X : SSet.{u})
+noncomputable def realizationVertexMoveChart (X : SSet.{u})
     (bad : X.obj (op (mk 0)) → Bool) (a : SimplexCategory) (x : X.obj (op a)) :
     C(unitInterval × a.toTopObj,SSet.nnToTop.obj X) :=
   (X.characteristicMapAt a x).comp
     ⟨fun z => vertexNeighborhoodMove z.1 z.2 (bad ∘ originalVertexAt x),
       continuous_vertexNeighborhoodMove _⟩
 
-private noncomputable def realizationVertexMoveCharts (X : SSet.{u})
+noncomputable def realizationVertexMoveCharts (X : SSet.{u})
     (bad : X.obj (op (mk 0)) → Bool) :
     RealizationChartMap X C(unitInterval,SSet.nnToTop.obj X) where
   chart a x := ((realizationVertexMoveChart X bad a x).comp ⟨Prod.swap,continuous_swap⟩).curry

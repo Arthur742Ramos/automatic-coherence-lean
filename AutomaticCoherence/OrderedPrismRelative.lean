@@ -30,7 +30,7 @@ theorem realizePrism_marked_evaluation {X : SSet.{u}}
     (H : orderedNerve.{u} (P×Fin 2) ⟶ X) (g : B.toSSet ⟶ X)
     (marked : (prismOver B).ι ≫ H = prismOverFst B ≫ g)
     (t : I) (z : SSet.nnToTop.obj B.toSSet) :
-    SSet.nnToTop.map H (realizePrism A (t,SSet.nnToTop.map (Subpresheaf.homOfLe inc) z)) =
+    SSet.nnToTop.map H (realizePrism A (t,SSet.nnToTop.map (Subfunctor.homOfLe inc) z)) =
       SSet.nnToTop.map g z := by
   obtain ⟨q,hq⟩ := realizePrism_in_marked A B inc t z
   have first : SSet.nnToTop.map (prismOverFst B) q=z := by
@@ -52,7 +52,7 @@ theorem realizePrism_relative {X : SSet.{u}}
     (top : A.ι ≫ OrdinalCarrierData.endpoint 1 ≫ H = f₁)
     (marked : (prismOver B).ι ≫ H = prismOverFst B ≫ g) :
     Nonempty ((SSet.nnToTop.map f₀).hom.HomotopyRel (SSet.nnToTop.map f₁).hom
-      (Set.range (SSet.nnToTop.map (Subpresheaf.homOfLe inc)))) := by
+      (Set.range (SSet.nnToTop.map (Subfunctor.homOfLe inc)))) := by
   let R := (SSet.nnToTop.map H).hom.comp (realizePrism A)
   have h₀ (x : SSet.nnToTop.obj A.toSSet) : R (0,x)=SSet.nnToTop.map f₀ x := by
     change SSet.nnToTop.map H (realizePrism A (0,x))=_

@@ -27,9 +27,9 @@ theorem tetraTrackCone_surjective : Function.Surjective tetraTrackCone := by
   exact ⟨(u,z),e⟩
 
 theorem tetraTrackCone_quotient : Topology.IsQuotientMap tetraTrackCone :=
-  IsQuotientMap.of_surjective_continuous tetraTrackCone_surjective tetraTrackCone.continuous
+  Topology.IsQuotientMap.of_surjective_continuous tetraTrackCone_surjective tetraTrackCone.continuous
 
-private theorem cone_middle_zero (s t : I) (h : (path2Cone (s,t)).val (1 : Fin 3)=0) :
+theorem cone_middle_zero (s t : I) (h : (path2Cone (s,t)).val (1 : Fin 3)=0) :
     s=1 ∨ t=0 := by
   rw [path2Cone_coordinates] at h
   change toNNReal (symm s) * toNNReal t = 0 at h

@@ -62,7 +62,7 @@ private theorem finiteGenerated_finite_cellLabels (X : SSet.{u}) (L : Finset (In
     have hy := y.val.property
     change y.val.val ∈ (X.finiteGenerated L).obj _ at hy
     unfold finiteGenerated at hy
-    rw [Subpresheaf.iSup_obj,Set.mem_iUnion] at hy
+    rw [Subfunctor.iSup_obj,Set.mem_iUnion] at hy
     obtain ⟨l,hl⟩ := hy
     obtain ⟨f,eq⟩ := (Subcomplex.mem_ofSimplex_obj_iff l.val.2.val y.val.val).mp hl
     have nd : y.val.val ∈ X.nonDegenerate k := (A.mem_nonDegenerate_iff y.val).mp y.property
@@ -93,7 +93,7 @@ theorem compact_subset_realization_of_finite_subcomplex (X : SSet.{u})
   have hmem : v.2.val ∈ A.obj (op (mk v.1)) := by
     change v.2.val ∈ (X.finiteGenerated L).obj _
     unfold finiteGenerated
-    rw [Subpresheaf.iSup_obj,Set.mem_iUnion]
+    rw [Subfunctor.iSup_obj,Set.mem_iUnion]
     exact ⟨⟨v,hvin⟩,Subcomplex.mem_ofSimplex_obj _⟩
   let w : A.toSSet.obj (op (mk v.1)) := ⟨v.2.val,hmem⟩
   refine ⟨A.toSSet.characteristicMapAt _ w t,?_⟩
