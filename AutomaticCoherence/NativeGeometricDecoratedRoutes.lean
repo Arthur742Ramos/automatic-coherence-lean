@@ -45,7 +45,8 @@ theorem decorated_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K a b}
     change _ ≫ classOf (F.model.realizedPath2 (F.model.transPath2
       (F.path2 (evalDecorated F D)) (F.path2 (evalDecorated F E))))=
       (ambientDecorated D ≫ ambientDecorated E) ≫ _
-    rw [←e,←Category.assoc,ihD,Category.assoc,ihE,Category.assoc]
+    erw [←e,←Category.assoc,ihD,Category.assoc,ihE,Category.assoc]
+    rfl
 
 /-- Exact relative native classification by the actual ambient
 decorated class; note that this is not an assertion that arbitrary
