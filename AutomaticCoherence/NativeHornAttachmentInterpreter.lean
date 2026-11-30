@@ -59,7 +59,7 @@ theorem slot_top (a : SimplexCategoryᵒᵖ) (p : V.obj a) :
     exact congrArg (D.top.app a) (D.injective _ (chosen_of_new q h).choose_spec)
 
 noncomputable def glue : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K where
-  app := D.glueSlot
+  app a := ↾D.glueSlot a
   naturality a b f := by
     ext p
     let B := A ⊔ SSet.Subcomplex.range c

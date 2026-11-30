@@ -67,7 +67,7 @@ theorem glueApp_eq {a : SimplexCategoryᵒᵖ} (x : (SSet.boundary.{u} (n+1)).to
 /-- All compatible facet data glue to a literal simplicial map out of
 the actual standard boundary, in every simplex degree. -/
 noncomputable def glueMap : (SSet.boundary.{u} (n+1)).toSSet⟶Y where
-  app := B.glueApp
+  app a := ↾B.glueApp a
   naturality a b f := by
     ext x
     obtain ⟨i,g,e⟩ := boundary_has_facet x

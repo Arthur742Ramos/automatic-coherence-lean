@@ -40,7 +40,7 @@ noncomputable def boundaryAmbientLabels
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p)) :
     D.sourceBoundary.toSSet ⟶ RegularSecondFlagNerve (StdBlockSimplex.{u} (m+1)) where
-  app := D.ambientApp
+  app a := ↾D.ambientApp a
   naturality a b f := by
     ext p
     obtain ⟨i,hi⟩ := p.property

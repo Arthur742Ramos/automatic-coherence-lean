@@ -125,16 +125,17 @@ noncomputable def shellLabels
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p)) :
     D.sourceBoundary.toSSet ⟶ (SSet.boundary.{u} (m+1)).toSSet where
-  app := D.shellApp
+  app a := ↾D.shellApp a
   naturality a b f := by
-    ext p
+    ext p : 3
     obtain ⟨i,hi⟩ := p.property
     have hm : (D.sourceBoundary.toSSet.map f p).val∈(D.sourceFacet i).obj b :=
       (D.sourceFacet i).map f hi
     change D.shellApp b (D.sourceBoundary.toSSet.map f p) =
       (SSet.boundary.{u} (m+1)).toSSet.map f (D.shellApp a p)
     rw [D.shellApp_eq geom _ i hm,D.shellApp_eq geom _ i hi]
-    exact ConcreteCategory.congr_hom ((D.localBoundary i).naturality f) ⟨p.val,hi⟩
+    have := NatTrans.naturality_apply (D.localBoundary i) f ⟨p.val,hi⟩
+    exact (congrArg _ (Subtype.ext rfl)).trans this
 
 theorem shellLabels_facet
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
