@@ -45,6 +45,12 @@ theorem sourceSupport_chain {a : SimplexCategoryᵒᵖ}
   rw [←hi,←hj]
   exact (le_total i j).imp (fun h => (p.down.monotone h).1) (fun h => (p.down.monotone h).1)
 
+/-- A partial order in which any two elements are comparable, as a linear order with the
+same order relation (compatibility replacement for the removed Mathlib `linearOrderOfComprel`). -/
+noncomputable abbrev linearOrderOfComprel {α : Type*} [inst : PartialOrder α]
+    (h : ∀ a b : α, a ≤ b ∨ b ≤ a) : LinearOrder α :=
+  { inst with le_total := h, toDecidableLE := Classical.decRel _ }
+
 noncomputable def chainIso (T : Finset P) (h : IsChain T) :
     Fin T.card ≃o ↥T := by
   classical

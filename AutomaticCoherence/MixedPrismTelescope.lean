@@ -60,7 +60,8 @@ theorem full_range {n : Nat} (k : Fin (n+1)) {a : SimplexCategoryᵒᵖ}
 theorem side_range {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P (d+1))).obj a) :
     p ∈ (SSet.Subcomplex.range (sideChart i k)).obj a ↔ ∀ y ∈ vertices p, sideFits i (i.succAbove k) y := by
-  rw [sideChart,ordinalChart_range (show Function.Injective (sideLabels i k) from (skip_inj i).comp (pivotSlot_inj k))]
+  rw [sideChart]
+  erw [ordinalChart_range (show Function.Injective (sideLabels i k) from (skip_inj i).comp (pivotSlot_inj k))]
   apply forall₂_congr
   intro y _
   constructor

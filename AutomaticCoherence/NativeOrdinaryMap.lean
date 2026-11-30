@@ -57,7 +57,7 @@ theorem ordinaryApp_natural (p : NativeSimplicialMap S T) {c d : SimplexCategory
     simp
   have mul {c d e : SimplexCategoryGenRel} (r : c⟶d) (s : d⟶e) (hr : P r) (hs : P s) : P (r≫s) := by
     intro x
-    simp only [Functor.map_comp,op_comp,FunctorToTypes.map_comp_apply]
+    simp only [Functor.map_comp,op_comp,FunctorToTypes.map_comp_apply,ConcreteCategory.comp_apply]
     rw [hr,hs]
   have facep {k : ℕ} (i : Fin (k+2)) : P (SimplexCategoryGenRel.δ i) :=
     ordinaryApp_face p k i
@@ -70,7 +70,7 @@ theorem ordinaryApp_natural (p : NativeSimplicialMap S T) {c d : SimplexCategory
 simplicial map, matching every original degree, face, and degeneracy. -/
 noncomputable def ordinary (p : NativeSimplicialMap S T) : S.ordinary⟶T.ordinary where
   app a := ↾fun x => ordinaryApp p a.unop.len x
-  naturality _ _ f := funext (ordinaryApp_natural p f.unop)
+  naturality _ _ f := by ext x; exact ordinaryApp_natural p f.unop x
 
 theorem ordinary_degree (p : NativeSimplicialMap S T) (n : Nat)
     (x : S.ordinary.obj (op (SimplexCategory.mk n))) :

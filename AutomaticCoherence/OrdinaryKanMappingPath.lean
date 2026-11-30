@@ -22,12 +22,12 @@ def pathObject (Y : SSet.{u}) : SSet.{u} where
   obj a := Prism.{u} a.unop ⟶ Y
   map f := ↾fun H => prismMap f.unop ≫ H
   map_id a := by
-    ext H
+    ext H : 3
     have e : prismMap.{u} (𝟙 a.unop) = 𝟙 _ := rfl
     change prismMap (𝟙 a.unop) ≫ H = H
     rw [e,Category.id_comp]
   map_comp f g := by
-    ext H
+    ext H : 3
     change prismMap (g.unop ≫ f.unop) ≫ H = prismMap g.unop ≫ (prismMap f.unop ≫ H)
     have e : prismMap.{u} (g.unop ≫ f.unop)=prismMap g.unop ≫ prismMap f.unop := rfl
     rw [e,Category.assoc]
@@ -43,7 +43,7 @@ def timeConstant (a : SimplexCategory) (t : Fin 2) : Fin (a.len+1) →o Fin 2 :=
 def eval (Y : SSet.{u}) (t : Fin 2) : pathObject Y ⟶ Y where
   app a := ↾fun H => H.app a (prismPoint a.unop (timeConstant a.unop t))
   naturality a b f := by
-    ext H
+    ext H : 3
     exact ConcreteCategory.congr_hom (H.naturality f) (prismPoint a.unop (timeConstant a.unop t))
 
 def projection {a b : SimplexCategory} (p : (Prism.{u} b).obj (op a)) : a ⟶ b :=
@@ -60,7 +60,7 @@ def zeroPrism (n : Nat) : Δ[n] ⟶ Prism.{u} (mk n) where
 def mapOfCell (Y : SSet.{u}) (n : Nat) (G : Prism.{u} (mk n) ⟶ Y) : Δ[n] ⟶ pathObject Y where
   app _ := ↾fun x => prismMap (stdSimplex.objEquiv x) ≫ G
   naturality a b f := by
-    ext x
+    ext x : 3
     change (prismMap (stdSimplex.objEquiv ((Δ[n] : SSet.{u}).map f x))) ≫ G =
       prismMap f.unop ≫ (prismMap (stdSimplex.objEquiv x) ≫ G)
     rw [←Category.assoc]
