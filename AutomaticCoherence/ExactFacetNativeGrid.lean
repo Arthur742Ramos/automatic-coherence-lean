@@ -103,7 +103,7 @@ noncomputable def facetLabels (i : Fin (m+2)) :
     (D.sourceFacet i).toSSet ⟶ RegularSecondFlagNerve (StdBlockSimplex.{u} m) where
   app _ := ↾fun p => (D.facetLiftMonotone i p).functor
   naturality a b f := by
-    ext p
+    ext p : 3
     let U := (D.facetLiftMonotone i ((D.sourceFacet i).toSSet.map f p)).functor
     let V := (RegularSecondFlagNerve (StdBlockSimplex.{u} m)).map f ((D.facetLiftMonotone i p).functor)
     change U=V
@@ -116,7 +116,7 @@ theorem labels_factor_facet (i : Fin (m+2)) :
     (D.sourceFacet i).ι ≫ D.globalLabels = D.facetLabels i ≫ regularSecondNerveMap (F i) := by
   apply NatTrans.ext
   funext a
-  ext p
+  ext p : 3
   let U := (D.globalLabels).app a p.val
   let V := (regularSecondNerveMap (F i)).app a ((D.facetLabels i).app a p)
   change U=V

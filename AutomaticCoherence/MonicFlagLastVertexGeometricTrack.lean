@@ -76,6 +76,7 @@ theorem monicLastVertexTrack_zero (X : SSet.{u}) (z : SSet.nnToTop.obj (FirstFla
     fatToOrdinary_characteristicAt]
   change X.characteristicMapAt _ (monoTermLabel F) (mix _ 0 (monicFlagNestedCoordinates F p) _)=_
   rw [mix_zero]
+  exact (X.fatToOrdinary_characteristicAt _ _ _).symm
 
 theorem monicLastVertexTrack_one (X : SSet.{u}) (z : SSet.nnToTop.obj (FirstFlagNerve X)) :
     X.monicLastVertexTrack (1,z)=SSet.nnToTop.map X.monicCarrierLastVertex z := by
