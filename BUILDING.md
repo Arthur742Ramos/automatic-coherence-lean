@@ -9,7 +9,12 @@ lake exe cache get      # download prebuilt Mathlib
 lake build              # builds AutomaticCoherence, Challenge and Solution
 ```
 
-Do not run `lake update`: the manifest is the pinned dependency record.
+Do not run `lake update`: the manifest is the pinned dependency record. `Challenge.lean`
+deliberately contains the submission hole; the proof is in `Solution.lean`.
+
+To check the statement match, permitted axioms and proof against the bundled Lean kernel
+locally, run `lake comparator --config comparator.json` on Linux with working Bubblewrap
+user and network namespaces. This does not submit anything to Palomar.
 
 To check the submitted theorem the way Palomar does, run the GitHub Actions workflow
 **Palomar preflight** (`.github/workflows/palomar-preflight.yml`) on the commit to be

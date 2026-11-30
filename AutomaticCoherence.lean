@@ -150,6 +150,7 @@ public import AutomaticCoherence.HigherLambdaModel.Lambda.PinchedComposition
 public import AutomaticCoherence.HigherLambdaModel.Lambda.PinchedKan
 public import AutomaticCoherence.HigherLambdaModel.Lambda.PinchedNaturality
 public import AutomaticCoherence.HigherLambdaModel.Lambda.Reduction
+public import AutomaticCoherence.HigherLambdaModel.Lambda.ReflexiveObjectCollapse
 public import AutomaticCoherence.HigherLambdaModel.Lambda.Term
 public import AutomaticCoherence.HigherLambdaModel.Lambda.VerticalClasses
 public import AutomaticCoherence.HigherLambdaModel.Simplicial.OmegaGroupoid

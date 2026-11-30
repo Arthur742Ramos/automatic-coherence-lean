@@ -30,7 +30,7 @@ namespace SSet.OrdinaryKanMappingPath
 /-- The product `X ⊗ Δ[1]` maps to the repository's cylinder `X × Time` by reading an
 `n`-simplex of `Δ[1]` as a monotone map `Fin (n + 1) → Fin 2`. -/
 def tensorToCylinder (X : SSet.{u}) : X ⊗ Δ[1] ⟶ cylinder X where
-  app a := ↾fun v => (v.1, ULift.up (stdSimplex.objEquiv v.2).toOrderHom)
+  app _ := ↾fun v => (v.1, ULift.up (stdSimplex.objEquiv v.2).toOrderHom)
   naturality _ _ _ := rfl
 
 theorem ι₀_tensorToCylinder (X : SSet.{u}) : ι₀ ≫ tensorToCylinder X = atTime X 0 := rfl
@@ -49,7 +49,8 @@ theorem OrdinaryHomotopic.nonempty_homotopy {X Y : SSet.{u}} {f g : X ⟶ Y}
              change ι₁ ≫ tensorToCylinder X ≫ pathUncurry H = g
              rw [← Category.assoc, ι₁_tensorToCylinder, atTime_uncurry, h1]
            rel := by
-             apply Subcomplex.isInitialBot.hom_ext }⟩
+             ext n ⟨⟨_, h⟩, _⟩
+             exact h.elim }⟩
 
 theorem ordinaryHomotopyEquivalence.isHomotopyEquivalence {X Y : SSet.{u}} {p : X ⟶ Y}
     (h : ordinaryHomotopyEquivalence p) : SSet.IsHomotopyEquivalence p := by

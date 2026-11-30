@@ -122,10 +122,14 @@ automation:
         The port of the development to Lean 4.35.0 / Mathlib v4.35.0 (module system,
         Mathlib API changes, the ℝ≥0-simplex compatibility layer and its comparison with
         Mathlib's StdSimplex model, Challenge.lean, Solution.lean and this metadata file)
-        was carried out by Claude Code agents and reviewed by the maintainer.
+        was initiated by Claude Code agents and completed with additional AI-assisted
+        compatibility and verification work.
   notes: >-
-    Every proof is machine-checked by Lean; Comparator checks that the Solution proves
-    exactly the Challenge statement using only propext, Classical.choice and Quot.sound.
+    Challenge.lean intentionally contains the registered theorem hole. Solution.lean
+    supplies the proof. The local Lean build and axiom audit do not constitute a
+    protected Palomar verification. The Comparator configuration checks that the
+    Solution proves exactly the Challenge statement using only propext,
+    Classical.choice and Quot.sound.
 
 fidelity:
   divergences: >-

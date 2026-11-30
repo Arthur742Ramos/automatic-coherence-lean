@@ -65,10 +65,10 @@ theorem pushAssoc {a b c d : K.Obj}
   let R := coordinates r
   let cLM := classOf (K.realizedCompHomotopy (edge l) (edge m))
   let cMR := classOf (K.realizedCompHomotopy (edge m) (edge r))
-  let cLMR := classOf (K.realizedCompHomotopy (edge (.node l m)) (edge r))
-  let cLMR' := classOf (K.realizedCompHomotopy (edge l) (edge (.node m r)))
-  let J := classOf (K.realizedPath2 (selected (.assoc l m r)))
-  let A := classOf (ambient (.assoc l m r))
+  let cLMR := classOf (K.realizedCompHomotopy (K.compPath (edge l) (edge m)) (edge r))
+  let cLMR' := classOf (K.realizedCompHomotopy (edge l) (K.compPath (edge m) (edge r)))
+  let J := classOf (K.realizedPath2 (K.associatorPath2 (edge l) (edge m) (edge r)))
+  let A := classOf (Path.Homotopy.transAssoc (path l) (path m) (path r))
   let A' := classOf (Path.Homotopy.transAssoc (K.realizedEdge (edge l))
     (K.realizedEdge (edge m)) (K.realizedEdge (edge r)))
   have H := K.realized_associator_transport (edge l) (edge m) (edge r)
@@ -86,10 +86,18 @@ theorem pushAssoc {a b c d : K.Obj}
   have splitL := horizontal_comp (horizontal L M) cLM R (𝟙 _)
   have splitR := horizontal_comp L (𝟙 _) (horizontal M R) cMR
   rw [Category.comp_id] at splitL splitR
-  rw [splitL,splitR]
-  simp only [Category.assoc] at H ⊢
-  rw [H,←Category.assoc (horizontal (horizontal L M) R) A',nat]
-  simp only [Category.assoc]
+  erw [splitL,splitR]
+  let w := horizontal (horizontal L M) R
+  let v := horizontal L (horizontal M R)
+  let C := horizontal cLM (𝟙 (PObj (K.realizedEdge (edge r))))
+  let D := horizontal (𝟙 (PObj (K.realizedEdge (edge l)))) cMR
+  change ((w ≫ C) ≫ cLMR) ≫ J = A ≫ (v ≫ D) ≫ cLMR'
+  calc
+    ((w ≫ C) ≫ cLMR) ≫ J = w ≫ ((C ≫ cLMR) ≫ J) := by simp only [Category.assoc]
+    _ = w ≫ ((A' ≫ D) ≫ cLMR') := congrArg (fun f => w ≫ f) H
+    _ = (w ≫ A') ≫ D ≫ cLMR' := by simp only [Category.assoc]
+    _ = (A ≫ v) ≫ D ≫ cLMR' := congrArg (fun f => f ≫ D ≫ cLMR') nat
+    _ = A ≫ (v ≫ D) ≫ cLMR' := by simp only [Category.assoc]
 
 
 theorem native_transport {a b : K.Obj} {T U : Expr K a b} (R : Route T U) :
@@ -124,6 +132,7 @@ theorem native_transport {a b : K.Obj} {T U : Expr K a b} (R : Route T U) :
     have split := horizontal_comp (classOf (ambient H)) (coordinates l') (𝟙 (PObj (path r))) (coordinates r)
     rw [Category.id_comp] at split
     rw [split,Category.assoc]
+    rfl
   | @right a b c l r r' H ih =>
     let C := classOf (K.realizedCompHomotopy (edge l) (edge r))
     have h := K.realized_left_whisker_transport (edge l) (selected H)
@@ -135,6 +144,7 @@ theorem native_transport {a b : K.Obj} {T U : Expr K a b} (R : Route T U) :
     have split := horizontal_comp (𝟙 (PObj (path l))) (coordinates l) (classOf (ambient H)) (coordinates r')
     rw [Category.id_comp] at split
     rw [split,Category.assoc]
+    rfl
   | @unitL a b T =>
     change (horizontal (eqToHom (congrArg PObj (K.realizedRefl a).symm)) (coordinates T) ≫
       classOf (K.realizedTriangleHomotopy (K.compTriangle (K.reflPath a) (edge T)))) ≫

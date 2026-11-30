@@ -22,17 +22,17 @@ theorem clock_monotone {a b : K.Obj} (T : Expr K a b) : Monotone (clock T) := by
     exact e
   | node L R l r =>
     intro x y e
-    rw [clock,Path.trans_apply,Path.trans_apply]
+    erw [clock,Path.trans_apply,Path.trans_apply]
     have hxy : (x:ℝ)≤(y:ℝ) := e
     by_cases hx : (x:ℝ)≤1/2
     · by_cases hy : (y:ℝ)≤1/2
       · rw [dif_pos hx,dif_pos hy]
         exact l (show lowTime x hx ≤ lowTime y hy from mul_le_mul_of_nonneg_left hxy (by norm_num))
-      · rw [dif_pos hx,dif_neg hy,shifted_clock_eval]
+      · erw [dif_pos hx,dif_neg hy,shifted_clock_eval]
         change clock L (lowTime x hx)≤(len L:ℝ)+clock R (highTime y hy)
         exact ((clock_range L _).2).trans (le_add_of_nonneg_right (clock_range R _).1)
     · have hy : ¬ (y:ℝ)≤1/2 := fun hy => hx (hxy.trans hy)
-      rw [dif_neg hx,dif_neg hy,shifted_clock_eval,shifted_clock_eval]
+      erw [dif_neg hx,dif_neg hy,shifted_clock_eval,shifted_clock_eval]
       change (len L:ℝ)+clock R (highTime x hx)≤(len L:ℝ)+clock R (highTime y hy)
       exact add_le_add_right (r (show highTime x hx ≤ highTime y hy from
         sub_le_sub_right (mul_le_mul_of_nonneg_left hxy (by norm_num)) _)) _

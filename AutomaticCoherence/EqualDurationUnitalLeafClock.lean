@@ -46,10 +46,10 @@ theorem action_clock {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (t : I) :
   | unit => rfl
   | leaf => rfl
   | node A B hA hB =>
-    rw [clock,clock,Path.trans_apply,Path.trans_apply]
+    erw [clock,clock,Path.trans_apply,Path.trans_apply]
     split_ifs
     · rw [hA]
-    · rw [shifted_clock_eval,shifted_clock_eval,hB,congrArg (fun n : Nat => (n:ℝ)) (action_len A)]
+    · erw [shifted_clock_eval,shifted_clock_eval,hB,congrArg (fun n : Nat => (n:ℝ)) (action_len A)]
 
 theorem physical_source {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (t : ℝ) :
     leafPhysical A 0 t=(timed T).eval t := by
@@ -60,7 +60,7 @@ theorem physical_source {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (t : �
               rfl
   | node A B hA hB =>
     unfold leafPhysical at hA hB ⊢
-    rw [atTime,timed,TimedPath.appendAny_eval,TimedPath.appendAny_eval,hA,hB]
+    erw [atTime,timed,TimedPath.appendAny_eval,TimedPath.appendAny_eval,hA,hB]
 
 theorem physical_target {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (t : ℝ) :
     leafPhysical A 1 t=(timed U).eval t := by
@@ -71,7 +71,7 @@ theorem physical_target {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (t : �
               rfl
   | node A B hA hB =>
     unfold leafPhysical at hA hB ⊢
-    rw [atTime,timed,TimedPath.appendAny_eval,TimedPath.appendAny_eval,hA,hB]
+    erw [atTime,timed,TimedPath.appendAny_eval,TimedPath.appendAny_eval,hA,hB]
     simp only [congrArg (fun n : Nat => (n:ℝ)) (action_len A)]
 
 theorem physical_continuous {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
@@ -120,7 +120,7 @@ theorem physical_evaluates {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (z 
       rw [TimedPath.appendAny_eval,if_pos (clock_range L t).2]
       exact hA (z.1,t)
     · let t := highTime z.2 ht
-      rw [shifted_clock_eval]
+      erw [shifted_clock_eval]
       change (TimedPath.appendAny (atTime A z.1) (atTime B z.1)).eval ((len L:ℝ)+clock R t)=
         geomAction B (z.1,t)
       rw [←hB (z.1,t),TimedPath.appendAny_eval]

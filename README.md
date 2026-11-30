@@ -6,7 +6,7 @@
 
 Lean 4.35.0, Mathlib tag `v4.35.0` (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
 
-## Palomar submission: the realization–singular unit of a Kan complex
+## Palomar candidate: the realization–singular unit of a Kan complex
 
 The Comparator configuration [`comparator.json`](comparator.json) selects a single theorem,
 stated in [`Challenge.lean`](Challenge.lean) using only Mathlib definitions:
@@ -69,24 +69,33 @@ people building formal libraries of homotopy theory. At the pinned revision Math
 
 ## The rest of the repository
 
-The library `AutomaticCoherence` also contains the authors' larger development on automatic
-coherence for fixed-filler path structures on Kan complexes (higher λ-models). This includes
-native and geometric fundamental bigroupoids, a biequivalence between them, and equal-duration
-coherence results. Those results are **not** part of the Comparator selection above. The
-`Audit*` modules print the axioms of their main declarations. The authors' manuscript
-*Automatic Coherence in Higher λ-Models: Fixed-Filler Transport and Unital Coherence* is not
-yet public.
+The library `AutomaticCoherence` also contains the authors' larger development of
+fixed-filler path structures: native and geometric fundamental bigroupoids, a biequivalence
+between them, and equal-duration coherence results. These results are **not** part of the
+Comparator selection above. The `Audit*` modules report the axioms of their main declarations.
+The authors' manuscript *Automatic Coherence in Higher λ-Models: Fixed-Filler Transport and
+Unital Coherence* is not yet public.
+
+The legacy higher λ-model interface uses the full function type on objects.
+[`ReflexiveKanComplex.obj_subsingleton`](AutomaticCoherence/HigherLambdaModel/Lambda/ReflexiveObjectCollapse.lean)
+shows that the object type in this interface is a subsingleton. The port preserves that
+interface; it does not verify a replacement with a categorical function space. The selected
+realization–singular theorem is about Mathlib's arbitrary Kan complexes and does not use the
+legacy reflexive interface.
 
 ## Production and review
 
 The original Lean 4.24 development was written mostly by AI coding agents under the direction
 of the human authors, who chose the mathematical route and the statements. Claude Code agents
-then ported it to Lean 4.35.0 / Mathlib v4.35.0. The port covers the module system, Mathlib API
+started the port to Lean 4.35.0 / Mathlib v4.35.0. The port covers the module system, Mathlib API
 changes, the `ℝ≥0`-simplex compatibility layer and its comparison with Mathlib, the
 Challenge/Solution files and the metadata. The maintainer checked that the Challenge statement
-expresses the classical theorem. No independent external review has been performed. Every
-proof is machine-checked by Lean and the selected theorem by Comparator. The
-pre-port Lean 4.24 bundle is preserved in this repository's history at commit
+expresses the classical theorem. No independent external review has been performed.
+The full Lean 4.35 build passes. A local Lean Comparator run also matched the selected
+statement and accepted its proof with only the three standard axioms listed above.
+Local checks are distinct from Palomar's protected verification, which is not reported
+as complete here. See [BUILDING.md](BUILDING.md) for reproduction and preflight instructions.
+The pre-port Lean 4.24 bundle is preserved in this repository's history at commit
 `f9ffc52e142e0e6c71976547ca2c4dac3c181cbe`.
 
 ## Building

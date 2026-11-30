@@ -76,10 +76,14 @@ theorem matched_physical {a b : K.Obj} {T T' U U' : Expr K a b}
   | left R C ih =>
     have e := congrArg (fun n : Nat => (n:ℝ)) (route_len (sourceRoute R))
     unfold leafPhysical at ih ⊢
-    simp only [atTime,TimedPath.appendAny_eval,e,ih]
+    simp only [atTime]
+    erw [TimedPath.appendAny_eval,TimedPath.appendAny_eval]
+    simp only [e,ih]
   | right A R ih =>
     unfold leafPhysical at ih ⊢
-    simp only [atTime,TimedPath.appendAny_eval,ih]
+    simp only [atTime]
+    erw [TimedPath.appendAny_eval,TimedPath.appendAny_eval]
+    simp only [ih]
   | symm _ ih => exact (ih t).symm
   | trans _ _ ihj ihk => exact (ihj t).trans (ihk t)
 
@@ -108,7 +112,7 @@ theorem chosen_leaf_transport {a b : K.Obj} {T U : Expr K a b} (A : Action T U) 
   | @unit a =>
     change coordinates (Expr.unit (a:=a)) ≫ classOf (K.realizedPath2 (K.reflPath2 (K.reflPath a))) =
       classOf (Path.Homotopy.refl (Path.refl (K.realizedVertex a))) ≫ coordinates (.unit (a:=a))
-    rw [K.realized_identity_transport (K.reflPath a),classOf_refl (K.realizedEdge (K.reflPath a)),
+    erw [K.realized_identity_transport (K.reflPath a),classOf_refl (K.realizedEdge (K.reflPath a)),
       classOf_refl (Path.refl (K.realizedVertex a)),Category.id_comp]
     exact Category.comp_id (coordinates (Expr.unit (a:=a)))
   | @leaf a b p q H =>
@@ -124,7 +128,20 @@ theorem chosen_leaf_transport {a b : K.Obj} {T U : Expr K a b} (A : Action T U) 
     change (horizontal (coordinates L) (coordinates R) ≫ C) ≫
       classOf (K.realizedPath2 (selectedLeaf (.node A B))) =
       classOf ((geomAction A).hcomp (geomAction B)) ≫ (horizontal (coordinates L') (coordinates R') ≫ D)
-    rw [Category.assoc,h,←Category.assoc,←horizontal_comp,ihA,ihB,horizontal_comp,classOf_hcomp,Category.assoc]
+    erw [Category.assoc,h]
+    let p := classOf (K.realizedPath2 (selectedLeaf A))
+    let q := classOf (K.realizedPath2 (selectedLeaf B))
+    let w := horizontal (coordinates L) (coordinates R)
+    let w' := horizontal (coordinates L') (coordinates R')
+    change w ≫ horizontal p q ≫ D = classOf ((geomAction A).hcomp (geomAction B)) ≫ w' ≫ D
+    calc
+      w ≫ horizontal p q ≫ D = (w ≫ horizontal p q) ≫ D := (Category.assoc _ _ _).symm
+      _ = horizontal (coordinates L ≫ p) (coordinates R ≫ q) ≫ D :=
+        congrArg (fun f => f ≫ D) (horizontal_comp _ _ _ _).symm
+      _ = horizontal (classOf (geomAction A) ≫ coordinates L')
+          (classOf (geomAction B) ≫ coordinates R') ≫ D := by rw [ihA,ihB]
+      _ = classOf ((geomAction A).hcomp (geomAction B)) ≫ w' ≫ D := by
+        rw [horizontal_comp,classOf_hcomp,Category.assoc]
 
 theorem chosen_uniform_leaf_transport {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
     u T ≫ classOf (K.realizedPath2 (selectedLeaf A))=classOf (uniformLeaf A) ≫ u U := by
