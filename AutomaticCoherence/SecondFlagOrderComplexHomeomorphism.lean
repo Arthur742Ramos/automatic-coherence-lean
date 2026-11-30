@@ -16,7 +16,7 @@ theorem fatChartAt_regular_iff (X : SSet.{u}) (z : MonicCarrier (FirstFlagNerve 
     (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0 < p.val i) :
     (FirstFlagNerve X).fatCharacteristicAt z.occurrence.unop.1.unop z.occurrence.unop.2 p ∈
       X.regularFlagFatSubspace ↔ X.IsRegularFlagCarrier z := by
-  rcases z with ⟨⟨⟨a,x⟩⟩⟩
+  rcases z with ⟨⟨@⟨a,x⟩⟩⟩
   obtain ⟨n,rfl⟩ : ∃ n, a=op (mk n) := ⟨a.unop.len,(congrArg op (mk_len a.unop)).symm⟩
   change (FirstFlagNerve X).fatCharacteristic x p ∈ X.regularFlagFatSubspace ↔
     StrictMono (fun i : Fin (n+1) => (x.obj i).dimension)
@@ -43,7 +43,7 @@ theorem regularSecondFlagRange_iff (X : SSet.{u})
       (FirstFlagNerve X).monicFlagFatHomeomorph p ∈ X.regularFlagFatSubspace := by
   let N := FirstFlagNerve X
   obtain ⟨k,F,t,rfl,pos⟩ := (FullSecondFlagNerve X).exists_positive_nondegenerate_characteristic_preimage p
-  rw [regularFlagRange_at_positive X F t pos,X.regularSecondFlagSubcomplex_regularTerminal_iff F.val,
+  erw [regularFlagRange_at_positive X F t pos,X.regularSecondFlagSubcomplex_regularTerminal_iff F.val,
     monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic]
   exact (fatChartAt_regular_iff X (F.val.obj (Fin.last k)) (monicFlagNestedCoordinates F.val t)
     (flagOccurrence_coordinate_positive F.val t pos)).symm

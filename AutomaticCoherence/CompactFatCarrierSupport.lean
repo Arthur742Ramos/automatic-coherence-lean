@@ -24,7 +24,7 @@ def originalMonicCarrierLabel (X : SSet.{u}) (z : MonicCarrier X) : X.FatCell :=
 theorem fatCellLabel_positiveChartAt (X : SSet.{u}) (z : MonicCarrier X)
     (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0 < p.val i) :
     X.fatCellLabel (X.fatCharacteristicAt _ z.occurrence.unop.2 p)=originalMonicCarrierLabel X z := by
-  rcases z with ⟨⟨⟨a,x⟩⟩⟩
+  rcases z with ⟨⟨@⟨a,x⟩⟩⟩
   obtain ⟨n,rfl⟩ : ∃ n, a=op (mk n) := ⟨a.unop.len,(congrArg op (mk_len a.unop)).symm⟩
   let e : X.FatInterior := ⟨⟨n,x⟩,⟨p,pos⟩⟩
   change (X.fatInteriorEquiv.symm (X.fatInteriorEquiv e)).1=e.1
