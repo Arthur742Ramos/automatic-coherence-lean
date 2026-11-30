@@ -91,7 +91,7 @@ theorem radialCoord_total (t : I) (u : (mk d).toTopObj) :
 
 noncomputable def radialChartAt (t : I) (u : (mk d).toTopObj) : (mk d).toTopObj :=
   ⟨fun j => ⟨radialCoord g t u j,radialCoord_nonnegative g t u j⟩,
-    NNReal.eq (by rw [NNReal.coe_sum]; exact radialCoord_total g t u)⟩
+    NNReal.eq (by erw [NNReal.coe_sum]; exact radialCoord_total g t u)⟩
 
 theorem radialChartAt_projection (t : I) (u : (mk d).toTopObj) (i : Fin (m+1)) :
     (toTopMap g (radialChartAt g t u) i : ℝ) =

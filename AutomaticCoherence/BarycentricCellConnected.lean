@@ -41,7 +41,7 @@ private theorem convex_standardCell_image (n k : Nat) (T : Finset (Label (Fin (n
     · simp [w,Finset.sum_add_distrib,←Finset.mul_sum,hl.2,hr.2,sum]
   let z : (mk n).toTopObj := ⟨fun i => ⟨a*(p.val i : ℝ)+b*(q.val i : ℝ),by positivity⟩,by
     apply NNReal.coe_injective
-    rw [NNReal.coe_sum]
+    erw [NNReal.coe_sum]
     have pE : (∑ i : Fin (n+1),(p.val i : ℝ))=1 := by
       have E : (∑ i : Fin (n+1),p.val i)=1 := p.property
       rw [←NNReal.coe_sum,E]; rfl

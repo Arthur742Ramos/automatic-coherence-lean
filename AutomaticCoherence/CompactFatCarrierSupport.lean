@@ -42,7 +42,7 @@ theorem fatCellLabel_from_firstFlag (X : SSet.{u}) (p : SSet.nnToTop.obj (FirstF
   have h : N.cellLabel (N.characteristicMapAt (mk n) F.val t) = ⟨n,F⟩ := by
     unfold cellLabel
     rw [N.interiorRepresentative_of_positive_nondegenerate F t pos]
-  rw [h,X.monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic]
+  erw [h,X.monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic]
   exact X.fatCellLabel_positiveChartAt (F.val.obj (Fin.last n))
     (monicFlagNestedCoordinates F.val t) (flagOccurrence_coordinate_positive F.val t pos)
 

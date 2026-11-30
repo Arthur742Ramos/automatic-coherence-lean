@@ -117,7 +117,7 @@ theorem stock_geometric_preimage (T : Stock n k) (z : (mk n).toTopObj)
   let w : (mk (stockDimension T)).toTopObj :=
     ⟨V,NNReal.eq (by
       change ((∑ i, V i : NNReal) : ℝ)=1
-      rw [NNReal.coe_sum]
+      erw [NNReal.coe_sum]
       exact (stockSum order coeff).trans W.2)⟩
   refine ⟨w,?_⟩
   have pointE := orderedGridCoordinates_chart order (stockChart.{u} order T) w
@@ -130,7 +130,7 @@ theorem stock_geometric_preimage (T : Stock n k) (z : (mk n).toTopObj)
   rw [Finset.sum_apply] at eq
   simp only [Pi.smul_apply,smul_eq_mul] at eq
   change ((∑ j, V j * (v j).coord.val i : NNReal) : ℝ) = _
-  rw [NNReal.coe_sum]
+  erw [NNReal.coe_sum]
   simp only [NNReal.coe_mul,ActiveVertex.coord_eq]
   exact (stockSum order (fun a => coeff a*point (e n) (k+1) a i)).trans eq.symm
 

@@ -36,7 +36,7 @@ private theorem shellOrdinal_factor {m : Nat} {a : SimplexCategory}
   induction a using SimplexCategory.rec
   exact ⟨factor_δ f i,factor_δ_spec f i hi⟩
 
-private theorem singularShellLift_exists (X : SSet.{u}) {m : Nat}
+theorem singularShellLift_exists (X : SSet.{u}) {m : Nat}
     (T : (TopCat.nnToSSet.obj (SSet.nnToTop.obj X)).obj (op (mk (m+1))))
     (label : Fin (m+2) → X.obj (op (mk m)))
     (faces : ∀ i, (TopCat.nnToSSet.obj (SSet.nnToTop.obj X)).map (δ i).op T =
@@ -49,10 +49,12 @@ private theorem singularShellLift_exists (X : SSet.{u}) {m : Nat}
   obtain ⟨i,hi⟩ := shellOrdinal_has_missing s
   obtain ⟨g,hg⟩ := shellOrdinal_factor (stdSimplex.objEquiv s.val) i hi
   refine ⟨X.map g.op (label i),?_⟩
-  have nty : U.app a (X.map g.op (label i)) = Y.map g.op (U.app _ (label i)) :=
-    ConcreteCategory.congr_hom (U.naturality g.op) (label i)
+  have nty := NatTrans.naturality_apply U g.op (label i)
   change U.app a (X.map g.op (label i)) = Y.map (stdSimplex.objEquiv s.val).op T
-  rw [nty,←faces i,←FunctorToTypes.map_comp_apply,←op_comp,hg]
+  erw [nty]
+  erw [←faces i]
+  erw [←FunctorToTypes.map_comp_apply Y]
+  rw [←op_comp,hg]
 
 /-- Restrict the actual singular simplex to its simplicial boundary and
 lift through the faithful unit. Naturality, including genuine

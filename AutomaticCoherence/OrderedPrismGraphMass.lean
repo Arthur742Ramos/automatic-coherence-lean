@@ -22,7 +22,7 @@ theorem read_time_zero_mass {n : ℕ} (s : Fin (n+1) →o Fin 2) (x : (mk n).toT
   change 1-(1-(↑((toTopMap (Hom.mk s : mk n ⟶ mk 1) x).val 0) : ℝ))=_
   simp only [sub_sub_cancel]
   change (↑(∑ i ∈ Finset.univ.filter (fun i => s i=0), x.val i) : ℝ)=_
-  rw [NNReal.coe_sum,Finset.sum_filter]
+  erw [NNReal.coe_sum,Finset.sum_filter]
 
 private theorem prefix_eq_filter {n : ℕ} (x : (mk n).toTopObj) (l : ℕ) (hl : l ≤ n+1) :
     prefixMass x l=∑ i : Fin (n+1), if i.val < l then (x.val i : ℝ) else 0 := by
