@@ -99,21 +99,23 @@ theorem reference_coherence {a b : K.Obj} {T U : Tree K a b} (R : Route T U) :
     rw [Category.assoc,Groupoid.inv_comp,Category.comp_id,Category.assoc,ih,
       ←Category.assoc,eqToHom_symm_paths (route_reference_path R),Category.id_comp]
   | @left a b c L L' R N ih =>
-    rw [ambientRoute,←node_reference_class L N,←node_reference_class L' N,
+    erw [ambientRoute,←node_reference_class L N,←node_reference_class L' N,
       Category.assoc,←horizontal_comp,Category.comp_id,ih]
     have h := horizontal_comp (eqToHom (congrArg PObj (route_reference_path R)))
       (classOf (referenceTrack L')) (𝟙 (PObj (referencePath N))) (classOf (referenceTrack N))
     rw [Category.id_comp] at h
-    rw [h,←Category.assoc,horizontal_cast_left (route_reference_path R) (referencePath N),split_nodes_compatible
+    erw [h,←Category.assoc,horizontal_cast_left (route_reference_path R) (referencePath N),split_nodes_compatible
       (route_reference_path R) rfl (route_duration R) rfl (route_reference_path (.left R N)),Category.assoc]
+    rfl
   | @right a b c L R R' H ih =>
-    rw [ambientRoute,←node_reference_class L R,←node_reference_class L R',
+    erw [ambientRoute,←node_reference_class L R,←node_reference_class L R',
       Category.assoc,←horizontal_comp,Category.comp_id,ih]
     have h := horizontal_comp (𝟙 (PObj (referencePath L))) (classOf (referenceTrack L))
       (eqToHom (congrArg PObj (route_reference_path H))) (classOf (referenceTrack R'))
     rw [Category.id_comp] at h
-    rw [h,←Category.assoc,horizontal_cast_right (referencePath L) (route_reference_path H),split_nodes_compatible
+    erw [h,←Category.assoc,horizontal_cast_right (referencePath L) (route_reference_path H),split_nodes_compatible
       rfl (route_reference_path H) rfl (route_duration H) (route_reference_path (.right L H)),Category.assoc]
+    rfl
 
 end
 end HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
