@@ -35,12 +35,17 @@ private theorem evaluation_step (n k : Nat) [DecidableEq (Label (Fin (n+1)) k)] 
     (w : Label (Fin (n+1)) (k+1) → NNReal) :
     evaluation n (k+1) T w = evaluation n k (T.biUnion id) (profile T w) := by
   classical
+  obtain ⟨T', hT⟩ : ∃ T' : Finset (Finset (Label (Fin (n+1)) k)), T' = T := ⟨T, rfl⟩
+  obtain ⟨w', hw⟩ : ∃ w' : Finset (Label (Fin (n+1)) k) → NNReal, w' = w := ⟨w, rfl⟩
+  subst hT hw
   let P := point (HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision.e n) k
   funext i
   unfold evaluation
+  change (∑ c ∈ T', (w' c : ℝ) * center (point (e n) k) c i) =
+    ∑ c ∈ T'.biUnion id, ((profile T' w' c : NNReal) : ℝ) * P c i
   have et (z : Finset (Label (Fin (n+1)) k)) :
-      point (e n) (k+1) z i = (z.card : ℝ)⁻¹ * ∑ c∈z, P c i := by
-    unfold point center
+      center (point (e n) k) z i = (z.card : ℝ)⁻¹ * ∑ c∈z, P c i := by
+    unfold center
     simp only [Pi.smul_apply,smul_eq_mul,Finset.sum_apply,P]
   simp_rw [et,←mul_assoc,Finset.mul_sum]
   conv_rhs =>
@@ -49,9 +54,9 @@ private theorem evaluation_step (n k : Nat) [DecidableEq (Label (Fin (n+1)) k)] 
   apply Finset.sum_congr rfl
   intro z hz
   let Z : Finset (Label (Fin (n+1)) k) := z
-  let U : Finset (Label (Fin (n+1)) k) := T.biUnion id
+  let U : Finset (Label (Fin (n+1)) k) := T'.biUnion id
   calc
-    _ = ∑ j ∈ U.filter (fun c => c∈Z), (w z : ℝ) * (Z.card : ℝ)⁻¹ * P j i := by
+    _ = ∑ j ∈ U.filter (fun c => c∈Z), (w' z : ℝ) * (Z.card : ℝ)⁻¹ * P j i := by
       congr 1
       ext j
       simp only [U,Finset.mem_filter,Finset.mem_biUnion,id_eq]
@@ -62,11 +67,11 @@ private theorem evaluation_step (n k : Nat) [DecidableEq (Label (Fin (n+1)) k)] 
       intro j hj
       by_cases h : j∈Z
       · rw [if_pos h]
-        change (w z : ℝ) * (Z.card : ℝ)⁻¹ * P j i =
-          ((if j∈Z then w z / Z.card else 0 : NNReal) : ℝ) * P j i
+        change (w' z : ℝ) * (Z.card : ℝ)⁻¹ * P j i =
+          ((if j∈Z then w' z / Z.card else 0 : NNReal) : ℝ) * P j i
         simp [h,div_eq_mul_inv]
       · rw [if_neg h]
-        change 0 = ((if j∈Z then w z / Z.card else 0 : NNReal) : ℝ) * P j i
+        change 0 = ((if j∈Z then w' z / Z.card else 0 : NNReal) : ℝ) * P j i
         simp [h]
 
 private theorem next_faceChain {n k : Nat} [DecidableEq (Label (Fin (n+1)) k)] {T : Finset (Label (Fin (n+1)) (k+1))}
@@ -93,19 +98,23 @@ theorem recover_descendant_weights (n k : Nat)
   induction k with
   | zero =>
     have h (i : Fin (n+1)) : (if i∈C then (w i : ℝ) else 0)=if i∈D then (v i : ℝ) else 0 := by
-      simpa only [evaluation_level_zero] using congrFun eq i
+      have e := congrFun eq i
+      erw [evaluation_level_zero,evaluation_level_zero] at e
+      convert e using 2 <;> exact Iff.rfl
     have same : C=D := by
       ext i
       specialize h i
       by_cases c : i∈C <;> by_cases d : i∈D
       · exact iff_true_intro c |>.trans (iff_true_intro d).symm
-      · rw [if_pos c,if_neg d] at h
+      · erw [if_pos c,if_neg d] at h
         exact False.elim ((ne_of_gt (by exact_mod_cast pw i c : 0<(w i : ℝ))) h)
-      · rw [if_neg c,if_pos d] at h
+      · erw [if_neg c,if_pos d] at h
         exact False.elim ((ne_of_gt (by exact_mod_cast pv i d : 0<(v i : ℝ))) h.symm)
       · exact (iff_false_intro c).trans (iff_false_intro d).symm
     refine ⟨same,fun i hi => NNReal.eq ?_⟩
-    simpa only [if_pos hi,if_pos (same ▸ hi)] using h i
+    have hh := h i
+    erw [if_pos hi,if_pos (same ▸ hi)] at hh
+    exact hh
   | succ k ih =>
     obtain ⟨pc,nc,ec⟩ := next_faceChain dc
     obtain ⟨pd,nd,ed⟩ := next_faceChain dd

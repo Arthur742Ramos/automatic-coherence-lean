@@ -96,7 +96,7 @@ theorem ExactFacetSubdivisionTags.facetTag_ambient_overlap
     have e : A=B := by
       apply NatTrans.ext
       funext u
-      ext J
+      ext J : 3
       apply Functor.ext_of_iso (NatIso.ofComponents (fun _ => eqToIso rfl) (fun _ => Subsingleton.elim _ _))
       exact fun _ => rfl
     change SSet.nnToTop.map A _ ∈ _

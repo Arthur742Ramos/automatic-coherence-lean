@@ -14,7 +14,7 @@ namespace SSet
 universe u
 open SimplexCategory unitInterval
 
-private noncomputable def rawSecondTrack (X : SSet.{u}) :=
+noncomputable def rawSecondTrack (X : SSet.{u}) :=
   (X.monicLastVertexHomotopy).comp
     (((FirstFlagNerve X).monicLastVertexHomotopy).compContinuousMap
       (SSet.nnToTop.map (secondFlagInclude X)).hom)
