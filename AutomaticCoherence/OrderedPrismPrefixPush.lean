@@ -13,7 +13,7 @@ namespace SSet.OrderedPrismMass
 open SimplexCategory NativeOrdinaryPrism unitInterval
 universe u
 
-private theorem cut_exists {n m : ℕ} (f : Fin (n+1) →o Fin (m+1)) (k : ℕ) :
+theorem cut_exists {n m : ℕ} (f : Fin (n+1) →o Fin (m+1)) (k : ℕ) :
     ∃ r : ℕ, ∀ i : Fin (n+1), r ≤ i.val → k≤(f i).val :=
   ⟨n+1,fun i h => False.elim (Nat.not_le_of_lt i.isLt h)⟩
 
@@ -47,7 +47,7 @@ theorem cutIndex_mono {n m : ℕ} (f : Fin (n+1) →o Fin (m+1)) : Monotone (cut
   unfold cutIndex
   exact Nat.find_min' (cut_exists f a) (fun i hi => h.trans (Nat.find_spec (cut_exists f b) i hi))
 
-private theorem sum_fin_filter_lt {N : ℕ} (r : ℕ) (h : r ≤ N)
+theorem sum_fin_filter_lt {N : ℕ} (r : ℕ) (h : r ≤ N)
     (g : ℕ→ℝ) :
     (∑ j ∈ (Finset.univ : Finset (Fin N)).filter (fun j => j.val < r), g j.val) =
       ∑ j ∈ Finset.range r, g j := by
@@ -77,7 +77,7 @@ theorem prefixMass_map {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
   simp only [Finset.mem_filter,Finset.mem_univ,true_and,lt_cutIndex_iff]
 
 
-private theorem split_sum_prefix {n : ℕ} (z : I × (mk n).toTopObj) (r : ℕ) (h : r ≤ n+1) :
+theorem split_sum_prefix {n : ℕ} (z : I × (mk n).toTopObj) (r : ℕ) (h : r ≤ n+1) :
     ((∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter (fun i => i.val < r), lower z.1 z.2 i)
       = low 0 (prefixMass z.2 r) (1-(z.1:ℝ))) ∧
     ((∑ i ∈ (Finset.univ : Finset (Fin (n+1))).filter (fun i => i.val < r), upper z.1 z.2 i)

@@ -47,7 +47,7 @@ noncomputable def ambientRoute :
   | _,_,_,_,.left H _ => horizontal (ambientRoute H) (𝟙 _)
   | _,_,_,_,.right _ H => horizontal (𝟙 _) (ambientRoute H)
 
-private theorem pushAssoc (F : NewFillers K) {a b c d : K.Obj}
+theorem pushAssoc (F : NewFillers K) {a b c d : K.Obj}
     (l : Tree K a b) (m : Tree K b c) (r : Tree K c d) :
     v F (.node (.node l m) r) ≫ classOf (K.realizedPath2 (chosenRoute F (.rotate l m r))) =
       ambientRoute (.rotate l m r) ≫ v F (.node l (.node m r)) := by

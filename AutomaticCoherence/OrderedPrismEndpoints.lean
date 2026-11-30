@@ -13,7 +13,7 @@ namespace SSet.OrderedPrismMass
 open SimplexCategory NativeOrdinaryPrism unitInterval
 universe u
 
-private theorem mass_endpoint {n : ℕ} (x : (mk n).toTopObj) (t : Fin 2)
+theorem mass_endpoint {n : ℕ} (x : (mk n).toTopObj) (t : Fin 2)
     (p : Fin (n+1) × Fin 2) :
     mass ((if t=0 then 0 else 1),x) p = if p.2=t then x.val p.1 else 0 := by
   have cases_t (a : Fin 2) : a=0 ∨ a=1 := by

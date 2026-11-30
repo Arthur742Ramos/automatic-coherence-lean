@@ -35,7 +35,7 @@ theorem action_warp {a b : K.Obj} {T U : Tree K a b} (A : LeafAction T U) :
   change (warpClock T).eval ((duration T:ℝ)*(t:ℝ))=(warpClock U).eval ((duration U:ℝ)*(t:ℝ))
   rw [action_warp_eval A,action_duration A]
 
-private def reparamPathMap {X : Type*} [TopologicalSpace X] {a b : X} (w : Path (0:I) 1) :
+def reparamPathMap {X : Type*} [TopologicalSpace X] {a b : X} (w : Path (0:I) 1) :
     C(Path a b,Path a b) where
   toFun p := p.reparam w w.continuous w.source w.target
   continuous_toFun := by
@@ -45,7 +45,7 @@ private def reparamPathMap {X : Type*} [TopologicalSpace X] {a b : X} (w : Path 
       (Path.continuous_uncurry_iff (g := id)).mpr continuous_id
     exact ev.comp (continuous_fst.prodMk (w.continuous.comp continuous_snd))
 
-private def reparamH {X : Type*} [TopologicalSpace X] {a b : X}
+def reparamH {X : Type*} [TopologicalSpace X] {a b : X}
     {p q : Path a b} (H : p.Homotopy q) (w : Path (0:I) 1) :
     ((reparamPathMap w) p).Homotopy ((reparamPathMap w) q) := by
   let m : C(I×I,I×I) := ⟨fun z => (z.1,w z.2),
@@ -75,7 +75,7 @@ def equalDurationLeafTrack {a b : K.Obj} {T U : Tree K a b} (A : LeafAction T U)
     rw [action_warp A]
     exact warp_reparam U)
 
-private theorem original_reparam_naturality {X : Type*} [TopologicalSpace X] {a b : X}
+theorem original_reparam_naturality {X : Type*} [TopologicalSpace X] {a b : X}
     {p q : Path a b} (H : p.Homotopy q) (w : Path (0:I) 1) :
     classOf (reparamH H w) ≫ classOf (Path.Homotopy.reparam q w w.continuous w.source w.target).symm =
       classOf (Path.Homotopy.reparam p w w.continuous w.source w.target).symm ≫ classOf H := by

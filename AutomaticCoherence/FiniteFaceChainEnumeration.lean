@@ -23,7 +23,7 @@ theorem faceChain_card_inj : Set.InjOn Finset.card (↑C : Set (Finset ι)) := b
 def faceChainSteps (C : Finset (Finset ι)) : Nat := C.card-1
 
 omit [DecidableEq ι] in
-private theorem faceChain_card_succ : C.card = faceChainSteps C+1 :=
+theorem faceChain_card_succ : C.card = faceChainSteps C+1 :=
   (Nat.sub_add_cancel (Finset.card_pos.mpr H.1)).symm
 
 omit [DecidableEq ι] in

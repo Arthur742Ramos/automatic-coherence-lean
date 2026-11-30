@@ -14,7 +14,7 @@ variable {X : Type*} [TopologicalSpace X]
 
 abbrev Clock (n : Nat) := Set.Icc (0:ℝ) (n:ℝ)
 
-private theorem clock_nonneg (n : Nat) : (0:ℝ) ≤ n := Nat.cast_nonneg _
+theorem clock_nonneg (n : Nat) : (0:ℝ) ≤ n := Nat.cast_nonneg _
 
 def beginAt (n : Nat) : Clock n := ⟨0,le_rfl,clock_nonneg n⟩
 def endAt (n : Nat) : Clock n := ⟨n,clock_nonneg n,le_rfl⟩

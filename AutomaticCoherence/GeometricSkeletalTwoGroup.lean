@@ -78,7 +78,7 @@ def weightedIso {p q : Bit} (e : p=q) (a : Bit) : p ≅ q where
   hom_inv_id := TwoCell.ext (add_neg_cancel a)
   inv_hom_id := TwoCell.ext (neg_add_cancel a)
 
-private theorem weight_cancel (x y : Bit) : x+y-y=x := add_sub_cancel_right x y
+theorem weight_cancel (x y : Bit) : x+y-y=x := add_sub_cancel_right x y
 
 theorem pentagon_weights (g h k l : Bit) :
     omega g h k + (omega g (h+k) l + omega h k l) =

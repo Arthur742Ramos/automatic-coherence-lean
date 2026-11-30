@@ -71,18 +71,18 @@ variable {old : Y.Subcomplex} {n : Nat} {f : (D.layer old n).toSSet ⟶ K}
   (localExtension : ∀ T : Finset P, D.NewCell old n T →
     ∃ g : (D.cell T).toSSet ⟶ K, D.Requirement old n f T g)
 
-private noncomputable def localValue (a : SimplexCategoryᵒᵖ)
+noncomputable def localValue (a : SimplexCategoryᵒᵖ)
     (p : (D.layer old (n+1)).toSSet.obj a)
     (lo : p.val∉(D.layer old n).obj a) : K.obj a :=
   (localExtension (D.support a p.val) ⟨a,p.val,p.property,lo,rfl⟩).choose.app a ⟨p.val,fun _ h => h⟩
 
-private noncomputable def globalValue (a : SimplexCategoryᵒᵖ)
+noncomputable def globalValue (a : SimplexCategoryᵒᵖ)
     (p : (D.layer old (n+1)).toSSet.obj a) : K.obj a := by
   classical
   exact if h : p.val∈(D.layer old n).obj a then f.app a ⟨p.val,h⟩
     else localValue localExtension a p h
 
-private theorem localValue_eq {a : SimplexCategoryᵒᵖ} (p : (D.layer old (n+1)).toSSet.obj a)
+theorem localValue_eq {a : SimplexCategoryᵒᵖ} (p : (D.layer old (n+1)).toSSet.obj a)
     (lo : p.val∉(D.layer old n).obj a) (T : Finset P) (new : D.NewCell old n T)
     (e : D.support a p.val=T) (h : D.support a p.val⊆T) :
     localValue localExtension a p lo = (localExtension T new).choose.app a ⟨p.val,h⟩ := by

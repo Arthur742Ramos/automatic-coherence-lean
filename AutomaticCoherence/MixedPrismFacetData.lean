@@ -13,7 +13,7 @@ universe u
 def fits {n : Nat} (k : Fin (n+1)) (p : P n) : Prop :=
   (p.2=0 ∧ p.1 ≤ k) ∨ (p.2=1 ∧ k ≤ p.1)
 
-private theorem slot_fit {n : Nat} (k : Fin (n+1)) (l : Fin (n+2)) :
+theorem slot_fit {n : Nat} (k : Fin (n+1)) (l : Fin (n+2)) :
     fits k (pivotSlot k l) := pivotSlot_proj_order k l
 
 theorem pivot_image_iff {n : Nat} (k : Fin (n+1)) (p : P n) :

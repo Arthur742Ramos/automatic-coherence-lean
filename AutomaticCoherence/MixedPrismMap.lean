@@ -49,7 +49,7 @@ theorem start_time {a : SimplexCategoryᵒᵖ} {p : (Prism.{u} (mk (d+1))).obj a
 variable (U : (SSet.horn.{u} (d+1) i).toSSet ⟶ pathObject Y) (V : Fin 2 → (Δ[d+1] ⟶ Y))
     (overlap : ∀ t, U ≫ eval Y t = (SSet.horn.{u} (d+1) i).ι ≫ V t)
 
-private theorem start_not_horn {a : SimplexCategoryᵒᵖ} (p : (start.{u} i).toSSet.obj a)
+theorem start_not_horn {a : SimplexCategoryᵒᵖ} (p : (start.{u} i).toSSet.obj a)
     (h : ¬inSpatialHorn (i:=i) p.val) : ∃ t, fixedTime p.val t :=
   (start_cases p).resolve_left h
 
@@ -81,7 +81,7 @@ theorem mixedSlot_time (a : SimplexCategoryᵒᵖ) (p : (start.{u} i).toSSet.obj
       ((start_not_horn p hh).choose_spec 0).symm.trans (h 0)
     rw [e]
 
-private theorem hornLabel_map {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
+theorem hornLabel_map {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
     (p : (Prism.{u} (mk (d+1))).obj a) (hp : inSpatialHorn (i:=i) p) :
     ∃ h : inSpatialHorn (i:=i) ((Prism.{u} (mk (d+1))).map f p),
       (SSet.horn.{u} (d+1) i).toSSet.map f (hornLabel p hp)=

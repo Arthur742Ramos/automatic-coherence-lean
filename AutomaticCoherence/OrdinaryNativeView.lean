@@ -10,11 +10,11 @@ open CategoryTheory Opposite
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory
 
-private def clip (n i : Nat) : Fin (n+1) := ⟨min i n, by have := Nat.min_le_right i n; omega⟩
+def clip (n i : Nat) : Fin (n+1) := ⟨min i n, by have := Nat.min_le_right i n; omega⟩
 
-private theorem clip_val {n i : Nat} (h : i ≤ n) : (clip n i).val=i := Nat.min_eq_left h
+theorem clip_val {n i : Nat} (h : i ≤ n) : (clip n i).val=i := Nat.min_eq_left h
 
-private theorem clip_eq {n i : Nat} (j : Fin (n+1)) (h : i=j.val) : clip n i=j := by
+theorem clip_eq {n i : Nat} (j : Fin (n+1)) (h : i=j.val) : clip n i=j := by
   apply Fin.ext
   subst i
   exact clip_val (Nat.le_of_lt_succ j.isLt)

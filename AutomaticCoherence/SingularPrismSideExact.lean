@@ -20,8 +20,8 @@ theorem singularPrism_boundary_of_realize_side {Y : TopCat.{u}} {m : ℕ}
     (matchSide : ∀ (s : I) (x : simplexCoordinateBoundary (m+1)),
       V (s,x.val)=realizeSingularBoundarySide H (s,x)) :
     (SSet.boundary.{u} (m+1)).ι ≫ mapOfCell _ (m+1) (singularOrdinaryPrism V)=H := by
-  apply NatTrans.ext; funext a b
-  apply NatTrans.ext; funext c q
+  apply NatTrans.ext; funext a; ext b
+  apply NatTrans.ext; funext c; ext q
   apply (Y.nnToSSetObjEquiv c).injective
   apply ContinuousMap.ext; intro z
   let f := stdSimplex.objEquiv b.val

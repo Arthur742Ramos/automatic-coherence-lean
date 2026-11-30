@@ -74,7 +74,7 @@ end SSet
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory unitInterval SSet
 
-private theorem edgeParameter_boundary (s : I) (h : s∈({0,1} : Set I)) :
+theorem edgeParameter_boundary (s : I) (h : s∈({0,1} : Set I)) :
     edgeParameter s ∈ simplexCoordinateBoundary 1 := by
   rcases h with h|h
   · have e : s=0 := h

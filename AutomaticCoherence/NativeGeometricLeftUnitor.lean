@@ -30,20 +30,20 @@ end GeometricTrack
 
 noncomputable section
 
-private def standardEdge : Path (edgeParameter 0) (edgeParameter 1) :=
+def standardEdge : Path (edgeParameter 0) (edgeParameter 1) :=
   ⟨⟨edgeParameter,toTopObjOneHomeo.symm.continuous.comp continuous_symm⟩,rfl,rfl⟩
-private def stdσ : C((SimplexCategory.mk 2).toTopObj,(SimplexCategory.mk 1).toTopObj) :=
+def stdσ : C((SimplexCategory.mk 2).toTopObj,(SimplexCategory.mk 1).toTopObj) :=
   ⟨toTopMap (SimplexCategory.σ (0:Fin 2)),continuous_toTopMap _⟩
 
-private theorem stdσ_curve0 (t : I) : stdσ (curve 0 t)=standardEdge t := by
+theorem stdσ_curve0 (t : I) : stdσ (curve 0 t)=standardEdge t := by
   change toTopMap (SimplexCategory.σ (0:Fin 2)) (toTopMap (δ (0:Fin 3)) (edgeParameter t))=edgeParameter t
   rw [←toTopMap_comp_point,δ_comp_σ_self' (by decide : (0:Fin 3)=(0:Fin 2).castSucc),toTopMap_id_point]
 
-private theorem stdσ_curve1 (t : I) : stdσ (curve 1 t)=standardEdge t := by
+theorem stdσ_curve1 (t : I) : stdσ (curve 1 t)=standardEdge t := by
   change toTopMap (SimplexCategory.σ (0:Fin 2)) (toTopMap (δ (1:Fin 3)) (edgeParameter t))=edgeParameter t
   rw [←toTopMap_comp_point,δ_comp_σ_succ' (by decide : (1:Fin 3)=(0:Fin 2).succ),toTopMap_id_point]
 
-private theorem stdσ_curve2 (t : I) : stdσ (curve 2 t)=(Path.refl (edgeParameter 0)) t := by
+theorem stdσ_curve2 (t : I) : stdσ (curve 2 t)=(Path.refl (edgeParameter 0)) t := by
   change toTopMap (SimplexCategory.σ (0:Fin 2)) (toTopMap (δ (2:Fin 3)) (edgeParameter t))=edgeParameter 0
   rw [←toTopMap_comp_point,δ_comp_σ_of_gt' (by decide : (0:Fin 2).succ<(2:Fin 3)),toTopMap_comp_point,edgeParameter_zero]
   congr 1

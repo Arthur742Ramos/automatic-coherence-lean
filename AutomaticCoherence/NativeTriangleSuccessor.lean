@@ -21,7 +21,7 @@ abbrev BottomMarked (k : Nat) : (Bottom.{u} k).Subcomplex := (PairAt k).BottomMa
 
 abbrev childFace {k : Nat} (x : L (k+1)) : Finset (L k) := x
 
-private theorem simplexParent {k : Nat} {a : SimplexCategoryᵒᵖ}
+theorem simplexParent {k : Nat} {a : SimplexCategoryᵒᵖ}
     (p : (Top.{u} (k+1)).toSSet.obj a) :
     ∃ W : Finset (L k), Descendant Finset.univ k W ∧
       (∀ i, (childFace (p.val.down i)).Nonempty ∧ childFace (p.val.down i) ⊆ W) ∧
@@ -45,7 +45,7 @@ noncomputable def toPreviousBottom (k : Nat) : (Top.{u} (k+1)).toSSet ⟶ Bottom
     exact order_subset_of_comp (par.choose_spec.2.2 i j) (p.val.down.monotone e)
   naturality _ _ _ := rfl
 
-private theorem bottomSlots_supported {k : Nat} {a : SimplexCategoryᵒᵖ}
+theorem bottomSlots_supported {k : Nat} {a : SimplexCategoryᵒᵖ}
     (p : (Bottom.{u} k).obj a) (S : Finset (Fin 3))
     (h : supported S k ((p.down (Fin.last a.unop.len)).val.val))
     (q : (orderedNerve.{u} (L (k+1))).obj a)

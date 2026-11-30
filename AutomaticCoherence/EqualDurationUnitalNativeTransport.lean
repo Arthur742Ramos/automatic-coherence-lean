@@ -33,7 +33,7 @@ def coordinates : ∀ {a b : K.Obj} (T : Expr K a b),
   | _,_,.leaf p => 𝟙 (PObj (K.realizedEdge p))
   | _,_,.node L R => horizontal (coordinates L) (coordinates R) ≫ classOf (K.realizedCompHomotopy (edge L) (edge R))
 
-private theorem left_unit_shift {X : Type*} [TopologicalSpace X] {a b : X}
+theorem left_unit_shift {X : Type*} [TopologicalSpace X] {a b : X}
     {e : Path a a} (he : e=Path.refl a)
     {p q : Path a b} (H : PObj p ⟶ PObj q) :
     horizontal (eqToHom (congrArg PObj he.symm)) H ≫ classOf (leftUnitAt e q he) =
@@ -44,7 +44,7 @@ private theorem left_unit_shift {X : Type*} [TopologicalSpace X] {a b : X}
   rw [eqToHom_refl]
   exact ambient_left_natural G
 
-private theorem right_unit_shift {X : Type*} [TopologicalSpace X] {a b : X}
+theorem right_unit_shift {X : Type*} [TopologicalSpace X] {a b : X}
     {e : Path b b} (he : e=Path.refl b)
     {p q : Path a b} (H : PObj p ⟶ PObj q) :
     horizontal H (eqToHom (congrArg PObj he.symm)) ≫ classOf (rightUnitAt q e he) =
@@ -56,7 +56,7 @@ private theorem right_unit_shift {X : Type*} [TopologicalSpace X] {a b : X}
   have h := (classOf_eq_iff _ _).mpr (ambientRightNaturality G)
   simpa only [classOf_trans,classOf_refl,classOf_hcomp] using h
 
-private theorem pushAssoc {a b c d : K.Obj}
+theorem pushAssoc {a b c d : K.Obj}
     (l : Expr K a b) (m : Expr K b c) (r : Expr K c d) :
     coordinates (.node (.node l m) r) ≫ classOf (K.realizedPath2 (selected (.assoc l m r))) =
       classOf (ambient (.assoc l m r)) ≫ coordinates (.node l (.node m r)) := by

@@ -54,7 +54,7 @@ theorem facet_values_agree {a : SimplexCategory} {i j : Fin (n+2)} {g h : a⟶Si
     rw [←kg,←kh,op_comp,op_comp,FunctorToTypes.map_comp_apply,FunctorToTypes.map_comp_apply]
     exact congrArg (Y.map k.op) (B.compatible i j lt i' j' hi hj).symm
 
-private noncomputable def glueApp (a : SimplexCategoryᵒᵖ) (x : (SSet.boundary.{u} (n+1)).toSSet.obj a) :
+noncomputable def glueApp (a : SimplexCategoryᵒᵖ) (x : (SSet.boundary.{u} (n+1)).toSSet.obj a) :
     Y.obj a :=
   let data := boundary_has_facet x
   Y.map data.choose_spec.choose.op (B.facet data.choose)
@@ -108,7 +108,7 @@ theorem face_lift {U V : SSet.{u}} (p : U⟶V) {n : Nat} (B : OrdinaryBoundaryDa
         change V.map (f.unop≫stdSimplex.objEquiv x).op y=V.map f (V.map _ y)
         rw [op_comp,FunctorToTypes.map_comp_apply]; rfl }
   have square : CommSq B.glueMap (SSet.boundary.{u} (n+1)).ι p yMap := ⟨by
-    apply NatTrans.ext; funext a x
+    apply NatTrans.ext; funext a; ext x
     obtain ⟨i,g,e⟩ := boundary_has_facet x
     change p.app a (B.glueApp a x)=V.map (stdSimplex.objEquiv x.val).op y
     rw [B.glueApp_eq x i g e,←e,op_comp,FunctorToTypes.map_comp_apply]

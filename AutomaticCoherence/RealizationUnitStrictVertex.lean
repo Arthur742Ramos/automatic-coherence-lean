@@ -14,7 +14,7 @@ namespace SSet.OrdinaryKanMappingPath
 open SimplexCategory
 universe u
 
-private def vertexCharacteristic {X : SSet.{u}} (a : X.obj (op (mk 0))) : Δ[0]⟶X where
+def vertexCharacteristic {X : SSet.{u}} (a : X.obj (op (mk 0))) : Δ[0]⟶X where
   app c := ↾fun w => X.map (stdSimplex.objEquiv w).op a
   naturality c d f := by
     ext w
@@ -23,7 +23,7 @@ private def vertexCharacteristic {X : SSet.{u}} (a : X.obj (op (mk 0))) : Δ[0]�
     rw [op_comp,FunctorToTypes.map_comp_apply]
     rfl
 
-private theorem vertex_unit_natural (X : SSet.{u}) (a : X.obj (op (mk 0))) :
+theorem vertex_unit_natural (X : SSet.{u}) (a : X.obj (op (mk 0))) :
     vertexCharacteristic a≫nnSSetTopAdj.unit.app X=
       singularCharacteristic ((nnSSetTopAdj.unit.app X).app _ a) := by
   apply NatTrans.ext
@@ -31,7 +31,7 @@ private theorem vertex_unit_natural (X : SSet.{u}) (a : X.obj (op (mk 0))) :
   ext w
   exact ConcreteCategory.congr_hom ((nnSSetTopAdj.unit.app X).naturality (stdSimplex.objEquiv w).op) a
 
-private theorem singular_vertex_map_exact {Y : TopCat.{u}}
+theorem singular_vertex_map_exact {Y : TopCat.{u}}
     (σ : Δ[0]⟶TopCat.nnToSSet.obj Y) :
     singularCharacteristic (σ.app (op (mk 0)) (stdSimplex.objEquiv.symm (𝟙 (mk 0))))=σ := by
   let I := stdSimplex.objEquiv.{u}.symm (𝟙 (mk 0))
@@ -49,7 +49,7 @@ private theorem singular_vertex_map_exact {Y : TopCat.{u}}
   rw [e] at eq
   exact eq.symm
 
-private theorem ordinary_empty_boundary {Y : SSet.{u}}
+theorem ordinary_empty_boundary {Y : SSet.{u}}
     (a b : (SSet.boundary.{u} 0).toSSet⟶Y) : a=b := by
   apply NatTrans.ext
   funext c

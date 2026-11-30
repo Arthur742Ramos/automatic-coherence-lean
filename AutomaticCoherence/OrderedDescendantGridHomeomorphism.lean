@@ -17,7 +17,7 @@ universe u
 noncomputable section
 
 variable {n k : Nat} (order : LinearOrder (ActiveVertex n (k+1)))
-abbrev Y (n k : Nat) (order : LinearOrder (ActiveVertex n (k+1))) := orderedDescendantSSet.{u} n k order
+private abbrev Y (n k : Nat) (order : LinearOrder (ActiveVertex n (k+1))) := orderedDescendantSSet.{u} n k order
 abbrev L (n k : Nat) := Label (Fin (n+1)) (k+1)
 abbrev Stock (n k : Nat) := {T : Finset (L n k) // Descendant Finset.univ (k+1) T}
 

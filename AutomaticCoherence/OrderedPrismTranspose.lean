@@ -13,24 +13,24 @@ namespace SSet.OrderedPrismMass
 open SimplexCategory unitInterval OrdinaryKanMappingPath NativeOrdinaryPrism
 universe u
 
-private def graph {n : ℕ} (s : Fin (n+1) →o Fin 2) : Finset (Fin (n+1) × Fin 2) :=
+def graph {n : ℕ} (s : Fin (n+1) →o Fin 2) : Finset (Fin (n+1) × Fin 2) :=
   Finset.univ.image fun i => (i,s i)
 
-private theorem mem_graph {n : ℕ} (s : Fin (n+1) →o Fin 2) (p : Fin (n+1) × Fin 2) :
+theorem mem_graph {n : ℕ} (s : Fin (n+1) →o Fin 2) (p : Fin (n+1) × Fin 2) :
     p∈graph s ↔ p.2=s p.1 := by
   rcases p with ⟨i,t⟩
   simp [graph,Prod.ext_iff,eq_comm]
 
-private theorem graph_chain {n : ℕ} (s : Fin (n+1) →o Fin 2) : IsChain (graph s) := by
+theorem graph_chain {n : ℕ} (s : Fin (n+1) →o Fin 2) : IsChain (graph s) := by
   intro p hp q hq
   obtain ⟨i,rfl⟩ : ∃ i, p=(i,s i) := ⟨p.1,Prod.ext rfl (mem_graph s _ |>.mp hp)⟩
   obtain ⟨j,rfl⟩ : ∃ j, q=(j,s j) := ⟨q.1,Prod.ext rfl (mem_graph s _ |>.mp hq)⟩
   exact (le_total i j).imp (fun h => ⟨h,s.monotone h⟩) (fun h => ⟨h,s.monotone h⟩)
 
-private theorem graph_ne {n : ℕ} (s : Fin (n+1) →o Fin 2) : (graph s).Nonempty :=
+theorem graph_ne {n : ℕ} (s : Fin (n+1) →o Fin 2) : (graph s).Nonempty :=
   ⟨(0,s 0),(mem_graph s _).mpr rfl⟩
 
-private def identGraph {n : ℕ} (s : Fin (n+1) →o Fin 2) : ↥(graph s) ≃o Fin (n+1) where
+def identGraph {n : ℕ} (s : Fin (n+1) →o Fin 2) : ↥(graph s) ≃o Fin (n+1) where
   toFun p := p.val.1
   invFun i := ⟨(i,s i),(mem_graph s _).mpr rfl⟩
   left_inv p := Subtype.ext (Prod.ext rfl ((mem_graph s _).mp p.property).symm)

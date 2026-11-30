@@ -92,7 +92,7 @@ theorem carrierBoundaryMotion_one (x : (A m)) :
   simp only [Functor.map_comp] at e
   exact e
 
-private theorem carrierChart_zero (i : Fin (m+2)) {d : Nat}
+theorem carrierChart_zero (i : Fin (m+2)) {d : Nat}
     (p : (orderedNerve.{u} (BoundaryDescendantFace m k)).obj (op (SimplexCategory.mk d)))
     (no : ∀ j : Fin (d+1), i∉(carrierPrismData D geom).carrier (p.down j))
     (w : (SimplexCategory.mk d).toTopObj) (t : I) :

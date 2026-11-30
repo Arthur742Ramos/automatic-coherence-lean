@@ -13,7 +13,7 @@ open scoped BigOperators NNReal unitInterval
 namespace SSet.OrderedPrismMass
 open SimplexCategory unitInterval OrdinaryKanMappingPath
 
-private theorem time_zero_or_one (t : Fin 2) : t=0 ∨ t=1 := by
+theorem time_zero_or_one (t : Fin 2) : t=0 ∨ t=1 := by
   fin_cases t <;> simp
 
 theorem read_time_zero_mass {n : ℕ} (s : Fin (n+1) →o Fin 2) (x : (mk n).toTopObj) :
@@ -24,7 +24,7 @@ theorem read_time_zero_mass {n : ℕ} (s : Fin (n+1) →o Fin 2) (x : (mk n).toT
   change (↑(∑ i ∈ Finset.univ.filter (fun i => s i=0), x.val i) : ℝ)=_
   erw [NNReal.coe_sum,Finset.sum_filter]
 
-private theorem prefix_eq_filter {n : ℕ} (x : (mk n).toTopObj) (l : ℕ) (hl : l ≤ n+1) :
+theorem prefix_eq_filter {n : ℕ} (x : (mk n).toTopObj) (l : ℕ) (hl : l ≤ n+1) :
     prefixMass x l=∑ i : Fin (n+1), if i.val < l then (x.val i : ℝ) else 0 := by
   let f : ℕ → ℝ := fun i => if i < l then weight x i else 0
   have e : (∑ i ∈ Finset.range (n+1), f i) = ∑ i ∈ Finset.range l, f i := by

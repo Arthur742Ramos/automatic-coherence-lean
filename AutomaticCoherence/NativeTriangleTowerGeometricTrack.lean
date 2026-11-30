@@ -22,13 +22,13 @@ private theorem mapPoint {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : SSe
   rw [Functor.map_comp]
   rfl
 
-private def intoFull (W : SSet.{u}) : W ⟶ (⊤ : W.Subcomplex).toSSet where
+def intoFull (W : SSet.{u}) : W ⟶ (⊤ : W.Subcomplex).toSSet where
   app _ := ↾fun x => ⟨x,trivial⟩
   naturality _ _ _ := rfl
 
-private theorem full_left (W : SSet.{u}) : intoFull W ≫ (⊤ : W.Subcomplex).ι=𝟙 _ := rfl
+theorem full_left (W : SSet.{u}) : intoFull W ≫ (⊤ : W.Subcomplex).ι=𝟙 _ := rfl
 
-private theorem step_boundary_point {X : SSet.{u}} {k : Nat} {shell : (SSet.boundary.{u} 2).toSSet ⟶ X}
+theorem step_boundary_point {X : SSet.{u}} {k : Nat} {shell : (SSet.boundary.{u} 2).toSSet ⟶ X}
     {map : (Top.{u} (k+1)).toSSet ⟶ X} (R : EraseStage k shell map)
     (H : (SSet.nnToTop.map map).hom.Homotopy
       (SSet.nnToTop.map (stageLast k ≫ R.out)).hom)

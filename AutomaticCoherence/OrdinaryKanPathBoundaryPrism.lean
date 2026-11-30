@@ -37,7 +37,7 @@ theorem oldCases {a : SimplexCategoryᵒᵖ} (p : (layer.{u} n (n+1)).toSSet.obj
 variable (U : (SSet.boundary.{u} n).toSSet ⟶ pathObject Y) (V : Δ[n] ⟶ Y)
   (overlap : U ≫ eval Y 0 = (SSet.boundary.{u} n).ι ≫ V)
 
-private theorem oldProper (a : SimplexCategoryᵒᵖ) (p : (layer.{u} n (n+1)).toSSet.obj a)
+theorem oldProper (a : SimplexCategoryᵒᵖ) (p : (layer.{u} n (n+1)).toSSet.obj a)
     (h : ¬bottomOnly p.val) : isProper p.val := (oldCases p).resolve_right h
 
 noncomputable def oldSlot (a : SimplexCategoryᵒᵖ) (p : (layer.{u} n (n+1)).toSSet.obj a) : Y.obj a := by
@@ -66,7 +66,7 @@ theorem oldSlot_proper (a : SimplexCategoryᵒᵖ) (p : (layer.{u} n (n+1)).toSS
     exact eq.symm
   · simp [oldSlot,bot]
 
-private theorem markedLabel_map {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
+theorem markedLabel_map {a b : SimplexCategoryᵒᵖ} (f : a⟶b)
     (p : (Prism.{u} (mk n)).obj a) (hp : isProper p) :
     ∃ h : isProper ((Prism.{u} (mk n)).map f p),
       (SSet.boundary.{u} n).toSSet.map f (markedLabel p hp)=

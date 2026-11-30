@@ -31,7 +31,7 @@ theorem singularOrdinaryPrism_eval {Y : TopCat.{u}} {n : Nat}
     {T : (TopCat.nnToSSet.obj Y).obj (op (mk n))}
     (eq : ∀ x, H (if t=0 then 0 else 1,x)=Y.nnToSSetObjEquiv _ T x) :
     mapOfCell _ n (singularOrdinaryPrism H)≫eval _ t=singularCharacteristic T := by
-  apply NatTrans.ext; funext a p
+  apply NatTrans.ext; funext a; ext p
   apply (Y.nnToSSetObjEquiv a).injective
   apply ContinuousMap.ext; intro x
   let f := stdSimplex.objEquiv p
@@ -48,8 +48,8 @@ theorem singularOrdinaryPrism_boundary_const {Y : TopCat.{u}} {m : Nat}
     (h : ∀ s x, x∈simplexCoordinateBoundary (m+1) → H (s,x)=Y.nnToSSetObjEquiv _ T x) :
     (SSet.boundary.{u} (m+1)).ι≫mapOfCell _ (m+1) (singularOrdinaryPrism H) =
       (SSet.boundary.{u} (m+1)).ι≫singularCharacteristic T≫constantPath _ := by
-  apply NatTrans.ext; funext a p
-  apply NatTrans.ext; funext b q
+  apply NatTrans.ext; funext a; ext p
+  apply NatTrans.ext; funext b; ext q
   apply (Y.nnToSSetObjEquiv b).injective
   apply ContinuousMap.ext; intro z
   let f := stdSimplex.objEquiv p.val

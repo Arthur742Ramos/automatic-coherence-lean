@@ -12,12 +12,12 @@ variable {P : Type} [LinearOrder P] (C : SourcePair P)
 variable {K : SSet.{u}}
 variable (g : orderedNerve.{u} C.BottomVertex ⟶ K) (f : C.topMarked.toSSet ⟶ K)
 
-private theorem bottomOfUnmarked {a : SimplexCategoryᵒᵖ} (p : C.old.toSSet.obj a)
+theorem bottomOfUnmarked {a : SimplexCategoryᵒᵖ} (p : C.old.toSSet.obj a)
     (notMarked : ¬C.marked (support p.val.val)) :
     ∀ i, IsBottom (p.val.val.down i) :=
   p.property.resolve_right notMarked
 
-private noncomputable def prismOldValue (a : SimplexCategoryᵒᵖ) (p : C.old.toSSet.obj a) : K.obj a := by
+noncomputable def prismOldValue (a : SimplexCategoryᵒᵖ) (p : C.old.toSSet.obj a) : K.obj a := by
   classical
   exact if m : C.marked (support p.val.val)
     then f.app a (C.projectedMarkedTop p.val m)

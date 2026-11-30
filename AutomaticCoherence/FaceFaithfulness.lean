@@ -9,7 +9,7 @@ namespace SimplexCategoryGenRel
 
 /-- If the omitted vertex of the earlier face is lifted through the later
 face, the two omissions may be performed in the other order. -/
-private theorem swap_face_at_lift {n : Nat} (i : Fin (n+3)) (j : Fin (n+2)) :
+theorem swap_face_at_lift {n : Nat} (i : Fin (n+3)) (j : Fin (n+2)) :
     ∃ q : Fin (n+2), δ j ≫ δ i = δ q ≫ δ (i.succAbove j) := by
   by_cases h : j.castSucc < i
   · obtain ⟨p, rfl⟩ := Fin.eq_succ_of_ne_zero (Fin.ne_zero_of_lt h)
@@ -20,7 +20,7 @@ private theorem swap_face_at_lift {n : Nat} (i : Fin (n+3)) (j : Fin (n+2)) :
     rw [Fin.succAbove_of_le_castSucc _ _ hle]
     exact ⟨p, (δ_comp_δ (by simpa using hle)).symm⟩
 
-private theorem omitted_face {n : Nat} {x : SimplexCategoryGenRel} (f : x ⟶ mk (n+1))
+theorem omitted_face {n : Nat} {x : SimplexCategoryGenRel} (f : x ⟶ mk (n+1))
     (hf : P_δ f) (b : Fin (n+2))
     (miss : ∀ t, (toSimplexCategory.map f).toOrderHom t ≠ b) :
     ∃ f' : x ⟶ mk n, P_δ f' ∧ f = f' ≫ δ b := by

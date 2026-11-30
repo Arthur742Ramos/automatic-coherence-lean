@@ -28,7 +28,7 @@ theorem orderedGridCoordinates_chart {d : Nat} (p : (Y n k order).obj (op (mk d)
       affineBlend w (fun j => (p.down.val j).coord) :=
   (orderedDescendantCoordinates n k order).descend_characteristic (mk d) p w
 
-private theorem gridChart_strict {d : Nat}
+theorem gridChart_strict {d : Nat}
     (p : (Y n k order).nonDegenerate d) :
     @StrictMono (Fin (d+1)) (ActiveVertex n (k+1)) _ order.toPreorder
       (fun j => p.val.down.val j) := by
@@ -60,7 +60,7 @@ private theorem gridChart_strict {d : Nat}
     · rw [h,if_pos jj,jj,e]
     · rw [h,if_neg jj]
 
-private theorem sorted_slots_unique {V : Type*} [LinearOrder V] {d : Nat}
+theorem sorted_slots_unique {V : Type*} [LinearOrder V] {d : Nat}
     {x y : Fin d → V} (hx : StrictMono x) (hy : StrictMono y)
     (same : Set.range x = Set.range y) : x=y := by
   classical

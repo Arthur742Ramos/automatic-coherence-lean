@@ -16,7 +16,7 @@ def fromEmpty {X Y : SSet.{u}} : (⊥ : X.Subcomplex).toSSet⟶Y where
   naturality _ _ _ := by ext x; exact False.elim x.property
 
 theorem fromEmpty_unique {X Y : SSet.{u}} (a b : (⊥:X.Subcomplex).toSSet⟶Y) : a=b := by
-  apply NatTrans.ext; funext _ x; exact False.elim x.property
+  apply NatTrans.ext; funext _; ext x; exact False.elim x.property
 
 theorem lift_path_from_start {X K L : SSet.{u}} (p : K⟶L)
     (horns : ∀ (d : Nat) (i : Fin (d+2)), HasLiftingProperty (SSet.horn.{u} (d+1) i).ι p)

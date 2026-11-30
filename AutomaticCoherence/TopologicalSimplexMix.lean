@@ -11,7 +11,7 @@ open scoped unitInterval
 open unitInterval
 namespace SimplexCategory
 
-private theorem mix_weights (s : I) : toNNReal (symm s) + toNNReal s = 1 := by ext; simp
+theorem mix_weights (s : I) : toNNReal (symm s) + toNNReal s = 1 := by ext; simp
 
 /-- Barycentric affine interpolation on the standard simplex. -/
 noncomputable def mix (n : SimplexCategory) (s : I) (u v : n.toTopObj) : n.toTopObj :=

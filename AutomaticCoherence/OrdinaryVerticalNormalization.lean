@@ -12,12 +12,12 @@ universe u
 
 theorem pathObjectMap_comp {X Y Z : SSet.{u}} (f : X⟶Y) (g : Y⟶Z) :
     pathObjectMap f≫pathObjectMap g=pathObjectMap (f≫g) := by
-  apply NatTrans.ext; funext a h
+  apply NatTrans.ext; funext a; ext h
   change (h≫f)≫g=h≫f≫g
   exact Category.assoc _ _ _
 
 theorem pathObjectMap_id (X : SSet.{u}) : pathObjectMap (𝟙 X)=𝟙 _ := by
-  apply NatTrans.ext; funext a h
+  apply NatTrans.ext; funext a; ext h
   exact Category.comp_id h
 
 theorem eval_post {K L : SSet.{u}} (p : K⟶L) (t : Fin 2) :

@@ -7,7 +7,7 @@ public import Mathlib
 open CategoryTheory
 namespace SimplexCategoryGenRel
 
-private theorem standardσ_injective_on_admissible (a n : Nat) {L M : List Nat}
+theorem standardσ_injective_on_admissible (a n : Nat) {L M : List Nat}
     (hL : n + L.length = a) (hM : n + M.length = a)
     (admL : IsAdmissible n L) (admM : IsAdmissible n M)
     (eq : toSimplexCategory.map (standardσ L hL) = toSimplexCategory.map (standardσ M hM)) :

@@ -18,7 +18,7 @@ universe u
 noncomputable def intervalRead : C((mk 1).toTopObj,I) :=
   ⟨fun x => symm (toTopObjOneHomeo x),continuous_symm.comp toTopObjOneHomeo.continuous⟩
 
-private theorem intervalRead_vertex (t : Fin 2) :
+theorem intervalRead_vertex (t : Fin 2) :
     intervalRead (toTopMap (SimplexCategory.const (mk 0) (mk 1) t)
       (default : (mk 0).toTopObj))=if t=0 then 0 else 1 := by
   open HigherLambdaModel.Lambda.ExtensionalKan in

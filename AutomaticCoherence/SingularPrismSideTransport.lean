@@ -19,7 +19,7 @@ noncomputable def realizeSingularBoundarySide {Y : TopCat.{u}} {m : ℕ}
   (singularEvaluator (ordinaryPrismSideToCylinder (m+1) ≫ pathUncurry H)).comp
     (standardPrismSide m)
 
-private def toSide {m : ℕ} {a : SimplexCategory}
+def toSide {m : ℕ} {a : SimplexCategory}
     (b : (SSet.boundary.{u} (m+1)).toSSet.obj (op a)) :
     Prism.{u} a ⟶ (ordinaryPrismSide.{u} (m+1)).toSSet where
   app c := ↾fun p => ⟨(prismMap (stdSimplex.objEquiv b.val)).app c p,by
@@ -32,11 +32,11 @@ private def toSide {m : ℕ} {a : SimplexCategory}
     apply Subtype.ext
     exact ConcreteCategory.congr_hom ((prismMap (stdSimplex.objEquiv b.val)).naturality f) p
 
-private theorem toSide_uncurry {Y : SSet.{u}} {m : ℕ} {a : SimplexCategory}
+theorem toSide_uncurry {Y : SSet.{u}} {m : ℕ} {a : SimplexCategory}
     (H : (SSet.boundary.{u} (m+1)).toSSet ⟶ pathObject Y)
     (b : (SSet.boundary.{u} (m+1)).toSSet.obj (op a)) :
     toSide b ≫ ordinaryPrismSideToCylinder (m+1) ≫ pathUncurry H=H.app _ b := by
-  apply NatTrans.ext; funext c p
+  apply NatTrans.ext; funext c; ext p
   let g := projection (a:=c.unop) (b:=a) p
   let t := prismPoint c.unop (time (a:=c.unop) (b:=a) p)
   have Hb := ConcreteCategory.congr_hom (H.naturality g.op) b

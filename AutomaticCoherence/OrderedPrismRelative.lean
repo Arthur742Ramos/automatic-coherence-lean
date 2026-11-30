@@ -19,7 +19,7 @@ def prismOverFst (A : (orderedNerve.{u} P).Subcomplex) :
   app a := ↾fun p => ⟨(prismFst P).app a p.val,p.property⟩
   naturality _ _ _ := rfl
 
-private theorem mapped_comp_point {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem mapped_comp_point {X Y Z : SSet.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : SSet.nnToTop.obj X) :
     SSet.nnToTop.map (f≫g) x=SSet.nnToTop.map g (SSet.nnToTop.map f x) := by
   rw [Functor.map_comp]

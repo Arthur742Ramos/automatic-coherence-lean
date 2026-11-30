@@ -37,7 +37,7 @@ theorem ordinaryApp_degen (p : NativeSimplicialMap S T) (n : Nat) (i : Fin (n+1)
 local instance : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
   SimplexCategoryGenRel.canonical_isEquivalence
 
-private theorem ordinaryApp_natural (p : NativeSimplicialMap S T) {c d : SimplexCategory} (f : c⟶d)
+theorem ordinaryApp_natural (p : NativeSimplicialMap S T) {c d : SimplexCategory} (f : c⟶d)
     (x : S.ordinary.obj (op d)) :
     ordinaryApp p c.len (S.ordinary.map f.op x)=
       T.ordinary.map f.op (ordinaryApp p d.len x) := by
@@ -78,12 +78,12 @@ theorem ordinary_degree (p : NativeSimplicialMap S T) (n : Nat)
   Equiv.apply_symm_apply _ _
 
 theorem ordinary_id (S : SimplicialSet) : (NativeSimplicialMap.id S).ordinary=𝟙 S.ordinary := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   exact Equiv.symm_apply_apply _ _
 
 theorem ordinary_comp (f : NativeSimplicialMap S T) (g : NativeSimplicialMap T R) :
     (g.comp f).ordinary=f.ordinary≫g.ordinary := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   change (R.ordinaryDegree a.unop.len).symm (g.simplex _ (f.simplex _ (S.ordinaryDegree _ x))) =
     (R.ordinaryDegree a.unop.len).symm (g.simplex _ (T.ordinaryDegree _
       ((T.ordinaryDegree a.unop.len).symm (f.simplex _ (S.ordinaryDegree _ x)))))

@@ -16,18 +16,18 @@ variable (K : KanComplex)
 local instance : Bicategory (NativeBigroupoidObj K) := K.nativeBicategory
 local instance {X : Type*} [TopologicalSpace X] : Bicategory (GeometricPathVertex X) := pathBicategory X
 
-private def targetObj (a : NativeBigroupoidObj K) : GeometricPathVertex K.realization :=
+def targetObj (a : NativeBigroupoidObj K) : GeometricPathVertex K.realization :=
   ⟨K.toSimplicialSet.realizedVertex a.vertex⟩
 
-private def idComparison (a : NativeBigroupoidObj K) :
+def idComparison (a : NativeBigroupoidObj K) :
     PObj (K.realizedEdge (K.reflPath a.vertex)) ≅ PObj (Path.refl (targetObj K a).point) :=
   eqToIso (congrArg PObj (K.realizedRefl a.vertex))
 
-private def compComparison {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
+def compComparison {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
     PObj (K.realizedEdge (K.compPath p q)) ≅ PObj ((K.realizedEdge p).trans (K.realizedEdge q)) :=
   (geomIso (classOf (K.realizedCompHomotopy p q))).symm
 
-private theorem left_at_eq {X : Type*} [TopologicalSpace X] {a b : X}
+theorem left_at_eq {X : Type*} [TopologicalSpace X] {a b : X}
     (e : Path a a) (p : Path a b) (he : e=Path.refl a) :
     horizontal (eqToHom (congrArg PObj he)) (𝟙 (PObj p)) ≫
       classOf (Path.Homotopy.reflTrans p)=classOf (leftUnitAt e p he) := by
@@ -35,7 +35,7 @@ private theorem left_at_eq {X : Type*} [TopologicalSpace X] {a b : X}
   rw [eqToHom_refl,horizontal_id,Category.id_comp]
   rfl
 
-private theorem right_at_eq {X : Type*} [TopologicalSpace X] {a b : X}
+theorem right_at_eq {X : Type*} [TopologicalSpace X] {a b : X}
     (p : Path a b) (e : Path b b) (he : e=Path.refl b) :
     horizontal (𝟙 (PObj p)) (eqToHom (congrArg PObj he)) ≫
       classOf (Path.Homotopy.transRefl p)=classOf (rightUnitAt p e he) := by

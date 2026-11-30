@@ -11,7 +11,7 @@ universe u
 variable {P : Type} [PartialOrder P] {B : Set P} {n : Nat}
 variable {K : SSet.{u}} [SSet.KanComplex K]
 
-private theorem fillExists (D : GridFrame B n) (f : (gridLayer.{u} B n).toSSet ⟶ K) :
+theorem fillExists (D : GridFrame B n) (f : (gridLayer.{u} B n).toSSet ⟶ K) :
     ∃ h : (⊤ : (orderedNerve.{u} (Fin (n+1)×Fin 2)).Subcomplex).toSSet ⟶ K,
       inclusionOfLE le_top ≫ h = localOldMap B D.ordinal ≫ f :=
   (finitePrism_filtration n).extend_map (localOldMap B D.ordinal ≫ f)
@@ -43,7 +43,7 @@ theorem GridFrame.localFill_agree (D : GridFrame B n) (f : (gridLayer.{u} B n).t
   unfold GridFrame.localFill
   exact agree.trans (congrArg (f.app a) (Subtype.ext projected))
 
-private theorem localFill_congr {D E : GridFrame B n} (h : D=E)
+theorem localFill_congr {D E : GridFrame B n} (h : D=E)
     (f : (gridLayer.{u} B n).toSSet ⟶ K) {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P×Fin 2)).obj a)
     (subD : sourceSupport p⊆D.support) (subE : sourceSupport p⊆E.support) :
@@ -52,17 +52,17 @@ private theorem localFill_congr {D E : GridFrame B n} (h : D=E)
   cases h
   rfl
 
-private noncomputable def selectedFrame {a : SimplexCategoryᵒᵖ}
+noncomputable def selectedFrame {a : SimplexCategoryᵒᵖ}
     (p : (gridLayer.{u} B (n+1)).toSSet.obj a) (old : p.val∉(gridLayer B n).obj a) :
     GridFrame B n :=
   (gridFrame_new p.val p.property old).choose
 
-private theorem selected_support {a : SimplexCategoryᵒᵖ}
+theorem selected_support {a : SimplexCategoryᵒᵖ}
     (p : (gridLayer.{u} B (n+1)).toSSet.obj a) (old : p.val∉(gridLayer B n).obj a) :
     (selectedFrame p old).support=sourceSupport p.val :=
   (gridFrame_new p.val p.property old).choose_spec
 
-private noncomputable def gluedValue (f : (gridLayer.{u} B n).toSSet ⟶ K)
+noncomputable def gluedValue (f : (gridLayer.{u} B n).toSSet ⟶ K)
     (a : SimplexCategoryᵒᵖ) (p : (gridLayer.{u} B (n+1)).toSSet.obj a) : K.obj a := by
   classical
   exact if old : p.val∈(gridLayer B n).obj a then f.app a ⟨p.val,old⟩

@@ -38,7 +38,7 @@ theorem ordinalProduct_fullMass {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
   rw [←Finset.sum_filter]
   exact ordinalMass_fibrewise f z p.1 p.2
 
-private theorem imageMass_eq {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
+theorem imageMass_eq {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
     {j : Fin (n+1)} (z : chamber j) (p : Fin (m+1) × Fin 2) :
     push (ordinalProduct f) (positions j) (mass z.val) p =
       mass (z.val.1,toTopMap (Hom.mk f : mk n ⟶ mk m) z.val.2) p := by
@@ -50,7 +50,7 @@ private theorem imageMass_eq {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
   intro e
   exact hnot (Finset.mem_filter.mpr ⟨e,(Finset.mem_filter.mp ha).2⟩)
 
-private theorem zero_off_image {P Q : Type} [DecidableEq Q] (F : P → Q) (T : Finset P)
+theorem zero_off_image {P Q : Type} [DecidableEq Q] (F : P → Q) (T : Finset P)
     (w : P→NNReal) (p : Q) (h : p∉T.image F) : push F T w p=0 := by
   classical
   unfold push
@@ -58,7 +58,7 @@ private theorem zero_off_image {P Q : Type} [DecidableEq Q] (F : P → Q) (T : F
   intro a ha
   exact False.elim (h (Finset.mem_image.mpr ⟨a,(Finset.mem_filter.mp ha).1,(Finset.mem_filter.mp ha).2⟩))
 
-private theorem realizedFinMass_weight_eq {P : Type} [PartialOrder P]
+theorem realizedFinMass_weight_eq {P : Type} [PartialOrder P]
     {T : Finset P} (ch : IsChain T) (h : T.Nonempty) {w w' : P→NNReal}
     (s : (∑ x∈T,w x)=1) (s' : (∑ x∈T,w' x)=1) (same : w=w') :
     realizedFinMass.{u} ch h w s=realizedFinMass.{u} ch h w' s' := by subst w'; rfl

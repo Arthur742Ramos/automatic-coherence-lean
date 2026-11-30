@@ -27,7 +27,7 @@ theorem morphism_has_track {p q : Path a b} (f : PObj p ⟶ PObj q) :
 noncomputable def geomIso {p q : Path a b} (f : PObj p ⟶ PObj q) : PObj p ≅ PObj q :=
   ⟨f,Groupoid.inv f,Groupoid.comp_inv f,Groupoid.inv_comp f⟩
 
-private theorem cancel_right_before {p q r s : Path a b}
+theorem cancel_right_before {p q r s : Path a b}
     (f : PObj p ⟶ PObj q) (g : PObj q ⟶ PObj s)
     (h : PObj p ⟶ PObj r) (k : PObj r ⟶ PObj s)
     (eq : f ≫ g = h ≫ k) :
@@ -36,7 +36,7 @@ private theorem cancel_right_before {p q r s : Path a b}
   rw [Category.assoc,Category.assoc,Groupoid.inv_comp,Category.comp_id]
   exact eq
 
-private theorem cancel_left_before {p q r s : Path a b}
+theorem cancel_left_before {p q r s : Path a b}
     (f : PObj p ⟶ PObj q) (g : PObj q ⟶ PObj s)
     (h : PObj p ⟶ PObj r) (k : PObj r ⟶ PObj s)
     (eq : f ≫ g = h ≫ k) :

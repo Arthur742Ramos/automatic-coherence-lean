@@ -131,7 +131,7 @@ theorem chosen_uniform_leaf_transport {a b : K.Obj} {T U : Expr K a b} (A : Acti
   unfold u
   rw [Category.assoc,chosen_leaf_transport,←Category.assoc,←analytic_leaf_naturality,Category.assoc]
 
-private theorem route_transport_uniform {a b : K.Obj} {T U : Expr K a b} (R : Route T U) :
+theorem route_transport_uniform {a b : K.Obj} {T U : Expr K a b} (R : Route T U) :
     u T ≫ classOf (K.realizedPath2 (selected R)) =
       eqToHom (congrArg PObj (route_uniform R)) ≫ u U := by
   rw [unital_equal_duration_normal_form,←Category.assoc,Groupoid.comp_inv,Category.id_comp]

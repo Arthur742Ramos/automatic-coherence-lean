@@ -13,19 +13,19 @@ open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
 noncomputable section
 variable {K : KanComplex}
 
-private def acceleration : C(I,I) :=
+def acceleration : C(I,I) :=
   ⟨fun t => ⟨Path.Homotopy.transAssocReparamAux t,
     Path.Homotopy.transAssocReparamAux_mem_I t⟩,
     Path.Homotopy.continuous_transAssocReparamAux.subtype_mk _⟩
 
-private def accelerationPath : Path (0:I) 1 :=
+def accelerationPath : Path (0:I) 1 :=
   ⟨acceleration,Subtype.ext Path.Homotopy.transAssocReparamAux_zero,
     Subtype.ext Path.Homotopy.transAssocReparamAux_one⟩
 
-private theorem firstHalf_coe (t : I) : (firstHalf t : ℝ)=(t:ℝ)/2 := rfl
-private theorem secondHalf_coe (t : I) : (secondHalf t : ℝ)=((t:ℝ)+1)/2 := rfl
+theorem firstHalf_coe (t : I) : (firstHalf t : ℝ)=(t:ℝ)/2 := rfl
+theorem secondHalf_coe (t : I) : (secondHalf t : ℝ)=((t:ℝ)+1)/2 := rfl
 
-private theorem accel_left (t : I) : acceleration (firstHalf (firstHalf t))=firstHalf t := by
+theorem accel_left (t : I) : acceleration (firstHalf (firstHalf t))=firstHalf t := by
   apply Subtype.ext
   change Path.Homotopy.transAssocReparamAux _=_
   have h : (firstHalf (firstHalf t):ℝ)≤1/4 := by simp only [firstHalf_coe]; linarith [t.property.2]
@@ -34,7 +34,7 @@ private theorem accel_left (t : I) : acceleration (firstHalf (firstHalf t))=firs
   simp only [firstHalf_coe]
   ring
 
-private theorem accel_middle (t : I) : acceleration (firstHalf (secondHalf t))=secondHalf (firstHalf t) := by
+theorem accel_middle (t : I) : acceleration (firstHalf (secondHalf t))=secondHalf (firstHalf t) := by
   apply Subtype.ext
   change Path.Homotopy.transAssocReparamAux _=_
   have h2 : (firstHalf (secondHalf t):ℝ)≤1/2 := by
@@ -52,7 +52,7 @@ private theorem accel_middle (t : I) : acceleration (firstHalf (secondHalf t))=s
     simp only [firstHalf_coe,secondHalf_coe]
     ring
 
-private theorem accel_right (t : I) : acceleration (secondHalf t)=secondHalf (secondHalf t) := by
+theorem accel_right (t : I) : acceleration (secondHalf t)=secondHalf (secondHalf t) := by
   apply Subtype.ext
   change Path.Homotopy.transAssocReparamAux _=_
   have h : ¬ ((secondHalf t:ℝ)≤1/4) := by
@@ -95,7 +95,7 @@ theorem root_warp_compatibility {a b c d : K.Obj}
       congr 2
       ring
 
-private def standardPath : Path (0:I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
+def standardPath : Path (0:I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
 
 /-- The exact displayed reference track relation at a root rotation,
 with the actual independent associator, relative to all four sides. -/

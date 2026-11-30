@@ -50,11 +50,11 @@ theorem chamber_overlap {n : ℕ} {j k : Fin (n+1)} (z : I × (mk n).toTopObj)
     (fun p _ => zero p)
   exact left.symm.trans right
 
-private noncomputable def prismCandidate {n : ℕ} (z : I × (mk n).toTopObj) :
+noncomputable def prismCandidate {n : ℕ} (z : I × (mk n).toTopObj) :
     SSet.nnToTop.obj (orderedNerve.{u} (Fin (n+1) × Fin 2)) :=
   chamberRealization.{u} (chamber_cover z).choose ⟨z,(chamber_cover z).choose_spec⟩
 
-private theorem prismCandidate_chart {n : ℕ} (j : Fin (n+1)) (z : chamber j) :
+theorem prismCandidate_chart {n : ℕ} (j : Fin (n+1)) (z : chamber j) :
     prismCandidate.{u} z.val=chamberRealization.{u} j z :=
   chamber_overlap z.val (chamber_cover z.val).choose_spec z.property
 

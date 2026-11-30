@@ -16,7 +16,7 @@ open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory unitInterval SSet.EndpointCone
 
-private theorem cone_edge_eq (s t : I) :
+theorem cone_edge_eq (s t : I) :
     cone 1 (edgeParameter s,t)=path2Cone (s,t) := by
   apply toTopObj.ext
   funext i
@@ -39,14 +39,14 @@ variable (η : K.Path2 p q) (θ : K.Path2 q r)
 variable (ζ : K.Path2 p r)
 variable (T : K.Tetrahedron (K.reflPath2 (K.reflPath b)).toTriangle
   θ.toTriangle ζ.toTriangle η.toTriangle)
-private noncomputable abbrev tetChar := K.toSimplicialSet.characteristicMap 3 T.simplex
+noncomputable abbrev tetChar := K.toSimplicialSet.characteristicMap 3 T.simplex
 
-private theorem tet_face_eval (i : Fin 4) (z : (mk 2).toTopObj) :
+theorem tet_face_eval (i : Fin 4) (z : (mk 2).toTopObj) :
     tetChar K η θ ζ T (toTopMap (δ i) z) =
       K.toSimplicialSet.characteristicMap 2 (K.face 2 i.val T.simplex) z :=
   (K.toSimplicialSet.characteristicMap_face 2 i _ z).symm
 
-private theorem tet_apex_eval :
+theorem tet_apex_eval :
     tetChar K η θ ζ T (geometricVertex (mk 3) 0)=K.toSimplicialSet.realizedVertex a := by
   have z : toTopMap (δ (3 : Fin 4)) (geometricVertex (mk 2) 0)=geometricVertex (mk 3) 0 := by
     rw [toTopMap_geometricVertex]
@@ -58,7 +58,7 @@ private theorem tet_apex_eval :
   rw [fc,←cone_zero 1 (edgeParameter 0),cone_edge_eq,←K.realizedPath2_apply]
   exact (K.realizedPath2 η).source 0
 
-private noncomputable def pinnedComposition :
+noncomputable def pinnedComposition :
     PinnedSimplex 2 (K.toSimplicialSet.realizedVertex a) (K.toSimplicialSet.realizedVertex b) :=
   ⟨tetChar K η θ ζ T,tet_apex_eval K η θ ζ T,fun z => by
     rw [tet_face_eval]
@@ -68,11 +68,11 @@ private noncomputable def pinnedComposition :
     rw [fc]
     exact fullyDegenerate2_characteristic K b z⟩
 
-private noncomputable def family :
+noncomputable def family :
     C((mk 2).toTopObj,Path (K.toSimplicialSet.realizedVertex a) (K.toSimplicialSet.realizedVertex b)) :=
   toFamily (pinnedComposition K η θ ζ T)
 
-private theorem family_face (j : Fin 3) (s t : I) :
+theorem family_face (j : Fin 3) (s t : I) :
     family K η θ ζ T (curve j s) t =
       K.toSimplicialSet.characteristicMap 2
         (K.face 2 j.succ.val T.simplex) (path2Cone (s,t)) := by
@@ -84,21 +84,21 @@ private theorem family_face (j : Fin 3) (s t : I) :
   rw [←natural,coneHom_face,cone_edge_eq]
   exact tet_face_eval K η θ ζ T j.succ (path2Cone (s,t))
 
-private theorem family_first (s : I) :
+theorem family_first (s : I) :
     family K η θ ζ T (firstEdge s)=GeometricTrackClasses.asPath (K.realizedPath2 η) s := by
   ext t
   change family K η θ ζ T (curve 2 s) t=K.realizedPath2 η (s,t)
   rw [family_face,K.realizedPath2_apply]
   exact congrArg (fun C => K.toSimplicialSet.characteristicMap 2 C (path2Cone (s,t))) T.face3
 
-private theorem family_second (s : I) :
+theorem family_second (s : I) :
     family K η θ ζ T (secondEdge s)=GeometricTrackClasses.asPath (K.realizedPath2 θ) s := by
   ext t
   change family K η θ ζ T (curve 0 s) t=K.realizedPath2 θ (s,t)
   rw [family_face,K.realizedPath2_apply]
   exact congrArg (fun C => K.toSimplicialSet.characteristicMap 2 C (path2Cone (s,t))) T.face1
 
-private theorem family_diagonal (s : I) :
+theorem family_diagonal (s : I) :
     family K η θ ζ T (diagonal s)=GeometricTrackClasses.asPath (K.realizedPath2 ζ) s := by
   ext t
   change family K η θ ζ T (curve 1 s) t=K.realizedPath2 ζ (s,t)

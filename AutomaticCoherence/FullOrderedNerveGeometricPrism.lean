@@ -13,11 +13,11 @@ namespace SSet
 open SimplexCategory OrderedPrismMass unitInterval
 universe u
 
-private def intoFull (W : SSet.{u}) : W ⟶ (⊤ : W.Subcomplex).toSSet where
+def intoFull (W : SSet.{u}) : W ⟶ (⊤ : W.Subcomplex).toSSet where
   app _ := ↾fun x => ⟨x,trivial⟩
   naturality _ _ _ := rfl
 
-private theorem full_left (W : SSet.{u}) : intoFull W ≫ (⊤ : W.Subcomplex).ι=𝟙 _ := rfl
+theorem full_left (W : SSet.{u}) : intoFull W ≫ (⊤ : W.Subcomplex).ι=𝟙 _ := rfl
 
 /-- Specialize the exact ordinary prism to a whole ordered nerve. -/
 noncomputable def orderedNerveGeometricPrism (P : Type) [PartialOrder P] :

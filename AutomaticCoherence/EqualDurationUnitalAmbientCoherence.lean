@@ -14,7 +14,7 @@ noncomputable section
 variable {K : KanComplex}
 
 /-- The real clock has a convex relative space of comparisons. -/
-private def compareReal {x y : ℝ} {p q : Path x y} (A B : p.Homotopy q) :
+def compareReal {x y : ℝ} {p q : Path x y} (A B : p.Homotopy q) :
     A.toContinuousMap.HomotopyRel B.toContinuousMap trackBoundary := by
   let H : C(I×(I×I),ℝ) :=
     ⟨fun z => (1-(z.1:ℝ))*A z.2+(z.1:ℝ)*B z.2,by fun_prop⟩

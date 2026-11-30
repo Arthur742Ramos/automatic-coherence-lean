@@ -38,7 +38,7 @@ theorem sideChart_inj {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) :
     ∀ a, Function.Injective ((sideChart.{u} i k).app a) :=
   ordinalChart_inj ((skip_inj i).comp (pivotSlot_inj k))
 
-private theorem side_facet {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (z : Fin (d+2)) :
+theorem side_facet {d : Nat} (i : Fin (d+2)) (k : Fin (d+1)) (z : Fin (d+2)) :
     (Finset.univ.erase z).image (sideLabels i k) = (fullFacet k z).image (skip i) := by
   rw [fullFacet,Finset.image_image]
   rfl

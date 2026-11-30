@@ -37,7 +37,7 @@ def uniformLeaf {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
       have h : (len T:ℝ)≤(len T:ℝ)*(1:I) := by simp
       rw [TimedPath.eval_target _ h,TimedPath.eval_target _ h]
 
-private def stage {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (z : I×I) :
+def stage {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (z : I×I) :
     Path (K.realizedVertex a) (K.realizedVertex b) := by
   let C := lineTrack (affineClock (len T)) (clock T)
   let E : C(I,I×ℝ) := ⟨fun x => (z.2,C (z.1,x)),
@@ -48,7 +48,7 @@ private def stage {a b : K.Obj} {T U : Expr K a b} (A : Action T U) (z : I×I) :
   · change (atTime A z.2).eval (C (z.1,1))=_
     rw [C.target,TimedPath.eval_target _ le_rfl]
 
-private theorem stage_continuous {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
+theorem stage_continuous {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
     Continuous (stage A) := by
   apply Path.continuous_uncurry_iff.mp
   let C := lineTrack (affineClock (len T)) (clock T)
@@ -57,7 +57,7 @@ private theorem stage_continuous {a b : K.Obj} {T U : Expr K a b} (A : Action T 
     continuous_fst.snd.prodMk (C.continuous.comp (continuous_fst.fst.prodMk continuous_snd))
   exact (physical_continuous A).comp hg
 
-private def changingSchedule {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
+def changingSchedule {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
     ContinuousMap.Homotopy (asPath (uniformLeaf A)).toContinuousMap (asPath (geomAction A)).toContinuousMap :=
   ⟨⟨stage A,stage_continuous A⟩,by
     intro s
@@ -76,16 +76,16 @@ private def changingSchedule {a b : K.Obj} {T U : Expr K a b} (A : Action T U) :
     exact physical_evaluates A (s,t)⟩
 
 
-private def side0 : Path ((0:I),(0:I)) (0,1) :=
+def side0 : Path ((0:I),(0:I)) (0,1) :=
   ⟨⟨fun t => (0,t),continuous_const.prodMk continuous_id⟩,rfl,rfl⟩
-private def side1 : Path ((0:I),(1:I)) (1,1) :=
+def side1 : Path ((0:I),(1:I)) (1,1) :=
   ⟨⟨fun t => (t,1),continuous_id.prodMk continuous_const⟩,rfl,rfl⟩
-private def side2 : Path ((0:I),(0:I)) (1,0) :=
+def side2 : Path ((0:I),(0:I)) (1,0) :=
   ⟨⟨fun t => (t,0),continuous_id.prodMk continuous_const⟩,rfl,rfl⟩
-private def side3 : Path ((1:I),(0:I)) (1,1) :=
+def side3 : Path ((1:I),(0:I)) (1,1) :=
   ⟨⟨fun t => (1,t),continuous_const.prodMk continuous_id⟩,rfl,rfl⟩
 
-private def clockSquare : (side0.trans side1).Homotopy (side2.trans side3) := by
+def clockSquare : (side0.trans side1).Homotopy (side2.trans side3) := by
   let A := side0.trans side1
   let B := side2.trans side3
   let part (j : (I×I) → I) (h : Continuous j) : C(I×I,I) :=

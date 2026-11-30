@@ -14,7 +14,7 @@ open SimplexCategory
 local instance : SimplexCategoryGenRel.toSimplexCategory.IsEquivalence :=
   SimplexCategoryGenRel.canonical_isEquivalence
 
-private theorem nativeDegree_natural (X : SSet.{0}) {c d : SimplexCategory} (f : c⟶d)
+theorem nativeDegree_natural (X : SSet.{0}) {c d : SimplexCategory} (f : c⟶d)
     (x : (ordinaryNative X).ordinary.obj (op d)) :
     (ordinaryNative X).ordinaryDegree c.len ((ordinaryNative X).ordinary.map f.op x)=
       X.map f.op ((ordinaryNative X).ordinaryDegree d.len x) := by
@@ -52,7 +52,7 @@ noncomputable def ordinaryNativeIso (X : SSet.{0}) : (ordinaryNative X).ordinary
 
 theorem ordinaryNativeIso_map {X Y : SSet.{0}} (f : X⟶Y) :
     (ordinaryNativeMap f).ordinary≫(ordinaryNativeIso Y).hom=(ordinaryNativeIso X).hom≫f := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   exact (ordinaryNativeMap f).ordinary_degree a.unop.len x
 
 /-- Original ordinary RLP supplies the actual fixed native facet

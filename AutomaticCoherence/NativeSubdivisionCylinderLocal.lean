@@ -84,7 +84,7 @@ theorem encodedOld_iff {n : Nat} {a : SimplexCategoryᵒᵖ}
       obtain ⟨i,rfl⟩ := List.mem_ofFn.mp hv
       exact miss ((mem_support p j).mpr ⟨i,(originalSlot_footprint _ j).mp hs⟩)
 
-private theorem ordinal_composition (n : Nat) :
+theorem ordinal_composition (n : Nat) :
     orderedNerveMap.{u} (ordinalWrite n) ≫
       orderedNerveMap (ordinalRead n) = 𝟙 _ := by
   apply NatTrans.ext

@@ -14,7 +14,7 @@ structure Gauge (V : Type*) [AddCommGroup V] [Module ℝ V] where
   add_le : ∀ x y, val (x+y) ≤ val x+val y
   scale : ∀ (c : ℝ) x, val (c • x) = |c| * val x
 
-private theorem norm_sum_le (N : Gauge V) (s : Finset ι) (f : ι → V) :
+theorem norm_sum_le (N : Gauge V) (s : Finset ι) (f : ι → V) :
     N.val (∑ i ∈ s, f i) ≤ ∑ i ∈ s, N.val (f i) := by
   classical
   induction s using Finset.induction_on with
@@ -26,16 +26,16 @@ private theorem norm_sum_le (N : Gauge V) (s : Finset ι) (f : ι → V) :
 noncomputable def center (P : ι → V) (s : Finset ι) : V :=
   (s.card : ℝ)⁻¹ • ∑ i ∈ s, P i
 
-private theorem center_scale (P : ι → V) {s : Finset ι} (hs : s.Nonempty) :
+theorem center_scale (P : ι → V) {s : Finset ι} (hs : s.Nonempty) :
     (s.card : ℝ) • center P s = ∑ i ∈ s, P i := by
   have h : (s.card : ℝ) ≠ 0 := by exact_mod_cast hs.card_ne_zero
   rw [center,smul_smul,mul_inv_cancel₀ h,one_smul]
 
-private theorem sum_sub_center (P : ι → V) {s : Finset ι} (hs : s.Nonempty) :
+theorem sum_sub_center (P : ι → V) {s : Finset ι} (hs : s.Nonempty) :
     ∑ i ∈ s, (P i - center P s) = 0 := by
   rw [Finset.sum_sub_distrib,Finset.sum_const,←Nat.cast_smul_eq_nsmul ℝ,center_scale P hs,sub_self]
 
-private theorem distance_from_center (N : Gauge V) (P : ι → V) {s : Finset ι} (hs : s.Nonempty)
+theorem distance_from_center (N : Gauge V) (P : ι → V) {s : Finset ι} (hs : s.Nonempty)
     {D : ℝ} (i : ι) (hD : ∀ j ∈ s, N.val (P i - P j) ≤ D) :
     N.val (P i - center P s) ≤ D := by
   have hc : 0 < (s.card : ℝ) := by exact_mod_cast hs.card_pos

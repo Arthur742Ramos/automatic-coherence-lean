@@ -12,12 +12,12 @@ variable {P : Type} [LinearOrder P] (C : BoundedSourcePair P)
 variable {K : SSet.{u}}
 variable (g : orderedNerve.{u} C.BottomVertex ⟶ K) (f : C.topMarked.toSSet ⟶ K)
 
-private theorem mustMarked {a : SimplexCategoryᵒᵖ} (p : C.old.toSSet.obj a)
+theorem mustMarked {a : SimplexCategoryᵒᵖ} (p : C.old.toSSet.obj a)
     (notBottom : ¬∀ i, IsBottom (p.val.val.down i)) :
     C.marked (support p.val.val) :=
   p.property.resolve_left notBottom
 
-private noncomputable def oldValue (a : SimplexCategoryᵒᵖ) (p : C.old.toSSet.obj a) : K.obj a := by
+noncomputable def oldValue (a : SimplexCategoryᵒᵖ) (p : C.old.toSSet.obj a) : K.obj a := by
   classical
   exact if bottom : ∀ i, IsBottom (p.val.val.down i)
     then g.app a (C.bottomCoords p.val bottom)

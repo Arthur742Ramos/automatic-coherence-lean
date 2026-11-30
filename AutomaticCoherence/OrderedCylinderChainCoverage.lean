@@ -22,7 +22,7 @@ theorem chainWords_complete {n : Nat} {C V : List Nat}
   induction sub with
   | slnil => simp [chainWords]
   | cons x sub ih => exact List.mem_append_left _ (ih ord)
-  | cons₂ v sub ih =>
+  | cons_cons v sub ih =>
     have ord' := List.pairwise_cons.mp ord
     apply List.mem_append_right _
     exact List.mem_filterMap.mpr ⟨_,ih ord'.2,

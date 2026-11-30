@@ -46,7 +46,7 @@ theorem ordinal_right_inverse {n : Nat} (v : Code n) :
     change OrderedCylinderCertificate.base n+(v.val-OrderedCylinderCertificate.base n)=v.val
     omega
 
-private theorem code_le_iff {n : Nat} (x y : Code n) :
+theorem code_le_iff {n : Nat} (x y : Code n) :
     x ≤ y ↔ if y.val < OrderedCylinderCertificate.base n then x.val < OrderedCylinderCertificate.base n ∧ x.val &&& y.val=x.val
       else if x.val < OrderedCylinderCertificate.base n then
         ∀ i, i < n+1 → x.val.testBit i=true → i ≤ y.val-OrderedCylinderCertificate.base n

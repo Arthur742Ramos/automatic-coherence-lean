@@ -43,17 +43,17 @@ def markedPrismMap (B : Set P) : orderedNerve.{u} (↥B×Fin 2) ⟶
   app a := ↾fun p => ⟨(markedInclusion B).app a p,Or.inr (Or.inl (fun i => (p.down i).1.property))⟩
   naturality _ _ _ := rfl
 
-private def projectedBase {a : SimplexCategoryᵒᵖ}
+def projectedBase {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P×Fin 2)).obj a) : (orderedNerve.{u} P).obj a :=
   ULift.up ⟨fun i => (p.down i).1,fun _ _ e => (p.down.monotone e).1⟩
 
-private def projectedMarked {a : SimplexCategoryᵒᵖ}
+def projectedMarked {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P×Fin 2)).obj a) (h : ∀ i, (p.down i).1∈B) :
     (orderedNerve.{u} (↥B×Fin 2)).obj a :=
   ULift.up ⟨fun i => (⟨(p.down i).1,h i⟩,(p.down i).2),
     fun _ _ e => ⟨(p.down.monotone e).1,(p.down.monotone e).2⟩⟩
 
-private theorem exactlyMarked {a : SimplexCategoryᵒᵖ}
+theorem exactlyMarked {a : SimplexCategoryᵒᵖ}
     (p : (orderedNerve.{u} (P×Fin 2)).obj a) (h : ∀ i, (p.down i).1∈B)
     (bottom : ∀ i, (p.down i).2=0) :
     (OrdinalCarrierData.endpoint 0).app a
@@ -64,7 +64,7 @@ private theorem exactlyMarked {a : SimplexCategoryᵒᵖ}
   funext i
   exact Prod.ext rfl (bottom i).symm
 
-private theorem marked_if_not_bottom {a : SimplexCategoryᵒᵖ}
+theorem marked_if_not_bottom {a : SimplexCategoryᵒᵖ}
     (p : (gridLayer.{u} B 0).toSSet.obj a) (h : ¬∀ i, (p.val.down i).2=0) :
     ∀ i, (p.val.down i).1∈B := by
   rcases p.property with bottom | marked | empty
@@ -72,7 +72,7 @@ private theorem marked_if_not_bottom {a : SimplexCategoryᵒᵖ}
   · exact marked
   · exact False.elim ((Nat.not_le_of_gt (Finset.card_pos.mpr (sourceSupport_nonempty p.val))) empty)
 
-private noncomputable def boundarySlot
+noncomputable def boundarySlot
     (g : orderedNerve.{u} P ⟶ K) (h : orderedNerve.{u} (↥B×Fin 2) ⟶ K)
     (a : SimplexCategoryᵒᵖ) (p : (gridLayer.{u} B 0).toSSet.obj a) : K.obj a := by
   classical

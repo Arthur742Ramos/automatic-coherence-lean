@@ -17,7 +17,7 @@ variable {P Q : Type} [PartialOrder P] [PartialOrder Q]
 def pairOrd (f : P→o Q) : (P×Fin 2) →o (Q×Fin 2) :=
   ⟨fun p => (f p.1,p.2),fun _ _ h => ⟨f.monotone h.1,h.2⟩⟩
 
-private theorem nerveMap_comp {R : Type} [PartialOrder R] (f : P→o Q) (g : Q→o R) :
+theorem nerveMap_comp {R : Type} [PartialOrder R] (f : P→o Q) (g : Q→o R) :
     orderedNerveMap.{u} (g.comp f)=orderedNerveMap.{u} f ≫ orderedNerveMap.{u} g := rfl
 
 noncomputable def prismCharts (P : Type) [PartialOrder P]

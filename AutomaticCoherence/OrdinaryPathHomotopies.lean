@@ -17,12 +17,12 @@ def toPoint (K : SSet.{u}) : K⟶point.{u} where
   naturality _ _ _ := rfl
 
 theorem intoPoint_unique {X : SSet.{u}} (f g : X⟶point.{u}) : f=g := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   change (f.app a x : PUnit.{u+1})=(g.app a x : PUnit.{u+1})
   exact @Subsingleton.elim PUnit.{u+1} inferInstance _ _
 
 theorem intoPointPath_unique {X : SSet.{u}} (f g : X⟶pathObject point.{u}) : f=g := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   exact intoPoint_unique _ _
 
 theorem point_horns (K : SSet.{u}) [SSet.KanComplex K] (d : Nat) (i : Fin (d+2)) :

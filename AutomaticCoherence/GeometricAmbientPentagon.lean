@@ -11,37 +11,37 @@ open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack
 open unitInterval GeometricTrackClasses
 
-private noncomputable def quarter : I := ⟨1/4,by norm_num,by norm_num⟩
-private noncomputable def threeQuarter : I := ⟨3/4,by norm_num,by norm_num⟩
+noncomputable def quarter : I := ⟨1/4,by norm_num,by norm_num⟩
+noncomputable def threeQuarter : I := ⟨3/4,by norm_num,by norm_num⟩
 
-private noncomputable def segment (a b : I) : Path a b where
+noncomputable def segment (a b : I) : Path a b where
   toFun t := linearInterval (t,(a,b))
   continuous_toFun := linearInterval.continuous.comp (continuous_id.prodMk continuous_const)
   source' := linearInterval_zero a b
   target' := linearInterval_one a b
 
-private theorem segment_value (a b t : I) :
+theorem segment_value (a b t : I) :
     ((segment a b t : I):ℝ)=(1-(t:ℝ))*(a:ℝ)+(t:ℝ)*(b:ℝ) := rfl
 
-private theorem quarter₀ (t : I) : segment 0 quarter t=firstHalf (firstHalf t) := by
+theorem quarter₀ (t : I) : segment 0 quarter t=firstHalf (firstHalf t) := by
   apply Subtype.ext
   rw [segment_value]
   change (1-(t:ℝ))*0+(t:ℝ)*(1/4) = ((t:ℝ)/2)/2
   ring
 
-private theorem quarter₁ (t : I) : segment quarter half t=firstHalf (secondHalf t) := by
+theorem quarter₁ (t : I) : segment quarter half t=firstHalf (secondHalf t) := by
   apply Subtype.ext
   rw [segment_value]
   change (1-(t:ℝ))*(1/4)+(t:ℝ)*(1/2) = (((t:ℝ)+1)/2)/2
   ring
 
-private theorem quarter₂ (t : I) : segment half threeQuarter t=secondHalf (firstHalf t) := by
+theorem quarter₂ (t : I) : segment half threeQuarter t=secondHalf (firstHalf t) := by
   apply Subtype.ext
   rw [segment_value]
   change (1-(t:ℝ))*(1/2)+(t:ℝ)*(3/4) = (((t:ℝ)/2)+1)/2
   ring
 
-private theorem quarter₃ (t : I) : segment threeQuarter 1 t=secondHalf (secondHalf t) := by
+theorem quarter₃ (t : I) : segment threeQuarter 1 t=secondHalf (secondHalf t) := by
   apply Subtype.ext
   rw [segment_value]
   change (1-(t:ℝ))*(3/4)+(t:ℝ)*1 = ((((t:ℝ)+1)/2)+1)/2

@@ -14,7 +14,7 @@ open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 noncomputable section
 local instance (k : Nat) : LinearOrder (L k) := stageOrder k
 
-private theorem lastChild_is_marked {k : Nat} {a : SimplexCategoryᵒᵖ}
+theorem lastChild_is_marked {k : Nat} {a : SimplexCategoryᵒᵖ}
     (p : (Marked.{u} (k+1)).toSSet.obj a) :
     (toPreviousBottom k).app a p.val∈(BottomMarked k).obj a := by
   obtain ⟨i,W,⟨V,prev,chain⟩,sub⟩ := p.property
@@ -28,7 +28,7 @@ def toPreviousBottomMarked (k : Nat) :
   app a := ↾fun p => ⟨(toPreviousBottom k).app a p.val,lastChild_is_marked p⟩
   naturality _ _ _ := rfl
 
-private theorem markedFromBottom {k : Nat} {a : SimplexCategoryᵒᵖ}
+theorem markedFromBottom {k : Nat} {a : SimplexCategoryᵒᵖ}
     (p : (BottomMarked.{u} k).toSSet.obj a) :
     (fromPreviousBottom k).app a p.val∈(Marked (k+1)).obj a := by
   let q := ((fromPreviousBottom k).app a p.val).val

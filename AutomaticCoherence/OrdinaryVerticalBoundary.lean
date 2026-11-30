@@ -21,7 +21,7 @@ def spatialProjection (n : Nat) : Prism.{u} (mk n) ⟶ Δ[n] where
   app _ := projectedLabel
   naturality _ _ _ := rfl
 
-private theorem spatialProjection_end_one (n : Nat) :
+theorem spatialProjection_end_one (n : Nat) :
     (mapOfCell (Δ[n] : SSet.{u}) n (spatialProjection n)) ≫ eval _ 1=𝟙 _ := by
   apply NatTrans.ext
   funext a

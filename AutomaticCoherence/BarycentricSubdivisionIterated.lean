@@ -27,7 +27,7 @@ def Descendant (s : Finset ι) : (k : ℕ) → Finset (Label ι k) → Prop
   | 0, t => t=s
   | k+1, t => ∃ p : Finset (Label ι k), Descendant s k p ∧ FaceChain p t
 
-private theorem chain_card {α : Type*} {s : Finset α} {C : Finset (Finset α)}
+theorem chain_card {α : Type*} {s : Finset α} {C : Finset (Finset α)}
     (hC : FaceChain s C) : C.card ≤ s.card := by
   classical
   rw [←Finset.card_range s.card]
@@ -47,7 +47,7 @@ private theorem chain_card {α : Type*} {s : Finset α} {C : Finset (Finset α)}
     · exact Finset.eq_of_subset_of_card_le l e'.ge
     · exact (Finset.eq_of_subset_of_card_le r e'.le).symm
 
-private theorem gauge_neg (N : Gauge V) (x : V) : N.val (-x) = N.val x := by
+theorem gauge_neg (N : Gauge V) (x : V) : N.val (-x) = N.val x := by
   rw [←neg_one_smul ℝ x,N.scale]
   simp
 

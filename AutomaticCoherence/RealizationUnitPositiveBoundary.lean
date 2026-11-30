@@ -18,7 +18,7 @@ namespace SSet
 open SimplexCategory unitInterval OrdinaryKanMappingPath
 universe u
 
-private noncomputable def cellChar {X : SSet.{u}} {n : ℕ} (T : X.obj (op (mk n))) :
+noncomputable def cellChar {X : SSet.{u}} {n : ℕ} (T : X.obj (op (mk n))) :
     Δ[n] ⟶ X where
   app _ := ↾fun x => X.map (stdSimplex.objEquiv x).op T
   naturality a b f := by
@@ -28,9 +28,9 @@ private noncomputable def cellChar {X : SSet.{u}} {n : ℕ} (T : X.obj (op (mk n
     rw [op_comp,FunctorToTypes.map_comp_apply]
     rfl
 
-private theorem cellChar_of_map {X : SSet.{u}} {n : ℕ} (F : Δ[n] ⟶ X) :
+theorem cellChar_of_map {X : SSet.{u}} {n : ℕ} (F : Δ[n] ⟶ X) :
     cellChar (F.app _ (stdSimplex.objEquiv.symm (𝟙 (mk n))))=F := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   let f := stdSimplex.objEquiv x
   let j := stdSimplex.objEquiv.{u}.symm (𝟙 (mk n))
   have H := ConcreteCategory.congr_hom (F.naturality f.op) j
@@ -42,11 +42,11 @@ private theorem cellChar_of_map {X : SSet.{u}} {n : ℕ} (F : Δ[n] ⟶ X) :
   rw [J] at H
   exact H.symm
 
-private theorem b_ext {X : SSet.{u}} {m : ℕ}
+theorem b_ext {X : SSet.{u}} {m : ℕ}
     (a : X.obj (op (mk (m+1)))) (b : (SSet.boundary.{u} (m+1)).toSSet ⟶ X)
     (ha : ∀ i, X.map (δ i).op a=b.app _ (OrdinaryBoundaryData.facetID i)) :
     (SSet.boundary.{u} (m+1)).ι≫cellChar a=b := by
-  apply NatTrans.ext; funext d p
+  apply NatTrans.ext; funext d; ext p
   obtain ⟨i,g,e⟩ := boundary_has_facet p
   have cap : ((SSet.boundary.{u} (m+1)).toSSet).map g.op (OrdinaryBoundaryData.facetID i)=p := by
     apply Subtype.ext; apply stdSimplex.objEquiv.injective
@@ -126,7 +126,7 @@ theorem strict_side_of_geometric_relative_unit (X : SSet.{u}) (m : ℕ)
       erw [if_pos rfl,e₀,eN,X.realizationUnit_characteristic]
     change W≫eval (TopCat.nnToSSet.obj Y) 0=cellChar a≫j
     rw [e]
-    apply NatTrans.ext; funext d x
+    apply NatTrans.ext; funext d; ext x
     exact (ConcreteCategory.congr_hom (j.naturality (stdSimplex.objEquiv x).op) a).symm
   · change W≫eval (TopCat.nnToSSet.obj Y) 1=target
     rw [←tChar]

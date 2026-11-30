@@ -8,7 +8,7 @@ open CategoryTheory
 namespace SimplexCategoryGenRel
 open scoped Simplicial
 
-private theorem fullByDimension (N : Nat) :
+theorem fullByDimension (N : Nat) :
     ∀ (m n : Nat), m+n=N → ∀ h : SimplexCategory.mk m ⟶ SimplexCategory.mk n,
       ∃ f : mk m ⟶ mk n, toSimplexCategory.map f = h := by
   induction N using Nat.strong_induction_on with

@@ -37,7 +37,7 @@ theorem end_coverage {X : SSet.{u}} {a : SimplexCategoryᵒᵖ} (p : (cylinderEn
 
 theorem end_maps_ext {X Y : SSet.{u}} {f g : (cylinderEnds X).toSSet⟶Y}
     (e : ∀ t, endInCylinder X t≫f=endInCylinder X t≫g) : f=g := by
-  apply NatTrans.ext; funext a p
+  apply NatTrans.ext; funext a; ext p
   have q : f.app a ((endInCylinder X (endIndex p)).app a p.val.1)=
       g.app a ((endInCylinder X (endIndex p)).app a p.val.1) :=
     ConcreteCategory.congr_hom (NatTrans.congr_app (e (endIndex p)) a) p.val.1
@@ -104,7 +104,7 @@ def cylinderMax (X : SSet.{u}) : cylinder (cylinder X)⟶cylinder X where
 
 theorem max_bottom (X : SSet.{u}) :
     atTime (cylinder X) 0≫cylinderMax X=𝟙 _ := by
-  apply NatTrans.ext; funext a q; apply Prod.ext
+  apply NatTrans.ext; funext a; ext q; apply Prod.ext
   · rfl
   · apply ULift.ext; apply OrderHom.ext; funext k
     change max (q.2.down k) 0=q.2.down k
@@ -112,7 +112,7 @@ theorem max_bottom (X : SSet.{u}) :
 
 theorem max_top (X : SSet.{u}) :
     atTime (cylinder X) 1≫cylinderMax X=cylinderProj X≫atTime X 1 := by
-  apply NatTrans.ext; funext a q; apply Prod.ext
+  apply NatTrans.ext; funext a; ext q; apply Prod.ext
   · rfl
   · apply ULift.ext; apply OrderHom.ext; funext k
     change max (q.2.down k) 1=1
@@ -127,8 +127,8 @@ def cylinderMap {X Y : SSet.{u}} (f : X⟶Y) : cylinder X⟶cylinder Y where
 
 theorem curry_pre {X Y Z : SSet.{u}} (f : X⟶Y) (F : cylinder Y⟶Z) :
     pathCurry (cylinderMap f≫F)=f≫pathCurry F := by
-  apply NatTrans.ext; funext a x
-  apply NatTrans.ext; funext b q
+  apply NatTrans.ext; funext a; ext x
+  apply NatTrans.ext; funext b; ext q
   let g := (projection (a:=b.unop) (b:=a.unop) q).op
   have nat := ConcreteCategory.congr_hom (f.naturality g) x
   change f.app b (X.map g x)=Y.map g (f.app a x) at nat
@@ -136,7 +136,7 @@ theorem curry_pre {X Y Z : SSet.{u}} (f : X⟶Y) (F : cylinder Y⟶Z) :
 
 theorem max_side_zero (X : SSet.{u}) :
     cylinderMap (atTime X 0)≫cylinderMax X=𝟙 _ := by
-  apply NatTrans.ext; funext a q; apply Prod.ext
+  apply NatTrans.ext; funext a; ext q; apply Prod.ext
   · rfl
   · apply ULift.ext; apply OrderHom.ext; funext k
     change max 0 (q.2.down k)=q.2.down k
@@ -144,7 +144,7 @@ theorem max_side_zero (X : SSet.{u}) :
 
 theorem max_side_one (X : SSet.{u}) :
     cylinderMap (atTime X 1)≫cylinderMax X=cylinderProj X≫atTime X 1 := by
-  apply NatTrans.ext; funext a q; apply Prod.ext
+  apply NatTrans.ext; funext a; ext q; apply Prod.ext
   · rfl
   · apply ULift.ext; apply OrderHom.ext; funext k
     change max 1 (q.2.down k)=1

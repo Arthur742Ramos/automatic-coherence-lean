@@ -21,7 +21,7 @@ theorem labelFinite (n k : Nat) : Finite (L n k) := by
     letI := Fintype.ofFinite (L n k)
     infer_instance
 
-private noncomputable def childRank (n k : Nat) :
+noncomputable def childRank (n k : Nat) :
     Finset (L n k) → Lex (Nat × Nat) := by
   classical
   letI : Finite (Finset (L n k)) := labelFinite n (k+1)
@@ -29,7 +29,7 @@ private noncomputable def childRank (n k : Nat) :
   let e := Fintype.equivFin (Finset (L n k))
   exact fun F => toLex (F.card,(e F).val)
 
-private theorem childRank_injective (n k : Nat) : Function.Injective (childRank n k) := by
+theorem childRank_injective (n k : Nat) : Function.Injective (childRank n k) := by
   classical
   intro F G e
   unfold childRank at e

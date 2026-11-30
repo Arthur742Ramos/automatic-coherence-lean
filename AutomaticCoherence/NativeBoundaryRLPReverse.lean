@@ -10,17 +10,17 @@ open CategoryTheory Opposite Simplicial
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory
 
-private def idLabel (n : Nat) : (Δ[n] : SSet.{0}).obj (op (SimplexCategory.mk n)) := SSet.stdSimplex.objEquiv.symm (𝟙 _)
+def idLabel (n : Nat) : (Δ[n] : SSet.{0}).obj (op (SimplexCategory.mk n)) := SSet.stdSimplex.objEquiv.symm (𝟙 _)
 
-private theorem opp_label (n : Nat) {a : SimplexCategory} (f : a⟶SimplexCategory.mk n) :
+theorem opp_label (n : Nat) {a : SimplexCategory} (f : a⟶SimplexCategory.mk n) :
     (Δ[n] : SSet.{0}).map f.op (idLabel n)=SSet.stdSimplex.objEquiv.symm f := by
   apply SSet.stdSimplex.objEquiv.injective
   change SSet.stdSimplex.objEquiv.{0} (SSet.stdSimplex.objEquiv.{0}.symm (f≫𝟙 _))=_
   rw [Category.comp_id]
 
-private theorem eq_on_characteristic {X : SSet.{0}} {n : Nat} {F G : Δ[n]⟶X}
+theorem eq_on_characteristic {X : SSet.{0}} {n : Nat} {F G : Δ[n]⟶X}
     (h : F.app _ (idLabel n)=G.app _ (idLabel n)) : F=G := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   let f := SSet.stdSimplex.objEquiv x
   have e : (Δ[n] : SSet.{0}).map f.op (idLabel n)=x := by
     rw [opp_label,Equiv.symm_apply_apply]
@@ -32,24 +32,24 @@ private theorem eq_on_characteristic {X : SSet.{0}} {n : Nat} {F G : Δ[n]⟶X}
   rw [e] at g'
   exact f'.trans g'.symm
 
-private def fromLabel {Y : SSet.{0}} {n : Nat} (y : Y.obj (op (SimplexCategory.mk n))) : Δ[n]⟶Y where
+def fromLabel {Y : SSet.{0}} {n : Nat} (y : Y.obj (op (SimplexCategory.mk n))) : Δ[n]⟶Y where
   app _ := ↾fun x => Y.map (SSet.stdSimplex.objEquiv x).op y
   naturality a b f := by
     ext x
     change Y.map (f.unop≫SSet.stdSimplex.objEquiv x).op y=Y.map f (Y.map _ y)
     rw [op_comp,FunctorToTypes.map_comp_apply]; rfl
 
-private theorem fromLabel_at {Y : SSet.{0}} {n : Nat} (y : Y.obj (op (SimplexCategory.mk n))) :
+theorem fromLabel_at {Y : SSet.{0}} {n : Nat} (y : Y.obj (op (SimplexCategory.mk n))) :
     (fromLabel y).app _ (idLabel n)=y := by
   change Y.map (SSet.stdSimplex.objEquiv (idLabel n)).op y=y
   unfold idLabel
   rw [Equiv.apply_symm_apply,op_id,FunctorToTypes.map_id_apply]
 
-private theorem facet_id_characteristic {n : Nat} (i : Fin (n+2)) :
+theorem facet_id_characteristic {n : Nat} (i : Fin (n+2)) :
     ((Δ[n+1] : SSet.{0}).map (δ i).op (idLabel (n+1)))=
     (SSet.OrdinaryBoundaryData.facetID.{0} i).val := opp_label (n+1) (δ i)
 
-private theorem facet_overlap_id {n : Nat} {i j : Fin (n+3)}
+theorem facet_overlap_id {n : Nat} {i j : Fin (n+3)}
     (ij : i < j) :
     (∂Δ[n+2]).toSSet.map (δ (⟨i.val,by have := j.isLt; change i.val < j.val at ij; omega⟩ :
       Fin (n+2))).op (SSet.OrdinaryBoundaryData.facetID.{0} j)=
@@ -66,10 +66,10 @@ private theorem facet_overlap_id {n : Nat} {i j : Fin (n+3)}
   have ab : a ≤ b := by change i.val ≤ j.val-1; have e : i.val < j.val := ij; omega
   rw [Equiv.apply_symm_apply,Equiv.apply_symm_apply,←ha,←hb,δ_comp_δ ab]
 
-private theorem boundary_maps_ext {X : SSet.{0}} {n : Nat} {F G : (∂Δ[n+1]).toSSet⟶X}
+theorem boundary_maps_ext {X : SSet.{0}} {n : Nat} {F G : (∂Δ[n+1]).toSSet⟶X}
     (h : ∀ i, F.app _ (SSet.OrdinaryBoundaryData.facetID.{0} i)=
       G.app _ (SSet.OrdinaryBoundaryData.facetID.{0} i)) : F=G := by
-  apply NatTrans.ext; funext a x
+  apply NatTrans.ext; funext a; ext x
   obtain ⟨i,f,ef⟩ := SSet.boundary_has_facet x
   let z := SSet.OrdinaryBoundaryData.facetID.{0} i
   have eq : (∂Δ[n+1]).toSSet.map f.op z=x := by
@@ -98,7 +98,7 @@ theorem NativeSimplicialMap.ordinary_rlp_of_boundaryLifts {S T : SimplicialSet}
     let x' := (S.ordinaryDegree 0).symm x
     let F := fromLabel x'
     refine ⟨⟨F,?_,?_⟩⟩
-    · apply NatTrans.ext; funext a z
+    · apply NatTrans.ext; funext a; ext z
       have absent := z.property
       apply False.elim
       apply absent
