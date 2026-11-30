@@ -8,7 +8,7 @@ public import AutomaticCoherence.HigherLambdaModel.Lambda.VerticalClasses
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private def fillFourOther (K : KanComplex) (m : Nat) (hm : m≤4)
+def fillFourOther (K : KanComplex) (m : Nat) (hm : m≤4)
     (facets : Nat → K.Simplex 3)
     (compat : ∀ i j, i≤4 → j≤4 → i≠m → j≠m → i<j →
       K.face 2 i (facets j) = K.face 2 (j-1) (facets i)) :
@@ -211,7 +211,7 @@ def KanComplex.rightUnitorTransfer (K : KanComplex) {a b : K.Obj}
   · exact (K.face_face 2 F.val (i:=2) (j:=3) (by omega) (by omega)).symm.trans
       ((congrArg (K.face 2 2) h4).trans D.face2)
 
-private noncomputable def doubleSymm (K : KanComplex) {a b : K.Obj}
+noncomputable def doubleSymm (K : KanComplex) {a b : K.Obj}
     {p q : K.PathSpace a b} (η : K.Path2 p q) :
     K.Path3 (K.symmPath2 (K.symmPath2 η)) η := by
   open VerticalClasses in

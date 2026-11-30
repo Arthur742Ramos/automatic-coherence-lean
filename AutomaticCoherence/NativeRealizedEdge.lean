@@ -17,6 +17,9 @@ noncomputable def edgeParameter (t : I) : (SimplexCategory.mk 1).toTopObj :=
 
 private theorem toNNReal_zero : toNNReal (0 : I) = 0 := by ext; simp
 private theorem toNNReal_one : toNNReal (1 : I) = 1 := by ext; simp
+private theorem toTopObjOneHomeo_symm_coe (x : I) :
+    ((SimplexCategory.toTopObjOneHomeo.symm x : (SimplexCategory.mk 1).toTopObj) :
+      ToType (SimplexCategory.mk 1) → NNReal) = ![toNNReal x, toNNReal (σ x)] := rfl
 
 theorem edgeParameter_zero :
     edgeParameter 0 =
@@ -24,9 +27,9 @@ theorem edgeParameter_zero :
         (default : (SimplexCategory.mk 0).toTopObj) := by
   apply SimplexCategory.toTopObj.ext
   funext i
-  fin_cases i <;> simp [edgeParameter, SimplexCategory.toTopObjOneHomeo,
+  fin_cases i <;> simp [edgeParameter, toTopObjOneHomeo_symm_coe,
     SimplexCategory.coe_toTopMap, Finset.sum_filter,
-    toNNReal_zero, toNNReal_one] <;> decide
+    toNNReal_zero, toNNReal_one] <;> first | rfl | (intro h; cases h)
 
 theorem edgeParameter_one :
     edgeParameter 1 =
@@ -34,9 +37,9 @@ theorem edgeParameter_one :
         (default : (SimplexCategory.mk 0).toTopObj) := by
   apply SimplexCategory.toTopObj.ext
   funext i
-  fin_cases i <;> simp [edgeParameter, SimplexCategory.toTopObjOneHomeo,
+  fin_cases i <;> simp [edgeParameter, toTopObjOneHomeo_symm_coe,
     SimplexCategory.coe_toTopMap, Finset.sum_filter,
-    toNNReal_zero, toNNReal_one] <;> decide
+    toNNReal_zero, toNNReal_one] <;> first | rfl | (intro h; cases h)
 
 noncomputable def SimplicialSet.realizedVertex (S : SimplicialSet) (a : S.Obj) : S.realization :=
   S.characteristic 0 a (ULift.up (default : (SimplexCategory.mk 0).toTopObj))

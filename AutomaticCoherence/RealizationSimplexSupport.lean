@@ -86,7 +86,7 @@ theorem exists_positive_nondegenerate_characteristic_preimage
   suffices impossible : ∀ (l : Nat) (x' : X.obj (op (SimplexCategory.mk l)))
       (t' : (SimplexCategory.mk l).toTopObj) (j' : Fin (l+1)),
       X.characteristicMapAt _ x' t' = p → t'.val j' = 0 →
-      (∀ m, good m → l≤m) → False by
+      (∀ m, good m → l ≤ m) → False by
     exact impossible n x t j ht hz (fun _ h => Nat.find_min' ex h)
   intro l
   cases l with
