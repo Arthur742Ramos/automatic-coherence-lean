@@ -26,7 +26,7 @@ namespace ThinSkeletonGluing
 open SimplexCategory
 variable {X : SSet.{u}} {n : Nat} {T : Type*} [TopologicalSpace T] (B : ThinSkeletonGluing X n T)
 
-private noncomputable def fatData : FatSkeletonGluing X n T where
+noncomputable def fatData : FatSkeletonGluing X n T where
   old := B.old.comp (X.nativeSkeleton n).toSSet.fatToOrdinary
   chart y := (B.chart y).comp (standardFatProjection (n+1))
   agree y z := by
@@ -35,11 +35,11 @@ private noncomputable def fatData : FatSkeletonGluing X n T where
     rw [←standardThinProjection_fat,fatToOrdinary_map,fatToOrdinary_map]
     exact B.agree y _
 
-private noncomputable def appChart (a : SimplexCategory)
+noncomputable def appChart (a : SimplexCategory)
     (x : (X.nativeSkeleton (n+1)).toSSet.obj (op a)) : C(a.toTopObj,T) :=
   B.fatData.descend.comp ((X.nativeSkeleton (n+1)).toSSet.fatCharacteristicAt a x)
 
-private theorem appChart_old {a : SimplexCategory} (x : (X.nativeSkeleton n).toSSet.obj (op a))
+theorem appChart_old {a : SimplexCategory} (x : (X.nativeSkeleton n).toSSet.obj (op a))
     (p : a.toTopObj) :
     B.appChart a ((X.nativeSkeletonStep n).app (op a) x) p =
       B.old ((X.nativeSkeleton n).toSSet.characteristicMapAt a x p) := by
@@ -49,7 +49,7 @@ private theorem appChart_old {a : SimplexCategory} (x : (X.nativeSkeleton n).toS
       F ((X.nativeSkeleton n).toSSet.fatCharacteristic x p)) B.fatData.descend_old
     exact H
 
-private theorem appChart_top {a : SimplexCategory} (y : X.nonDegenerate (n+1))
+theorem appChart_top {a : SimplexCategory} (y : X.nonDegenerate (n+1))
     (f : a ⟶ SimplexCategory.mk (n+1)) (p : a.toTopObj) :
     B.appChart a ((X.nativeSkeletonTopChart y).app (op a) (stdSimplex.objEquiv.symm f)) p =
       B.chart y (toTopMap f p) := by
@@ -59,7 +59,7 @@ private theorem appChart_top {a : SimplexCategory} (y : X.nonDegenerate (n+1))
       F ((StdBlockSimplex (n+1)).fatCharacteristic (stdBlockLabel f) p)) (B.fatData.descend_top y)
     exact H
 
-private noncomputable def chartData : RealizationChartMap (X.nativeSkeleton (n+1)).toSSet T where
+noncomputable def chartData : RealizationChartMap (X.nativeSkeleton (n+1)).toSSet T where
   chart := B.appChart
   agree {a b} f x p := by
     let H := (X.nativeSkeleton (n+1)).toSSet
