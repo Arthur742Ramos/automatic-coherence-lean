@@ -83,10 +83,10 @@ def lift_unit_L {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitL T) := by
     apply Path.ext
     funext t
     change ((Path.refl 0).trans g) t=clock (.node .unit T) t
-    rw [clock,Path.trans_apply,Path.trans_apply]
+    erw [clock,Path.trans_apply,Path.trans_apply]
     split_ifs
     · rfl
-    · rw [shifted_clock_eval]
+    · erw [shifted_clock_eval]
       simp [len,g]
   have e1 : g.cast rfl h.symm=castClock (route_len (Route.unitL T)) (clock T) := Path.ext rfl
   refine ⟨(castEnd h H).cast e0 e1,?_,?_⟩
@@ -108,10 +108,10 @@ def lift_unit_R {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitR T) := by
     apply Path.ext
     funext t
     change (g.trans (Path.refl (len T : ℝ))) t=clock (.node T .unit) t
-    rw [clock,Path.trans_apply,Path.trans_apply]
+    erw [clock,Path.trans_apply,Path.trans_apply]
     split_ifs
     · rfl
-    · rw [shifted_clock_eval]
+    · erw [shifted_clock_eval]
       change (len T:ℝ)=(len T:ℝ)+0
       rw [add_zero]
   have e1 : g.cast rfl h.symm=castClock (route_len (Route.unitR T)) (clock T) := Path.ext rfl
@@ -139,13 +139,13 @@ def lift_assoc {a b c d : K.Obj} (L : Expr K a b) (M : Expr K b c) (N : Expr K c
     apply Path.ext
     funext t
     change (p.trans (q.trans r)) t = (clock U) t
-    rw [clock,Path.trans_apply,Path.trans_apply]
+    erw [clock,Path.trans_apply,Path.trans_apply]
     split_ifs
     · rfl
-    · rw [shifted_clock_eval,clock,Path.trans_apply,Path.trans_apply]
+    · erw [shifted_clock_eval,clock,Path.trans_apply,Path.trans_apply]
       split_ifs
-      · rw [shifted_clock_eval]
-      · rw [shifted_clock_eval,shifted_clock_eval]
+      · erw [shifted_clock_eval]
+      · erw [shifted_clock_eval,shifted_clock_eval]
         simp [len,Nat.cast_add,add_assoc]
   refine ⟨(Path.Homotopy.transAssoc p q r).cast e0 e1,?_,?_⟩
   · intro z
@@ -157,12 +157,16 @@ def lift_assoc {a b c d : K.Obj} (L : Expr K a b) (M : Expr K b c) (N : Expr K c
       exact ⟨e.1,by linarith [e.2,Nat.cast_nonneg (α:=ℝ) (len M),Nat.cast_nonneg (α:=ℝ) (len N)]⟩
     · intro t
       have e := clock_range M t
-      simp only [q,shifted_clock_eval,T,len,Nat.cast_add]
+      simp only [q]
+      erw [shifted_clock_eval]
+      simp only [T,len,Nat.cast_add]
       exact ⟨by linarith [e.1,Nat.cast_nonneg (α:=ℝ) (len L)],
         by linarith [e.2,Nat.cast_nonneg (α:=ℝ) (len N)]⟩
     · intro t
       have e := clock_range N t
-      simp only [r,shifted_clock_eval,T,len,Nat.cast_add]
+      simp only [r]
+      erw [shifted_clock_eval]
+      simp only [T,len,Nat.cast_add]
       exact ⟨by linarith [e.1,Nat.cast_nonneg (α:=ℝ) (len L),Nat.cast_nonneg (α:=ℝ) (len M)],
         by linarith [e.2]⟩
   · intro z
