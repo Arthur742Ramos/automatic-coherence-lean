@@ -79,7 +79,7 @@ theorem realizeSingularBoundarySide_eval {Y : TopCat.{u}} {m d : ℕ}
   rw [e]
   obtain ⟨k,q,y,eq⟩ := (Prism.{u} (mk d)).exists_characteristic_preimage P
   rw [←eq,characteristicMapAt_map,singularEvaluator_chart,singularEvaluator_chart]
-  have hh := congrFun (congrArg (fun s => s.app (op (mk k))) (toSide_uncurry H b)) q
+  have hh := ConcreteCategory.congr_hom (NatTrans.congr_app (toSide_uncurry H b) (op (mk k))) q
   exact congrArg (fun c => (Y.nnToSSetObjEquiv _ c) y) hh
 
 theorem singularPrismRealization_endpoint {Y : TopCat.{u}} {d : ℕ}

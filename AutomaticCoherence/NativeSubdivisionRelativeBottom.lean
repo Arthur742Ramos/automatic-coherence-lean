@@ -81,6 +81,6 @@ theorem projectedMarkedTop_top {a : SimplexCategoryᵒᵖ} (p : C.topMarked.toSS
     (m : C.marked (support (C.topToCylinder.app a p.val).val)) :
     C.projectedMarkedTop (C.topToCylinder.app a p.val) m=p := by
   apply Subtype.ext
-  exact congrFun (congrArg (fun H => H.app a) C.topRetracts) p.val
+  exact ConcreteCategory.congr_hom (NatTrans.congr_app C.topRetracts a) p.val
 
 end SSet.NativeSubdivisionCylinder.SourcePair

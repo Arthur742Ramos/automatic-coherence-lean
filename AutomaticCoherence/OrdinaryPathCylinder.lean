@@ -22,11 +22,11 @@ def cylinder (X : SSet.{u}) : SSet.{u} where
   map f := ↾fun v => (X.map f v.1,ULift.up (timeMap f v.2.down))
   map_id a := by
     ext v; apply Prod.ext
-    · exact congrFun (X.map_id a) v.1
+    · exact ConcreteCategory.congr_hom (X.map_id a) v.1
     · rfl
   map_comp f g := by
     ext v; apply Prod.ext
-    · exact congrFun (X.map_comp f g) v.1
+    · exact ConcreteCategory.congr_hom (X.map_comp f g) v.1
     · rfl
 
 def atTime (X : SSet.{u}) (t : Fin 2) : X⟶cylinder X where
@@ -50,7 +50,7 @@ def pathUncurry {X Y : SSet.{u}} (H : X⟶pathObject Y) : cylinder X⟶Y where
 
 def pathCurry {X Y : SSet.{u}} (F : cylinder X⟶Y) : X⟶pathObject Y where
   app a := ↾fun x =>
-    { app := fun b p => F.app b (X.map (projection (a:=b.unop) (b:=a.unop) p).op x,
+    { app := fun b => ↾fun p => F.app b (X.map (projection (a:=b.unop) (b:=a.unop) p).op x,
         ULift.up (time (a:=b.unop) (b:=a.unop) p))
       naturality := by
         intro b c f

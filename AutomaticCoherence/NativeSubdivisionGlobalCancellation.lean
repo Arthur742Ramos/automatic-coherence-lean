@@ -72,7 +72,7 @@ theorem localExtension {n : Nat} (dim : n≤3) (f : (C.datum.layer C.old n).toSS
   intro a p oldp
   let q := (C.chartInverse h).app a p
   have qold : q∈(nativeOld n).obj a := C.old_in_chart h notMarked p oldp
-  have equal := congrFun (congrArg (fun M => M.app a) hg) ⟨q,qold⟩
+  have equal := ConcreteCategory.congr_hom (NatTrans.congr_app hg a) ⟨q,qold⟩
   have back : ((C.oldRestriction h valid).app a ⟨q,qold⟩).val=p.val :=
     congrArg Subtype.val (C.chart_inverse h valid p)
   exact equal.trans (congrArg (f.app a) (Subtype.ext back))
@@ -101,7 +101,7 @@ theorem extendGlobalCylinder (f : C.old.toSSet ⟶ K) :
     ∃ g : C.cylinder.toSSet ⟶ K, C.old.ι ≫ g=f := by
   obtain ⟨g,hg⟩ := C.extendLayers 4 le_rfl f
   let hi : C.cylinder.toSSet ⟶ (C.datum.layer C.old 4).toSSet :=
-    { app := fun a p => ⟨p,Or.inr (C.dimension _ p.property)⟩
+    { app := fun a => ↾fun p => ⟨p,Or.inr (C.dimension _ p.property)⟩
       naturality := fun _ _ _ => rfl }
   exact ⟨hi ≫ g,hg⟩
 

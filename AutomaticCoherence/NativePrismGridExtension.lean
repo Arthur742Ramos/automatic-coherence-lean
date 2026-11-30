@@ -92,7 +92,7 @@ theorem gridBoundaryMaps
     rw [←exactlyMarked p mark bottom]
     let w : (orderedNerve.{u} ↥B).obj a :=
       ULift.up ⟨fun i => (⟨(p.down i).1,mark i⟩ : ↥B),fun _ _ e => (p.down.monotone e).1⟩
-    exact congrFun (congrArg (fun M => M.app a) overlap) w
+    exact ConcreteCategory.congr_hom (NatTrans.congr_app overlap a) w
   let old : (gridLayer.{u} B 0).toSSet ⟶ K :=
     { app := boundarySlot g h
       naturality := by
@@ -147,7 +147,7 @@ theorem extendGridPrism (N : Nat)
   obtain ⟨old,hbottom,hmarked⟩ := gridBoundaryMaps g h overlap
   obtain ⟨glued,hglued⟩ := gridSteps N old
   let whole : orderedNerve.{u} (P×Fin 2) ⟶ (gridLayer.{u} B N).toSSet :=
-    { app := fun a p => ⟨p,Or.inr (Or.inr (bound a p))⟩
+    { app := fun a => ↾fun p => ⟨p,Or.inr (Or.inr (bound a p))⟩
       naturality := fun _ _ _ => rfl }
   refine ⟨whole ≫ glued,?_,?_⟩
   · rw [←hbottom,←hglued]

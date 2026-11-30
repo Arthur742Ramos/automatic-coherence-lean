@@ -102,9 +102,9 @@ theorem face_lift {U V : SSet.{u}} (p : U⟶V) {n : Nat} (B : OrdinaryBoundaryDa
     (agreement : ∀ i, p.app _ (B.facet i)=V.map (δ i).op y) :
     ∃ x : U.obj (op (SimplexCategory.mk (n+1))), p.app _ x=y ∧ ∀ i, U.map (δ i).op x=B.facet i := by
   let yMap : Δ[n+1]⟶V :=
-    { app := fun a x => V.map (stdSimplex.objEquiv x).op y
+    { app := fun a => ↾fun x => V.map (stdSimplex.objEquiv x).op y
       naturality := by
-        intro a b f; funext x
+        intro a b f; ext x
         change V.map (f.unop≫stdSimplex.objEquiv x).op y=V.map f (V.map _ y)
         rw [op_comp,FunctorToTypes.map_comp_apply]; rfl }
   have square : CommSq B.glueMap (SSet.boundary.{u} (n+1)).ι p yMap := ⟨by
@@ -118,11 +118,11 @@ theorem face_lift {U V : SSet.{u}} (p : U⟶V) {n : Nat} (B : OrdinaryBoundaryDa
   let I := stdSimplex.objEquiv.{u}.symm (𝟙 (SimplexCategory.mk (n+1)))
   let x := square.lift.app _ I
   refine ⟨x,?_,fun i => ?_⟩
-  · have e := congrFun (congrArg (fun M => M.app (op (SimplexCategory.mk (n+1)))) square.fac_right) I
+  · have e := ConcreteCategory.congr_hom (NatTrans.congr_app square.fac_right (op (SimplexCategory.mk (n+1)))) I
     change p.app _ x=V.map (stdSimplex.objEquiv I).op y at e
     have e0 : stdSimplex.objEquiv I=𝟙 (SimplexCategory.mk (n+1)) := Equiv.apply_symm_apply _ _
     rw [e0] at e
-    exact e.trans (congrFun (V.map_id (op (SimplexCategory.mk (n+1)))) y)
+    exact e.trans (ConcreteCategory.congr_hom (V.map_id (op (SimplexCategory.mk (n+1)))) y)
   · have e := ConcreteCategory.congr_hom (square.lift.naturality (δ i).op) I
     change square.lift.app _ ((Δ[n+1] : SSet.{u}).map (δ i).op I)=U.map (δ i).op x at e
     have e0 : (Δ[n+1] : SSet.{u}).map (δ i).op I=(facetID.{u} i).val := by
@@ -131,7 +131,7 @@ theorem face_lift {U V : SSet.{u}} (p : U⟶V) {n : Nat} (B : OrdinaryBoundaryDa
         stdSimplex.objEquiv.{u} (stdSimplex.objEquiv.{u}.symm (δ i))
       rw [Category.comp_id]
     rw [e0] at e
-    have hh := congrFun (congrArg (fun M => M.app (op (SimplexCategory.mk n))) square.fac_left) (facetID i)
+    have hh := ConcreteCategory.congr_hom (NatTrans.congr_app square.fac_left (op (SimplexCategory.mk n))) (facetID i)
     change square.lift.app _ (facetID i).val=B.glueMap.app _ (facetID i) at hh
     rw [B.glueMap_facetID] at hh
     exact e.symm.trans hh

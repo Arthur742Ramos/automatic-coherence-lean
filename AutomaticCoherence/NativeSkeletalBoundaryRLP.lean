@@ -46,7 +46,7 @@ theorem tower_eval {n m : Nat} (le : n ≤ m) (a : SimplexCategoryᵒᵖ)
     (x : (X.nativeSkeleton n).toSSet.obj a) :
     (tower sq all m).map.app a ⟨x.val,X.nativeSkeleton_mono le a x.property⟩=
       (tower sq all n).map.app a x :=
-  congrFun (congrArg (fun F => F.app a) (tower_compatible sq all le)) x
+  ConcreteCategory.congr_hom (NatTrans.congr_app (tower_compatible sq all le) a) x
 
 /-- Glue the compatible dimensionwise lifts to an actual full map.
 Each point is evaluated at its finite dimension, with the max of the
@@ -77,7 +77,7 @@ theorem full_over : full sq all≫p=v := by
   apply NatTrans.ext
   funext a
   ext x
-  exact congrFun (congrArg (fun F => F.app a) (tower sq all a.unop.len).over) (levelCell a x)
+  exact ConcreteCategory.congr_hom (congrArg (fun F => F.app a) (tower sq all a.unop.len).over) (levelCell a x)
 
 end RelativeSkeletalLift
 

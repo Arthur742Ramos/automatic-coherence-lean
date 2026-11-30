@@ -106,7 +106,7 @@ theorem realizePrism_natural (f : P→o Q)
   obtain ⟨n,x,p,rfl⟩ := A.toSSet.exists_characteristic_preimage z
   rw [characteristicMapAt_map,realizePrism_chart,realizePrism_chart]
   have hpoint : (h.app _ x).val.down=f.comp x.val.down :=
-    congrArg ULift.down (congrFun (congrArg (fun e => e.app (op (mk n))) compatible) x)
+    congrArg ULift.down (ConcreteCategory.congr_hom (NatTrans.congr_app compatible (op (mk n))) x)
   rw [hpoint]
   have eq : pairOrd (f.comp x.val.down)=(pairOrd f).comp (pairOrd x.val.down) := rfl
   rw [eq,nerveMap_comp,Functor.map_comp]

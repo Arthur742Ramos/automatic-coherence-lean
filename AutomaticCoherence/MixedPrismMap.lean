@@ -75,7 +75,7 @@ theorem mixedSlot_time (a : SimplexCategoryᵒᵖ) (p : (start.{u} i).toSSet.obj
     have times : time (a:=a.unop) (b:=mk (d+1)) p.val=timeConstant a.unop t :=
       OrderHom.ext _ _ (funext h)
     rw [times]
-    exact congrFun (congrArg (fun M => M.app a) (overlap t)) (hornLabel p.val hh)
+    exact ConcreteCategory.congr_hom (NatTrans.congr_app (overlap t) a) (hornLabel p.val hh)
   · rw [mixedSlot,dif_neg hh]
     have e : (start_not_horn p hh).choose=t :=
       ((start_not_horn p hh).choose_spec 0).symm.trans (h 0)

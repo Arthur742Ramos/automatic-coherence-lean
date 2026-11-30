@@ -58,7 +58,7 @@ noncomputable def monicFlagFatHomeomorph (X : SSet.{u}) :
     apply qQuot.continuous_iff.mpr
     apply continuous_sigma
     rintro ⟨n,x⟩
-    exact continuous_monicFlagFatInverse_cell (⟨op ⟨op (mk n),x⟩⟩ : MonicCarrier X)
+    exact continuous_monicFlagFatInverse_cell (⟨op (X.elementsMk (op (mk n)) x)⟩ : MonicCarrier X)
 
 theorem monicFlagFatHomeomorph_apply (X : SSet.{u}) (p) :
     X.monicFlagFatHomeomorph p = X.monicFlagToFat p := rfl

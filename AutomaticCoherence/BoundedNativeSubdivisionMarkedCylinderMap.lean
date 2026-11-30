@@ -35,7 +35,7 @@ theorem oldFromCanonical_on_all_marked
       g.app a (C.bottomCoords p b)=f.app a (C.projectedMarkedTop p m) := by
     let s : C.BottomMarked.toSSet.obj a :=
       ⟨C.bottomCoords p b,bottomCoords_marked.{u,u} C p b m⟩
-    have e := congrFun (congrArg (fun M => M.app a) agree) s
+    have e := ConcreteCategory.congr_hom (NatTrans.congr_app agree a) s
     have all : C.markedLast.app a s = C.projectedMarkedTop p m := by
       apply Subtype.ext
       exact congrArg (C.retractTop.app a) (C.bottomCoords_back p b)

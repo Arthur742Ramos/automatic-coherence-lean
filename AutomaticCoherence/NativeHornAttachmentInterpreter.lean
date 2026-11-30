@@ -99,7 +99,7 @@ theorem KanComplex.extend_of_exact_horn_intersection {Y K : SSet.{u}} [SSet.KanC
     ∃ g : (A ⊔ SSet.Subcomplex.range c).toSSet ⟶ K,
       inclusionOfLE (B := A ⊔ SSet.Subcomplex.range c) le_sup_left ≫ g=f := by
   let fromHorn : (SSet.horn (d+1) i).toSSet ⟶ A.toSSet :=
-    { app := fun a x => ⟨c.app a x.val,(inter a x.val).mpr x.property⟩
+    { app := fun a => ↾fun x => ⟨c.app a x.val,(inter a x.val).mpr x.property⟩
       naturality := by
         intro a b e
         funext x
@@ -110,7 +110,7 @@ theorem KanComplex.extend_of_exact_horn_intersection {Y K : SSet.{u}} [SSet.KanC
     { injective := inj
       old := f
       top := fill
-      agree := fun a p hp => congrFun (congrArg (fun M => M.app a) he) ⟨p,(inter a p).mp hp⟩ }
+      agree := fun a p hp => ConcreteCategory.congr_hom (NatTrans.congr_app he a) ⟨p,(inter a p).mp hp⟩ }
   exact ⟨D.glue,D.glue_old⟩
 
 /-- A sequence already interpreted as exact original horn attachments.

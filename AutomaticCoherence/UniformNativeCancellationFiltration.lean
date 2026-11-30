@@ -145,7 +145,7 @@ theorem extendLiteralCylinder_unbounded {n : Nat} {K : SSet.{u}} [SSet.KanComple
   let F := uniform_literal_cylinder_filtration.{u} n
   obtain ⟨g,e⟩ := F.extend_map f
   let inc : orderedNerve.{u} (V n)⟶(⊤ : (orderedNerve.{u} (V n)).Subcomplex).toSSet :=
-    { app := fun _ p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
+    { app := fun _ => ↾fun p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   refine ⟨inc≫g,?_⟩
   have eq : (nativeOld n).ι≫inc=inclusionOfLE F.le := rfl
   rw [←Category.assoc,eq,e]

@@ -81,7 +81,7 @@ theorem both_eval_horn_fill [SSet.KanComplex Y]
       ∀ t, F ≫ eval Y t=V t := by
   obtain ⟨G,g⟩ := (mixedPrism_filtration.{u} d i).extend_map (mixedOldMap U V overlap)
   let incl : Prism.{u} (mk (d+1)) ⟶ (⊤ : (Prism.{u} (mk (d+1))).Subcomplex).toSSet :=
-    { app := fun _ p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
+    { app := fun _ => ↾fun p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   let full := incl ≫ G
   refine ⟨mapOfCell Y (d+1) full,?_,fun t => ?_⟩
   · apply NatTrans.ext

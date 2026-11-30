@@ -21,7 +21,7 @@ simplex. Thus the same map is used on all of its degeneracies. -/
 noncomputable def GridFrame.localFill (D : GridFrame B n) (f : (gridLayer.{u} B n).toSSet ⟶ K) :
     orderedNerve.{u} (↥D.support×Fin 2) ⟶ K :=
   ungridChart D.ordinal ≫
-    { app := fun a p => (fillExists D f).choose.app a ⟨p,by trivial⟩
+    { app := fun a => ↾fun p => (fillExists D f).choose.app a ⟨p,by trivial⟩
       naturality := by
         intro a b e
         funext p
@@ -34,7 +34,7 @@ theorem GridFrame.localFill_agree (D : GridFrame B n) (f : (gridLayer.{u} B n).t
   let H := fillExists D f
   let q := (ungridChart D.ordinal).app a (restrictChain p sub)
   have qold : q ∈ (layer n (n+1)).obj a := D.unmarked_restrict p sub old
-  have agree := congrFun (congrArg (fun M => M.app a) H.choose_spec) ⟨q,qold⟩
+  have agree := ConcreteCategory.congr_hom (NatTrans.congr_app H.choose_spec a) ⟨q,qold⟩
   have projected : (includeChain D.support).app a ((gridChart D.ordinal).app a q)=p := by
     change (includeChain D.support).app a
       ((ungridChart D.ordinal ≫ gridChart D.ordinal).app a (restrictChain p sub))=p

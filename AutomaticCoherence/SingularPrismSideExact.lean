@@ -36,7 +36,7 @@ theorem singularPrism_boundary_of_realize_side {Y : TopCat.{u}} {m : ℕ}
   let coords := geometricPrismCoordinate q z
   have E := realizeSingularBoundarySide_eval H b coords.1 coords.2 (e coords.2)
   have Q := singularOrdinaryPrism_realization (H.app _ b)
-  have Eq := congrFun (congrArg (fun k => k.app c) Q) q
+  have Eq := ConcreteCategory.congr_hom (NatTrans.congr_app Q c) q
   have R := congrArg (fun l => (Y.nnToSSetObjEquiv c l) z) Eq
   change (Y.nnToSSetObjEquiv _) ((Y.nnToSSetObjEquiv _).symm
     (V.comp (geometricPrismCoordinate ((prismMap f).app c q)))) z=_

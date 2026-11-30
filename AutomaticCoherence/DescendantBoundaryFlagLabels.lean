@@ -74,10 +74,10 @@ theorem boundaryAmbientLabels_lastVertex
   let q : (D.sourceFacet i).toSSet.obj a := ⟨p.val,hi⟩
   change (StdBlockSimplex.{u} (m+1)).secondFlagOriginalLastVertex.app a (D.ambientApp a p) = _
   rw [D.ambientApp_eq geom p i hi]
-  have h := congrFun (congrArg (fun v => v.app a)
+  have h := ConcreteCategory.congr_hom (congrArg (fun v => v.app a)
     (secondFlagOriginalLastVertex_natural (SSet.stdSimplex.{u}.map (δ i))))
     ((D.facetLabels i).app a q)
-  have h' := congrFun (congrArg (fun v => v.app a) (D.shellLabels_facet geom i)) q
+  have h' := ConcreteCategory.congr_hom (NatTrans.congr_app (D.shellLabels_facet geom i) a) q
   change (D.shellLabels geom).app a ((D.sourceFacetBoundaryInc i).app a q) = _ at h'
   have qp : (D.sourceFacetBoundaryInc i).app a q = p := Subtype.ext rfl
   rw [qp] at h'

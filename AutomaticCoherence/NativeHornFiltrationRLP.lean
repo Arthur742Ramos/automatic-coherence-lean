@@ -86,9 +86,9 @@ private theorem RelativeChartRangeGluing.glue_over {Y V K L : SSet.{u}} {A : Y.S
     (v : (A ⊔ Subcomplex.range c).toSSet ⟶ L)
     (ha : D.old ≫ p=inclusionOfLE le_sup_left ≫ v)
     (ht : D.top ≫ p=
-      ({ app := fun a x => ⟨c.app a x, Or.inr (Set.mem_range_self x)⟩
+      ({ app := fun a => ↾fun x => ⟨c.app a x, Or.inr (Set.mem_range_self x)⟩
          naturality := by
-           intro a b f; funext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality f) x } :
+           intro a b f; ext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality f) x } :
           V ⟶ (A ⊔ Subcomplex.range c).toSSet) ≫ v) :
     D.glue ≫ p=v := by
   apply NatTrans.ext
@@ -101,14 +101,14 @@ private theorem RelativeChartRangeGluing.glue_over {Y V K L : SSet.{u}} {A : Y.S
     change p.app a (D.glueSlot a ((inclusionOfLE (B:=A ⊔ Subcomplex.range c) le_sup_left).app a z)) =
       v.app a ((inclusionOfLE (B:=A ⊔ Subcomplex.range c) le_sup_left).app a z)
     rw [D.slot_old]
-    exact congrFun (congrArg (fun M => M.app a) ha) z
+    exact ConcreteCategory.congr_hom (NatTrans.congr_app ha a) z
   · have e : (⟨c.app a t,Or.inr (Set.mem_range_self t)⟩ : (A ⊔ Subcomplex.range c).toSSet.obj a)=x :=
       Subtype.ext ht'
     rw [←e]
     change p.app a (D.glueSlot a ⟨c.app a t,Or.inr (Set.mem_range_self t)⟩) =
       v.app a ⟨c.app a t,Or.inr (Set.mem_range_self t)⟩
     rw [D.slot_top]
-    exact congrFun (congrArg (fun M => M.app a) ht) t
+    exact ConcreteCategory.congr_hom (NatTrans.congr_app ht a) t
 
 theorem exact_horn_attachment_rlp {Y K L : SSet.{u}} (A : Y.Subcomplex)
     {d : Nat} (i : Fin (d+2)) (c : Δ[d+1] ⟶ Y) (p : K ⟶ L)
@@ -119,13 +119,13 @@ theorem exact_horn_attachment_rlp {Y K L : SSet.{u}} (A : Y.Subcomplex)
   constructor
   intro u v square
   let fromHorn : (SSet.horn (d+1) i).toSSet ⟶ A.toSSet :=
-    { app := fun a x => ⟨c.app a x.val,(inter a x.val).mpr x.property⟩
+    { app := fun a => ↾fun x => ⟨c.app a x.val,(inter a x.val).mpr x.property⟩
       naturality := by
-        intro a b e; funext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality e) x.val }
+        intro a b e; ext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality e) x.val }
   let fromChart : Δ[d+1] ⟶ (A ⊔ Subcomplex.range c).toSSet :=
-    { app := fun a x => ⟨c.app a x,Or.inr (Set.mem_range_self x)⟩
+    { app := fun a => ↾fun x => ⟨c.app a x,Or.inr (Set.mem_range_self x)⟩
       naturality := by
-        intro a b e; funext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality e) x }
+        intro a b e; ext x; apply Subtype.ext; exact ConcreteCategory.congr_hom (c.naturality e) x }
   have comp : fromHorn ≫ (inclusionOfLE (B:=A ⊔ Subcomplex.range c) le_sup_left) =
       (SSet.horn (d+1) i).ι ≫ fromChart := rfl
   have sq : CommSq (fromHorn≫u) (SSet.horn (d+1) i).ι p (fromChart≫v) := ⟨by
@@ -134,7 +134,7 @@ theorem exact_horn_attachment_rlp {Y K L : SSet.{u}} (A : Y.Subcomplex)
     { injective := inj
       old := u
       top := sq.lift
-      agree := fun a x hx => (congrFun (congrArg (fun M => M.app a) sq.fac_left)
+      agree := fun a x hx => (ConcreteCategory.congr_hom (NatTrans.congr_app sq.fac_left a)
         ⟨x,(inter a x).mp hx⟩).symm }
   exact ⟨⟨D.glue,D.glue_old,D.glue_over p v square.w sq.fac_right⟩⟩
 

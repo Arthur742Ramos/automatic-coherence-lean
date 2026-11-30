@@ -40,7 +40,7 @@ theorem end_maps_ext {X Y : SSet.{u}} {f g : (cylinderEnds X).toSSet⟶Y}
   apply NatTrans.ext; funext a p
   have q : f.app a ((endInCylinder X (endIndex p)).app a p.val.1)=
       g.app a ((endInCylinder X (endIndex p)).app a p.val.1) :=
-    congrFun (congrArg (fun J => J.app a) (e (endIndex p))) p.val.1
+    ConcreteCategory.congr_hom (NatTrans.congr_app (e (endIndex p)) a) p.val.1
   rw [end_coverage] at q
   exact q
 

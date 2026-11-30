@@ -52,7 +52,7 @@ theorem singularUnit_simplex_class_full (X : SSet.{u}) [SSet.KanComplex X] (m : 
   have fac : (Δ[m+1] : SSet.{u}).map (δ i).op top=(standardBoundaryFacet i).val := by
     apply stdSimplex.objEquiv.injective
     exact Category.comp_id (δ i)
-  have edge := congrFun (congrArg (fun M => M.app (op (mk m))) eq) (standardBoundaryFacet i)
+  have edge := ConcreteCategory.congr_hom (NatTrans.congr_app eq (op (mk m))) (standardBoundaryFacet i)
   change N.app _ (standardBoundaryFacet i).val=shell.app _ (standardBoundaryFacet i) at edge
   change N.app _ ((Δ[m+1] : SSet.{u}).map (δ i).op top)=X.map (δ i).op (N.app _ top) at nat
   rw [←nat,fac,edge]

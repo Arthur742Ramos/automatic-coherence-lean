@@ -54,9 +54,9 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     rw [Category.assoc,h₀,←Category.assoc,square.w,Category.assoc]
   let R := finitePrism_filtration.{u} n
   let incl : Prism.{u} (mk n) ⟶ (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet :=
-    { app := fun _ p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
+    { app := fun _ => ↾fun p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   let vTop : (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet ⟶ L :=
-    { app := fun a q => v.app a (projectedLabel q.val)
+    { app := fun a => ↾fun q => v.app a (projectedLabel q.val)
       naturality := fun _ _ f => funext fun q => ConcreteCategory.congr_hom (v.naturality f) (projectedLabel q.val) }
   have top : incl≫vTop=spatialProjection n≫v := rfl
   have comm : CommSq (oldPrismMap U V compat) (inclusionOfLE R.le) p vTop := ⟨by
@@ -68,21 +68,21 @@ theorem boundary_lifts_of_vertical_deformation {K L : SSet.{u}} (p : K ⟶ L)
     · rw [oldSlot_proper U V compat _ _ proper]
       let z := markedLabel q.val proper
       let t := prismPoint a.unop (time (a:=a.unop) (b:=mk n) q.val)
-      have ge := congrFun (congrArg (fun J => J.app a) over) (u.app a z)
+      have ge := ConcreteCategory.congr_hom (NatTrans.congr_app over a) (u.app a z)
       change (H.app a (u.app a z)≫p) =
         constantCell L a.unop (p.app a (u.app a z)) at ge
-      have ev := congrFun (congrArg (fun J => J.app a) ge) t
+      have ev := ConcreteCategory.congr_hom (NatTrans.congr_app ge a) t
       change p.app a ((U.app a z).app a t) =
         L.map (projection (a:=a.unop) (b:=a.unop) t).op (p.app a (u.app a z)) at ev
       have id : projection (a:=a.unop) (b:=a.unop) t = 𝟙 a.unop := by
         apply Hom.ext; apply OrderHom.ext; funext k; rfl
       rw [id] at ev
       change p.app a ((U.app a z).app a t)=L.map (𝟙 a) (p.app a (u.app a z)) at ev
-      have ee := congrFun (L.map_id a) (p.app a (u.app a z))
-      exact ev.trans (ee.trans (congrFun (congrArg (fun J => J.app a) square.w) z))
+      have ee := ConcreteCategory.congr_hom (L.map_id a) (p.app a (u.app a z))
+      exact ev.trans (ee.trans (ConcreteCategory.congr_hom (NatTrans.congr_app square.w a) z))
     · rw [oldSlot_bottom U V _ _ bot]
-      exact congrFun (congrArg (fun J => J.app a) (show V≫p=v by
-        dsimp [V]; rw [Category.assoc,hs,Category.comp_id])) (projectedLabel q.val)⟩
+      exact ConcreteCategory.congr_hom (NatTrans.congr_app (show V≫p=v by
+        dsimp [V]; rw [Category.assoc,hs,Category.comp_id]) a) (projectedLabel q.val)⟩
   letI := R.rlp p horns
   let fill := comm.lift
   let F := mapOfCell K n (incl≫fill)

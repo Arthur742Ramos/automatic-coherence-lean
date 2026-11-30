@@ -25,7 +25,7 @@ theorem singularEvaluator_chart {Y : TopCat.{u}} {X : SSet.{u}}
   let F := (nnSSetTopAdj.homEquiv X Y).symm G
   have e : nnSSetTopAdj.unit.app X ≫ TopCat.nnToSSet.map F=G := by
     exact (nnSSetTopAdj.homEquiv_unit X Y F).symm.trans (Equiv.apply_symm_apply _ _)
-  have e' := congrFun (congrArg (fun g => g.app (op (mk d))) e) q
+  have e' := ConcreteCategory.congr_hom (NatTrans.congr_app e (op (mk d))) q
   let T := (nnSSetTopAdj.unit.app X).app (op (mk d)) q
   change (TopCat.nnToSSet.map F).app (op (mk d)) T=G.app _ q at e'
   rw [←e']

@@ -35,7 +35,7 @@ theorem singularUnit_reflect_tetrahedron (X : SSet.{u}) [SSet.KanComplex X]
   have fac : (Δ[3] : SSet.{u}).map (δ i).op top=(standardBoundaryFacet i).val := by
     apply stdSimplex.objEquiv.injective
     exact Category.comp_id (δ i)
-  have edge := congrFun (congrArg (fun M => M.app (op (mk 2))) eq) (standardBoundaryFacet i)
+  have edge := ConcreteCategory.congr_hom (NatTrans.congr_app eq (op (mk 2))) (standardBoundaryFacet i)
   change F.app _ (standardBoundaryFacet i).val=shell.app _ (standardBoundaryFacet i) at edge
   change F.app _ ((Δ[3] : SSet.{u}).map (δ i).op top)=X.map (δ i).op (F.app _ top) at nat
   rw [←nat,fac,edge]

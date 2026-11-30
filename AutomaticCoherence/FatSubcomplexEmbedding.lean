@@ -15,7 +15,8 @@ theorem fatRealization_isClosed_iff (X : SSet.{u}) (B : Set X.fatRealization) :
     IsClosed B ↔ ∀ (d : Nat) (x : X.obj (op (mk d))), IsClosed (X.fatCharacteristic x ⁻¹' B) := by
   let q : FatPrepoint X → X.fatRealization := Quot.mk (FatRel X)
   have hq : Topology.IsQuotientMap q := isQuotientMap_quot_mk
-  rw [←hq.isClosed_preimage,isClosed_sigma_iff]
+  rw [←hq.isClosed_preimage]
+  erw [isClosed_sigma_iff]
   constructor
   · intro h d x
     exact h ⟨d,x⟩

@@ -50,9 +50,9 @@ theorem extend_path_on_boundary_over {K L : SSet.{u}} (p : K ⟶ L)
     ∃ F : Δ[n] ⟶ pathObject K, (SSet.boundary.{u} n).ι≫F=U ∧ F≫eval K 0=V ∧ F≫pathObjectMap p=W := by
   let R := finitePrism_filtration.{u} n
   let incl : Prism.{u} (mk n) ⟶ (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet :=
-    { app := fun _ p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
+    { app := fun _ => ↾fun p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   let drop : (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet ⟶ Prism.{u} (mk n) :=
-    { app := fun _ p => p.val, naturality := fun _ _ _ => rfl }
+    { app := fun _ => ↾fun p => p.val, naturality := fun _ _ _ => rfl }
   let G := cellOfMap W
   have eqW : mapOfCell L n G=W := mapOfCell_cellOfMap W
   have incl_drop : incl≫drop=𝟙 _ := rfl
@@ -66,14 +66,14 @@ theorem extend_path_on_boundary_over {K L : SSet.{u}} (p : K ⟶ L)
     · rw [oldSlot_proper U V compat _ _ proper]
       let z := markedLabel q.val proper
       let t := prismPoint a.unop (time (a:=a.unop) (b:=mk n) q.val)
-      have base := congrFun (congrArg (fun J => J.app a) old_over) z
+      have base := ConcreteCategory.congr_hom (NatTrans.congr_app old_over a) z
       change U.app a z≫p=W.app a (projectedLabel q.val) at base
       rw [←eqW] at base
-      have ev := congrFun (congrArg (fun J => J.app a) base) t
+      have ev := ConcreteCategory.congr_hom (NatTrans.congr_app base a) t
       exact ev
     · rw [oldSlot_bottom U V _ _ bot]
       rw [←eqW,cell_eval_zero] at start_over
-      have ev := congrFun (congrArg (fun J => J.app a) start_over) (projectedLabel q.val)
+      have ev := ConcreteCategory.congr_hom (NatTrans.congr_app start_over a) (projectedLabel q.val)
       change p.app a (V.app a (projectedLabel q.val)) =
         G.app a ((zeroPrism n).app a (projectedLabel q.val)) at ev
       have qp : (zeroPrism n).app a (projectedLabel q.val)=q.val := by

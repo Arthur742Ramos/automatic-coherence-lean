@@ -62,7 +62,7 @@ theorem oldSlot_proper (a : SimplexCategoryᵒᵖ) (p : (layer.{u} n (n+1)).toSS
       funext i
       exact bot i
     rw [times]
-    have eq := congrFun (congrArg (fun M => M.app a) overlap) (markedLabel p.val h)
+    have eq := ConcreteCategory.congr_hom (NatTrans.congr_app overlap a) (markedLabel p.val h)
     exact eq.symm
   · simp [oldSlot,bot]
 

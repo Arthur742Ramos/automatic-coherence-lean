@@ -68,12 +68,12 @@ theorem vertex_surj_of_boundary_zero {K L : SSet.{u}} (p : K⟶L)
     change ((stdSimplex.objEquiv x.val).toOrderHom 0).val<1 at h
     omega
   let u0 : (SSet.boundary.{u} 0).toSSet⟶K :=
-    { app := fun a x => False.elim (absent a x), naturality := by
-        intro a b f; funext x; exact False.elim (absent a x) }
+    { app := fun a => ↾fun x => False.elim (absent a x), naturality := by
+        intro a b f; ext x; exact False.elim (absent a x) }
   let v0 : StdBlockSimplex 0⟶L :=
-    { app := fun a x => L.map (stdSimplex.objEquiv x).op y
+    { app := fun a => ↾fun x => L.map (stdSimplex.objEquiv x).op y
       naturality := by
-        intro a b f; funext x
+        intro a b f; ext x
         change L.map (f.unop≫stdSimplex.objEquiv x).op y=L.map f (L.map _ y)
         rw [op_comp,FunctorToTypes.map_comp_apply]; rfl }
   let sq : CommSq u0 (SSet.boundary.{u} 0).ι p v0 := ⟨by
@@ -83,11 +83,11 @@ theorem vertex_surj_of_boundary_zero {K L : SSet.{u}} (p : K⟶L)
     exact False.elim (absent a x)⟩
   let id := stdSimplex.objEquiv.{u}.symm (𝟙 (mk 0))
   refine ⟨sq.lift.app _ id,?_⟩
-  have e := congrFun (congrArg (fun f => f.app (op (mk 0))) sq.fac_right) id
+  have e := ConcreteCategory.congr_hom (NatTrans.congr_app sq.fac_right (op (mk 0))) id
   change p.app _ (sq.lift.app _ id)=L.map (stdSimplex.objEquiv id).op y at e
   have ee : stdSimplex.objEquiv id=𝟙 (mk 0) := Equiv.apply_symm_apply _ _
   rw [ee] at e
-  exact e.trans (congrFun (L.map_id (op (mk 0))) y)
+  exact e.trans (ConcreteCategory.congr_hom (L.map_id (op (mk 0))) y)
 
 /-- The relative skeletal lift at dimension zero, keeping all old
 vertices and their degeneracies while lifting the new ones. -/
@@ -100,12 +100,12 @@ noncomputable def RelativeSkeletalLift.zero {X K L : SSet.{u}} {A : X.Subcomplex
   have chain y : p.app _ (atVertex y)=v.app _ y := by
     unfold atVertex
     split
-    · exact congrFun (congrArg (fun f => f.app _) sq.w) ⟨y,by assumption⟩
+    · exact ConcreteCategory.congr_hom (NatTrans.congr_app sq.w _) ⟨y,by assumption⟩
     · exact (vertex_surj_of_boundary_zero p (v.app _ y)).choose_spec
   let map₀ : (X.nativeSkeleton 0).toSSet⟶K :=
-    { app := fun a x => K.map (zeroTo a.unop).op (atVertex (zeroCore x))
+    { app := fun a => ↾fun x => K.map (zeroTo a.unop).op (atVertex (zeroCore x))
       naturality := by
-        intro a b f; funext x
+        intro a b f; ext x
         change K.map (zeroTo b.unop).op (atVertex (zeroCore ((X.nativeSkeleton 0).toSSet.map f x))) =
           K.map f (K.map (zeroTo a.unop).op (atVertex (zeroCore x)))
         have e : (zeroTo b.unop).op=(zeroTo a.unop).op≫f := by

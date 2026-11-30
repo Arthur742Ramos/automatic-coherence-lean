@@ -89,7 +89,7 @@ theorem NativeSimplicialMap.pinched_ordinary_homotopy_equivalence {S T : Simplic
     intro n x
     change S.ordinaryDegree n ((q₀ f.ordinary).app _
       ((constantSection f.ordinary).app _ ((S.ordinaryDegree n).symm x)))=x
-    have e := congrFun (congrArg (fun p => p.app (op (SimplexCategory.mk n))) (constantSection_q₀ f.ordinary))
+    have e := ConcreteCategory.congr_hom (NatTrans.congr_app (constantSection_q₀ f.ordinary) (op (SimplexCategory.mk n)))
       ((S.ordinaryDegree n).symm x)
     change (q₀ f.ordinary).app _ ((constantSection f.ordinary).app _ ((S.ordinaryDegree n).symm x))=
       (S.ordinaryDegree n).symm x at e
@@ -99,7 +99,7 @@ theorem NativeSimplicialMap.pinched_ordinary_homotopy_equivalence {S T : Simplic
     intro n x
     change T.ordinaryDegree n ((q₁ f.ordinary).app _
       ((constantSection f.ordinary).app _ ((S.ordinaryDegree n).symm x)))=f.simplex n x
-    have e := congrFun (congrArg (fun p => p.app (op (SimplexCategory.mk n))) (constantSection_q₁ f.ordinary))
+    have e := ConcreteCategory.congr_hom (NatTrans.congr_app (constantSection_q₁ f.ordinary) (op (SimplexCategory.mk n)))
       ((S.ordinaryDegree n).symm x)
     change (q₁ f.ordinary).app _ ((constantSection f.ordinary).app _ ((S.ordinaryDegree n).symm x))=
       f.ordinary.app _ ((S.ordinaryDegree n).symm x) at e

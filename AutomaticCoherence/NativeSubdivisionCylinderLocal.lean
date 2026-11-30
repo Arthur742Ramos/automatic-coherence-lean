@@ -105,7 +105,7 @@ theorem extendLiteralCylinder {n : Nat} (h : n≤3) {K : SSet.{u}} [SSet.KanComp
   let read := orderedNerveMap.{u} (ordinalRead n)
   have comp : write ≫ read=𝟙 _ := ordinal_composition n
   let liftOld : (OrderedCylinderCertificate.attachedComplex.{u} n []).toSSet ⟶ (nativeOld n).toSSet :=
-    { app := fun a p => ⟨read.app a p.val,by
+    { app := fun a => ↾fun p => ⟨read.app a p.val,by
         apply (encodedOld_iff _).mp
         have eq : write.app a (read.app a p.val)=p.val := by
           apply ULift.ext
@@ -118,7 +118,7 @@ theorem extendLiteralCylinder {n : Nat} (h : n≤3) {K : SSet.{u}} [SSet.KanComp
   obtain ⟨G,hG⟩ := OrderedCylinderCertificate.cylinder_extend h (liftOld ≫ f)
   let intoTop : orderedNerve.{u} (Code n) ⟶
       (⊤ : (orderedNerve.{u} (Code n)).Subcomplex).toSSet :=
-    { app := fun a p => ⟨p,by trivial⟩
+    { app := fun a => ↾fun p => ⟨p,by trivial⟩
       naturality := fun _ _ _ => rfl }
   refine ⟨write ≫ intoTop ≫ G,?_⟩
   apply NatTrans.ext
@@ -127,8 +127,8 @@ theorem extendLiteralCylinder {n : Nat} (h : n≤3) {K : SSet.{u}} [SSet.KanComp
   let c : (OrderedCylinderCertificate.attachedComplex.{u} n []).toSSet.obj a :=
     ⟨write.app a p.val,(encodedOld_iff p.val).mpr p.property⟩
   have hp : (liftOld.app a c).val=p.val :=
-    congrFun (congrArg (fun M => M.app a) comp) p.val
-  exact (congrFun (congrArg (fun M => M.app a) hG) c).trans
+    ConcreteCategory.congr_hom (NatTrans.congr_app comp a) p.val
+  exact (ConcreteCategory.congr_hom (NatTrans.congr_app hG a) c).trans
     (congrArg (f.app a) (Subtype.ext hp))
 
 end SSet.NativeSubdivisionCylinder

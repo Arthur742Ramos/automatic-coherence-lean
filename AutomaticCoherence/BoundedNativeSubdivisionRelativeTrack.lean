@@ -27,7 +27,7 @@ theorem markedPrism_retract_identification {a : SimplexCategoryᵒᵖ}
     C.projectedMarkedTop (C.cancellationPrism.app a p.val) (C.markedPrism_retract p) =
       (C.markedPrismProjection ≫ C.markedLast).app a p := by
   apply Subtype.ext
-  exact congrFun (congrArg (fun m => m.app a) C.cancellationPrism_constant_projection) p.val
+  exact ConcreteCategory.congr_hom (NatTrans.congr_app C.cancellationPrism_constant_projection a) p.val
 
 /-- Class tracking across a full cancellation: one genuine native
 product prism from the supplied subdivided map to the pullback of the
@@ -48,7 +48,7 @@ theorem eraseMarkedSubdivision_with_prism {K : SSet.{u}} [SSet.KanComplex K]
   have markedAt {a : SimplexCategoryᵒᵖ} (p : C.cylinder.toSSet.obj a)
       (m : C.marked (support p.val)) :
       whole.app a p=f.app a (C.projectedMarkedTop p m) := by
-    have h := congrFun (congrArg (fun M => M.app a) hw) ⟨p,Or.inr m⟩
+    have h := ConcreteCategory.congr_hom (NatTrans.congr_app hw a) ⟨p,Or.inr m⟩
     exact h.trans (hmarked a p m)
   refine ⟨C.topToCylinder ≫ whole,C.cancellationPrism ≫ whole,?_,?_,?_,?_⟩
   · apply NatTrans.ext

@@ -83,7 +83,7 @@ noncomputable def descendantTagSimplicialMap {X : SSet.{u}} {n k : Nat}
       rcases lt_or_eq_of_le e with h|h
       · exact False.elim ((not_lt_of_ge E) (RegularFlagFace.strict_dimension X h))
       · exact h.ge
-  refine { app := fun a f => (T f).functor, naturality := ?_ }
+  refine { app := fun a => ↾fun f => (T f).functor, naturality := ?_ }
   intro a b f
   funext F
   let L : ComposableArrows (RegularFlagFace X) b.unop.len :=

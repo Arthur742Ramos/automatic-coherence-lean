@@ -97,8 +97,8 @@ theorem localBoundary_agree
         (StdBlockSimplex.{u} (m+1)).secondFlagOriginalLastVertex := by
     unfold localBoundary
     simp only [Category.assoc,standardCofaceToBoundary_inclusion,secondFlagOriginalLastVertex_natural]
-  let Li := congrFun (congrArg (fun R => R.app a) (L i)) ⟨p,hi⟩
-  let Lj := congrFun (congrArg (fun R => R.app a) (L j)) ⟨p,hj⟩
+  let Li := ConcreteCategory.congr_hom (NatTrans.congr_app (L i) a) ⟨p,hi⟩
+  let Lj := ConcreteCategory.congr_hom (NatTrans.congr_app (L j) a) ⟨p,hj⟩
   change ((D.localBoundary i ≫ (SSet.boundary.{u} (m+1)).ι).app a ⟨p,hi⟩) =
     ((D.localBoundary j ≫ (SSet.boundary.{u} (m+1)).ι).app a ⟨p,hj⟩)
   have eq := congrArg ((StdBlockSimplex.{u} (m+1)).secondFlagOriginalLastVertex.app a)
@@ -163,7 +163,7 @@ theorem nativeLabels_factor_shell
   obtain ⟨i,hi⟩ := p.property
   change D.nativeLabels.app a p.val=orig.app a (D.shellApp a p)
   rw [D.shellApp_eq geom _ i hi]
-  have h1 := congrFun (congrArg (fun A => A.app a) (D.nativeLabels_factor_facet i)) ⟨p.val,hi⟩
+  have h1 := ConcreteCategory.congr_hom (NatTrans.congr_app (D.nativeLabels_factor_facet i) a) ⟨p.val,hi⟩
   change D.nativeLabels.app a p.val =
     (D.facetLabels i ≫ (StdBlockSimplex.{u} m).secondFlagOriginalLastVertex ≫ F i).app a ⟨p.val,hi⟩ at h1
   rw [h1]

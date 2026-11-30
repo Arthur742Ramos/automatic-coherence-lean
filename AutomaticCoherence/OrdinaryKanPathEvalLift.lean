@@ -79,7 +79,7 @@ theorem eval_zero_boundary_lifts (Y : SSet.{u}) [SSet.KanComplex Y] (n : Nat) :
   intro U V sq
   obtain ⟨G,g⟩ := (finitePrism_filtration.{u} n).extend_map (oldPrismMap U V sq.w)
   let incl : Prism.{u} (mk n) ⟶ (⊤ : (Prism.{u} (mk n)).Subcomplex).toSSet :=
-    { app := fun _ p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
+    { app := fun _ => ↾fun p => ⟨p,trivial⟩, naturality := fun _ _ _ => rfl }
   let full := incl ≫ G
   refine ⟨⟨mapOfCell Y n full,?_,?_⟩⟩
   · apply NatTrans.ext

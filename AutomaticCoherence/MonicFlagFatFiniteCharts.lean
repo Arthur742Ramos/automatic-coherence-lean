@@ -24,7 +24,7 @@ instance {X : SSet.{u}} (z : MonicCarrier X) : Finite (FlagFaceChartIndex z) := 
   unfold FlagFaceChartIndex
   infer_instance
 
-private theorem faceChartRangeData {X : SSet.{u}} {z : MonicCarrier X} (C : FlagFaceChartIndex z) :
+theorem faceChartRangeData {X : SSet.{u}} {z : MonicCarrier X} (C : FlagFaceChartIndex z) :
     ∃ (F : ComposableArrows (MonicCarrier X) (faceChainSteps C.val))
       (u : F.obj (Fin.last (faceChainSteps C.val)) ⟶ z),
       ∀ i : Fin (faceChainSteps C.val+1), Set.range ((MonicCarrier.ordinalFunctor X).map
@@ -66,7 +66,7 @@ theorem faceCharts_cover {X : SSet.{u}} (z : MonicCarrier X)
       change (∑ i : Fin (faceChainSteps K+1), (⟨l (orderedFaces hK i),
          wl.1 _ (orderedFaces_mem hK i)⟩ : NNReal)) = 1
       apply NNReal.coe_injective
-      rw [NNReal.coe_sum]
+      erw [NNReal.coe_sum]
       change (∑ i, l (orderedFaces hK i)) = 1
       rw [orderedFaces_sum hK l,wl.2]⟩
   refine ⟨C,t,?_⟩
@@ -88,7 +88,7 @@ theorem monicFlagToFat_surjective (X : SSet.{u}) :
     Function.Surjective X.monicFlagToFat := by
   intro q
   rcases (X.fatInteriorEquiv).surjective q with ⟨⟨⟨n,x⟩,p⟩,rfl⟩
-  let z : MonicCarrier X := ⟨op ⟨op (mk n),x⟩⟩
+  let z : MonicCarrier X := ⟨op (X.elementsMk (op (mk n)) x)⟩
   obtain ⟨C,t,e⟩ := faceCharts_cover z p.val
   refine ⟨(CategoryTheory.nerve (MonicCarrier X)).characteristicMapAt (mk (faceChainSteps C.val))
       (faceChartFlag C) t,?_⟩
