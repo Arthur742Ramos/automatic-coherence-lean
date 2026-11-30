@@ -43,13 +43,13 @@ theorem inOriginalChart_mono (V : FatControlledVertexOccurrence z v)
   letI : Mono V.ord := V.mono
   letI : Mono occ.ord := occ.mono
   unfold inOriginalChart
-  infer_instance
+  exact @mono_comp _ _ _ _ _ _ V.mono _ occ.mono
 
 theorem inOriginalChart_label (V : FatControlledVertexOccurrence z v)
     {n : Nat} {x : X.obj (op (SimplexCategory.mk n))} {p : (SimplexCategory.mk n).toTopObj}
     (occ : FatChartOccurrence (X.fatInteriorEquiv.symm z) x p) :
     X.map (V.inOriginalChart occ).op x=v.originalCell.2 := by
-  rw [inOriginalChart,op_comp,FunctorToTypes.map_comp_apply,occ.label]
+  erw [inOriginalChart,op_comp,FunctorToTypes.map_comp_apply,occ.label]
   exact V.label
 
 /-- Despite repeated local labels, the emitted ordinal positions on
@@ -61,7 +61,8 @@ theorem inOriginalChart_alongFace (V : FatControlledVertexOccurrence z v)
     (b : FatChartOccurrence (X.fatInteriorEquiv.symm z) x (toTopMap f p)) :
     V.inOriginalChart b=V.inOriginalChart a≫f := by
   unfold inOriginalChart
-  rw [FatChartOccurrence.exact_positions_alongFace f a b,Category.assoc]
+  erw [FatChartOccurrence.exact_positions_alongFace f a b,Category.assoc]
+  rfl
 
 end FatControlledVertexOccurrence
 

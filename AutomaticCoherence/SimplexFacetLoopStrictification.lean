@@ -28,7 +28,7 @@ private theorem blend_zero_coordinate (s : I) (a b : P n) (i : Fin (n+1))
   simp [ha,hb]
 
 include facets
-private theorem mixed_mem (s t : I) (x : A n) :
+theorem mixed_mem (s t : I) (x : A n) :
     mix (mk n) s (L (t,x)) x.val ∈ A n := by
   obtain ⟨i,hi⟩ := x.property
   exact ⟨i,blend_zero_coordinate _ _ _ i (facets t x i hi) hi⟩

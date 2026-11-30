@@ -46,7 +46,7 @@ theorem cellSide_project (y : X.nonDegenerate (n+1)) (t : I) (x : preboundary.{u
   rw [X.stageProjection_inclusion,D.tracks,X.stageProjection_attach,standardBoundary_map]
   rfl
 
-private theorem thinCellSide_zero (y : X.nonDegenerate (n+1)) (x : simplexCoordinateBoundary (n+1)) :
+theorem thinCellSide_zero (y : X.nonDegenerate (n+1)) (x : simplexCoordinateBoundary (n+1)) :
     D.thinCellSide y (0,x)=X.thinStageCell y x.val := by
   have hb : standardFatSection.{u} (n+1) x.val ∈ preboundary.{u} (n+1) := by
     change standardFatProjection.{u} (n+1) (standardFatSection.{u} (n+1) x.val) ∈ simplexCoordinateBoundary (n+1)
