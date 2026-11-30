@@ -102,7 +102,7 @@ theorem supportMap_sq {a b : PointedCarrier X p} (f : a ⟶ b) :
 instance supportMap_epi {a b : PointedCarrier X p} (f : a ⟶ b) : Epi (supportMap f).ord :=
   (Classical.choose_spec (supportMap_exists f)).1
 
-private theorem supportMap_unique {a b : PointedCarrier X p} (f : a ⟶ b)
+theorem supportMap_unique {a b : PointedCarrier X p} (f : a ⟶ b)
     (g : (positiveSupport a).carrier ⟶ (positiveSupport b).carrier)
     (h : (positiveSupport a).incl≫f=g≫(positiveSupport b).incl) :
     supportMap f=g := by

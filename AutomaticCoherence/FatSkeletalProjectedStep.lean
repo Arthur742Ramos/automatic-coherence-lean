@@ -12,7 +12,6 @@ open scoped unitInterval
 namespace SSet.FatSkeletalProjectionTrack
 universe u
 open unitInterval
-open private first_start second_start second_end joinPoint nextThinMapData from FatSkeletalProjectedLeftStep
 variable {X : SSet.{u}} {n : Nat} (D : FatSkeletalProjectionTrack X n)
 
 private noncomputable def firstThinData : ThinSkeletonGluing X n C(I,X.ThinStage (n+1)) where

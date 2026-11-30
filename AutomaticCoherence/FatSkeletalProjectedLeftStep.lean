@@ -15,7 +15,7 @@ open CategoryTheory
 namespace FatSkeletalProjectionTrack
 variable {X : SSet.{u}} {n : Nat} (D : FatSkeletalProjectionTrack X n)
 
-private noncomputable def nextThinMapData : ThinSkeletonGluing X n (X.FatStage (n+1)) where
+noncomputable def nextThinMapData : ThinSkeletonGluing X n (X.FatStage (n+1)) where
   old := (X.fatStageInclusion n).comp D.left.retract
   chart y := (D.correctedCell y).comp (standardFatSection (n+1))
   agree y z := by
@@ -44,10 +44,10 @@ noncomputable def projectedFatSecond : FatStageTimeGluing X n (X.FatStage (n+1))
     have E := standardFatBlockTrack_stays (n+1) t (fatStandardBoundaryInclusion (n+1) q)
     rw [D.correctedCell_boundary_equal y q _ E,D.correctedCell_boundary,X.stageProjection_attach]
 
-private noncomputable def joinPoint : C(X.FatStage (n+1),X.FatStage (n+1)) :=
+noncomputable def joinPoint : C(X.FatStage (n+1),X.FatStage (n+1)) :=
   D.projectedFatFirst.descend.comp ⟨fun q => (1,q),continuous_const.prodMk continuous_id⟩
 
-private theorem first_start (q : X.FatStage (n+1)) :
+theorem first_start (q : X.FatStage (n+1)) :
     D.projectedFatFirst.descend (0,q)=q := by
   rcases X.fatStage_point_cases n q with ⟨v,rfl⟩|⟨y,p,rfl⟩
   · rw [FatStageTimeGluing.descend_old]
@@ -55,7 +55,7 @@ private theorem first_start (q : X.FatStage (n+1)) :
   · rw [FatStageTimeGluing.descend_cell]
     exact D.cellCorrectionTrack_zero y p
 
-private theorem second_start (q : X.FatStage (n+1)) :
+theorem second_start (q : X.FatStage (n+1)) :
     D.projectedFatSecond.descend (0,q)=D.joinPoint q := by
   change D.projectedFatSecond.descend (0,q)=D.projectedFatFirst.descend (1,q)
   rcases X.fatStage_point_cases n q with ⟨v,rfl⟩|⟨y,p,rfl⟩
@@ -69,7 +69,7 @@ private theorem second_start (q : X.FatStage (n+1)) :
     rw [standardFatBlockTrack_zero]
     rfl
 
-private theorem second_end (q : X.FatStage (n+1)) :
+theorem second_end (q : X.FatStage (n+1)) :
     D.projectedFatSecond.descend (1,q)=D.nextThinMapData.descend (X.stageProjection (n+1) q) := by
   rcases X.fatStage_point_cases n q with ⟨v,rfl⟩|⟨y,p,rfl⟩
   · rw [FatStageTimeGluing.descend_old,X.stageProjection_inclusion]

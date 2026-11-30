@@ -13,8 +13,6 @@ universe u
 open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
-open private standardFatSection_naturality_mono from MarkedChartStarLift
-open private flagLift_facetEvaluation from ExactFacetSubdivisionTags
 
 private theorem standardFatChart_injective {X : SSet.{u}} {m : Nat}
     (F G : StdBlockSimplex.{u} m ⟶ X)

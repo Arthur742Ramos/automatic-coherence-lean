@@ -13,10 +13,10 @@ open scoped unitInterval
 namespace SSet
 open SimplexCategory
 
-private def zeroTo (a : SimplexCategory) : a ⟶ mk 0 :=
+def zeroTo (a : SimplexCategory) : a ⟶ mk 0 :=
   SimplexCategory.const a (mk 0) 0
 
-private theorem zeroTo_unique {a : SimplexCategory} (f : a ⟶ mk 0) : f=zeroTo a := by
+theorem zeroTo_unique {a : SimplexCategory} (f : a ⟶ mk 0) : f=zeroTo a := by
   apply Hom.ext
   apply OrderHom.ext
   funext i
@@ -25,12 +25,12 @@ private theorem zeroTo_unique {a : SimplexCategory} (f : a ⟶ mk 0) : f=zeroTo 
   have y : ((zeroTo a).toOrderHom i).val<1 := ((zeroTo a).toOrderHom i).isLt
   omega
 
-private def stageZeroCore (X : SSet.{u}) {a : SimplexCategory}
+def stageZeroCore (X : SSet.{u}) {a : SimplexCategory}
     (x : (X.nativeSkeleton 0).toSSet.obj (op a)) :
     (X.nativeSkeleton 0).toSSet.obj (op (mk 0)) :=
   (X.nativeSkeleton 0).toSSet.map (SimplexCategory.const (mk 0) a 0).op x
 
-private theorem stageZeroCore_of_label (X : SSet.{u}) {a : SimplexCategory}
+theorem stageZeroCore_of_label (X : SSet.{u}) {a : SimplexCategory}
     (x : (X.nativeSkeleton 0).toSSet.obj (op a)) (y : X.obj (op (mk 0)))
     (ex : X.map (zeroTo a).op y = x.val) :
     (stageZeroCore X x).val=y := by
@@ -40,7 +40,7 @@ private theorem stageZeroCore_of_label (X : SSet.{u}) {a : SimplexCategory}
     (zeroTo_unique _).trans (zeroTo_unique _).symm
   rw [e,op_id,FunctorToTypes.map_id_apply]
 
-private theorem stageZeroCore_label (X : SSet.{u}) {a : SimplexCategory}
+theorem stageZeroCore_label (X : SSet.{u}) {a : SimplexCategory}
     (x : (X.nativeSkeleton 0).toSSet.obj (op a)) :
     (X.nativeSkeleton 0).toSSet.map (zeroTo a).op (stageZeroCore X x)=x := by
   obtain ⟨k,hk,f,y,e⟩ := x.property
@@ -51,7 +51,7 @@ private theorem stageZeroCore_label (X : SSet.{u}) {a : SimplexCategory}
   change X.map (zeroTo a).op (stageZeroCore X x).val=x.val
   rw [X.stageZeroCore_of_label x y W,W]
 
-private theorem stageZeroCore_naturality (X : SSet.{u}) {a b : SimplexCategory} (f : a ⟶ b)
+theorem stageZeroCore_naturality (X : SSet.{u}) {a b : SimplexCategory} (f : a ⟶ b)
     (x : (X.nativeSkeleton 0).toSSet.obj (op b)) :
     stageZeroCore X ((X.nativeSkeleton 0).toSSet.map f.op x)=stageZeroCore X x := by
   apply Subtype.ext
@@ -61,7 +61,7 @@ private theorem stageZeroCore_naturality (X : SSet.{u}) {a b : SimplexCategory} 
   change X.map (zeroTo a).op (stageZeroCore X x).val=X.map f.op x.val
   rw [←ex,←FunctorToTypes.map_comp_apply,←op_comp,zeroTo_unique (f≫zeroTo b)]
 
-private theorem toTopObj_zero_subsingleton : Subsingleton (mk 0).toTopObj where
+theorem toTopObj_zero_subsingleton : Subsingleton (mk 0).toTopObj where
   allEq p q := by
     apply toTopObj.ext
     funext j
@@ -81,10 +81,10 @@ private theorem toTopObj_zero_subsingleton : Subsingleton (mk 0).toTopObj where
       simpa only [Fin.sum_univ_one] using H
     exact vP.trans vQ.symm
 
-private noncomputable def fixedVertexCoordinate : (mk 0).toTopObj :=
+noncomputable def fixedVertexCoordinate : (mk 0).toTopObj :=
   standardBarycenter (mk 0)
 
-private noncomputable def stageZeroThinCharts (X : SSet.{u}) :
+noncomputable def stageZeroThinCharts (X : SSet.{u}) :
     RealizationChartMap (X.nativeSkeleton 0).toSSet (X.FatStage 0) where
   chart a x := ContinuousMap.const a.toTopObj
     ((X.nativeSkeleton 0).toSSet.fatCharacteristic (stageZeroCore X x) fixedVertexCoordinate)
@@ -94,12 +94,12 @@ private noncomputable def stageZeroThinCharts (X : SSet.{u}) :
       (X.nativeSkeleton 0).toSSet.fatCharacteristic (stageZeroCore X x) fixedVertexCoordinate
     rw [X.stageZeroCore_naturality f x]
 
-private noncomputable def stageZeroFatChart (X : SSet.{u}) {d : Nat}
+noncomputable def stageZeroFatChart (X : SSet.{u}) {d : Nat}
     (x : (X.nativeSkeleton 0).toSSet.obj (op (mk d))) :
     C(unitInterval × (mk d).toTopObj,X.FatStage 0) :=
   (X.nativeSkeleton 0).toSSet.fatVariableBlockHomotopy (zeroTo (mk d)) (stageZeroCore X x)
 
-private noncomputable def stageZeroFatCharts (X : SSet.{u}) :
+noncomputable def stageZeroFatCharts (X : SSet.{u}) :
     FatRealizationChartMap (X.nativeSkeleton 0).toSSet C(unitInterval,X.FatStage 0) where
   chart _ x := ((stageZeroFatChart X x).comp ⟨Prod.swap,continuous_swap⟩).curry
   agree f mono x p := by

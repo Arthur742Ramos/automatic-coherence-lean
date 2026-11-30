@@ -13,10 +13,6 @@ namespace SSet
 open SimplexCategory unitInterval
 universe u
 
-open private monoTermLabel from MonicFlagBarycentricRealization
-open private interpolateInTerminal from MonicFlagLastVertexGeometricTrack
-open private regularSecondFullInclusion_square from NativeLastVertexNaturality
-open private secondFlagInclude from SecondFlagChartGeometry
 
 /-- Natural pointwise throughout the first-stage homotopy, not just
 at its endpoints. The underlying ordinal coordinates are untouched. -/

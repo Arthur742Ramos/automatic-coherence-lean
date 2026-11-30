@@ -12,7 +12,7 @@ open scoped unitInterval
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private theorem singular_map_point {Y : TopCat.{u}} {a b : SimplexCategory} (f : a ⟶ b)
+theorem singular_map_point {Y : TopCat.{u}} {a b : SimplexCategory} (f : a ⟶ b)
     (u : (TopCat.nnToSSet.obj Y).obj (op b)) (z : a.toTopObj) :
     Y.nnToSSetObjEquiv (op a) ((TopCat.nnToSSet.obj Y).map f.op u) z =
       Y.nnToSSetObjEquiv (op b) u (SimplexCategory.toTopMap f z) := rfl
@@ -23,7 +23,7 @@ theorem KanComplex.triangleOfTrack_realizedPath2 (K : KanComplex) {a b : K.Obj}
       K.toSimplicialSet.characteristicMap 2 η.simplex :=
   (triangleOfTrack_unique _ _ (fun z => (K.realizedPath2_apply η z).symm)).symm
 
-private theorem fullyDegenerate2_characteristic (K : KanComplex) (b : K.Obj)
+theorem fullyDegenerate2_characteristic (K : KanComplex) (b : K.Obj)
     (z : (SimplexCategory.mk 2).toTopObj) :
     K.toSimplicialSet.characteristicMap 2 (K.reflPath2 (K.reflPath b)).simplex z =
       K.toSimplicialSet.realizedVertex b := by

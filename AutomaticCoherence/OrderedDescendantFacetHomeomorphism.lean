@@ -14,7 +14,6 @@ open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 universe u
 
-open private Stock stockDimension stockVertex stockChart stockChar stockCard sortedStock sortedStock_mem stock_geometric_preimage from OrderedDescendantGridHomeomorphism
 
 variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}

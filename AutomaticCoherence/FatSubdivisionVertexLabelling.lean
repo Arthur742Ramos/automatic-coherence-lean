@@ -13,7 +13,6 @@ namespace SSet
 open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
-open private originalMonicCarrierLabel fatCellLabel_positiveChartAt from CompactFatCarrierSupport
 
 /-- A positive fat normalization of any literal chart point chooses
 one of that chart's actual monic original faces. -/

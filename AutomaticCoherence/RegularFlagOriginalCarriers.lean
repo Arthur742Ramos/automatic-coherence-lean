@@ -11,7 +11,6 @@ open CategoryTheory Opposite
 namespace SSet
 open SimplexCategory
 
-open private originalMonicCarrierLabel carrierOfFirstFlag from CompactFatCarrierSupport
 
 /-- A vertex of the second order complex records an actual terminal
 original fat carrier, not a type of ambient labels. -/

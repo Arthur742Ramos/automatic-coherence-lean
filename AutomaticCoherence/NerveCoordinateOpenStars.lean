@@ -13,11 +13,11 @@ open scoped BigOperators NNReal
 namespace SSet
 open SimplexCategory
 
-private noncomputable def nerveIndicator (C : Type u) [Category.{v} C] (v : C) :
+noncomputable def nerveIndicator (C : Type u) [Category.{v} C] (v : C) :
     (CategoryTheory.nerve C).obj (op (mk 0)) → Bool := by
   classical exact fun x => decide ((CategoryTheory.nerveEquiv C) x=v)
 
-private theorem nerveIndicator_apply {C : Type u} [Category.{v} C] (v : C) {d : Nat}
+theorem nerveIndicator_apply {C : Type u} [Category.{v} C] (v : C) {d : Nat}
     (F : ComposableArrows C d) (i : Fin (d+1)) :
     nerveIndicator C v (@originalVertexAt (CategoryTheory.nerve C) (mk d) F i)=true ↔ F.obj i=v := by
   classical

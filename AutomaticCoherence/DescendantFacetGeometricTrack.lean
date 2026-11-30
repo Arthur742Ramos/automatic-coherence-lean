@@ -16,8 +16,6 @@ open SimplexCategory unitInterval RegularFlagCommonCarrier
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 universe u
 
-open private flagLift_facetEvaluation from ExactFacetSubdivisionTags
-open private facet_vertex_zero from ExactFacetNativeGrid
 
 variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}

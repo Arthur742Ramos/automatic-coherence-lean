@@ -30,16 +30,16 @@ variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}
   {F : Fin (m+2) → (StdBlockSimplex.{u} m ⟶ X)} (D : ExactFacetSubdivisionTags X m k G F)
 
-private noncomputable def lastOfFace (a : BoundaryDescendantFace m k) :
+noncomputable def lastOfFace (a : BoundaryDescendantFace m k) :
     ActiveVertex (m+1) (k+1) := by
   letI := D.vertexOrder
   exact a.val.max' a.property.1
 
-private theorem lastOfFace_mem (a : BoundaryDescendantFace m k) : D.lastOfFace a ∈ a.val := by
+theorem lastOfFace_mem (a : BoundaryDescendantFace m k) : D.lastOfFace a ∈ a.val := by
   letI := D.vertexOrder
   exact Finset.max'_mem _ _
 
-private theorem lastOfFace_mono :
+theorem lastOfFace_mono :
     @Monotone (BoundaryDescendantFace m k) (ActiveVertex (m+1) (k+1)) _
       D.vertexOrder.toPreorder D.lastOfFace := by
   letI := D.vertexOrder
@@ -69,27 +69,27 @@ noncomputable def facePosetLastVertex :
     exact ⟨i,t,ht,fun j => sub _ (all j)⟩
   naturality _ _ _ := rfl
 
-private noncomputable def geometryCarrier (a : BoundaryDescendantFace m k) : Finset (Fin (m+2)) := by
+noncomputable def geometryCarrier (a : BoundaryDescendantFace m k) : Finset (Fin (m+2)) := by
   classical
   exact Finset.univ.filter (fun j => ∃ v∈a.val, 0<v.coord.val j)
 
-private theorem geometryCarrier_mem (a : BoundaryDescendantFace m k) (j : Fin (m+2)) :
+theorem geometryCarrier_mem (a : BoundaryDescendantFace m k) (j : Fin (m+2)) :
     j∈geometryCarrier a ↔ ∃ v∈a.val, 0<v.coord.val j := by
   classical
   simp [geometryCarrier]
 
-private theorem geometryCarrier_nonempty (a : BoundaryDescendantFace m k) :
+theorem geometryCarrier_nonempty (a : BoundaryDescendantFace m k) :
     (geometryCarrier a).Nonempty := by
   obtain ⟨v,hv⟩ := a.property.1
   obtain ⟨j,hj⟩ := barycentricSupport_nonempty v.coord
   exact ⟨j,(geometryCarrier_mem a j).mpr ⟨v,hv,(mem_barycentricSupport v.coord j).mp hj⟩⟩
 
-private theorem geometryCarrier_mono : Monotone (geometryCarrier (m := m) (k := k)) := by
+theorem geometryCarrier_mono : Monotone (geometryCarrier (m := m) (k := k)) := by
   intro a b h j hj
   obtain ⟨v,hv,positive⟩ := (geometryCarrier_mem a j).mp hj
   exact (geometryCarrier_mem b j).mpr ⟨v,h hv,positive⟩
 
-private theorem geometryCarrier_proper (a : BoundaryDescendantFace m k) :
+theorem geometryCarrier_proper (a : BoundaryDescendantFace m k) :
     ∃ j, j∉geometryCarrier a := by
   obtain ⟨i,t,ht,sub⟩ := a.property.2
   refine ⟨i,fun hi => ?_⟩
@@ -97,7 +97,7 @@ private theorem geometryCarrier_proper (a : BoundaryDescendantFace m k) :
   rw [standardCell_on_deleted_vertex i ht (v.coord_mem (sub v hv))] at pos
   exact lt_irrefl _ pos
 
-private noncomputable def carrierPrismData
+noncomputable def carrierPrismData
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p)) :
     OrdinalCarrierData (BoundaryDescendantFace m k) m where

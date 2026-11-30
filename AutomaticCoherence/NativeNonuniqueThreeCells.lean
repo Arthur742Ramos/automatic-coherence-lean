@@ -13,23 +13,23 @@ namespace HigherLambdaModel.Lambda.ExtensionalKan
 namespace NonuniqueThreeCells
 open SimplexCategory
 
-private noncomputable def K := nativeSingularKan ℝ
+noncomputable def K := nativeSingularKan ℝ
 
-private def zeroObj : K.Obj := ContinuousMap.const _ 0
-private noncomputable def path₀ := K.reflPath zeroObj
-private noncomputable def cell₂ := K.reflPath2 path₀
+def zeroObj : K.Obj := ContinuousMap.const _ 0
+noncomputable def path₀ := K.reflPath zeroObj
+noncomputable def cell₂ := K.reflPath2 path₀
 
-private noncomputable def bump : K.Simplex 3 := by
+noncomputable def bump : K.Simplex 3 := by
   change C((mk 3).toTopObj,ℝ)
   refine ⟨fun z => ∏ i : Fin 4, ((z.val i : NNReal) : ℝ),?_⟩
   apply continuous_finset_prod
   intro i hi
   exact NNReal.continuous_coe.comp ((continuous_apply i).comp continuous_subtype_val)
 
-private theorem cell₂_is_zero (z : (mk 2).toTopObj) :
+theorem cell₂_is_zero (z : (mk 2).toTopObj) :
     (show C((mk 2).toTopObj,ℝ) from cell₂.simplex) z = 0 := rfl
 
-private theorem bump_face (i : Fin 4) : K.face 2 i.val bump=cell₂.simplex := by
+theorem bump_face (i : Fin 4) : K.face 2 i.val bump=cell₂.simplex := by
   apply ContinuousMap.ext
   intro z
   have eq := nativeSingular_face_apply ℝ 2 i bump z
@@ -40,14 +40,14 @@ private theorem bump_face (i : Fin 4) : K.face 2 i.val bump=cell₂.simplex := b
   rw [topFace_omitted]
   rfl
 
-private noncomputable def cell₃_bump : K.Path3 cell₂ cell₂ where
+noncomputable def cell₃_bump : K.Path3 cell₂ cell₂ where
   simplex := bump
   face0 := bump_face 0
   face1 := bump_face 1
   face2 := bump_face 2
   face3 := bump_face 3
 
-private noncomputable def center : (mk 3).toTopObj :=
+noncomputable def center : (mk 3).toTopObj :=
   ⟨fun _ => 1/4, by change (∑ _ : Fin 4, (1 : NNReal)/4) = 1; norm_num⟩
 
 /-- Actual Kan singular model over ℝ, with two different genuine

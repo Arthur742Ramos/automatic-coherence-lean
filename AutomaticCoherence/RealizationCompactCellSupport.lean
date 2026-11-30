@@ -112,7 +112,7 @@ theorem finite_cell_labels_of_isCompact (X : SSet.{u}) (C : Set (SSet.nnToTop.ob
     ext x
     simp only [Set.mem_compl_iff,Set.mem_singleton_iff,Set.mem_preimage,Subtype.ext_iff,Set.mem_diff]
     exact ⟨fun h => ⟨x.property,h⟩,And.right⟩
-  have bFinite := bC.finite bDisc
+  have bFinite := bC.finite (isDiscrete_iff_discreteTopology.mpr bDisc)
   apply (bFinite.image X.cellLabel).subset
   intro l hl
   let i : labels := ⟨l,hl⟩

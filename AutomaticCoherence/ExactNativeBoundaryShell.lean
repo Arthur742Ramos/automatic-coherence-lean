@@ -31,16 +31,15 @@ variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}
   {F : Fin (m+2) → (StdBlockSimplex.{u} m ⟶ X)} (D : ExactFacetSubdivisionTags X m k G F)
 
-private theorem geomEq (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
+theorem geomEq (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
     (p : (D.sourceFacet i).toSSet.obj a) (j : Fin (a.unop.len+1)) :
     ∃ t, ∃ _ : Descendant ({i}ᶜ : Finset (Fin (m+2))) (k+1) t,
       (p.val.down.val j).val∈t := by
   obtain ⟨t,dt,mem⟩ := p.property
   exact ⟨t,dt,mem j⟩
 
-open private facet_vertex_zero from ExactFacetNativeGrid
 
-private theorem sourceFacet_common_ambient_flags
+theorem sourceFacet_common_ambient_flags
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p))
     {a : SimplexCategoryᵒᵖ} (p : D.source.obj a) (i j : Fin (m+2))
@@ -81,11 +80,11 @@ def sourceFacetBoundaryInc (i : Fin (m+2)) :
   app _ := ↾fun p => ⟨p.val,⟨i,p.property⟩⟩
   naturality _ _ _ := rfl
 
-private noncomputable def localBoundary (i : Fin (m+2)) :
+noncomputable def localBoundary (i : Fin (m+2)) :
     (D.sourceFacet i).toSSet ⟶ (SSet.boundary.{u} (m+1)).toSSet :=
   D.facetLabels i ≫ (StdBlockSimplex.{u} m).secondFlagOriginalLastVertex ≫ standardCofaceToBoundary i
 
-private theorem localBoundary_agree
+theorem localBoundary_agree
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p))
     {a : SimplexCategoryᵒᵖ} (p : D.source.obj a) (i j : Fin (m+2))
@@ -106,11 +105,11 @@ private theorem localBoundary_agree
     (D.sourceFacet_common_ambient_flags geom p i j hi hj)
   exact Li.trans (eq.trans Lj.symm)
 
-private noncomputable def shellApp (a : SimplexCategoryᵒᵖ) (p : D.sourceBoundary.toSSet.obj a) :
+noncomputable def shellApp (a : SimplexCategoryᵒᵖ) (p : D.sourceBoundary.toSSet.obj a) :
     (SSet.boundary.{u} (m+1)).toSSet.obj a :=
   (D.localBoundary p.property.choose).app a ⟨p.val,p.property.choose_spec⟩
 
-private theorem shellApp_eq
+theorem shellApp_eq
     (geom : ∀ (i : Fin (m+2)) (p : (SimplexCategory.mk m).toTopObj),
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} m p))
     {a : SimplexCategoryᵒᵖ} (p : D.sourceBoundary.toSSet.obj a) (i : Fin (m+2))

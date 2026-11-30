@@ -14,7 +14,6 @@ namespace SSet.NativeTriangleDescendants
 universe u
 open SimplexCategory unitInterval NativeSubdivisionCylinder OrderedPrismMass FacetTracked
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
-open private carrierPrismData geometryCarrier_mem from BoundaryGridCarrierPrism
 
 noncomputable section
 local instance (k : Nat) : LinearOrder (L k) := stageOrder k

@@ -13,7 +13,6 @@ open scoped BigOperators NNReal unitInterval
 namespace SSet
 open SimplexCategory unitInterval
 universe u
-open private nerveIndicator nerveIndicator_apply from NerveCoordinateOpenStars
 
 /-- Genuine global barycentric coordinate indexed by the literal
 regular flag vertex. Unlike the sharp carrier label it is continuous

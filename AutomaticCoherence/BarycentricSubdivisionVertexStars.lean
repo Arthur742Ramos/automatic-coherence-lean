@@ -11,10 +11,10 @@ open scoped BigOperators NNReal
 open SimplexCategory
 namespace HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
-private def evalCoord' {n : Nat} (i : Fin (n+1)) : (Fin (n+1) → ℝ) →ₗ[ℝ] ℝ :=
+def evalCoord' {n : Nat} (i : Fin (n+1)) : (Fin (n+1) → ℝ) →ₗ[ℝ] ℝ :=
   ⟨⟨fun x => x i, fun _ _ => rfl⟩, fun _ _ => rfl⟩
 
-private def coordSum' (n : Nat) : (Fin (n+1) → ℝ) →ₗ[ℝ] ℝ where
+def coordSum' (n : Nat) : (Fin (n+1) → ℝ) →ₗ[ℝ] ℝ where
   toFun v := ∑ j, v j
   map_add' _ _ := Finset.sum_add_distrib
   map_smul' _ _ := by simp only [Pi.smul_apply,smul_eq_mul,RingHom.id_apply,Finset.mul_sum]
@@ -33,7 +33,7 @@ theorem exists_standard_vertex (n k : Nat) {s : Finset (Fin (n+1))}
         (fun b _ h => by simp [e,Ne.symm h])]
       simp [e]) D i hi
   let q : (mk n).toTopObj := ⟨fun j => ⟨point (e n) k i j,nn j⟩,
-    NNReal.eq (by rw [NNReal.coe_sum]; exact sum)⟩
+    NNReal.eq (by erw [NNReal.coe_sum]; exact sum)⟩
   exact ⟨q,fun _ => rfl⟩
 
 /-- The vertices occurring in the actual ambient domain subdivision. -/
@@ -41,7 +41,7 @@ def ActiveVertex (n k : Nat) :=
   {i : Label (Fin (n+1)) k //
     ∃ t : Finset (Label (Fin (n+1)) k), Descendant Finset.univ k t ∧ i ∈ t}
 
-private theorem ActiveVertex.exists_coord {n k : Nat} (v : ActiveVertex n k) :
+theorem ActiveVertex.exists_coord {n k : Nat} (v : ActiveVertex n k) :
     ∃ q : (mk n).toTopObj, ∀ j, (q.val j : ℝ) = point (e n) k v.val j := by
   obtain ⟨t,D,h⟩ := v.property
   exact exists_standard_vertex n k D v.val h

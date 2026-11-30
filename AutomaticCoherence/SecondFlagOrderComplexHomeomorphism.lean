@@ -12,7 +12,7 @@ open CategoryTheory Opposite
 namespace SSet
 open SimplexCategory
 
-private theorem fatChartAt_regular_iff (X : SSet.{u}) (z : MonicCarrier (FirstFlagNerve X))
+theorem fatChartAt_regular_iff (X : SSet.{u}) (z : MonicCarrier (FirstFlagNerve X))
     (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0<p.val i) :
     (FirstFlagNerve X).fatCharacteristicAt z.occurrence.unop.1.unop z.occurrence.unop.2 p ∈
       X.regularFlagFatSubspace ↔ X.IsRegularFlagCarrier z := by
@@ -23,7 +23,7 @@ private theorem fatChartAt_regular_iff (X : SSet.{u}) (z : MonicCarrier (FirstFl
   exact (X.regularFlagFatSubspace_positiveChart_iff (n := n) x p pos).trans
     (monicFlag_nonDegenerate_iff_strict X x)
 
-private theorem regularFlagRange_at_positive (X : SSet.{u}) {n : Nat}
+theorem regularFlagRange_at_positive (X : SSet.{u}) {n : Nat}
     (F : (FullSecondFlagNerve X).nonDegenerate n) (t : (mk n).toTopObj) (pos : ∀ j, 0<t.val j) :
     (FullSecondFlagNerve X).characteristicMapAt (mk n) F.val t ∈
       Set.range (SSet.nnToTop.map (X.regularSecondFlagSubcomplex).ι) ↔
@@ -48,7 +48,7 @@ theorem regularSecondFlagRange_iff (X : SSet.{u})
   exact (fatChartAt_regular_iff X (F.val.obj (Fin.last k)) (monicFlagNestedCoordinates F.val t)
     (flagOccurrence_coordinate_positive F.val t pos)).symm
 
-private noncomputable def regularSubcomplexToFat (X : SSet.{u}) :
+noncomputable def regularSubcomplexToFat (X : SSet.{u}) :
     SSet.nnToTop.obj X.regularSecondFlagSubcomplex.toSSet ≃ₜ X.regularFlagFatSubspace := by
   let N := FirstFlagNerve X
   let A := X.regularSecondFlagSubcomplex

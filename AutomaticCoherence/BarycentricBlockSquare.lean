@@ -9,7 +9,6 @@ open CategoryTheory Opposite
 open scoped unitInterval
 namespace SimplexCategory
 
-open private Blocks Blocks.mk Blocks.tag blockKey blockOrder expandedDimension output from BarycentricBlockExpansion
 
 private def blockSquareTag {n n' m m' : Nat}
     (f : mk n ⟶ mk m) (f' : mk n' ⟶ mk m')

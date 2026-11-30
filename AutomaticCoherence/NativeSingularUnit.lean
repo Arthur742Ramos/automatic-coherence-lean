@@ -18,7 +18,7 @@ theorem SimplicialSet.singularUnit_characteristic (S : SimplicialSet) (n : Nat) 
     S.realization.nnToSSetObjEquiv _ ((nnSSetTopAdj.unit.app S.ordinary).app (op (SimplexCategory.mk n))
       ((S.ordinaryDegree n).symm x)) = S.characteristicMap n x := by
   unfold nnSSetTopAdj
-  rw [Presheaf.uliftYonedaAdjunction_unit_app_app]
+  erw [Presheaf.uliftYonedaAdjunction_unit_app_app]
   rfl
 
 private theorem edgeParameter_reverse (x : (SimplexCategory.mk 1).toTopObj) :

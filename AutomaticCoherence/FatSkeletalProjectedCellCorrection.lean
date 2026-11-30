@@ -14,14 +14,14 @@ variable {X : SSet.{u}} {n : Nat} (D : FatSkeletalProjectionTrack X n)
 abbrev preboundary (m : Nat) :=
   (standardFatProjection.{u} m) ⁻¹' simplexCoordinateBoundary m
 
-private noncomputable def cellSide (y : X.nonDegenerate (n+1)) :
+noncomputable def cellSide (y : X.nonDegenerate (n+1)) :
     C(unitInterval × (preboundary.{u} (n+1)),X.FatStage (n+1)) :=
   (X.fatStageInclusion n).comp (D.left.track.comp ⟨
     fun z => (z.1,X.fatStageAttaching y ((standardFatBoundaryHomeomorph (n+1)).symm z.2)),
     continuous_fst.prodMk ((X.fatStageAttaching y).continuous.comp
       ((standardFatBoundaryHomeomorph (n+1)).symm.continuous.comp continuous_snd))⟩)
 
-private theorem cellSide_zero (y : X.nonDegenerate (n+1)) (q : preboundary.{u} (n+1)) :
+theorem cellSide_zero (y : X.nonDegenerate (n+1)) (q : preboundary.{u} (n+1)) :
     D.cellSide y (0,q)=X.fatStageCell y q.val := by
   change X.fatStageInclusion n (D.left.track (0,X.fatStageAttaching y
     ((standardFatBoundaryHomeomorph (n+1)).symm q))) = _

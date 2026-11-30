@@ -13,7 +13,6 @@ namespace SSet.NativeDescendantPairs
 universe u
 open NativeSubdivisionCylinder SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
-open private Stock stockDimension stockChart stockChar stockCard sortedStock sortedStock_mem stock_geometric_preimage from OrderedDescendantGridHomeomorphism
 
 noncomputable section
 local instance (k : Nat) : LinearOrder (L k) := stageOrder k

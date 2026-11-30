@@ -11,7 +11,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open unitInterval SimplexCategory GeometricTrack GeometricTrackClasses
-open private curve firstEdge secondEdge diagonal triangleHomotopy from NativeRealizedComposition
 
 namespace GeometricTrack
 variable {X : Type*} [TopologicalSpace X] {a b : X}

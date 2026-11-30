@@ -34,7 +34,7 @@ def sourceFacet (i : Fin (m+2)) : D.source.Subcomplex where
     rintro p ⟨t,h,e⟩
     exact ⟨t,h,fun j => e (f.unop.toOrderHom j)⟩
 
-private theorem source_common_tags (t : Finset (Label (Fin (m+2)) (k+1)))
+theorem source_common_tags (t : Finset (Label (Fin (m+2)) (k+1)))
     (dt : Descendant Finset.univ (k+1) t)
     (v w : ActiveVertex (m+1) (k+1)) (hv : v.val∈t) (hw : w.val∈t) :
     D.tag v≤D.tag w ∨ D.tag w≤D.tag v := by
@@ -55,13 +55,13 @@ private theorem source_common_tags (t : Finset (Label (Fin (m+2)) (k+1)))
 noncomputable def globalLabels : D.source ⟶ RegularSecondFlagNerve X :=
   descendantTagSimplicialMap D.tag D.source_common_tags
 
-private theorem facet_vertex_zero (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
+theorem facet_vertex_zero (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
     (p : (D.sourceFacet i).toSSet.obj a) (j : Fin (a.unop.len+1)) :
     (p.val.down.val j).coord.val i=0 := by
   obtain ⟨t,dt,P⟩ := p.property
   exact standardCell_on_deleted_vertex i dt ((p.val.down.val j).coord_mem (P j))
 
-private theorem facetLiftMonotone (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
+theorem facetLiftMonotone (i : Fin (m+2)) {a : SimplexCategoryᵒᵖ}
     (p : (D.sourceFacet i).toSSet.obj a) :
     Monotone (fun j : Fin (a.unop.len+1) =>
       D.facetTag i (p.val.down.val j) (D.facet_vertex_zero i p j)) := by

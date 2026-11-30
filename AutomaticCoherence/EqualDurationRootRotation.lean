@@ -9,7 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
 open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
-open private half firstHalf secondHalf firstHalf_eval secondHalf_eval from GeometricAmbientUnitLaws
 
 noncomputable section
 variable {K : KanComplex}

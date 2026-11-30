@@ -14,7 +14,6 @@ universe u
 open NativeSubdivisionCylinder SimplexCategory
 open FacetTracked
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
-open private lastInteriorFace lastInteriorFace_mem from NativeExactGridPrism
 
 noncomputable section
 local instance (k : Nat) : LinearOrder (L k) := stageOrder k

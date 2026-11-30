@@ -14,7 +14,6 @@ open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
 namespace ExactFacetSubdivisionTags
-open private shellApp shellApp_eq localBoundary from ExactNativeBoundaryShell
 
 variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}

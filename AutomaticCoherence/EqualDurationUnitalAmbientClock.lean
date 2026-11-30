@@ -9,8 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
 open unitInterval GeometricTrack GeometricTrackClasses
-open private shift shiftedClock shifted_clock_eval timed_left timed_right evaluate lineTrack
-  from EqualDurationUnitalClockTracks
 
 noncomputable section
 variable {K : KanComplex}
@@ -27,11 +25,11 @@ def ambient : ∀ {a b : K.Obj} {T U : Expr K a b}, Route T U → (path T).Homot
   | _,_,_,_,.unitL T => Path.Homotopy.reflTrans (path T)
   | _,_,_,_,.unitR T => Path.Homotopy.transRefl (path T)
 
-private def castClock {n m : Nat} (h : n=m) (p : Path (0:ℝ) (m:ℝ)) :
+def castClock {n m : Nat} (h : n=m) (p : Path (0:ℝ) (m:ℝ)) :
     Path (0:ℝ) (n:ℝ) :=
   p.cast rfl (congrArg (fun n : Nat => (n:ℝ)) h)
 
-private theorem cast_clock_eval {n m : Nat} (h : n=m) (p : Path (0:ℝ) (m:ℝ)) (t : I) :
+theorem cast_clock_eval {n m : Nat} (h : n=m) (p : Path (0:ℝ) (m:ℝ)) (t : I) :
     castClock h p t=p t := rfl
 
 structure ClockLift {a b : K.Obj} {T U : Expr K a b} (R : Route T U) where
@@ -40,19 +38,19 @@ structure ClockLift {a b : K.Obj} {T U : Expr K a b} (R : Route T U) where
   projected : ∀ z, (timed T).eval (H z)=ambient R z
 
 
-private theorem within_right_unit {a b : ℝ} {u v : ℝ} (p : Path a b)
+theorem within_right_unit {a b : ℝ} {u v : ℝ} (p : Path a b)
     (hp : ∀ t, p t∈Set.Icc u v) (z : I×I) :
     Path.Homotopy.transRefl p z∈Set.Icc u v := by
   unfold Path.Homotopy.transRefl Path.Homotopy.reparam
   exact hp _
 
-private theorem within_left_unit {a b : ℝ} {u v : ℝ} (p : Path a b)
+theorem within_left_unit {a b : ℝ} {u v : ℝ} (p : Path a b)
     (hp : ∀ t, p t∈Set.Icc u v) (z : I×I) :
     Path.Homotopy.reflTrans p z∈Set.Icc u v := by
   unfold Path.Homotopy.reflTrans
   exact within_right_unit p.symm (fun t => hp (symm t)) _
 
-private theorem within_assoc {a b c d : ℝ} {u v : ℝ}
+theorem within_assoc {a b c d : ℝ} {u v : ℝ}
     (p : Path a b) (q : Path b c) (r : Path c d)
     (hp : ∀ t, p t∈Set.Icc u v) (hq : ∀ t, q t∈Set.Icc u v)
     (hr : ∀ t, r t∈Set.Icc u v) (z : I×I) :
@@ -67,17 +65,17 @@ private theorem within_assoc {a b c d : ℝ} {u v : ℝ}
     · exact hq _
     · exact hr _
 
-private def castEnd {x y z : ℝ} {p q : Path x y}
+def castEnd {x y z : ℝ} {p q : Path x y}
     (h : y=z) (H : p.Homotopy q) : (p.cast rfl h.symm).Homotopy (q.cast rfl h.symm) := by
   subst z
   exact H
 
-private theorem castEnd_eval {x y z : ℝ} {p q : Path x y}
+theorem castEnd_eval {x y z : ℝ} {p q : Path x y}
     (h : y=z) (H : p.Homotopy q) (t : I×I) : castEnd h H t=H t := by
   subst z
   rfl
 
-private def lift_unit_L {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitL T) := by
+def lift_unit_L {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitL T) := by
   let g := clock T
   let H := Path.Homotopy.reflTrans g
   let h : (len T:ℝ)=(len (.node .unit T):ℝ) := by simp [len]
@@ -102,7 +100,7 @@ private def lift_unit_L {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitL 
     exact (route_timed (Route.unitL T) _).trans
       (left_unitor_eval (evaluate T) g (path T) (timed_clock_eval T) z)
 
-private def lift_unit_R {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitR T) := by
+def lift_unit_R {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitR T) := by
   let g := clock T
   let H := Path.Homotopy.transRefl g
   let h : (len T:ℝ)=(len (.node T .unit):ℝ) := by simp [len]
@@ -128,7 +126,7 @@ private def lift_unit_R {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.unitR 
     exact (route_timed (Route.unitR T) _).trans
       (right_unitor_eval (evaluate T) g (path T) (timed_clock_eval T) z)
 
-private def lift_assoc {a b c d : K.Obj} (L : Expr K a b) (M : Expr K b c) (N : Expr K c d) :
+def lift_assoc {a b c d : K.Obj} (L : Expr K a b) (M : Expr K b c) (N : Expr K c d) :
     ClockLift (Route.assoc L M N) := by
   let T := Expr.node (.node L M) N
   let U := Expr.node L (.node M N)
@@ -184,20 +182,20 @@ private def lift_assoc {a b c d : K.Obj} (L : Expr K a b) (M : Expr K b c) (N : 
       dsimp only [r]
       rw [shifted_clock_eval,timed_right (.node L M) N _ (clock_range N t).1,timed_clock_eval]
 
-private def shiftH {n m : Nat} {p q : Path (0:ℝ) (m:ℝ)} (H : p.Homotopy q) :
+def shiftH {n m : Nat} {p q : Path (0:ℝ) (m:ℝ)} (H : p.Homotopy q) :
     (shiftedClock (n:=n) p).Homotopy (shiftedClock (n:=n) q) :=
   ContinuousMap.HomotopyRel.cast (H.map (shift n)) rfl rfl
 
-private theorem shiftH_eval {n m : Nat} {p q : Path (0:ℝ) (m:ℝ)}
+theorem shiftH_eval {n m : Nat} {p q : Path (0:ℝ) (m:ℝ)}
     (H : p.Homotopy q) (z : I×I) : shiftH (n:=n) H z=(n:ℝ)+H z := rfl
 
-private def lowTime (t : I) (h : (t:ℝ)≤1/2) : I :=
+def lowTime (t : I) (h : (t:ℝ)≤1/2) : I :=
   ⟨2*(t:ℝ),by constructor <;> linarith [t.property.1]⟩
 
-private def highTime (t : I) (h : ¬ (t:ℝ)≤1/2) : I :=
+def highTime (t : I) (h : ¬ (t:ℝ)≤1/2) : I :=
   ⟨2*(t:ℝ)-1,by constructor <;> linarith [t.property.2]⟩
 
-private def lift_left {a b c : K.Obj} {L L' : Expr K a b}
+def lift_left {a b c : K.Obj} {L L' : Expr K a b}
     (R : Route L L') (N : Expr K b c) (lift : ClockLift R) : ClockLift (Route.left R N) := by
   let g := shiftedClock (n:=len L) (clock N)
   let H := lift.H.hcomp (Path.Homotopy.refl g)
@@ -237,7 +235,7 @@ private def lift_left {a b c : K.Obj} {L L' : Expr K a b}
       change (timed (.node L N)).eval ((len L:ℝ)+clock N v.2)=path N v.2
       rw [timed_right L N _ (clock_range N v.2).1,timed_clock_eval]
 
-private def lift_right {a b c : K.Obj} (L : Expr K a b) {N N' : Expr K b c}
+def lift_right {a b c : K.Obj} (L : Expr K a b) {N N' : Expr K b c}
     (R : Route N N') (lift : ClockLift R) : ClockLift (Route.right L R) := by
   let p := clock L
   let Q := shiftH (n:=len L) lift.H
@@ -275,11 +273,11 @@ private def lift_right {a b c : K.Obj} (L : Expr K a b) {N N' : Expr K b c}
       change (timed (.node L N)).eval ((len L:ℝ)+lift.H v)=ambient R v
       rw [timed_right L N _ (lift.bounded v).1,lift.projected]
 
-private def lift_id {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.id T) :=
+def lift_id {a b : K.Obj} (T : Expr K a b) : ClockLift (Route.id T) :=
   ⟨(Path.Homotopy.refl (clock T)).cast rfl (Path.ext rfl),
     fun z => clock_range T z.2, fun z => timed_clock_eval T z.2⟩
 
-private def lift_symm {a b : K.Obj} {T U : Expr K a b}
+def lift_symm {a b : K.Obj} {T U : Expr K a b}
     (R : Route T U) (lhs : ClockLift R) : ClockLift (Route.symm R) := by
   let e : (len T:ℝ)=(len U:ℝ) := congrArg (fun n : Nat => (n:ℝ)) (route_len R)
   refine ⟨(castEnd e lhs.H.symm).cast (Path.ext rfl) (Path.ext rfl),?_,?_⟩
@@ -292,7 +290,7 @@ private def lift_symm {a b : K.Obj} {T U : Expr K a b}
     rw [castEnd_eval]
     exact (route_timed R _).symm.trans (lhs.projected (symm z.1,z.2))
 
-private def lift_trans {a b : K.Obj} {T U V : Expr K a b}
+def lift_trans {a b : K.Obj} {T U V : Expr K a b}
     (R : Route T U) (S : Route U V) (lhs : ClockLift R) (rhs : ClockLift S) :
     ClockLift (Route.trans R S) := by
   let e : (len U:ℝ)=(len T:ℝ) := congrArg (fun n : Nat => (n:ℝ)) (route_len R).symm

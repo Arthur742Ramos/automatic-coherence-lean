@@ -18,7 +18,7 @@ theorem isClosed (B : BoundaryNDR T A) : IsClosed A := by
   rw [E]
   exact isClosed_singleton.preimage B.height.continuous
 
-private noncomputable def sideBottomMap
+noncomputable def sideBottomMap
     (F₀ : C(T,Y)) (Fₐ : C(unitInterval × A,Y))
     (agrees : ∀ a : A, Fₐ (0,a)=F₀ a.val) :
     C(cylinderBoundary A,Y) := by
@@ -58,7 +58,7 @@ private noncomputable def sideBottomMap
   rw [cover,continuousOn_univ] at h
   exact ⟨G,h⟩
 
-private theorem sideBottomMap_bottom (F₀ : C(T,Y)) (Fₐ : C(unitInterval × A,Y))
+theorem sideBottomMap_bottom (F₀ : C(T,Y)) (Fₐ : C(unitInterval × A,Y))
     (agrees : ∀ a : A, Fₐ (0,a)=F₀ a.val) (x : T) :
     B.sideBottomMap F₀ Fₐ agrees ⟨(0,x),Or.inl rfl⟩=F₀ x := by
   classical
@@ -67,7 +67,7 @@ private theorem sideBottomMap_bottom (F₀ : C(T,Y)) (Fₐ : C(unitInterval × A
   · exact agrees _
   · rfl
 
-private theorem sideBottomMap_side (F₀ : C(T,Y)) (Fₐ : C(unitInterval × A,Y))
+theorem sideBottomMap_side (F₀ : C(T,Y)) (Fₐ : C(unitInterval × A,Y))
     (agrees : ∀ a : A, Fₐ (0,a)=F₀ a.val) (t : unitInterval) (x : A) :
     B.sideBottomMap F₀ Fₐ agrees ⟨(t,x.val),Or.inr x.property⟩=Fₐ (t,x) := by
   classical

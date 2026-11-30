@@ -12,7 +12,7 @@ open unitInterval GeometricTrack GeometricTrackClasses
 noncomputable section
 variable {K : KanComplex}
 
-private def shift (x : ℝ) : C(ℝ,ℝ) := ⟨fun y => x+y,continuous_const.add continuous_id⟩
+def shift (x : ℝ) : C(ℝ,ℝ) := ⟨fun y => x+y,continuous_const.add continuous_id⟩
 
 def affineClock (n : ℕ) : Path (0:ℝ) (n:ℝ) where
   toFun t := (n:ℝ)*(t:ℝ)
@@ -20,7 +20,7 @@ def affineClock (n : ℕ) : Path (0:ℝ) (n:ℝ) where
   source' := by simp
   target' := by simp
 
-private def shiftedClock {n m : Nat} (p : Path (0:ℝ) (m:ℝ)) :
+def shiftedClock {n m : Nat} (p : Path (0:ℝ) (m:ℝ)) :
     Path (n:ℝ) ((n+m:Nat):ℝ) :=
   (p.map (shift n).continuous).cast (by simp [shift]) (by simp [shift,Nat.cast_add])
 
@@ -31,7 +31,7 @@ def clock : ∀ {a b : K.Obj} (T : Expr K a b), Path (0:ℝ) (len T:ℝ)
   | _,_,.leaf _ => affineClock 1
   | _,_,.node L R => (clock L).trans (shiftedClock (n:=len L) (clock R))
 
-private theorem shifted_clock_eval {n m : Nat} (p : Path (0:ℝ) (m:ℝ)) (t : I) :
+theorem shifted_clock_eval {n m : Nat} (p : Path (0:ℝ) (m:ℝ)) (t : I) :
     shiftedClock (n:=n) p t=(n:ℝ)+p t := rfl
 
 theorem clock_range {a b : K.Obj} (T : Expr K a b) (t : I) :
@@ -55,11 +55,11 @@ theorem clock_range {a b : K.Obj} (T : Expr K a b) (t : I) :
       have w : (0:ℝ)≤len L := Nat.cast_nonneg _
       exact ⟨add_nonneg w h.1,by simpa only [len,Nat.cast_add] using add_le_add_right h.2 (len L:ℝ)⟩
 
-private theorem timed_left {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
+theorem timed_left {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
     (h : x≤len L) : (timed (.node L R)).eval x=(timed L).eval x := by
   rw [timed,TimedPath.appendAny_eval,if_pos h]
 
-private theorem timed_right {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
+theorem timed_right {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
     (h : 0≤x) : (timed (.node L R)).eval ((len L:ℝ)+x)=(timed R).eval x := by
   rw [timed,TimedPath.appendAny_eval]
   by_cases e : ((len L:ℝ)+x)≤len L
@@ -82,7 +82,7 @@ theorem timed_clock_eval {a b : K.Obj} (T : Expr K a b) (t : I) :
     · rw [timed_left L R _ (clock_range L _).2,hL]
     · rw [shifted_clock_eval,timed_right L R _ (clock_range R _).1,hR]
 
-private def lineTrack {x y : ℝ} (p q : Path x y) : p.Homotopy q where
+def lineTrack {x y : ℝ} (p q : Path x y) : p.Homotopy q where
   toFun z := (1-(z.1:ℝ))*p z.2+(z.1:ℝ)*q z.2
   continuous_toFun := by fun_prop
   map_zero_left := by simp
@@ -97,7 +97,7 @@ private def lineTrack {x y : ℝ} (p q : Path x y) : p.Homotopy q where
       simp [p.target,q.target]
       ring
 
-private def evaluate {a b : K.Obj} (T : Expr K a b) :=
+def evaluate {a b : K.Obj} (T : Expr K a b) :=
   (⟨(timed T).eval,(timed T).continuous_eval⟩ : C(ℝ,K.realization))
 
 /-- One actual endpoint-fixed homotopy from the equal-duration

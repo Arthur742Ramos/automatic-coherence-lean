@@ -16,19 +16,19 @@ open unitInterval
 namespace SSet
 open SimplexCategory
 
-private def monoTermDim {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n) :=
+def monoTermDim {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n) :=
   (F.obj (Fin.last n)).occurrence.unop.1.unop
 
-private def monoTermLabel {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n) :
+def monoTermLabel {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n) :
     X.obj (op (monoTermDim F)) :=
   (F.obj (Fin.last n)).occurrence.unop.2
 
-private def monoFlagArrow {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n)
+def monoFlagArrow {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n)
     {i j : Fin (n+1)} (h : i≤j) :
     (F.obj i).occurrence.unop.1.unop ⟶ (F.obj j).occurrence.unop.1.unop :=
   carrierOrdinalMap (F.map (homOfLE h)).val
 
-private theorem monoFlagArrow_comp {X : SSet.{u}} {n : Nat}
+theorem monoFlagArrow_comp {X : SSet.{u}} {n : Nat}
     (F : ComposableArrows (MonicCarrier X) n)
     {i j l : Fin (n+1)} (ij : i≤j) (jk : j≤l) :
     monoFlagArrow F (ij.trans jk)=monoFlagArrow F ij≫monoFlagArrow F jk := by
@@ -37,25 +37,25 @@ private theorem monoFlagArrow_comp {X : SSet.{u}} {n : Nat}
   rw [h,Functor.map_comp]
   exact carrierOrdinalMap_comp _ _
 
-private def monoRestrict {X : SSet.{u}} {a b : SimplexCategory} (φ : a ⟶ b)
+def monoRestrict {X : SSet.{u}} {a b : SimplexCategory} (φ : a ⟶ b)
     (F : ComposableArrows (MonicCarrier X) b.len) : ComposableArrows (MonicCarrier X) a.len :=
   (SimplexCategory.toCat.map φ) ⋙ F
 
-private theorem monoRestrict_arrow {X : SSet.{u}} {a b : SimplexCategory}
+theorem monoRestrict_arrow {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (MonicCarrier X) b.len)
     {i j : Fin (a.len+1)} (h : i≤j) :
     monoFlagArrow (monoRestrict φ F) h = monoFlagArrow F (φ.toOrderHom.monotone h) := rfl
 
-private def terminalChange {X : SSet.{u}} {a b : SimplexCategory}
+def terminalChange {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (MonicCarrier X) b.len) :
     monoTermDim (monoRestrict φ F) ⟶ monoTermDim F :=
   monoFlagArrow F (Fin.le_last (φ.toOrderHom (Fin.last a.len)))
 
-private theorem terminalChange_mono {X : SSet.{u}} {a b : SimplexCategory}
+theorem terminalChange_mono {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (MonicCarrier X) b.len) : Mono (terminalChange φ F) :=
   (F.map (homOfLE (Fin.le_last (φ.toOrderHom (Fin.last a.len))))).property
 
-private theorem terminalChange_label {X : SSet.{u}} {a b : SimplexCategory}
+theorem terminalChange_label {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (MonicCarrier X) b.len) :
     X.map (terminalChange φ F).op (monoTermLabel F) = monoTermLabel (monoRestrict φ F) :=
   carrierOrdinalMap_label (F.map (homOfLE (Fin.le_last (φ.toOrderHom (Fin.last a.len))))).val
@@ -69,7 +69,7 @@ noncomputable def monicFlagNestedCoordinates {X : SSet.{u}} {n : Nat}
   affineBlend t (fun i => toTopMap (monoFlagArrow F (Fin.le_last i))
     (standardBarycenter (F.obj i).occurrence.unop.1.unop))
 
-private theorem nestedCoordinates_agree {X : SSet.{u}} {a b : SimplexCategory}
+theorem nestedCoordinates_agree {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (MonicCarrier X) b.len) (t : a.toTopObj) :
     toTopMap (terminalChange φ F) (monicFlagNestedCoordinates (monoRestrict φ F) t) =
       monicFlagNestedCoordinates F (toTopMap φ t) := by
@@ -98,7 +98,7 @@ theorem fatCharacteristicAt_mono_naturality (X : SSet.{u}) {a b : SimplexCategor
   induction b using SimplexCategory.rec
   exact X.fatCharacteristic_mono_naturality f x p
 
-private noncomputable def monicFlagFatCharts (X : SSet.{u}) :
+noncomputable def monicFlagFatCharts (X : SSet.{u}) :
     RealizationChartMap (CategoryTheory.nerve (MonicCarrier X)) X.fatRealization where
   chart a F := ⟨fun t => X.fatCharacteristicAt _ (monoTermLabel F)
     (monicFlagNestedCoordinates F t), (X.fatCharacteristicAt _ (monoTermLabel F)).continuous.comp

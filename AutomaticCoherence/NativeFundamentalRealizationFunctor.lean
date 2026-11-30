@@ -38,7 +38,7 @@ theorem KanComplex.realizedRefl (K : KanComplex) (a : K.Obj) :
   apply congrArg (S.characteristicMap 0 a)
   apply Subsingleton.elim
 
-private def pathClass {X : Type*} [TopologicalSpace X] {a b : X} (p : Path a b) :
+def pathClass {X : Type*} [TopologicalSpace X] {a b : X} (p : Path a b) :
     Path.Homotopic.Quotient a b := Quotient.mk _ p
 
 /-- Actual functor into the genuine Mathlib topological fundamental
@@ -111,6 +111,7 @@ theorem KanComplex.fundamentalRealizationFunctor_essSurj (K : KanComplex) :
   intro z
   obtain ⟨a,⟨p⟩⟩ := K.exists_realizedVertex_path z.as
   refine ⟨⟨a⟩,⟨?_⟩⟩
-  exact asIso (pathClass p : FundamentalGroupoid.mk (K.toSimplicialSet.realizedVertex a) ⟶ z)
+  exact @asIso _ _ _ _ (pathClass p : FundamentalGroupoid.mk (K.toSimplicialSet.realizedVertex a) ⟶ z)
+    (IsIso.of_groupoid _)
 
 end HigherLambdaModel.Lambda.ExtensionalKan

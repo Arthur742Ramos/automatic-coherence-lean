@@ -9,7 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
 open unitInterval GeometricTrackClasses
-open private aligned_morphism from EqualDurationReferenceCoherence
 noncomputable section
 variable {K : KanComplex}
 /-- A single syntactic reassociation route applied to two typed leaf

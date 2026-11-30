@@ -10,7 +10,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack
 open unitInterval GeometricTrackClasses
-open private half firstHalf secondHalf firstHalf_eval secondHalf_eval from GeometricAmbientUnitLaws
 
 private noncomputable def quarter : I := ⟨1/4,by norm_num,by norm_num⟩
 private noncomputable def threeQuarter : I := ⟨3/4,by norm_num,by norm_num⟩

@@ -31,7 +31,6 @@ theorem thin_finish (p : X.ThinStage n) : D.thin (1,p)=X.stageProjection n (D.le
   change D.thin (1,X.stageProjection n q)=X.stageProjection n (D.left.retract (X.stageProjection n q))
   rw [←D.tracks,D.left.finish]
 
-open private zeroTo stageZeroCore stageZeroCore_label stageZeroFatChart stageZeroFatCharts from FatSkeletalLeftBase
 
 private theorem base_track (X : SSet.{u}) (t : I) (p : X.FatStage 0) :
     X.stageProjection 0 (X.fatSkeletalLeftBase.track (t,p))=X.stageProjection 0 p := by

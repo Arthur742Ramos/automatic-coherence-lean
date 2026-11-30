@@ -12,7 +12,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.TetrahedronGeometry
 open SimplexCategory unitInterval
-open private curve firstEdge secondEdge diagonal triangleHomotopy from NativeRealizedComposition
 
 theorem lifted_triangle_face (i : Fin 4) {a b c : (mk 3).toTopObj}
     (p : Path a b) (q : Path a c) (r : Path b c)

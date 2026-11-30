@@ -9,8 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
 open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
-open private family_naturality from GeometricAmbientTrackNaturality
-open private aligned_morphism from EqualDurationReferenceCoherence
 
 noncomputable section
 variable {K : KanComplex}

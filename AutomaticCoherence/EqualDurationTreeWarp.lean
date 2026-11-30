@@ -9,7 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
 open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
-open private half firstHalf secondHalf firstHalf_eval secondHalf_eval from GeometricAmbientUnitLaws
 
 noncomputable section
 variable {K : KanComplex}
@@ -24,13 +23,13 @@ theorem TimedPath.map_eval {X Y : Type*} [TopologicalSpace X] [TopologicalSpace 
     {n : Nat} {a b : X} (p : TimedPath n a b) (f : C(X,Y)) (t : ℝ) :
     (p.map f).eval t=f (p.eval t) := rfl
 
-private def idPath : Path (0:I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
+def idPath : Path (0:I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
 
-private def low (n : Nat) (p : TimedPath n (0:I) 1) : TimedPath n (0:I) half :=
+def low (n : Nat) (p : TimedPath n (0:I) 1) : TimedPath n (0:I) half :=
   ⟨(p.map firstHalf.toContinuousMap).run,(congrArg firstHalf p.source).trans firstHalf.source,
     (congrArg firstHalf p.target).trans firstHalf.target⟩
 
-private def high (n : Nat) (p : TimedPath n (0:I) 1) : TimedPath n half (1:I) :=
+def high (n : Nat) (p : TimedPath n (0:I) 1) : TimedPath n half (1:I) :=
   ⟨(p.map secondHalf.toContinuousMap).run,(congrArg secondHalf p.source).trans secondHalf.source,
     (congrArg secondHalf p.target).trans secondHalf.target⟩
 

@@ -13,21 +13,17 @@ open scoped unitInterval
 namespace SSet
 universe u
 open SimplexCategory unitInterval
-open private monoTermDim monoTermLabel monoFlagArrow monoRestrict terminalChange terminalChange_label
-  nestedCoordinates_agree from MonicFlagBarycentricRealization
-open private flagVertexMap_naturality from SimplicialCarrierFlagLabelling
-open private fatToOrdinary_characteristicAt from SecondFlagChartGeometry
 
-private def lastOrd {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n) :
+def lastOrd {X : SSet.{u}} {n : Nat} (F : ComposableArrows (MonicCarrier X) n) :
     mk n ⟶ monoTermDim F :=
   flagVertexMap (F ⋙ X.monicCarrierInclusion)
 
-private theorem lastOrd_change {X : SSet.{u}} {a b : SimplexCategory} (φ : a ⟶ b)
+theorem lastOrd_change {X : SSet.{u}} {a b : SimplexCategory} (φ : a ⟶ b)
     (F : ComposableArrows (MonicCarrier X) b.len) :
     lastOrd (monoRestrict φ F) ≫ terminalChange φ F = φ ≫ lastOrd F :=
   flagVertexMap_naturality φ (F ⋙ X.monicCarrierInclusion)
 
-private noncomputable def interpolateInTerminal {X : SSet.{u}} {a : SimplexCategory}
+noncomputable def interpolateInTerminal {X : SSet.{u}} {a : SimplexCategory}
     (F : ComposableArrows (MonicCarrier X) a.len) : C(I×a.toTopObj,(monoTermDim F).toTopObj) :=
   ⟨fun p => mix (monoTermDim F) p.1 (monicFlagNestedCoordinates F p.2)
     (toTopMap (lastOrd F) p.2),
@@ -35,7 +31,7 @@ private noncomputable def interpolateInTerminal {X : SSet.{u}} {a : SimplexCateg
       (((continuous_affineBlend _).comp continuous_snd).prodMk
         ((continuous_toTopMap _).comp continuous_snd)))⟩
 
-private noncomputable def chartData (X : SSet.{u}) :
+noncomputable def chartData (X : SSet.{u}) :
     RealizationChartMap (FirstFlagNerve X) C(I,SSet.nnToTop.obj X) where
   chart a F := (((X.characteristicMapAt _ (monoTermLabel F)).comp
     (interpolateInTerminal F)).comp ⟨Prod.swap,continuous_swap⟩).curry

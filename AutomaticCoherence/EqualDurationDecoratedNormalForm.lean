@@ -8,7 +8,6 @@ public import AutomaticCoherence.EqualDurationActionComposition
 open CategoryTheory
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
 open FillerTrees GeometricTrackClasses
-open private eqToHom_trans_paths from EqualDurationReferenceCoherence
 noncomputable section
 variable {K : KanComplex}
 

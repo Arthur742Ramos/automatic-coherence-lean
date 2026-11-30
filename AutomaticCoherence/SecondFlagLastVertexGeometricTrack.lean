@@ -13,8 +13,6 @@ open scoped unitInterval
 namespace SSet
 universe u
 open SimplexCategory unitInterval
-open private secondFlagInclude secondFlag_image_formula from SecondFlagChartGeometry
-open private monoTermDim monoTermLabel from MonicFlagBarycentricRealization
 
 private noncomputable def rawSecondTrack (X : SSet.{u}) :=
   (X.monicLastVertexHomotopy).comp

@@ -8,8 +8,6 @@ public import AutomaticCoherence.EqualDurationUnitalSchedule
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
 open unitInterval
-open private shiftedClock shifted_clock_eval from EqualDurationUnitalClockTracks
-open private lowTime highTime from EqualDurationUnitalAmbientClock
 noncomputable section
 variable {K : KanComplex}
 

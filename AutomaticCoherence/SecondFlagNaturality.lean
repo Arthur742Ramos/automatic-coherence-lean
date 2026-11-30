@@ -11,7 +11,7 @@ open CategoryTheory Opposite
 namespace SSet
 open SimplexCategory
 
-private theorem regularFlagFaceInclusion_natural {X Y : SSet.{u}} (F : X ⟶ Y) :
+theorem regularFlagFaceInclusion_natural {X Y : SSet.{u}} (F : X ⟶ Y) :
     (regularFlagFaceMap F).toFunctor ⋙ Y.regularFlagFaceInclusion =
       X.regularFlagFaceInclusion ⋙ MonicCarrier.mapNat (monicFlagNerveMap F) := by
   let A := (regularFlagFaceMap F).toFunctor ⋙ Y.regularFlagFaceInclusion

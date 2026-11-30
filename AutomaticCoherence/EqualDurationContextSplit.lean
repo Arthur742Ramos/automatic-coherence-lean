@@ -9,13 +9,11 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
 open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
-open private half firstHalf secondHalf firstHalf_eval secondHalf_eval from GeometricAmbientUnitLaws
-open private low high from EqualDurationTreeWarp
 
 noncomputable section
 variable {K : KanComplex}
 
-private def unitStretch (n : Nat) (h : 0<n) : TimedPath n (0:I) 1 where
+def unitStretch (n : Nat) (h : 0<n) : TimedPath n (0:I) 1 where
   run := ⟨fun t => ⟨(t:ℝ)/(n:ℝ), ⟨div_nonneg t.property.1 (Nat.cast_nonneg _),
     (div_le_one (by exact_mod_cast h : (0:ℝ)<n)).mpr t.property.2⟩⟩,
       (continuous_subtype_val.div_const _).subtype_mk (fun t => ⟨div_nonneg t.property.1 (Nat.cast_nonneg _),
@@ -26,22 +24,22 @@ private def unitStretch (n : Nat) (h : 0<n) : TimedPath n (0:I) 1 where
     change (n:ℝ)/(n:ℝ)=1
     exact div_self hn)
 
-private def splitWarp (n m : Nat) (hn : 0<n) (hm : 0<m) : Path (0:I) 1 :=
+def splitWarp (n m : Nat) (hn : 0<n) (hm : 0<m) : Path (0:I) 1 :=
   (TimedPath.append (low n (unitStretch n hn)) (high m (unitStretch m hm)) hm).normalized
 
-private theorem split_left {n m : Nat} {hn : 0<n} {hm : 0<m} {t : I}
+theorem split_left {n m : Nat} {hn : 0<n} {hm : 0<m} {t : I}
     (h : ((n+m:Nat):ℝ)*(t:ℝ)≤n) :
     splitWarp n m hn hm t=firstHalf ((unitStretch n hn).eval (((n+m:Nat):ℝ)*(t:ℝ))) := by
   change (TimedPath.append _ _ hm).eval (((n+m:Nat):ℝ)*(t:ℝ))=_
   rw [TimedPath.append_eval,if_pos h,low_eval]
 
-private theorem split_right {n m : Nat} {hn : 0<n} {hm : 0<m} {t : I}
+theorem split_right {n m : Nat} {hn : 0<n} {hm : 0<m} {t : I}
     (h : ¬(((n+m:Nat):ℝ)*(t:ℝ)≤n)) :
     splitWarp n m hn hm t=secondHalf ((unitStretch m hm).eval (((n+m:Nat):ℝ)*(t:ℝ)-n)) := by
   change (TimedPath.append _ _ hm).eval (((n+m:Nat):ℝ)*(t:ℝ))=_
   rw [TimedPath.append_eval,if_neg h,high_eval]
 
-private theorem unitStretch_mul_eq {n : Nat} (hn : 0<n) {x : ℝ} (h₀ : 0≤x) (h₁ : x≤n) :
+theorem unitStretch_mul_eq {n : Nat} (hn : 0<n) {x : ℝ} (h₀ : 0≤x) (h₁ : x≤n) :
     (n:ℝ)*(((unitStretch n hn).eval x):ℝ)=x := by
   let z : Clock n := ⟨x,h₀,h₁⟩
   have h := (unitStretch n hn).eval_in_range z
@@ -51,7 +49,7 @@ private theorem unitStretch_mul_eq {n : Nat} (hn : 0<n) {x : ℝ} (h₀ : 0≤x)
   have e : (n:ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt hn
   field_simp
 
-private theorem node_reference_split {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) (t : I) :
+theorem node_reference_split {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) (t : I) :
     ((referencePath L).trans (referencePath R))
       (splitWarp (duration L) (duration R) (duration_pos L) (duration_pos R) t)=
       referencePath (.node L R) t := by
@@ -73,7 +71,7 @@ private theorem node_reference_split {a b c : K.Obj} (L : Tree K a b) (R : Tree 
     change (timedTree R).eval ((m:ℝ)*(((unitStretch m (duration_pos R)).eval (x-n)):ℝ))=_
     rw [unitStretch_mul_eq _ (by linarith) (by linarith)]
 
-private def split {a b c : K.Obj} (L : FillerTrees.Tree K a b) (R : FillerTrees.Tree K b c) := splitWarp (duration L) (duration R) (duration_pos L) (duration_pos R)
+def split {a b c : K.Obj} (L : FillerTrees.Tree K a b) (R : FillerTrees.Tree K b c) := splitWarp (duration L) (duration R) (duration_pos L) (duration_pos R)
 
 def splitTrack {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) :
     (referencePath (.node L R)).Homotopy ((referencePath L).trans (referencePath R)) := by
@@ -82,15 +80,15 @@ def splitTrack {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) :
   exact Path.Homotopy.cast (Path.Homotopy.reparam p w w.continuous w.source w.target).symm
     (Path.ext (funext (node_reference_split L R))) rfl
 
-private def leg_left {a b : K.Obj} (L : Tree K a b) := by
+def leg_left {a b : K.Obj} (L : Tree K a b) := by
   let v := warp L
   exact firstHalf.reparam v v.continuous v.source v.target
 
-private def leg_right {a b : K.Obj} (R : Tree K a b) := by
+def leg_right {a b : K.Obj} (R : Tree K a b) := by
   let v := warp R
   exact secondHalf.reparam v v.continuous v.source v.target
 
-private theorem split_dyadic_clock {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) (t : I) :
+theorem split_dyadic_clock {a b c : K.Obj} (L : Tree K a b) (R : Tree K b c) (t : I) :
     ((leg_left L).trans (leg_right R)) (split L R t)=warp (.node L R) t := by
   let n := duration L
   let m := duration R
@@ -110,9 +108,9 @@ private theorem split_dyadic_clock {a b c : K.Obj} (L : Tree K a b) (R : Tree K 
     change secondHalf ((warpClock R).eval ((m:ℝ)*(((unitStretch m (duration_pos R)).eval (x-n)):ℝ)))=_
     rw [unitStretch_mul_eq _ (by linarith) (by linarith)]
 
-private def stdPath : Path (0:I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
+def stdPath : Path (0:I) 1 := ⟨ContinuousMap.id _,rfl,rfl⟩
 
-private theorem half_concat : firstHalf.trans secondHalf=stdPath := by
+theorem half_concat : firstHalf.trans secondHalf=stdPath := by
   apply Path.ext
   funext t
   rw [Path.trans_apply]

@@ -9,9 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
 open unitInterval GeometricTrack GeometricTrackClasses
-open private lineTrack evaluate from EqualDurationUnitalClockTracks
-open private castClock cast_clock_eval from EqualDurationUnitalAmbientClock
-open private cast_source from EqualDurationReferenceCoherence
 
 noncomputable section
 variable {K : KanComplex}

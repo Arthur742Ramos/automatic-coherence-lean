@@ -110,7 +110,6 @@ theorem splitTriangle_fibers {u v : I} {x y : (mk 2).toTopObj}
     fin_cases j
     · exact e0
     · have s := congrArg₂ (·+·) e1 e2
-      dsimp only at s
       rw [←add_mul, ←add_mul, split_weights, split_weights, one_mul,one_mul] at s
       exact s
     · exact e3

@@ -9,7 +9,6 @@ open CategoryTheory Opposite
 namespace SSet
 open SimplexCategory
 
-open private regularFlagFaceInclusion_natural from SecondFlagNaturality
 
 /-- Exact last-vertex naturality: the first flag's ordinal map uses
 the same vertex positions under arbitrary original relabelling. -/
@@ -23,7 +22,7 @@ theorem monicCarrierLastVertex_natural {X Y : SSet.{u}} (F : X ⟶ Y) :
   change Y.map f.op (F.app _ x)=F.app _ (X.map f.op x)
   exact (congrFun (F.naturality f.op) x).symm
 
-private theorem regularSecondFullInclusion_square {X Y : SSet.{u}} (F : X ⟶ Y) :
+theorem regularSecondFullInclusion_square {X Y : SSet.{u}} (F : X ⟶ Y) :
     (regularSecondNerveMap F) ≫ (Y.regularSecondFlagNerveIso).hom ≫ Y.regularSecondFlagSubcomplex.ι =
       (X.regularSecondFlagNerveIso).hom ≫ X.regularSecondFlagSubcomplex.ι ≫
         monicFlagNerveMap (monicFlagNerveMap F) := by

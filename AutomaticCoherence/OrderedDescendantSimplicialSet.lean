@@ -11,7 +11,7 @@ universe u
 open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
 
-private theorem label_finite (n k : Nat) : Finite (Label (Fin (n+1)) k) := by
+theorem label_finite (n k : Nat) : Finite (Label (Fin (n+1)) k) := by
   induction k with
   | zero => change Finite (Fin (n+1)); infer_instance
   | succ k ih =>

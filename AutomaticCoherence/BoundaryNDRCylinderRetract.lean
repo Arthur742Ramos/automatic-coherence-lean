@@ -16,31 +16,31 @@ variable {T : Type*} [TopologicalSpace T] {A : Set T} (B : BoundaryNDR T A)
 def cylinderBoundary (A : Set T) : Set (unitInterval × T) :=
   {p | p.1=0 ∨ p.2∈A}
 
-private noncomputable def cylinderNewTime (v u : unitInterval) : unitInterval where
+noncomputable def cylinderNewTime (v u : unitInterval) : unitInterval where
   val := max 0 ((v.val : ℝ)-u.val)
   property := ⟨le_max_left _ _,max_le zero_le_one (sub_le_self _ u.property.1 |>.trans v.property.2)⟩
 
-private noncomputable def cylinderMoveTime (v u : unitInterval) : unitInterval where
+noncomputable def cylinderMoveTime (v u : unitInterval) : unitInterval where
   val := min 1 ((v.val : ℝ)/u.val)
   property := ⟨le_min zero_le_one (div_nonneg v.property.1 u.property.1),min_le_left _ _⟩
 
-private theorem continuous_cylinderNewTime :
+theorem continuous_cylinderNewTime :
     Continuous (fun p : unitInterval × unitInterval => cylinderNewTime p.1 p.2) := by
   apply Continuous.subtype_mk
   exact continuous_const.max ((continuous_subtype_val.comp continuous_fst).sub
     (continuous_subtype_val.comp continuous_snd))
 
-private theorem continuousAt_cylinderMoveTime {p : unitInterval × unitInterval} (h : p.2≠0) :
+theorem continuousAt_cylinderMoveTime {p : unitInterval × unitInterval} (h : p.2≠0) :
     ContinuousAt (fun p : unitInterval × unitInterval => cylinderMoveTime p.1 p.2) p := by
   have ne : (p.2.val : ℝ) ≠ 0 := fun he => h (Subtype.ext he)
   rw [ContinuousAt,tendsto_subtype_rng]
   exact continuousAt_const.min (((continuous_subtype_val.comp continuous_fst).continuousAt).div
     ((continuous_subtype_val.comp continuous_snd).continuousAt) ne)
 
-private noncomputable def bottomOrSideValue : unitInterval × T → T :=
+noncomputable def bottomOrSideValue : unitInterval × T → T :=
   fun p => B.move (cylinderMoveTime p.1 (B.height p.2),p.2)
 
-private theorem continuous_bottomOrSideValue :
+theorem continuous_bottomOrSideValue :
     Continuous B.bottomOrSideValue := by
   apply continuous_iff_continuousAt.mpr
   intro p

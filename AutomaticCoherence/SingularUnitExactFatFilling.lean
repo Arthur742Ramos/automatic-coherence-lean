@@ -13,7 +13,7 @@ namespace SSet
 universe u
 open SimplexCategory
 
-private theorem stdSection_inPreboundary (m : Nat) (q : simplexCoordinateBoundary m) :
+theorem stdSection_inPreboundary (m : Nat) (q : simplexCoordinateBoundary m) :
     standardFatSection.{u} m q.val ∈
       (standardFatProjection.{u} m) ⁻¹' simplexCoordinateBoundary m := by
   change standardFatProjection.{u} m (standardFatSection.{u} m q.val) ∈ simplexCoordinateBoundary m
@@ -52,7 +52,7 @@ theorem standardFatBoundarySection_facet {m : Nat} (i : Fin (m+2)) (p : (mk m).t
     exact Category.comp_id (δ i)
   rw [h]
 
-private theorem singularFace_eval {X : SSet.{u}} {m : Nat}
+theorem singularFace_eval {X : SSet.{u}} {m : Nat}
     (T : (TopCat.nnToSSet.obj (SSet.nnToTop.obj X)).obj (op (mk (m+1))))
     (x : X.obj (op (mk m))) (i : Fin (m+2))
     (h : (TopCat.nnToSSet.obj (SSet.nnToTop.obj X)).map (δ i).op T =

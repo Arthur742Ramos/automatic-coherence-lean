@@ -8,7 +8,6 @@ public import AutomaticCoherence.BoundaryNDRProjectionHEP
 open scoped unitInterval
 namespace SSet.BoundaryNDR
 open unitInterval
-open private sideBottomMap sideBottomMap_bottom sideBottomMap_side from BoundaryNDRHomotopyExtension
 
 private noncomputable def remainingTime (t s : I) : I :=
   ⟨max 0 ((t : ℝ)-(s : ℝ)),⟨le_max_left _ _,max_le zero_le_one

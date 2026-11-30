@@ -21,7 +21,7 @@ noncomputable def standardChartFlagLift (m : Nat) :
   (⟨B.symm,B.symm.continuous⟩ : C((StdBlockSimplex.{u} m).fatRealization,
       SSet.nnToTop.obj (RegularSecondFlagNerve (StdBlockSimplex.{u} m)))).comp (standardFatSection m)
 
-private theorem standardFatSection_naturality_mono {i j : Nat} (f : mk i ⟶ mk j) [Mono f]
+theorem standardFatSection_naturality_mono {i j : Nat} (f : mk i ⟶ mk j) [Mono f]
     (p : (mk i).toTopObj) :
     fatRealizationMap (SSet.stdSimplex.{u}.map f) (standardFatSection.{u} i p) =
       standardFatSection.{u} j (toTopMap f p) := by

@@ -18,10 +18,10 @@ degenerate label and all its literal ordinal positions. -/
 noncomputable def fatCellLabel (X : SSet.{u}) (q : X.fatRealization) : FatCell X :=
   (X.fatInteriorEquiv.symm q).1
 
-private def originalMonicCarrierLabel (X : SSet.{u}) (z : MonicCarrier X) : X.FatCell :=
+def originalMonicCarrierLabel (X : SSet.{u}) (z : MonicCarrier X) : X.FatCell :=
   ⟨z.occurrence.unop.1.unop.len,z.occurrence.unop.2⟩
 
-private theorem fatCellLabel_positiveChartAt (X : SSet.{u}) (z : MonicCarrier X)
+theorem fatCellLabel_positiveChartAt (X : SSet.{u}) (z : MonicCarrier X)
     (p : z.occurrence.unop.1.unop.toTopObj) (pos : ∀ i, 0<p.val i) :
     X.fatCellLabel (X.fatCharacteristicAt _ z.occurrence.unop.2 p)=originalMonicCarrierLabel X z := by
   rcases z with ⟨⟨⟨a,x⟩⟩⟩
@@ -30,7 +30,7 @@ private theorem fatCellLabel_positiveChartAt (X : SSet.{u}) (z : MonicCarrier X)
   change (X.fatInteriorEquiv.symm (X.fatInteriorEquiv e)).1=e.1
   rw [Equiv.symm_apply_apply]
 
-private def carrierOfFirstFlag (X : SSet.{u}) (c : InteriorCellLabel (FirstFlagNerve X)) :
+def carrierOfFirstFlag (X : SSet.{u}) (c : InteriorCellLabel (FirstFlagNerve X)) :
     X.FatCell :=
   originalMonicCarrierLabel X (c.2.val.obj (Fin.last c.1))
 
@@ -79,7 +79,7 @@ theorem FatCarrierFace.trans {X : SSet.{u}} {a b c : X.FatCell}
   letI : Mono g := gm
   exact ⟨f≫g,inferInstance,by rw [op_comp,FunctorToTypes.map_comp_apply,eg,ef]⟩
 
-private theorem finite_fat_faces {X : SSet.{u}} (b : X.FatCell) :
+theorem finite_fat_faces {X : SSet.{u}} (b : X.FatCell) :
     ({a | FatCarrierFace a b} : Set X.FatCell).Finite := by
   let d := b.1
   let V := Σ i : Fin (d+1), {f : mk i.val ⟶ mk d // Mono f}

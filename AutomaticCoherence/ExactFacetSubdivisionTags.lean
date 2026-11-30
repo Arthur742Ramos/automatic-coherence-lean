@@ -34,7 +34,7 @@ structure ExactFacetSubdivisionTags (X : SSet.{u}) (m k : Nat)
     standardChartFlagLift.{u} m (pullbackDeletedVertex i ⟨z,standardCell_on_deleted_vertex i D hz⟩) ∈
       nerveCoordinateOpenStar _ (facetTag i v (standardCell_on_deleted_vertex i D (v.coord_mem hv)))
 
-private theorem flagLift_facetEvaluation {X : SSet.{u}} {m : Nat}
+theorem flagLift_facetEvaluation {X : SSet.{u}} {m : Nat}
     (G : C((mk (m+1)).toTopObj,X.fatRealization)) (i : Fin (m+2))
     (F : StdBlockSimplex.{u} m ⟶ X)
     (geo : ∀ p : (mk m).toTopObj, G (toTopMap (δ i) p)=fatRealizationMap F (standardFatSection.{u} m p))

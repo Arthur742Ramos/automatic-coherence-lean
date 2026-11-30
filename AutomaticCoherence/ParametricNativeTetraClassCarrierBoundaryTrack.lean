@@ -15,7 +15,6 @@ universe u
 variable {m : Nat}
 open SimplexCategory unitInterval NativeSubdivisionCylinder OrderedPrismMass FacetTracked
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
-open private carrierPrismData geometryCarrier_mem from BoundaryGridCarrierPrism
 
 noncomputable section
 local instance (k : Nat) : LinearOrder (L (m+1) k) := stageOrder (m+1) k

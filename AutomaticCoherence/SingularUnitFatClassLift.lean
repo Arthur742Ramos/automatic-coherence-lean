@@ -12,7 +12,6 @@ open CategoryTheory Opposite
 namespace SSet
 universe u
 open SimplexCategory
-open private singularFace_eval from SingularUnitExactFatFilling
 
 /-- An actual singular disk/simplex with exact prescribed unit faces
 lifts to the full literal fat realization, keeping its original

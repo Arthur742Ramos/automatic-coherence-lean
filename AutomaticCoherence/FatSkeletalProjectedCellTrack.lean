@@ -12,7 +12,6 @@ open scoped unitInterval
 namespace SSet.FatSkeletalProjectionTrack
 universe u
 open SimplexCategory unitInterval
-open private cellSide cellSide_zero from FatSkeletalProjectedCellCorrection
 
 variable {X : SSet.{u}} {n : Nat} (D : FatSkeletalProjectionTrack X n)
 

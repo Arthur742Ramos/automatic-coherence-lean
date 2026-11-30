@@ -11,7 +11,6 @@ open CategoryTheory Opposite
 namespace SSet.ExactFacetSubdivisionTags
 open SimplexCategory RegularFlagCommonCarrier
 universe u
-open private sourceFacet_common_ambient_flags from ExactNativeBoundaryShell
 
 variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}

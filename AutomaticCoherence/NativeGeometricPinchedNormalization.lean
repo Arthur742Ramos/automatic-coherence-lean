@@ -14,7 +14,6 @@ open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory unitInterval
 
-open private curve curve_s curve_t firstEdge secondEdge diagonal triangleHomotopy from NativeRealizedComposition
 
 noncomputable section
 

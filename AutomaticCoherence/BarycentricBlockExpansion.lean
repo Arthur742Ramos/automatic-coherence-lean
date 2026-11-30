@@ -8,60 +8,60 @@ public import Mathlib
 open CategoryTheory
 namespace SimplexCategory
 
-private structure Blocks {n m : Nat} (_ : mk n ⟶ mk m) where
+structure Blocks {n m : Nat} (_ : mk n ⟶ mk m) where
   tag : Fin (m+1) ⊕ Fin (n+1)
 
-private def tagEquiv {n m : Nat} (f : mk n ⟶ mk m) :
+def tagEquiv {n m : Nat} (f : mk n ⟶ mk m) :
     Blocks f ≃ (Fin (m+1) ⊕ Fin (n+1)) where
   toFun := Blocks.tag
   invFun := Blocks.mk
   left_inv _ := rfl
   right_inv _ := rfl
 
-private instance {n m : Nat} (f : mk n ⟶ mk m) : Fintype (Blocks f) :=
+instance {n m : Nat} (f : mk n ⟶ mk m) : Fintype (Blocks f) :=
   Fintype.ofEquiv _ (tagEquiv f).symm
 
-private def blockKey {n m : Nat} (f : mk n ⟶ mk m) :
+def blockKey {n m : Nat} (f : mk n ⟶ mk m) :
     Blocks f → Lex (Fin (m+1) × WithBot (Fin (n+1)))
   | ⟨.inl j⟩ => toLex (j,⊥)
   | ⟨.inr i⟩ => toLex (f.toOrderHom i,↑i)
 
-private theorem blockKey_inj {n m : Nat} (f : mk n ⟶ mk m) :
+theorem blockKey_inj {n m : Nat} (f : mk n ⟶ mk m) :
     Function.Injective (blockKey f) := by
   rintro ⟨i⟩ ⟨j⟩ h
   have H := congrArg ofLex h
   cases i <;> cases j <;> simp [blockKey] at H ⊢ <;> tauto
 
-private instance {n m : Nat} (f : mk n ⟶ mk m) : LinearOrder (Blocks f) :=
+instance {n m : Nat} (f : mk n ⟶ mk m) : LinearOrder (Blocks f) :=
   LinearOrder.lift' (blockKey f) (blockKey_inj f)
 
-private def expandedDimension (n m : Nat) := mk (m+1+n)
+def expandedDimension (n m : Nat) := mk (m+1+n)
 
-private noncomputable def blockOrder {n m : Nat} (f : mk n ⟶ mk m) :
+noncomputable def blockOrder {n m : Nat} (f : mk n ⟶ mk m) :
     Fin ((expandedDimension n m).len+1) ≃o Blocks f :=
   Fintype.orderIsoFinOfCardEq _ (by
     rw [Fintype.card_congr (tagEquiv f)]
     change Fintype.card (Fin (m+1) ⊕ Fin (n+1)) = (m+1+n)+1
     simp [Fintype.card_sum,Nat.add_assoc])
 
-private theorem old_strict {n m : Nat} (f : mk n ⟶ mk m) :
+theorem old_strict {n m : Nat} (f : mk n ⟶ mk m) :
     StrictMono (fun i : Fin (n+1) => (⟨Sum.inr i⟩ : Blocks f)) := by
   intro i j lt
   change blockKey f ⟨.inr i⟩ < blockKey f ⟨.inr j⟩
   apply Prod.Lex.toLex_lt_toLex'.mpr
   exact ⟨f.toOrderHom.monotone lt.le,fun _ => WithBot.coe_lt_coe.mpr lt⟩
 
-private theorem fresh_strict {n m : Nat} (f : mk n ⟶ mk m) :
+theorem fresh_strict {n m : Nat} (f : mk n ⟶ mk m) :
     StrictMono (fun i : Fin (m+1) => (⟨Sum.inl i⟩ : Blocks f)) := by
   intro i j lt
   change blockKey f ⟨.inl i⟩ < blockKey f ⟨.inl j⟩
   exact Prod.Lex.toLex_lt_toLex.mpr (Or.inl lt)
 
-private def output {n m : Nat} (f : mk n ⟶ mk m) : Blocks f → Fin (m+1)
+def output {n m : Nat} (f : mk n ⟶ mk m) : Blocks f → Fin (m+1)
   | ⟨.inl i⟩ => i
   | ⟨.inr j⟩ => f.toOrderHom j
 
-private theorem output_mono {n m : Nat} (f : mk n ⟶ mk m) : Monotone (output f) := by
+theorem output_mono {n m : Nat} (f : mk n ⟶ mk m) : Monotone (output f) := by
   rintro ⟨i⟩ ⟨j⟩ h
   change blockKey f ⟨i⟩ ≤ blockKey f ⟨j⟩ at h
   cases i <;> cases j <;> exact (Prod.Lex.toLex_le_toLex'.mp h).1
@@ -104,12 +104,12 @@ theorem blockInsertFresh_project {n m : Nat} (f : mk n ⟶ mk m) :
   rw [OrderIso.apply_symm_apply]
   rfl
 
-private def liftBlock {n n' m : Nat} (g : mk n' ⟶ mk n) (f : mk n ⟶ mk m) :
+def liftBlock {n n' m : Nat} (g : mk n' ⟶ mk n) (f : mk n ⟶ mk m) :
     Blocks (g≫f) → Blocks f
   | ⟨.inl j⟩ => ⟨.inl j⟩
   | ⟨.inr i⟩ => ⟨.inr (g.toOrderHom i)⟩
 
-private theorem liftBlock_monotone {n n' m : Nat} (g : mk n' ⟶ mk n)
+theorem liftBlock_monotone {n n' m : Nat} (g : mk n' ⟶ mk n)
     (f : mk n ⟶ mk m) : Monotone (liftBlock g f) := by
   rintro ⟨i⟩ ⟨j⟩ e
   change blockKey (g≫f) ⟨i⟩ ≤ blockKey (g≫f) ⟨j⟩ at e

@@ -9,12 +9,11 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration
 open FillerTrees GeometricTrack GeometricTrackClasses unitInterval
-open private split from EqualDurationContextSplit
 
 noncomputable section
 variable {K : KanComplex}
 
-private theorem aligned_morphism {X : Type*} [TopologicalSpace X] {a b : X}
+theorem aligned_morphism {X : Type*} [TopologicalSpace X] {a b : X}
     {p p' q q' : Path a b} (e : p=p') (f : q=q')
     (H : p.Homotopy q) (J : p'.Homotopy q') (h : ∀ z, H z=J z) :
     classOf H ≫ eqToHom (congrArg PObj f) =
@@ -24,28 +23,28 @@ private theorem aligned_morphism {X : Type*} [TopologicalSpace X] {a b : X}
   congr 1
   exact DFunLike.ext _ _ h
 
-private theorem cast_source {X : Type*} [TopologicalSpace X] {a b : X}
+theorem cast_source {X : Type*} [TopologicalSpace X] {a b : X}
     {p p' q : Path a b} (e : p=p') (H : p'.Homotopy q) :
     classOf (H.cast e.symm rfl)=eqToHom (congrArg PObj e) ≫ classOf H := by
   subst p'
   simp only [eqToHom_refl,Category.id_comp]
   rfl
 
-private theorem horizontal_cast_left {X : Type*} [TopologicalSpace X] {a b c : X}
+theorem horizontal_cast_left {X : Type*} [TopologicalSpace X] {a b c : X}
     {p p' : Path a b} (e : p=p') (q : Path b c) :
     horizontal (eqToHom (congrArg PObj e)) (𝟙 (PObj q)) =
       eqToHom (congrArg PObj (congrArg (·.trans q) e)) := by
   subst p'
   simp only [eqToHom_refl,horizontal_id]
 
-private theorem horizontal_cast_right {X : Type*} [TopologicalSpace X] {a b c : X}
+theorem horizontal_cast_right {X : Type*} [TopologicalSpace X] {a b c : X}
     (p : Path a b) {q q' : Path b c} (e : q=q') :
     horizontal (𝟙 (PObj p)) (eqToHom (congrArg PObj e)) =
       eqToHom (congrArg PObj (congrArg (p.trans ·) e)) := by
   subst q'
   simp only [eqToHom_refl,horizontal_id]
 
-private theorem split_nodes_compatible {a b c : K.Obj}
+theorem split_nodes_compatible {a b c : K.Obj}
     {L L' : Tree K a b} {R R' : Tree K b c}
     (l : referencePath L=referencePath L') (r : referencePath R=referencePath R')
     (hl : duration L=duration L') (hr : duration R=duration R')
@@ -66,12 +65,12 @@ private theorem split_nodes_compatible {a b c : K.Obj}
       (split L' R').continuous (split L' R').source (split L' R').target).symm z
   rw [hp,hw]
 
-private theorem eqToHom_trans_paths {X : Type*} [TopologicalSpace X] {a b : X}
+theorem eqToHom_trans_paths {X : Type*} [TopologicalSpace X] {a b : X}
     {p q r : Path a b} (e : p=q) (f : q=r) (h : p=r) :
     eqToHom (congrArg PObj e) ≫ eqToHom (congrArg PObj f) =
       eqToHom (congrArg PObj h) := by subst q; subst r; simp
 
-private theorem eqToHom_symm_paths {X : Type*} [TopologicalSpace X] {a b : X}
+theorem eqToHom_symm_paths {X : Type*} [TopologicalSpace X] {a b : X}
     {p q : Path a b} (e : p=q) :
     eqToHom (congrArg PObj e.symm) ≫ eqToHom (congrArg PObj e) = 𝟙 (PObj q) := by
   subst q

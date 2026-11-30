@@ -11,12 +11,11 @@ open CategoryTheory Opposite
 namespace SSet
 open SimplexCategory
 
-open private regularSubcomplexToFat from SecondFlagOrderComplexHomeomorphism
 
-private noncomputable def secondFlagInclude (X : SSet.{u}) : RegularSecondFlagNerve X ⟶ FullSecondFlagNerve X :=
+noncomputable def secondFlagInclude (X : SSet.{u}) : RegularSecondFlagNerve X ⟶ FullSecondFlagNerve X :=
   (X.regularSecondFlagNerveIso).hom ≫ X.regularSecondFlagSubcomplex.ι
 
-private theorem secondFlag_image_formula (X : SSet.{u})
+theorem secondFlag_image_formula (X : SSet.{u})
     (z : SSet.nnToTop.obj (RegularSecondFlagNerve X)) :
     X.secondFlagOrderComplexHomeomorph z =
      X.monicFlagFatHomeomorph ((FirstFlagNerve X).fatToOrdinary
@@ -30,7 +29,7 @@ private theorem secondFlag_image_formula (X : SSet.{u})
   rw [secondFlagInclude,SSet.nnToTop.map_comp]
   rfl
 
-private theorem fatToOrdinary_characteristicAt (X : SSet.{u}) (a : SimplexCategory)
+theorem fatToOrdinary_characteristicAt (X : SSet.{u}) (a : SimplexCategory)
     (x : X.obj (op a)) (t : a.toTopObj) :
     X.fatToOrdinary (X.fatCharacteristicAt a x t) = X.characteristicMapAt a x t := by
   induction a using SimplexCategory.rec

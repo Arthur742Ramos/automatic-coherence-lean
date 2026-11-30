@@ -15,8 +15,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 open SimplexCategory unitInterval SSet.EndpointCone
-open private fullyDegenerate2_characteristic from NativeSingularRelative3
-open private curve firstEdge secondEdge diagonal triangleHomotopy from NativeRealizedComposition
 
 private theorem cone_edge_eq (s t : I) :
     cone 1 (edgeParameter s,t)=path2Cone (s,t) := by

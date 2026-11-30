@@ -9,7 +9,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
 open unitInterval GeometricTrackClasses
-open private lineTrack from EqualDurationUnitalClockTracks
 
 noncomputable section
 variable {K : KanComplex}

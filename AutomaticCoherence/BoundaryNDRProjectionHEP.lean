@@ -7,8 +7,6 @@ public import AutomaticCoherence.FatCompatibleNDRPairs
 
 open scoped unitInterval
 namespace SSet.BoundaryNDR
-open private cylinderNewTime cylinderMoveTime bottomOrSideValue from BoundaryNDRCylinderRetract
-open private sideBottomMap sideBottomMap_bottom sideBottomMap_side from BoundaryNDRHomotopyExtension
 
 variable {U V W Z : Type*} [TopologicalSpace U] [TopologicalSpace V]
   [TopologicalSpace W] [TopologicalSpace Z]

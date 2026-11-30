@@ -12,7 +12,6 @@ open CategoryTheory
 open scoped unitInterval
 namespace HigherLambdaModel.Lambda.ExtensionalKan.TetrahedronGeometry
 open SimplexCategory unitInterval
-open private curve from NativeRealizedComposition
 
 noncomputable section
 

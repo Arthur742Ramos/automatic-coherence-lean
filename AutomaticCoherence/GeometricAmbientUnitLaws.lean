@@ -75,9 +75,9 @@ noncomputable def compareInterval {a b : I} {p q : Path a b} (F G : p.Homotopy q
   change linearInterval (t,(F x,G x))=F x
   rw [←e,linearInterval_same]
 
-private noncomputable def half : I := ⟨1/2,by norm_num,by norm_num⟩
+noncomputable def half : I := ⟨1/2,by norm_num,by norm_num⟩
 
-private noncomputable def firstHalf : Path (0:I) half where
+noncomputable def firstHalf : Path (0:I) half where
   toFun t := ⟨(t:ℝ)/2,by
     constructor; · linarith [t.property.1]
     · linarith [t.property.2]⟩
@@ -85,7 +85,7 @@ private noncomputable def firstHalf : Path (0:I) half where
   source' := Subtype.ext (by norm_num)
   target' := Subtype.ext (by norm_num [half])
 
-private noncomputable def secondHalf : Path half (1:I) where
+noncomputable def secondHalf : Path half (1:I) where
   toFun t := ⟨((t:ℝ)+1)/2,by
     constructor; · linarith [t.property.1]
     · linarith [t.property.2]⟩
@@ -93,7 +93,7 @@ private noncomputable def secondHalf : Path half (1:I) where
   source' := Subtype.ext (by norm_num [half])
   target' := Subtype.ext (by norm_num)
 
-private theorem firstHalf_eval {a b c : Y} (p : Path a b) (q : Path b c) (t : I) :
+theorem firstHalf_eval {a b c : Y} (p : Path a b) (q : Path b c) (t : I) :
     (p.trans q) (firstHalf t)=p t := by
   rw [Path.trans_apply]
   have h : (firstHalf t : ℝ)≤1/2 := by
@@ -105,7 +105,7 @@ private theorem firstHalf_eval {a b c : Y} (p : Path a b) (q : Path b c) (t : I)
   change 2*((t:ℝ)/2) = t.val
   ring
 
-private theorem secondHalf_eval {a b c : Y} (p : Path a b) (q : Path b c) (t : I) :
+theorem secondHalf_eval {a b c : Y} (p : Path a b) (q : Path b c) (t : I) :
     (p.trans q) (secondHalf t)=q t := by
   rw [Path.trans_apply]
   by_cases h : (secondHalf t : ℝ)≤1/2

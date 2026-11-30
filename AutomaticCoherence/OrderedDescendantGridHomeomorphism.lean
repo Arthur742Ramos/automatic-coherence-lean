@@ -12,24 +12,23 @@ open scoped BigOperators NNReal
 namespace SSet
 open SimplexCategory
 open HigherLambdaModel.Lambda.ExtensionalKan.BarycentricSubdivision
-open private label_finite from OrderedDescendantSimplicialSet
 universe u
 
 noncomputable section
 
 variable {n k : Nat} (order : LinearOrder (ActiveVertex n (k+1)))
-private abbrev Y (n k : Nat) (order : LinearOrder (ActiveVertex n (k+1))) := orderedDescendantSSet.{u} n k order
-private abbrev L (n k : Nat) := Label (Fin (n+1)) (k+1)
-private abbrev Stock (n k : Nat) := {T : Finset (L n k) // Descendant Finset.univ (k+1) T}
+abbrev Y (n k : Nat) (order : LinearOrder (ActiveVertex n (k+1))) := orderedDescendantSSet.{u} n k order
+abbrev L (n k : Nat) := Label (Fin (n+1)) (k+1)
+abbrev Stock (n k : Nat) := {T : Finset (L n k) // Descendant Finset.univ (k+1) T}
 
-private def activeStockEmbedding (T : Stock n k) : ↥T.val ↪ ActiveVertex n (k+1) where
+def activeStockEmbedding (T : Stock n k) : ↥T.val ↪ ActiveVertex n (k+1) where
   toFun v := ⟨v.val,⟨T.val,T.property,v.property⟩⟩
   inj' := fun _ _ e => Subtype.ext (congrArg (fun x : ActiveVertex n (k+1) => x.val) e)
 
-private def sortedStock (T : Stock n k) : Finset (ActiveVertex n (k+1)) :=
+def sortedStock (T : Stock n k) : Finset (ActiveVertex n (k+1)) :=
   (Finset.univ : Finset ↥T.val).map (activeStockEmbedding T)
 
-private theorem sortedStock_mem (T : Stock n k) (v : ActiveVertex n (k+1)) :
+theorem sortedStock_mem (T : Stock n k) (v : ActiveVertex n (k+1)) :
     v∈sortedStock T ↔ v.val∈T.val := by
   constructor
   · rintro h
@@ -38,24 +37,24 @@ private theorem sortedStock_mem (T : Stock n k) (v : ActiveVertex n (k+1)) :
   · intro h
     exact Finset.mem_map.mpr ⟨⟨v.val,h⟩,Finset.mem_univ _,Subtype.ext rfl⟩
 
-private theorem sortedStock_card (T : Stock n k) : (sortedStock T).card = T.val.card := by
+theorem sortedStock_card (T : Stock n k) : (sortedStock T).card = T.val.card := by
   simp [sortedStock]
 
-private def stockDimension (T : Stock n k) : Nat := T.val.card-1
+def stockDimension (T : Stock n k) : Nat := T.val.card-1
 
-private theorem stockCard (T : Stock n k) : (sortedStock T).card=stockDimension T+1 := by
+theorem stockCard (T : Stock n k) : (sortedStock T).card=stockDimension T+1 := by
   rw [sortedStock_card]
   have ne : T.val.Nonempty := T.property.nonempty (Finset.univ_nonempty)
   have pos := ne.card_pos
   unfold stockDimension
   omega
 
-private noncomputable def stockVertex (T : Stock n k) (i : Fin (stockDimension T+1)) :
+noncomputable def stockVertex (T : Stock n k) (i : Fin (stockDimension T+1)) :
     ActiveVertex n (k+1) := by
   letI := order
   exact ((sortedStock T).orderIsoOfFin (stockCard T) i).val
 
-private def stockChart (T : Stock n k) : (Y n k order).obj (op (mk (stockDimension T))) := by
+def stockChart (T : Stock n k) : (Y n k order).obj (op (mk (stockDimension T))) := by
   letI := order
   let E := (sortedStock T).orderIsoOfFin (stockCard T)
   let f : Fin (stockDimension T+1) →o ActiveVertex n (k+1) :=
@@ -63,11 +62,11 @@ private def stockChart (T : Stock n k) : (Y n k order).obj (op (mk (stockDimensi
   exact ULift.up ⟨f,⟨T.val,T.property,fun i =>
     (sortedStock_mem T _).mp ((E i).property)⟩⟩
 
-private def stockChar (T : Stock n k) :
+def stockChar (T : Stock n k) :
     C((mk (stockDimension T)).toTopObj,SSet.nnToTop.obj (Y n k order)) :=
   (Y n k order).characteristicMapAt _ (stockChart order T)
 
-private theorem all_stockChar_cover (z : SSet.nnToTop.obj (Y n k order)) :
+theorem all_stockChar_cover (z : SSet.nnToTop.obj (Y n k order)) :
     ∃ T : Stock n k, z ∈ Set.range (stockChar order T) := by
   letI := order
   obtain ⟨d,P,w,rfl⟩ := (Y n k order).exists_characteristic_preimage z
@@ -89,7 +88,7 @@ private theorem all_stockChar_cover (z : SSet.nnToTop.obj (Y n k order)) :
   unfold stockChar
   rw [←(Y n k order).characteristicMapAt_naturality,maps]
 
-private theorem stockSum {T : Stock n k} {R : Type*} [AddCommMonoid R] (f : L n k → R) :
+theorem stockSum {T : Stock n k} {R : Type*} [AddCommMonoid R] (f : L n k → R) :
     ∑ i : Fin (stockDimension T+1), f (stockVertex order T i).val =
       ∑ j ∈ T.val, f j := by
   classical
@@ -105,7 +104,7 @@ private theorem stockSum {T : Stock n k} {R : Type*} [AddCommMonoid R] (f : L n 
       rw [sortedStock,Finset.sum_map]
       exact Finset.sum_coe_sort T.val f
 
-private theorem stock_geometric_preimage (T : Stock n k) (z : (mk n).toTopObj)
+theorem stock_geometric_preimage (T : Stock n k) (z : (mk n).toTopObj)
     (mem : z∈standardCell n (k+1) T.val) :
     ∃ w : (mk (stockDimension T)).toTopObj,
       orderedGridCoordinates.{u} order (stockChar order T w)=z := by

@@ -56,16 +56,16 @@ variable {X : SSet.{u}} {m k : Nat}
   {G : C((SimplexCategory.mk (m+1)).toTopObj,X.fatRealization)}
   {F : Fin (m+2) → (StdBlockSimplex.{u} m ⟶ X)} (D : ExactFacetSubdivisionTags X m k G F)
 
-private noncomputable def lastInteriorFace (a : DescendantFace m k) :
+noncomputable def lastInteriorFace (a : DescendantFace m k) :
     ActiveVertex (m+1) (k+1) := by
   letI := D.vertexOrder
   exact a.val.max' a.property.1
 
-private theorem lastInteriorFace_mem (a : DescendantFace m k) : D.lastInteriorFace a ∈ a.val := by
+theorem lastInteriorFace_mem (a : DescendantFace m k) : D.lastInteriorFace a ∈ a.val := by
   letI := D.vertexOrder
   exact Finset.max'_mem _ _
 
-private theorem lastInteriorFace_mono :
+theorem lastInteriorFace_mono :
     @Monotone (DescendantFace m k) (ActiveVertex (m+1) (k+1)) _
       D.vertexOrder.toPreorder D.lastInteriorFace := by
   letI := D.vertexOrder

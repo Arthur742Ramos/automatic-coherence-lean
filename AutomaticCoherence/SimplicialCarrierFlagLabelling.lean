@@ -27,7 +27,7 @@ def edgeOfFlag {X : SSet.{u}} {n : Nat} (F : ComposableArrows (X.Elementsᵒᵖ)
     {i j : Fin (n+1)} (h : i≤j) : (F.obj i).unop.1.unop ⟶ (F.obj j).unop.1.unop :=
   carrierOrdinalMap (F.map (homOfLE h))
 
-private theorem edgeOfFlag_comp {X : SSet.{u}} {n : Nat}
+theorem edgeOfFlag_comp {X : SSet.{u}} {n : Nat}
     (F : ComposableArrows (X.Elementsᵒᵖ) n) {i j l : Fin (n+1)}
     (ij : i≤j) (jl : j≤l) :
     edgeOfFlag F (ij.trans jl) = edgeOfFlag F ij ≫ edgeOfFlag F jl := by
@@ -51,13 +51,13 @@ def flagVertexMap {X : SSet.{u}} {n : Nat} (F : ComposableArrows (X.Elementsᵒ�
           edgeOfFlag F le ≫ edgeOfFlag F (Fin.le_last j) from edgeOfFlag_comp F le (Fin.le_last j)]
       exact (edgeOfFlag F (Fin.le_last j)).toOrderHom.monotone (Fin.le_last _) }
 
-private theorem edgeOfFlag_whisker {X : SSet.{u}} {a b : SimplexCategory}
+theorem edgeOfFlag_whisker {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (X.Elementsᵒᵖ) b.len)
     {i j : Fin (a.len+1)} (h : i≤j) :
     edgeOfFlag ((SimplexCategory.toCat.map φ).toFunctor ⋙ F) h =
       edgeOfFlag F (φ.toOrderHom.monotone h) := rfl
 
-private theorem flagVertexMap_naturality {X : SSet.{u}} {a b : SimplexCategory}
+theorem flagVertexMap_naturality {X : SSet.{u}} {a b : SimplexCategory}
     (φ : a ⟶ b) (F : ComposableArrows (X.Elementsᵒᵖ) b.len) :
     flagVertexMap ((SimplexCategory.toCat.map φ).toFunctor ⋙ F) ≫ edgeOfFlag F (Fin.le_last (φ.toOrderHom (Fin.last a.len))) =
       φ ≫ flagVertexMap F := by
@@ -74,7 +74,7 @@ private theorem flagVertexMap_naturality {X : SSet.{u}} {a b : SimplexCategory}
   rw [edgeOfFlag_whisker]
   exact (congrArg (fun g => g.toOrderHom (Fin.last (F.obj (φ.toOrderHom i)).unop.1.unop.len)) h).symm
 
-private theorem map_map_of_comp_eq (X : SSet.{u}) {A B C D : SimplexCategory}
+theorem map_map_of_comp_eq (X : SSet.{u}) {A B C D : SimplexCategory}
     {u' : A ⟶ B} {w : B ⟶ C} {φ : A ⟶ D} {t : D ⟶ C} (h : u' ≫ w = φ ≫ t)
     (v : X.obj (op C)) :
     X.map u'.op (X.map w.op v) = X.map φ.op (X.map t.op v) := by

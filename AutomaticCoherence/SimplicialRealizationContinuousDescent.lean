@@ -23,11 +23,11 @@ namespace RealizationChartMap
 
 variable {X : SSet.{u}} {Y : Type*} [TopologicalSpace Y] (F : RealizationChartMap X Y)
 
-private noncomputable def candidate (z : SSet.nnToTop.obj X) : Y :=
+noncomputable def candidate (z : SSet.nnToTop.obj X) : Y :=
   let r := X.interiorRepresentative z
   F.chart (SimplexCategory.mk r.1) r.2.1.val r.2.2.val
 
-private theorem candidate_characteristic (a : SimplexCategory) (x : X.obj (op a))
+theorem candidate_characteristic (a : SimplexCategory) (x : X.obj (op a))
     (q : a.toTopObj) : F.candidate (X.characteristicMapAt a x q) = F.chart a x q := by
   obtain ⟨n,inc,_,p,eqp,hp,_⟩ := barycentricPositiveFace q
   obtain ⟨m,deg,epi,y,ex⟩ := X.exists_nonDegenerate (X.map inc.op x)

@@ -11,7 +11,6 @@ public import AutomaticCoherence.Compat.NNSimplex
 open scoped unitInterval
 namespace SSet.BoundaryNDR
 open unitInterval
-open private cylinderMoveTime bottomOrSideValue continuous_bottomOrSideValue from BoundaryNDRCylinderRetract
 
 variable {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q] {A : Set P} {B : Set Q}
 
