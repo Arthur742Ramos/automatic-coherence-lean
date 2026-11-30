@@ -21,9 +21,9 @@ theorem monicFlag_nonDegenerate_iff_strict (X : SSet.{u}) {n : Nat}
   · intro s
     cases n with
     | zero =>
-      simp [SSet.nondegenerate_zero]
+      erw [SSet.nonDegenerate_zero]; trivial
     | succ n =>
-      rw [SSet.mem_nonDegenerate_iff_notMem_degenerate,SSet.degenerate_eq_iUnion_range_σ]
+      erw [SSet.mem_nonDegenerate_iff_notMem_degenerate,SSet.degenerate_eq_iUnion_range_σ]
       intro h
       obtain ⟨i,G,ge⟩ := Set.mem_iUnion.mp h
       have eq : (F.obj i.castSucc).dimension=(F.obj i.succ).dimension := by

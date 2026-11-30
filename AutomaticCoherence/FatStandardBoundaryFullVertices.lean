@@ -70,7 +70,7 @@ private theorem flagBadMass_zero_iff_terminal_not_surj {m k : Nat}
       have e := Finset.single_le_sum
         (f := fun i : Fin (k+1) => t.val i*(if standardFatFlagBad.{u} m (@originalVertexAt (FatStandardFlagNerve.{u} m) (mk k) F i) then 1 else 0))
         (fun i (_ : i ∈ Finset.univ) => zero_le) (Finset.mem_univ (Fin.last k))
-      simpa only [bad,if_true,mul_one] using e
+      simp only [bad,if_true,mul_one] at e; exact e
     rw [h] at bnd
     exact (not_lt_of_ge bnd (pos _))
   · intro E
@@ -112,7 +112,7 @@ theorem standardFat_boundary_iff_badMass_zero (m : Nat)
   let X := StdBlockSimplex.{u} m
   let N := FatStandardFlagNerve.{u} m
   obtain ⟨k,F,t,rfl,pt⟩ := N.exists_positive_nondegenerate_characteristic_preimage p
-  rw [monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic,
+  erw [monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic,
     realizationBadMass_chart,standardFatProjection_characteristicAt]
   rw [flagBadMass_zero_iff_terminal_not_surj F.val t pt]
   apply standard_projection_boundary_of_positive
