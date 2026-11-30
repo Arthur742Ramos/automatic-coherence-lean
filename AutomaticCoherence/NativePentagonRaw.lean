@@ -13,7 +13,7 @@ its boundary is the exact chosen inverse with a normalized front face.
 -/
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private def KanComplex.whiskerLeftCompHornExact (K : KanComplex)
+def KanComplex.whiskerLeftCompHornExact (K : KanComplex)
     {b c d e : K.Obj} (q : K.PathSpace b c) (r : K.PathSpace c d)
     (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 1 :=
@@ -99,15 +99,15 @@ def KanComplex.whiskerLeftCompTriangleFillerTetrahedronExact (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
   · change K.face 2 1 (K.fill Λ) = (K.whiskerLeftCompTriangleExact q r s).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 
 
-private def KanComplex.pentagonRightBackHornExact (K : KanComplex)
+def KanComplex.pentagonRightBackHornExact (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 2 :=
@@ -148,15 +148,15 @@ def KanComplex.pentagonRightBackFillerTetrahedronExact (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.pentagonRightBackTriangle p q r s).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 
 
-private def KanComplex.pentagonInnerBackHornExact (K : KanComplex)
+def KanComplex.pentagonInnerBackHornExact (K : KanComplex)
     {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
     (r : K.PathSpace c d) (s : K.PathSpace d e) :
     Horn K.toSimplicialSet 2 2 :=
@@ -201,11 +201,11 @@ def KanComplex.pentagonInnerBackFillerTetrahedronExact (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 1) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 1) (by omega) (by omega)
   · change K.face 2 2 (K.fill Λ) = (K.pentagonInnerBackTriangle p q r s).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 
 

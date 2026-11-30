@@ -7,7 +7,7 @@ public import AutomaticCoherence.HigherLambdaModel.Lambda.FrontSeedIntegration
 
 namespace HigherLambdaModel.Lambda.ExtensionalKan
 
-private def KanComplex.whiskerLeftWhiskerRightMidHornExact (K : KanComplex)
+def KanComplex.whiskerLeftWhiskerRightMidHornExact (K : KanComplex)
     {a b c d : K.Obj} (α : K.PathSpace a b)
     {β γ : K.PathSpace b c} (η : K.Path2 β γ) (δ : K.PathSpace c d) :
     Horn K.toSimplicialSet 2 1 :=
@@ -48,11 +48,11 @@ def KanComplex.whiskerLeftWhiskerRightMidFillerTetrahedronExact (K : KanComplex)
       face1 := ?_
       face2 := ?_
       face3 := ?_ }
-  · simpa using K.fill_spec Λ (i := 0) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 0) (by omega) (by omega)
   · change K.face 2 1 (K.fill Λ) = (K.whiskerLeftWhiskerRightMidPath2 α η δ).simplex
     rfl
-  · simpa using K.fill_spec Λ (i := 2) (by omega) (by omega)
-  · simpa using K.fill_spec Λ (i := 3) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 2) (by omega) (by omega)
+  · exact K.fill_spec Λ (i := 3) (by omega) (by omega)
 
 
 

@@ -38,13 +38,13 @@ theorem SimplicialSet.ordinary_face (S : SimplicialSet) (n : Nat) (i : Fin (n+2)
     S.ordinaryDegree n (S.ordinary.map (SimplexCategory.δ i).op x) =
       S.face n i.val (S.ordinaryDegree (n+1) x) := by
   have h := S.ordinaryComparison.hom.naturality (SimplexCategoryGenRel.δ i).op
-  exact congrFun h x
+  exact ConcreteCategory.congr_hom h x
 
 theorem SimplicialSet.ordinary_degen (S : SimplicialSet) (n : Nat) (i : Fin (n+1))
     (x : S.ordinary.obj (op (SimplexCategory.mk n))) :
     S.ordinaryDegree (n+1) (S.ordinary.map (SimplexCategory.σ i).op x) =
       S.degen n i.val (S.ordinaryDegree n x) := by
   have h := S.ordinaryComparison.hom.naturality (SimplexCategoryGenRel.σ i).op
-  exact congrFun h x
+  exact ConcreteCategory.congr_hom h x
 
 end HigherLambdaModel.Lambda.ExtensionalKan

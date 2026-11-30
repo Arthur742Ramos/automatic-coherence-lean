@@ -73,14 +73,14 @@ def pinched (f : NativeSimplicialMap S T) (a b : S.Obj) :
     apply Subtype.ext
     change f.simplex (n+1) ((Pinched.face S a b n i x).val) =
       (Pinched.face T (f.simplex 0 a) (f.simplex 0 b) n i _).val
-    rw [Pinched.face_val _ _ _ _ _ _ hi, Pinched.face_val _ _ _ _ _ _ hi]
+    erw [Pinched.face_val _ _ _ _ _ _ hi, Pinched.face_val _ _ _ _ _ _ hi]
     exact f.face_comm (n+1) (i+1) (by omega) x.val
   degen_comm := by
     intro n i hi x
     apply Subtype.ext
     change f.simplex (n+2) ((Pinched.degen S a b n i x).val) =
       (Pinched.degen T (f.simplex 0 a) (f.simplex 0 b) n i _).val
-    rw [Pinched.degen_val _ _ _ _ _ _ hi, Pinched.degen_val _ _ _ _ _ _ hi]
+    erw [Pinched.degen_val _ _ _ _ _ _ hi, Pinched.degen_val _ _ _ _ _ _ hi]
     exact f.degen_comm (n+1) (i+1) (by omega) x.val
 
 @[simp] theorem pinched_id (S : SimplicialSet) (a b : S.Obj) :

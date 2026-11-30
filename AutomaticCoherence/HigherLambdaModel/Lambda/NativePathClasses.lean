@@ -103,7 +103,7 @@ def classFromPinched (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     intro η θ h
     apply (VerticalClasses.equal_iff_path3 K _ _).mpr
     apply (path3_iff_pinchedPath2 K _ _).mpr
-    simpa only [edge_fromEdge] using h)
+    simp only [edge_fromEdge]; exact h)
 
 @[simp] theorem from_to_class (K : KanComplex) {a b : K.Obj} {p q : K.PathSpace a b}
     (h : VerticalClasses.Hom K p q) : classFromPinched K (classToPinched K h) = h := by
