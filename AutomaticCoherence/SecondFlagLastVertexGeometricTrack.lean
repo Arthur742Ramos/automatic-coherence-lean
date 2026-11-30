@@ -63,7 +63,7 @@ theorem secondFlagLastVertexHomotopy_carrier (X : SSet.{u}) {n : Nat}
   change X.monicLastVertexTrack (t,(FirstFlagNerve X).monicLastVertexTrack
     (t,SSet.nnToTop.map (secondFlagInclude X)
       ((RegularSecondFlagNerve X).characteristicMapAt (mk n) F p))) ∈ _
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   change X.monicLastVertexTrack (t,L) ∈ _
   rw [←eq]
   let l := monoTermLabel Z

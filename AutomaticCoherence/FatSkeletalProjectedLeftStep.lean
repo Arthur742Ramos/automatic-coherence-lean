@@ -81,7 +81,7 @@ theorem second_end (q : X.FatStage (n+1)) :
     change D.correctedCell y (standardFatBlockTrack (n+1) (1,p)) =
       D.nextThinMapData.descend (SSet.nnToTop.map (X.nativeSkeletonTopChart y)
         (standardThinSection (n+1) (standardFatProjection (n+1) p)))
-    rw [standardFatBlockTrack_one,ThinSkeletonGluing.descend_chart]
+    erw [standardFatBlockTrack_one,ThinSkeletonGluing.descend_chart]
     rfl
 
 /-- The actual skeletal induction step for a left homotopy inverse.

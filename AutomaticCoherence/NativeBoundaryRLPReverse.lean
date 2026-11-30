@@ -144,7 +144,7 @@ theorem NativeSimplicialMap.ordinary_rlp_of_boundaryLifts {S T : SimplicialSet}
       have hc := ConcreteCategory.congr_hom (V.naturality (δ i).op) (idLabel (n+1))
       change V.app _ ((Δ[n+1] : SSet.{0}).map (δ i).op (idLabel (n+1)))=
         T.ordinary.map (δ i).op (V.app _ (idLabel (n+1))) at hc
-      rw [facet_id_characteristic] at hc
+      erw [facet_id_characteristic] at hc
       exact (ConcreteCategory.congr_hom (NatTrans.congr_app sq.w (op (SimplexCategory.mk n)))
         (SSet.OrdinaryBoundaryData.facetID.{0} i)).trans hc
     obtain ⟨x,faces,hx⟩ := h.simplex n B y agree

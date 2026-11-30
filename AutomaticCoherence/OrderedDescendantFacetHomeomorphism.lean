@@ -51,7 +51,7 @@ theorem coordinate_facet_iff (z : SSet.nnToTop.obj D.source) (i : Fin (m+2)) :
     apply D.coordinateHomeomorph.injective
     change D.coordinateMap (SSet.nnToTop.map (D.sourceFacet i).ι
       ((D.sourceFacet i).toSSet.characteristicMapAt _ ⟨stockChart.{u} D.vertexOrder C,mem⟩ w))=q
-    rw [characteristicMapAt_map]
+    erw [characteristicMapAt_map]
     exact eq
   · rintro ⟨y,rfl⟩
     exact D.facet_coordinate_zero i y

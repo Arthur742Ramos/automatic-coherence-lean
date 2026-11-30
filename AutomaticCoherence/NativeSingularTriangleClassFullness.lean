@@ -23,7 +23,7 @@ theorem realizedStandardMap_chart {X : SSet.{u}} {n : Nat}
   apply ContinuousMap.ext
   intro p
   change SSet.nnToTop.map F ((StdBlockSimplex.{u} n).characteristicMapAt _ (stdBlockLabel (𝟙 _)) p)=_
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
 
 /-- A singular disk with three literal original native faces is
 homotopic RELATIVE TO THE WHOLE STANDARD BOUNDARY to one actual
@@ -43,7 +43,7 @@ theorem singularUnit_triangle_class_full (X : SSet.{u}) [SSet.KanComplex X]
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} 1 p) := by
     change G (toTopMap (δ i) p)=fatRealizationMap (F i)
       ((StdBlockSimplex.{u} 1).fatCharacteristic (stdBlockLabel (𝟙 _)) p)
-    rw [geom,fatRealizationMap_chart]
+    erw [geom,fatRealizationMap_chart]
     have app : (F i).app (op (mk 1)) (stdBlockLabel (𝟙 _)) = label i := by
       have coface_eval : (standardCofaceToBoundary.{u} i).app (op (mk 1)) (stdBlockLabel (𝟙 _)) =
           standardBoundaryFacet i := by
@@ -126,7 +126,7 @@ theorem KanComplex.realizedPath2_class_full (K : KanComplex)
     have rep := (X.realizationUnit_characteristic 2 N).symm.trans (by
       change S.realization.nnToSSetObjEquiv _ ((nnSSetTopAdj.unit.app S.ordinary).app
         (op (SimplexCategory.mk 2)) N)=S.characteristicMap 2 η.simplex
-      rw [←e,S.singularUnit_characteristic])
+      erw [←e,S.singularUnit_characteristic])
     exact congrFun (congrArg DFunLike.coe rep) (path2Cone z)
   refine ⟨η,⟨⟨B.cast first last,?_⟩⟩⟩
   intro t z hz

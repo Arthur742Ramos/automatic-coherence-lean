@@ -67,7 +67,7 @@ theorem facetCoordinates_chart (i : Fin (m+2)) {d : Nat}
   change (orderedDescendantCoordinates (m+1) k D.vertexOrder).descend
     (SSet.nnToTop.map (D.sourceFacet i).ι ((D.sourceFacet i).toSSet.characteristicMapAt
       (SimplexCategory.mk d) p w))=_
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   exact (orderedDescendantCoordinates (m+1) k D.vertexOrder).descend_characteristic
     (SimplexCategory.mk d) p.val w
 
@@ -80,7 +80,7 @@ theorem local_common_carrier (i : Fin (m+2)) (z : SSet.nnToTop.obj (D.sourceFace
   obtain ⟨T,dt,mem⟩ := C.property
   have c : q.val ∈ standardCell (m+1) (k+1) T :=
     hq ▸ blend_active_mem_standardCell w _ mem
-  rw [he,characteristicMapAt_map]
+  erw [he,characteristicMapAt_map]
   apply witness_of_stars
   intro j
   exact D.facetStar i T dt (C.val.down.val j) (mem j) q.val c

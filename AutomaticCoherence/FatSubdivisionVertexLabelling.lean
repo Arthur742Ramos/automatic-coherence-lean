@@ -21,7 +21,7 @@ theorem fatCellLabel_face_of_characteristic (X : SSet.{u}) {d : Nat}
     FatCarrierFace (X.fatCellLabel (X.fatCharacteristic x q)) ⟨d,x⟩ := by
   obtain ⟨m,f,mono,p,qp,positive,_⟩ := barycentricPositiveFace q
   letI : Mono f := mono
-  rw [←qp,←X.fatCharacteristic_mono_naturality f]
+  erw [←qp,←X.fatCharacteristic_mono_naturality f]
   let a : MonicCarrier X := ⟨op (X.elementsMk (op (mk m)) (X.map f.op x))⟩
   have E : X.fatCellLabel (X.fatCharacteristic (X.map f.op x) p)=⟨m,X.map f.op x⟩ :=
     fatCellLabel_positiveChartAt X a p positive

@@ -44,7 +44,7 @@ noncomputable def chartData (X : SSet.{u}) :
       X.characteristicMapAt _ (monoTermLabel F)
         (mix _ t (monicFlagNestedCoordinates F (toTopMap φ p))
           (toTopMap (lastOrd F) (toTopMap φ p)))
-    rw [←terminalChange_label φ F,X.characteristicMapAt_naturality,toTopMap_mix,
+    erw [←terminalChange_label φ F,X.characteristicMapAt_naturality,toTopMap_mix,
       nestedCoordinates_agree,←toTopMap_comp_point,lastOrd_change,toTopMap_comp_point]
 
 /-- A genuine geometric comparison between barycentric occurrence
@@ -59,20 +59,20 @@ theorem monicLastVertexTrack_chart (X : SSet.{u}) {n : Nat}
     X.monicLastVertexTrack (t,(FirstFlagNerve X).characteristicMapAt (mk n) F p) =
       X.characteristicMapAt _ (monoTermLabel F) (interpolateInTerminal F (t,p)) := by
   change (chartData X).descend ((FirstFlagNerve X).characteristicMapAt (mk n) F p) t=_
-  rw [RealizationChartMap.descend_characteristic]
+  erw [RealizationChartMap.descend_characteristic]
   rfl
 
 theorem monicLastVertexTrack_in_carrier (X : SSet.{u}) {n : Nat}
     (F : ComposableArrows (MonicCarrier X) n) (p : (mk n).toTopObj) (t : I) :
     X.monicLastVertexTrack (t,(FirstFlagNerve X).characteristicMapAt (mk n) F p) ∈
       Set.range (X.characteristicMapAt _ (monoTermLabel F)) := by
-  rw [X.monicLastVertexTrack_chart]
+  erw [X.monicLastVertexTrack_chart]
   exact Set.mem_range_self _
 
 theorem monicLastVertexTrack_zero (X : SSet.{u}) (z : SSet.nnToTop.obj (FirstFlagNerve X)) :
     X.monicLastVertexTrack (0,z)=X.fatToOrdinary (X.monicFlagFatHomeomorph z) := by
   obtain ⟨n,F,p,rfl⟩ := (FirstFlagNerve X).exists_characteristic_preimage z
-  rw [monicLastVertexTrack_chart,monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic,
+  erw [monicLastVertexTrack_chart,monicFlagFatHomeomorph_apply,monicFlagToFat_characteristic,
     fatToOrdinary_characteristicAt]
   change X.characteristicMapAt _ (monoTermLabel F) (mix _ 0 (monicFlagNestedCoordinates F p) _)=_
   rw [mix_zero]
@@ -80,11 +80,11 @@ theorem monicLastVertexTrack_zero (X : SSet.{u}) (z : SSet.nnToTop.obj (FirstFla
 theorem monicLastVertexTrack_one (X : SSet.{u}) (z : SSet.nnToTop.obj (FirstFlagNerve X)) :
     X.monicLastVertexTrack (1,z)=SSet.nnToTop.map X.monicCarrierLastVertex z := by
   obtain ⟨n,F,p,rfl⟩ := (FirstFlagNerve X).exists_characteristic_preimage z
-  rw [monicLastVertexTrack_chart,characteristicMapAt_map]
+  erw [monicLastVertexTrack_chart,characteristicMapAt_map]
   change X.characteristicMapAt _ (monoTermLabel F) (mix _ 1 (monicFlagNestedCoordinates F p)
       (toTopMap (lastOrd F) p)) =
     X.characteristicMapAt _ (X.map (lastOrd F).op (monoTermLabel F)) p
-  rw [mix_one,X.characteristicMapAt_naturality]
+  erw [mix_one,X.characteristicMapAt_naturality]
 
 noncomputable def monicLastVertexHomotopy (X : SSet.{u}) :
     (X.fatToOrdinary.comp ⟨X.monicFlagFatHomeomorph,X.monicFlagFatHomeomorph.continuous⟩).Homotopy

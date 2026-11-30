@@ -70,6 +70,6 @@ theorem realizedFinMass_push (F : P →o Q) {T : Finset P} (c : IsChain T) (h : 
       (∑ p : ↥T, fn p) from Equiv.sum_comp e.toEquiv fn]
     exact Finset.sum_coe_sort T (fun x => if F x=(e' j).val then w x else 0)
   unfold realizedFinMass
-  rw [characteristicMapAt_map,←label,(orderedNerve.{u} Q).characteristicMapAt_naturality,pt]
+  erw [characteristicMapAt_map,←label,(orderedNerve.{u} Q).characteristicMapAt_naturality,pt]
 
 end SSet.OrderedPrismMass

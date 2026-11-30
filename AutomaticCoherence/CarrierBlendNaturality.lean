@@ -46,7 +46,7 @@ theorem blend_natural {P Q : Type v} [TopologicalSpace P] [TopologicalSpace Q]
     (hq : SSet.nnToTop.map (regularSecondNerveMap f) (V x)=V' y)
     (w : Witness X (U x) (V x)) (t : I) :
     SSet.nnToTop.map (regularSecondNerveMap f) (H (t,x))=K (t,y) := by
-  rw [chart_evaluation H mh x t w.carrier.2.val w.first w.second w.first_exact w.second_exact,
+  erw [chart_evaluation H mh x t w.carrier.2.val w.first w.second w.first_exact w.second_exact,
     characteristicMapAt_map]
   let C := (regularSecondNerveMap f).app (op (mk w.carrier.1)) w.carrier.2.val
   have E (z : (mk w.carrier.1).toTopObj) :
@@ -54,7 +54,7 @@ theorem blend_natural {P Q : Type v} [TopologicalSpace P] [TopologicalSpace Q]
         SSet.nnToTop.map (regularSecondNerveMap f) (char w.carrier z) := by
     change _ = SSet.nnToTop.map (regularSecondNerveMap f)
       ((RegularSecondFlagNerve X).characteristicMapAt (mk w.carrier.1) w.carrier.2.val z)
-    rw [characteristicMapAt_map]
+    erw [characteristicMapAt_map]
   apply (chart_evaluation K mk' y t C w.first w.second ?_ ?_).symm
   · exact (E w.first).trans (by rw [w.first_exact,hp])
   · exact (E w.second).trans (by rw [w.second_exact,hq])

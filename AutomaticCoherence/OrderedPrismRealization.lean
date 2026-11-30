@@ -53,7 +53,7 @@ theorem realizePrism_chart (A : (orderedNerve.{u} P).Subcomplex)
     realizePrism A (t,A.toSSet.characteristicMapAt a x w) =
       SSet.nnToTop.map (orderedNerveMap.{u} (pairOrd x.val.down)) (standardPrism.{u} a.len (t,w)) := by
   change ((prismCharts P A).descend (A.toSSet.characteristicMapAt a x w)) t=_
-  rw [RealizationChartMap.descend_characteristic]
+  erw [RealizationChartMap.descend_characteristic]
   rfl
 
 theorem realizePrism_end (A : (orderedNerve.{u} P).Subcomplex) (s : Fin 2)
@@ -61,7 +61,7 @@ theorem realizePrism_end (A : (orderedNerve.{u} P).Subcomplex) (s : Fin 2)
     realizePrism A ((if s=0 then 0 else 1),z) =
       SSet.nnToTop.map (A.ι ≫ OrdinalCarrierData.endpoint s) z := by
   obtain ⟨n,x,w,rfl⟩ := A.toSSet.exists_characteristic_preimage z
-  rw [realizePrism_chart,standardPrism_end,characteristicMapAt_map,characteristicMapAt_map]
+  erw [realizePrism_chart,standardPrism_end,characteristicMapAt_map,characteristicMapAt_map]
   rfl
 
 def prismFst (P : Type) [PartialOrder P] : orderedNerve.{u} (P×Fin 2) ⟶ orderedNerve.{u} P :=
@@ -87,7 +87,7 @@ theorem realizePrism_in_marked (A B : (orderedNerve.{u} P).Subcomplex)
     realizePrism A (t,SSet.nnToTop.map (Subfunctor.homOfLe inc) z) ∈
       Set.range (SSet.nnToTop.map (prismOver B).ι) := by
   obtain ⟨n,x,w,rfl⟩ := B.toSSet.exists_characteristic_preimage z
-  rw [characteristicMapAt_map,realizePrism_chart]
+  erw [characteristicMapAt_map,realizePrism_chart]
   refine ⟨SSet.nnToTop.map (prismChartOver B x) (standardPrism.{u} n (t,w)),?_⟩
   have e : prismChartOver B x ≫ (prismOver B).ι = orderedNerveMap.{u} (pairOrd x.val.down) := rfl
   have eq := congrArg (fun m => SSet.nnToTop.map m (standardPrism.{u} n (t,w))) e
@@ -104,7 +104,7 @@ theorem realizePrism_natural (f : P→o Q)
     SSet.nnToTop.map (orderedNerveMap.{u} (pairOrd f)) (realizePrism A (t,z)) =
       realizePrism B (t,SSet.nnToTop.map h z) := by
   obtain ⟨n,x,p,rfl⟩ := A.toSSet.exists_characteristic_preimage z
-  rw [characteristicMapAt_map,realizePrism_chart,realizePrism_chart]
+  erw [characteristicMapAt_map,realizePrism_chart,realizePrism_chart]
   have hpoint : (h.app _ x).val.down=f.comp x.val.down :=
     congrArg ULift.down (ConcreteCategory.congr_hom (NatTrans.congr_app compatible (op (mk n))) x)
   rw [hpoint]

@@ -38,7 +38,7 @@ noncomputable def boundaryCoordinateHomeomorph :
       exact emb.injective (H.injective (congrArg Subtype.val h))
     · intro q
       have h : D.coordinateMap (H.symm q.val)∈simplexCoordinateBoundary (m+1) := by
-        rw [←D.coordinateHomeomorph_apply,H.apply_symm_apply]
+        erw [←D.coordinateHomeomorph_apply,H.apply_symm_apply]
         exact q.property
       obtain ⟨x,hx⟩ := (D.coordinate_boundary_iff (H.symm q.val)).mp h
       refine ⟨x,Subtype.ext ?_⟩
@@ -115,11 +115,11 @@ theorem approximate_facet_track
   have starts (x : A) : B (0,x)=x := by
     apply Subtype.ext
     change L (0,bd.symm x)=x.val
-    rw [start,D.boundaryCoordinateHomeomorph_comm,←D.coordinateHomeomorph_apply,geo.apply_symm_apply]
+    erw [start,D.boundaryCoordinateHomeomorph_comm,←D.coordinateHomeomorph_apply,geo.apply_symm_apply]
   have facetwise (t : I) (x : A) (i : Fin (m+2)) (hx : x.val.val i=0) :
       (B (t,x)).val.val i=0 := by
     have s : (D.coordinateMap (D.coordinateHomeomorph.symm x.val)).val i=0 := by
-      rw [←D.coordinateHomeomorph_apply,D.coordinateHomeomorph.apply_symm_apply]
+      erw [←D.coordinateHomeomorph_apply,D.coordinateHomeomorph.apply_symm_apply]
       exact hx
     obtain ⟨q,hq⟩ := (D.coordinate_facet_iff _ i).mp s
     have r : D.facetToBoundary i q=bd.symm x := by
@@ -145,7 +145,7 @@ theorem approximate_facet_track
     change X.fatToOrdinary (X.secondFlagOrderComplexHomeomorph
       (X.secondFlagOrderComplexHomeomorph.symm
         (G (D.coordinateMap (D.coordinateHomeomorph.symm x)))))=_
-    rw [X.secondFlagOrderComplexHomeomorph.apply_symm_apply,←D.coordinateHomeomorph_apply,
+    erw [X.secondFlagOrderComplexHomeomorph.apply_symm_apply,←D.coordinateHomeomorph_apply,
       D.coordinateHomeomorph.apply_symm_apply]
   · intro x
     change H (1,D.coordinateHomeomorph.symm x) = _

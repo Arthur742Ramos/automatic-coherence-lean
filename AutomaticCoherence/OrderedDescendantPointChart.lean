@@ -83,7 +83,7 @@ theorem orderedGridCoordinates_injective : Function.Injective (orderedGridCoordi
   intro x y eq
   obtain ⟨d,P,p,hx,hp⟩ := (Y n k order).exists_positive_nondegenerate_characteristic_preimage x
   obtain ⟨c,Q,q,hy,hq⟩ := (Y n k order).exists_positive_nondegenerate_characteristic_preimage y
-  rw [←hx,←hy,orderedGridCoordinates_chart,orderedGridCoordinates_chart] at eq
+  erw [←hx,←hy,orderedGridCoordinates_chart,orderedGridCoordinates_chart] at eq
   let a (i : Fin (d+1)) := (P.val.down.val i).val
   let b (i : Fin (c+1)) := (Q.val.down.val i).val
   have ia : Function.Injective a := fun _ _ h =>

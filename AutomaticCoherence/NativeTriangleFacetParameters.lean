@@ -106,11 +106,11 @@ def endParameter (h : Nat) : Reparam 2 where
       (SSet.nnToTop.map (toBase.{u} (h+1) ≫ originalTriangleInverse) p)).val i=0
     rw [←prop]
     obtain ⟨d,J,w,rfl⟩ := (stageFacet.{u} (h+1) i).toSSet.exists_characteristic_preimage q
-    rw [characteristicMapAt_map,characteristicMapAt_map]
+    erw [characteristicMapAt_map,characteristicMapAt_map]
     let f := stdSimplex.objEquiv ((toBase.{u} (h+1) ≫ originalTriangleInverse).app _ J.val)
     change ((standardThinProjection.{u} 2)
       ((StdBlockSimplex.{u} 2).characteristicMapAt _ (stdSimplex.objEquiv.symm f) w)).val i=0
-    rw [standardThinProjection_chart]
+    erw [standardThinProjection_chart]
     change (∑ j ∈ Finset.univ.filter (fun j => f.toOrderHom j=i), w.val j)=0
     apply Finset.sum_eq_zero
     intro j hj

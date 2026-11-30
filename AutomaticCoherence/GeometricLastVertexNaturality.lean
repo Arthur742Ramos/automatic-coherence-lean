@@ -21,7 +21,7 @@ theorem monicLastVertexTrack_natural {X Y : SSet.{u}} (F : X ⟶ Y)
     Y.monicLastVertexTrack (t,SSet.nnToTop.map (monicFlagNerveMap F) p) =
       SSet.nnToTop.map F (X.monicLastVertexTrack (t,p)) := by
   obtain ⟨d,G,q,rfl⟩ := (FirstFlagNerve X).exists_characteristic_preimage p
-  rw [characteristicMapAt_map,monicLastVertexTrack_chart,monicLastVertexTrack_chart,
+  erw [characteristicMapAt_map,monicLastVertexTrack_chart,monicLastVertexTrack_chart,
     characteristicMapAt_map]
   rfl
 

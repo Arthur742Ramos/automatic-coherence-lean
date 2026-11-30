@@ -14,7 +14,7 @@ open unitInterval
 
 variable {P Q : Type*} [TopologicalSpace P] [TopologicalSpace Q] {A : Set P} {B : Set Q}
 
-private def mulTime (a b : I) : I :=
+def mulTime (a b : I) : I :=
   ⟨(a : ℝ)*(b : ℝ),⟨mul_nonneg a.property.1 b.property.1,
     mul_le_one₀ a.property.2 b.property.1 b.property.2⟩⟩
 

@@ -46,7 +46,7 @@ theorem witness_of_stars {X : SSet.{u}} {n : Nat} (p : Real X)
       (NatIso.ofComponents (fun j => eqToIso (h j)) (fun _ => Subsingleton.elim _ _)) h
   have charEq : N.characteristicMapAt (mk d) C.val (toTopMap opf w) =
       N.characteristicMapAt (mk n) J w := by
-    rw [←N.characteristicMapAt_naturality,lab]
+    erw [←N.characteristicMapAt_naturality,lab]
   exact ⟨⟨⟨d,C⟩,t,toTopMap opf w,ht,charEq,pos⟩⟩
 
 end RegularFlagCommonCarrier
@@ -73,7 +73,7 @@ theorem common_carrier (z : SSet.nnToTop.obj D.source) : Nonempty
   have v (j : Fin (d+1)) : X.secondFlagOrderComplexHomeomorph.symm (G pos) ∈
       nerveCoordinateOpenStar _ (D.tag (C.val.down.val j)) :=
     D.star _ T dt _ (mem j) pos hpos
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   change Nonempty (RegularFlagCommonCarrier.Witness X
     (X.secondFlagOrderComplexHomeomorph.symm
       (G ((orderedDescendantCoordinates (m+1) k D.vertexOrder).descend

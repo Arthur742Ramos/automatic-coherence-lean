@@ -123,7 +123,7 @@ theorem strict_side_of_geometric_relative_unit (X : SSet.{u}) (m : ℕ)
   · have e : W≫eval _ 0=singularCharacteristic (j.app _ a) := by
       apply singularOrdinaryPrism_eval
       intro x
-      rw [if_pos rfl,e₀,eN,X.realizationUnit_characteristic]
+      erw [if_pos rfl,e₀,eN,X.realizationUnit_characteristic]
     change W≫eval (TopCat.nnToSSet.obj Y) 0=cellChar a≫j
     rw [e]
     apply NatTrans.ext; funext d x

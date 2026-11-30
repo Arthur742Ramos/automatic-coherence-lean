@@ -29,7 +29,7 @@ theorem secondFlagOrderComplexHomeomorph_natural {X Y : SSet.{u}} (F : X ⟶ Y)
     Y.secondFlagOrderComplexHomeomorph (SSet.nnToTop.map (regularSecondNerveMap F) p) =
       fatRealizationMap F (X.secondFlagOrderComplexHomeomorph p) := by
   obtain ⟨d,G,q,rfl⟩ := (RegularSecondFlagNerve X).exists_characteristic_preimage p
-  rw [characteristicMapAt_map,Y.secondFlagOrderComplexHomeomorph_characteristic,
+  erw [characteristicMapAt_map,Y.secondFlagOrderComplexHomeomorph_characteristic,
     X.secondFlagOrderComplexHomeomorph_characteristic,←monicFlagFatHomeomorph_natural F]
   dsimp only
   apply congrArg Y.monicFlagFatHomeomorph
@@ -43,7 +43,7 @@ theorem secondFlagOrderComplexHomeomorph_natural {X Y : SSet.{u}} (F : X ⟶ Y)
       (monicFlagNestedCoordinates e q))
   have eH : H = e ⋙ MonicCarrier.mapNat (monicFlagNerveMap F) :=
     congrArg (fun Z => G ⋙ Z) (regularFlagFaceInclusion_natural F)
-  rw [eH,characteristicMapAt_map]
+  erw [eH,characteristicMapAt_map]
   rfl
 
 end SSet

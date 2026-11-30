@@ -63,7 +63,7 @@ theorem standardPrism_end {n : ℕ} (t : Fin 2) (x : (mk n).toTopObj) :
     rw [mass_endpoint,if_neg ((memT p).mpr.mt hp)]
   let sum := full_sum_of_support z zero
   let ne := nonempty_of_supported_sum sum
-  rw [show standardPrism.{u} n ((if t=0 then 0 else 1),x)=chamberRealization j ⟨z,hj⟩ from
+  erw [show standardPrism.{u} n ((if t=0 then 0 else 1),x)=chamberRealization j ⟨z,hj⟩ from
     standardPrism_chart j ⟨z,hj⟩,chamber_realizes_mass]
   rw [←realizedFinMass_subset.{u} ch ne (positions_chain j) (positions_nonempty j) sub
     (mass z) sum (full_sum_of_support z (mass_supported ⟨z,hj⟩)) (fun p _ => zero p)]
@@ -93,6 +93,6 @@ theorem standardPrism_end {n : ℕ} (t : Fin 2) (x : (mk n).toTopObj) :
     change x.val a = mass ((if t=0 then 0 else 1),x) (e i).val
     rw [mass_endpoint,if_pos ((memT _).mp (e i).property)]
   unfold realizedFinMass
-  rw [←labels,(orderedNerve.{u} (Fin (n+1)×Fin 2)).characteristicMapAt_naturality,point]
+  erw [←labels,(orderedNerve.{u} (Fin (n+1)×Fin 2)).characteristicMapAt_naturality,point]
 
 end SSet.OrderedPrismMass

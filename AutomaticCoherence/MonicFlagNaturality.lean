@@ -37,10 +37,10 @@ theorem monicFlagFatHomeomorph_natural {X Y : SSet.{u}} (F : X ⟶ Y)
     Y.monicFlagFatHomeomorph (SSet.nnToTop.map (monicFlagNerveMap F) p) =
       fatRealizationMap F (X.monicFlagFatHomeomorph p) := by
   obtain ⟨d,G,q,rfl⟩ := (FirstFlagNerve X).exists_characteristic_preimage p
-  rw [characteristicMapAt_map]
-  rw [Y.monicFlagFatHomeomorph_apply,X.monicFlagFatHomeomorph_apply,
+  erw [characteristicMapAt_map]
+  erw [Y.monicFlagFatHomeomorph_apply,X.monicFlagFatHomeomorph_apply,
     monicFlagToFat_characteristic,monicFlagToFat_characteristic]
-  rw [fatRealizationMap_characteristicAt]
+  erw [fatRealizationMap_characteristicAt]
   rfl
 
 /-- Relabel a regular flag without changing its ordinal dimension or

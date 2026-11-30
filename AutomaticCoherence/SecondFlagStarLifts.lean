@@ -21,7 +21,7 @@ theorem regularSecondStar_preimage {X Y : SSet.{u}} (F : X ⟶ Y) (b : RegularFl
         p ∈ nerveCoordinateOpenStar (RegularFlagFace X) a := by
   let N := RegularSecondFlagNerve X
   obtain ⟨d,G,q,rfl,pos⟩ := N.exists_positive_nondegenerate_characteristic_preimage p
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   change (RegularSecondFlagNerve Y).characteristicMapAt (mk d) (G.val ⋙ (regularFlagFaceMap F).toFunctor) q ∈
     nerveCoordinateOpenStar (RegularFlagFace Y) b ↔ _
   rw [nerveCoordinateOpenStar_positiveChart_iff _ _ q pos b]

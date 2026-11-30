@@ -98,7 +98,7 @@ private theorem carrierChart_zero (i : Fin 3) {d : Nat}
     ((standardThinBoundaryHomeomorph.{u} 2)
       (SSet.nnToTop.map (D.carrierPrism geom)
         (orderedNerveGeometricPrism _ (t,(orderedNerve.{u} _).characteristicMapAt _ p w)))).val.val i=0 := by
-  rw [orderedNerveGeometricPrism_chart]
+  erw [orderedNerveGeometricPrism_chart]
   obtain ⟨r,J,z,eq⟩ := (orderedNerve.{u} (Fin (d+1)×Fin 2)).exists_characteristic_preimage
     (standardPrism.{u} d (t,w))
   let M := orderedNerveMap.{u} (pairOrd p.down)
@@ -109,14 +109,14 @@ private theorem carrierChart_zero (i : Fin 3) {d : Nat}
     (congrArg (fun s => SSet.nnToTop.map M s) eq.symm).trans (characteristicMapAt_map M _ _ _)
   change ((standardThinBoundaryHomeomorph.{u} 2)
     (SSet.nnToTop.map (D.carrierPrism geom) (SSet.nnToTop.map M (standardPrism.{u} d (t,w))))).val.val i=0
-  rw [eq1,characteristicMapAt_map]
+  erw [eq1,characteristicMapAt_map]
   change (standardThinProjection.{u} 2
     (SSet.nnToTop.map (SSet.boundary.{u} 2).ι ((SSet.boundary.{u} 2).toSSet.characteristicMapAt _ v z))).val i=0
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   let f := stdSimplex.objEquiv v.val
   change ((standardThinProjection.{u} 2) ((StdBlockSimplex.{u} 2).characteristicMapAt _
       (stdSimplex.objEquiv.symm f) z)).val i=0
-  rw [standardThinProjection_chart]
+  erw [standardThinProjection_chart]
   change (∑ j ∈ Finset.univ.filter (fun j => f.toOrderHom j=i), z.val j)=0
   apply Finset.sum_eq_zero
   intro j hj
@@ -148,7 +148,7 @@ theorem carrierBoundaryMotion_facet (t : I) (x : A) (i : Fin 3) (hx : x.val.val 
         (orderedNerveGeometricPrism _ (t,SSet.nnToTop.map (actualBoundaryGrid.{u} k) y)))).val.val i=0
   rw [←marked]
   obtain ⟨d,J,w,rfl⟩ := (stageFacet.{u} (k+2) i).toSSet.exists_characteristic_preimage q
-  rw [characteristicMapAt_map,characteristicMapAt_map]
+  erw [characteristicMapAt_map,characteristicMapAt_map]
   let p := (actualBoundaryGrid.{u} k).app _ ((stageFacetIntoMarked.{u} (k+2) i).app _ J)
   apply carrierChart_zero D geom i p
   intro j bad

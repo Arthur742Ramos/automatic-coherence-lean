@@ -70,7 +70,7 @@ theorem KanComplex.realized_source_degenerate_transport (K : KanComplex)
     change C (mix (SimplexCategory.mk 1) x.1 ((z.trans standardEdge) x.2) (standardEdge x.2)) =
       K.toSimplicialSet.characteristicMap 2 (K.toSimplicialSet.degen 1 0 p.simplex)
         (mix (SimplexCategory.mk 2) x.1 ((firstEdge.trans secondEdge) x.2) (diagonal x.2))
-    rw [show (0:Nat)=(0:Fin 2).val from rfl, K.toSimplicialSet.characteristicMap_degen 1 (0:Fin 2),toTopMap_mix]
+    erw [show (0:Nat)=(0:Fin 2).val from rfl, K.toSimplicialSet.characteristicMap_degen 1 (0:Fin 2),toTopMap_mix]
     change C _=C (mix (SimplexCategory.mk 1) x.1 (stdσ ((firstEdge.trans secondEdge) x.2)) (stdσ (diagonal x.2)))
     rw [h,hd]
   have eU : C.comp U.toContinuousMap=L.toContinuousMap := by

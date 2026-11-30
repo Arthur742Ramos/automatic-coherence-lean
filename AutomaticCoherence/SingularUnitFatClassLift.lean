@@ -32,7 +32,7 @@ theorem singularUnit_has_exact_fat_track_lift (X : SSet.{u}) {m : Nat}
   have boundary_eval (i : Fin (m+2)) (p : (mk m).toTopObj) :
       a ⟨toTopMap (δ i) p,⟨i,topFace_omitted i p⟩⟩=X.fatCharacteristic (label i) p := by
     change fatRealizationMap L (standardFatBoundarySection (m+1) ⟨toTopMap (δ i) p,_⟩)=_
-    rw [standardFatBoundarySection_facet,fatRealizationMap_chart]
+    erw [standardFatBoundarySection_facet,fatRealizationMap_chart]
     rw [X.singularUnitBoundaryLift_facet T label faces i]
   have agree (q : simplexCoordinateBoundary (m+1)) : X.fatToOrdinary (a q)=f q.val := by
     rcases q with ⟨q,⟨i,hi⟩⟩

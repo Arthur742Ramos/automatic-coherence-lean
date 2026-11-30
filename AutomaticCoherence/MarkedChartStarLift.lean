@@ -27,10 +27,10 @@ theorem standardFatSection_naturality_mono {i j : Nat} (f : mk i ⟶ mk j) [Mono
       standardFatSection.{u} j (toTopMap f p) := by
   change fatRealizationMap (SSet.stdSimplex.{u}.map f)
     ((StdBlockSimplex.{u} i).fatCharacteristic (stdBlockLabel (𝟙 _)) p)=_
-  rw [fatRealizationMap_chart]
+  erw [fatRealizationMap_chart]
   change (StdBlockSimplex.{u} j).fatCharacteristic (stdBlockLabel ((𝟙 (mk i))≫f)) p =
     (StdBlockSimplex.{u} j).fatCharacteristic (stdBlockLabel (𝟙 (mk j))) (toTopMap f p)
-  rw [Category.id_comp,←(StdBlockSimplex.{u} j).fatCharacteristic_mono_naturality f]
+  erw [Category.id_comp,←(StdBlockSimplex.{u} j).fatCharacteristic_mono_naturality f]
   have h : (StdBlockSimplex.{u} j).map f.op (stdBlockLabel (𝟙 (mk j)))=stdBlockLabel f := by
     apply stdSimplex.objEquiv.injective
     exact Category.comp_id f

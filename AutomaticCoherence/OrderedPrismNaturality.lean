@@ -73,7 +73,7 @@ theorem standardPrism_natural {n m : ℕ} (f : Fin (n+1) →o Fin (m+1))
   let z' := (z.1,toTopMap (Hom.mk f : mk n ⟶ mk m) z.2)
   obtain ⟨j,hj⟩ := chamber_cover z
   obtain ⟨k,hk⟩ := chamber_cover z'
-  rw [standardPrism_chart j ⟨z,hj⟩,standardPrism_chart k ⟨z',hk⟩,
+  erw [standardPrism_chart j ⟨z,hj⟩,standardPrism_chart k ⟨z',hk⟩,
     chamber_realizes_mass,chamber_realizes_mass,realizedFinMass_push]
   let F := ordinalProduct f
   let A := (positions j).image F

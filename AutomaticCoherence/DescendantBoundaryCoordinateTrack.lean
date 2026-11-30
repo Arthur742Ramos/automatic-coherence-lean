@@ -21,11 +21,11 @@ theorem standardThinProjection_map {m n : Nat} (f : SimplexCategory.mk m ⟶ Sim
   let h := stdSimplex.objEquiv g
   have e : (SSet.stdSimplex.{u}.map f).app (op (SimplexCategory.mk d)) g =
       stdSimplex.objEquiv.symm (h ≫ f) := rfl
-  rw [characteristicMapAt_map,e,standardThinProjection_chart]
+  erw [characteristicMapAt_map,e,standardThinProjection_chart]
   change toTopMap (h ≫ f) q =
     toTopMap f (standardThinProjection.{u} m ((StdBlockSimplex.{u} m).characteristicMapAt
       (SimplexCategory.mk d) (stdSimplex.objEquiv.symm h) q))
-  rw [standardThinProjection_chart,toTopMap_comp_point]
+  erw [standardThinProjection_chart,toTopMap_comp_point]
 
 theorem standardProjection_flagLift (n : Nat) (p : (SimplexCategory.mk n).toTopObj) :
     standardThinProjection.{u} n (projection (StdBlockSimplex.{u} n) (standardChartFlagLift.{u} n p))=p := by

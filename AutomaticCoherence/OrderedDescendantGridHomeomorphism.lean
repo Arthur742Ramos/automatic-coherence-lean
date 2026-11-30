@@ -86,7 +86,7 @@ theorem all_stockChar_cover (z : SSet.nnToTop.obj (Y n k order)) :
     rw [iso.apply_symm_apply]
   refine ⟨U,toTopMap f w,?_⟩
   unfold stockChar
-  rw [←(Y n k order).characteristicMapAt_naturality,maps]
+  erw [←(Y n k order).characteristicMapAt_naturality,maps]
 
 theorem stockSum {T : Stock n k} {R : Type*} [AddCommMonoid R] (f : L n k → R) :
     ∑ i : Fin (stockDimension T+1), f (stockVertex order T i).val =

@@ -47,7 +47,7 @@ private theorem secondPositiveChart_originalCell (X : SSet.{u}) {n : Nat}
   let N := FirstFlagNerve X
   let G := F.val ⋙ X.regularFlagFaceInclusion
   let z := F.val.obj (Fin.last n)
-  rw [X.secondFlagOrderComplexHomeomorph_characteristic]
+  erw [X.secondFlagOrderComplexHomeomorph_characteristic]
   dsimp only
   let w := monicFlagNestedCoordinates G p
   have nd : z.val.occurrence.unop.2 ∈ N.nonDegenerate z.val.dimension :=

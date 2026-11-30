@@ -52,7 +52,7 @@ theorem exists_of_value {r : X.FatInterior} {n : Nat}
   let r' : X.FatInterior := ⟨⟨k,X.map f.op x⟩,⟨p,pos⟩⟩
   have eqH : X.fatInteriorEquiv r'=X.fatCharacteristic x q := by
     change X.fatCharacteristic (X.map f.op x) p=_
-    rw [X.fatCharacteristic_mono_naturality f,pq]
+    erw [X.fatCharacteristic_mono_naturality f,pq]
   have e : r=r' := X.fatInteriorEquiv.injective (h.trans eqH.symm)
   subst r
   exact ⟨⟨f,mono,rfl,pq⟩⟩

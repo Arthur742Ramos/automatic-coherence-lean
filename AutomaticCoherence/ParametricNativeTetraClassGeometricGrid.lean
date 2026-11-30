@@ -90,16 +90,16 @@ theorem stageHomeomorph_chart (k d : Nat) (p : (Top.{u} (m+1) (k+1)).toSSet.obj 
   change orderedGridHomeomorph (stageActiveOrder (m:=m) k)
     (SSet.nnToTop.map (toActiveGrid (m:=m) k) ((Top.{u} (m+1) (k+1)).toSSet.characteristicMapAt _ p w))=_
   rw [orderedGridHomeomorph_toFun]
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   exact orderedGridCoordinates_chart _ _ _
 
 theorem stageHomeomorph_on_facet (k : Nat) (i : Fin (m+2))
     (p : SSet.nnToTop.obj (stageFacet.{u} (m:=m) (k+1) i).toSSet) :
     (stageHomeomorph.{u} (m:=m) k (SSet.nnToTop.map (stageFacet.{u} (m:=m) (k+1) i).ι p)).val i=0 := by
   obtain ⟨d,C,w,rfl⟩ := (stageFacet.{u} (m:=m) (k+1) i).toSSet.exists_characteristic_preimage p
-  rw [characteristicMapAt_map]
+  erw [characteristicMapAt_map]
   change (stageHomeomorph.{u} (m:=m) k ((Top.{u} (m+1) (k+1)).toSSet.characteristicMapAt (mk d) C.val w)).val i=0
-  rw [stageHomeomorph_chart]
+  erw [stageHomeomorph_chart]
   obtain ⟨T,dT,sub⟩ := C.property
   change (∑ j : Fin (d+1), w.val j*(((toActiveGrid.{u} (m:=m) k).app _ C.val).down.val j).coord.val i)=0
   apply Finset.sum_eq_zero
@@ -131,10 +131,10 @@ theorem stage_facet_iff (k : Nat) (z : SSet.nnToTop.obj (Top.{u} (m+1) (k+1)).to
       exact e ▸ V
     refine ⟨(stageFacet.{u} (m:=m) (k+1) i).toSSet.characteristicMapAt _ ⟨C,mem⟩ w,?_⟩
     apply (stageHomeomorph.{u} (m:=m) k).injective
-    rw [characteristicMapAt_map]
+    erw [characteristicMapAt_map]
     change orderedGridCoordinates (stageActiveOrder (m:=m) k)
       (SSet.nnToTop.map (toActiveGrid (m:=m) k) ((Top.{u} (m+1) (k+1)).toSSet.characteristicMapAt _ C w))=q
-    rw [characteristicMapAt_map]
+    erw [characteristicMapAt_map]
     exact eq
   · rintro ⟨y,rfl⟩
     exact stageHomeomorph_on_facet k i y

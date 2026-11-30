@@ -32,7 +32,7 @@ theorem thin_finish (p : X.ThinStage n) : D.thin (1,p)=X.stageProjection n (D.le
   rw [←D.tracks,D.left.finish]
 
 
-private theorem base_track (X : SSet.{u}) (t : I) (p : X.FatStage 0) :
+theorem base_track (X : SSet.{u}) (t : I) (p : X.FatStage 0) :
     X.stageProjection 0 (X.fatSkeletalLeftBase.track (t,p))=X.stageProjection 0 p := by
   refine Quot.inductionOn p ?_
   rintro ⟨⟨d,x⟩,q⟩

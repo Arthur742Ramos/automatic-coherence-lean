@@ -43,7 +43,7 @@ theorem fatFirst_projects (t : I) (p : X.FatStage (n+1)) :
   · rw [FatStageTimeGluing.descend_old,X.stageProjection_inclusion,D.thinFirst_old]
     change X.stageProjection (n+1) (X.fatStageInclusion n (D.left.track (t,q)))=_
     rw [X.stageProjection_inclusion,D.tracks]
-  · rw [FatStageTimeGluing.descend_cell,X.stageProjection_cell,D.thinFirst_chart]
+  · erw [FatStageTimeGluing.descend_cell,X.stageProjection_cell,D.thinFirst_chart]
     exact D.cellCorrectionTrack_projection y t q
 
 theorem fatSecond_projects (t : I) (p : X.FatStage (n+1)) :
@@ -53,7 +53,7 @@ theorem fatSecond_projects (t : I) (p : X.FatStage (n+1)) :
   · rw [FatStageTimeGluing.descend_old,X.stageProjection_inclusion,D.thinFirst_old]
     change X.stageProjection (n+1) (X.fatStageInclusion n (D.left.retract (X.stageProjection n q)))=_
     rw [X.stageProjection_inclusion,D.thin_finish]
-  · rw [FatStageTimeGluing.descend_cell,X.stageProjection_cell,D.thinFirst_chart]
+  · erw [FatStageTimeGluing.descend_cell,X.stageProjection_cell,D.thinFirst_chart]
     change X.stageProjection (n+1) (D.cellCorrectionTrack y (1,standardFatBlockTrack (n+1) (t,q)))=_
     rw [D.cellCorrectionTrack_projection,standardFatBlockTrack_stays]
 

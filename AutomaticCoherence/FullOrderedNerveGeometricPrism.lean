@@ -32,7 +32,7 @@ theorem orderedNerveGeometricPrism_chart {P : Type} [PartialOrder P] {n : Nat}
       SSet.nnToTop.map (orderedNerveMap.{u} (pairOrd p.down)) (standardPrism.{u} n (t,x)) := by
   change realizePrism (⊤ : (orderedNerve.{u} P).Subcomplex)
     (t,SSet.nnToTop.map (intoFull _) ((orderedNerve.{u} P).characteristicMapAt _ p x))=_
-  rw [characteristicMapAt_map,realizePrism_chart]
+  erw [characteristicMapAt_map,realizePrism_chart]
   rfl
 
 theorem orderedNerveGeometricPrism_end {P : Type} [PartialOrder P] (s : Fin 2)
@@ -54,7 +54,7 @@ theorem orderedNerveGeometricPrism_natural {P Q : Type} [PartialOrder P] [Partia
     SSet.nnToTop.map (orderedNerveMap.{u} (pairOrd f)) (orderedNerveGeometricPrism P (t,x)) =
       orderedNerveGeometricPrism Q (t,SSet.nnToTop.map (orderedNerveMap.{u} f) x) := by
   obtain ⟨d,p,z,rfl⟩ := (orderedNerve.{u} P).exists_characteristic_preimage x
-  rw [orderedNerveGeometricPrism_chart,characteristicMapAt_map,orderedNerveGeometricPrism_chart]
+  erw [orderedNerveGeometricPrism_chart,characteristicMapAt_map,orderedNerveGeometricPrism_chart]
   have eq : orderedNerveMap.{u} (pairOrd p.down) ≫ orderedNerveMap.{u} (pairOrd f) =
       orderedNerveMap.{u} (pairOrd (f.comp p.down)) := rfl
   have H := congrArg (fun k => SSet.nnToTop.map k (standardPrism.{u} d (t,z))) eq

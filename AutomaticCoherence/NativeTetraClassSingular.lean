@@ -33,7 +33,7 @@ theorem singularUnit_tetrahedron_class_full (X : SSet.{u}) [SSet.KanComplex X]
       G (toTopMap (δ i) p)=fatRealizationMap (F i) (standardFatSection.{u} 2 p) := by
     change G (toTopMap (δ i) p)=fatRealizationMap (F i)
       ((StdBlockSimplex.{u} 2).fatCharacteristic (stdBlockLabel (𝟙 _)) p)
-    rw [geom,fatRealizationMap_chart]
+    erw [geom,fatRealizationMap_chart]
     have app : (F i).app (op (mk 2)) (stdBlockLabel (𝟙 _)) = label i := by
       have coface_eval : (standardCofaceToBoundary.{u} i).app (op (mk 2)) (stdBlockLabel (𝟙 _)) =
           standardBoundaryFacet i := by

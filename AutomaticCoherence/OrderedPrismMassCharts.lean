@@ -81,6 +81,6 @@ theorem realizedFinMass_subset {T U : Finset P} (ch : IsChain T) (h : T.Nonempty
         exact hh (face ▸ (e j).property)
       rw [fset,Finset.sum_empty,zero _ (e' i).property hh]
   unfold realizedFinMass
-  rw [←label,(orderedNerve.{u} P).characteristicMapAt_naturality,point]
+  erw [←label,(orderedNerve.{u} P).characteristicMapAt_naturality,point]
 
 end SSet.OrderedPrismMass
