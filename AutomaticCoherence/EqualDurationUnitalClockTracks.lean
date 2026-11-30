@@ -37,19 +37,19 @@ theorem shifted_clock_eval {n m : Nat} (p : Path (0:ℝ) (m:ℝ)) (t : I) :
 theorem clock_range {a b : K.Obj} (T : Expr K a b) (t : I) :
     (clock T t)∈Set.Icc (0:ℝ) (len T:ℝ) := by
   induction T generalizing t with
-  | unit => simp [clock,len]
+  | unit => simp [clock,len]; rfl
   | leaf p =>
     change ((1:ℕ):ℝ)*(t:ℝ)∈Set.Icc (0:ℝ) ((1:ℕ):ℝ)
     rw [Nat.cast_one,one_mul]
     exact t.property
   | node L R hL hR =>
-    rw [clock,Path.trans_apply]
+    erw [clock,Path.trans_apply]
     split_ifs with ht
     · have h := hL (⟨2*(t:ℝ),by
         constructor <;> linarith [t.property.1]⟩ : I)
       have u : (len L:ℝ)≤(len (.node L R):ℝ) := by simp [len,Nat.cast_add,Nat.cast_nonneg]
       exact ⟨h.1,h.2.trans u⟩
-    · rw [shifted_clock_eval]
+    · erw [shifted_clock_eval]
       have h := hR (⟨2*(t:ℝ)-1,by
         constructor <;> linarith [t.property.2]⟩ : I)
       have w : (0:ℝ) ≤ len L := Nat.cast_nonneg _
@@ -57,11 +57,11 @@ theorem clock_range {a b : K.Obj} (T : Expr K a b) (t : I) :
 
 theorem timed_left {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
     (h : x ≤ len L) : (timed (.node L R)).eval x=(timed L).eval x := by
-  rw [timed,TimedPath.appendAny_eval,if_pos h]
+  erw [timed,TimedPath.appendAny_eval,if_pos h]
 
 theorem timed_right {a b c : K.Obj} (L : Expr K a b) (R : Expr K b c) (x : ℝ)
     (h : 0 ≤ x) : (timed (.node L R)).eval ((len L:ℝ)+x)=(timed R).eval x := by
-  rw [timed,TimedPath.appendAny_eval]
+  erw [timed,TimedPath.appendAny_eval]
   by_cases e : ((len L:ℝ)+x) ≤ len L
   · have hz : x=0 := by linarith
     rw [if_pos e,hz,add_zero,TimedPath.eval_target _ le_rfl,TimedPath.eval_source _ le_rfl]
@@ -77,10 +77,10 @@ theorem timed_clock_eval {a b : K.Obj} (T : Expr K a b) (t : I) :
     have h := congrFun (congrArg DFunLike.coe (TimedPath.unit_normalized (K.realizedEdge p))) t
     exact h
   | node L R hL hR =>
-    rw [clock,path,Path.trans_apply,Path.trans_apply]
+    erw [clock,path,Path.trans_apply,Path.trans_apply]
     split_ifs
     · rw [timed_left L R _ (clock_range L _).2,hL]
-    · rw [shifted_clock_eval,timed_right L R _ (clock_range R _).1,hR]
+    · erw [shifted_clock_eval,timed_right L R _ (clock_range R _).1,hR]
 
 def lineTrack {x y : ℝ} (p q : Path x y) : p.Homotopy q where
   toFun z := (1-(z.1:ℝ))*p z.2+(z.1:ℝ)*q z.2

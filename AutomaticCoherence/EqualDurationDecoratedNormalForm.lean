@@ -42,7 +42,10 @@ theorem timed_decorated_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K
     u F T ≫ classOf (K.realizedPath2 (evalDecorated F D)) =
       timedDecorated D ≫ u F U := by
   induction D with
-  | structural R => simpa only [timedDecorated,evalDecorated] using route_transport_in_reference_coordinates F R
+  | structural R =>
+    have h := route_transport_in_reference_coordinates F R
+    simp only [timedDecorated,evalDecorated] at h ⊢
+    exact h
   | insert A => simpa only [timedDecorated,evalDecorated] using leaf_action_equal_duration_transport F A
   | trans D E ihD ihE =>
     simp only [evalDecorated,timedDecorated]
@@ -52,7 +55,8 @@ theorem timed_decorated_transport (F : NewFillers K) {a b : K.Obj} {T U : Tree K
     change _ ≫ classOf (F.model.realizedPath2 (F.model.transPath2
       (F.path2 (evalDecorated F D)) (F.path2 (evalDecorated F E))))=
       (timedDecorated D ≫ timedDecorated E) ≫ _
-    rw [←e,←Category.assoc,ihD,Category.assoc,ihE,Category.assoc]
+    erw [←e,←Category.assoc,ihD,Category.assoc,ihE,Category.assoc]
+    rfl
 
 /-- Exact decorated collapse: all inserted tracks compose at their
 own leaves, are traversed simultaneously at equal duration, and the
