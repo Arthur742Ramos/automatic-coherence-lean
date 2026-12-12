@@ -462,16 +462,29 @@ lemma horn_ι_hornToBoundary (i j : Fin (n + 2)) (hj : j ≠ i) :
   rw [← cancel_mono (∂Δ[n + 1]).ι, Category.assoc, Subcomplex.homOfLE_ι, horn.ι_ι,
     SSet.boundary.ι_ι]
 
-/-- **Reduction to pointed spheres.** In a Kan complex, every `b : ∂Δ[n + 1] ⟶ Z` lies in the
-same component of `Fun(∂Δ[n + 1], Z)` as the pointed sphere of some `f : Z.PtSimplex n y`, and `b`
-extends to `Δ[n + 1]` iff `f` is related to the constant simplex. -/
-theorem extends_iff_pointed [KanComplex Z] (b : (∂Δ[n + 1] : SSet.{u}) ⟶ Z) :
-    ∃ (y : Z _⦋0⦌) (f : Z.PtSimplex n y), π₀.mk (vtx (sphere f)) = π₀.mk (vtx b) ∧
+/-- Constant maps at vertices joined by an edge are joined by an edge in `Fun(B, Z)`. -/
+lemma π₀_vtx_const_eq_of_edge {B : SSet.{u}} {a b : Z _⦋0⦌} (e : Z.Edge a b) :
+    π₀.mk (vtx (const a : B ⟶ Z)) = π₀.mk (vtx (const b : B ⟶ Z)) := by
+  refine π₀.sound (edge_of_homotopy (snd B Δ[1] ≫ yonedaEquiv.symm e.edge) ?_ ?_)
+  · rw [← Category.assoc, whiskerLeft_snd, Category.assoc, Edge.δ_one_yonedaEquiv_symm,
+      yonedaEquiv_symm_zero, comp_const, comp_const]
+  · rw [← Category.assoc, whiskerLeft_snd, Category.assoc, Edge.δ_zero_yonedaEquiv_symm,
+      yonedaEquiv_symm_zero, comp_const, comp_const]
+
+/-- In a Kan complex, constant maps at vertices of one component lie in one component of
+`Fun(B, Z)`. -/
+lemma π₀_vtx_const_eq [KanComplex Z] {B : SSet.{u}} {a b : Z _⦋0⦌} (h : π₀.mk a = π₀.mk b) :
+    π₀.mk (vtx (const a : B ⟶ Z)) = π₀.mk (vtx (const b : B ⟶ Z)) :=
+  π₀_vtx_const_eq_of_edge (nonempty_edge_of_π₀_eq h).some
+
+/-- If the restriction of `b : ∂Δ[n + 1] ⟶ Z` to the horn `Λ[n + 1, 0]` is in the component of
+the constant map at `y`, then `b` is freely homotopic to the pointed sphere of some
+`f : Z.PtSimplex n y`, and `b` extends iff `f` is related to the constant simplex. -/
+lemma exists_pointed_of_horn [KanComplex Z] (b : (∂Δ[n + 1] : SSet.{u}) ⟶ Z) (y : Z _⦋0⦌)
+    (hy : π₀.mk (vtx (hornToBoundary 0 ≫ b)) = π₀.mk (vtx (const y))) :
+    ∃ f : Z.PtSimplex n y, π₀.mk (vtx (sphere f)) = π₀.mk (vtx b) ∧
       ((∃ σ : Δ[n + 1] ⟶ Z, ∂Δ[n + 1].ι ≫ σ = b) ↔
         Nonempty (PtSimplex.RelStruct₀ f RelativeMorphism.const)) := by
-  obtain ⟨τ, hτ⟩ := KanComplex.hornFilling (hornToBoundary (0 : Fin (n + 2)) ≫ b)
-  obtain ⟨y, hy⟩ := (freelyNull_stdSimplex τ).precomp Λ[n + 1, 0].ι
-  rw [← hτ] at hy
   obtain ⟨b', hb', hbb'⟩ := homotopy_extension (hornToBoundary 0) b (const y) hy
   have hf : ∂Δ[n].ι ≫ (SSet.boundary.ι 0 ≫ b') = const y := by
     obtain _ | m := n
@@ -493,9 +506,38 @@ theorem extends_iff_pointed [KanComplex Z] (b : (∂Δ[n + 1] : SSet.{u}) ⟶ Z)
       rw [ι_sphere_zero]
     · rw [ι_sphere_of_ne _ _ h0, ← horn_ι_hornToBoundary 0 j h0, Category.assoc, hb',
         comp_const]
-  refine ⟨y, f, by rw [hsph, hbb'], ?_⟩
+  refine ⟨f, by rw [hsph, hbb'], ?_⟩
   rw [← sphere_extends_iff, extends_iff_freelyNull, extends_iff_freelyNull, hsph]
   exact ⟨fun h => h.of_π₀_eq hbb'.symm, fun h => h.of_π₀_eq hbb'⟩
+
+/-- **Reduction to pointed spheres.** In a Kan complex, every `b : ∂Δ[n + 1] ⟶ Z` lies in the
+same component of `Fun(∂Δ[n + 1], Z)` as the pointed sphere of some `f : Z.PtSimplex n y`, and `b`
+extends to `Δ[n + 1]` iff `f` is related to the constant simplex. -/
+theorem extends_iff_pointed [KanComplex Z] (b : (∂Δ[n + 1] : SSet.{u}) ⟶ Z) :
+    ∃ (y : Z _⦋0⦌) (f : Z.PtSimplex n y), π₀.mk (vtx (sphere f)) = π₀.mk (vtx b) ∧
+      ((∃ σ : Δ[n + 1] ⟶ Z, ∂Δ[n + 1].ι ≫ σ = b) ↔
+        Nonempty (PtSimplex.RelStruct₀ f RelativeMorphism.const)) := by
+  obtain ⟨τ, hτ⟩ := KanComplex.hornFilling (hornToBoundary (0 : Fin (n + 2)) ≫ b)
+  obtain ⟨y, hy⟩ := (freelyNull_stdSimplex τ).precomp Λ[n + 1, 0].ι
+  rw [← hτ] at hy
+  obtain ⟨f, hf⟩ := exists_pointed_of_horn b y hy
+  exact ⟨y, f, hf⟩
+
+lemma hornToBoundary_sphere {x : Z _⦋0⦌} (f : Z.PtSimplex n x) :
+    hornToBoundary 0 ≫ sphere f = const x :=
+  horn.hom_ext' fun j hj => by
+    rw [horn_ι_hornToBoundary_assoc, ι_sphere_of_ne _ _ hj, comp_const]
+
+/-- **Change of base point.** In a Kan complex, triviality of the homotopy classes only depends on
+the connected component of the base point. -/
+theorem subsingleton_homotopyClasses_of_π₀_eq [KanComplex Z] {x y : Z _⦋0⦌}
+    (h : π₀.mk x = π₀.mk y) (hx : Subsingleton (HomotopyClasses Z n x)) :
+    Subsingleton (HomotopyClasses Z n y) := by
+  rw [subsingleton_homotopyClasses_iff] at hx ⊢
+  intro g
+  obtain ⟨f, -, hiff⟩ := exists_pointed_of_horn (sphere g) x
+    (by rw [hornToBoundary_sphere]; exact π₀_vtx_const_eq h.symm)
+  exact (sphere_extends_iff g).1 (hiff.2 (hx f))
 
 /-- **All `(n + 1)`-boundaries fill iff every pointed `n`-simplex is null.** -/
 theorem forall_extends_iff_relStruct₀ [KanComplex Z] :
