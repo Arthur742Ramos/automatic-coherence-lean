@@ -151,8 +151,64 @@ The circle (`Circle.lean`):
   `not_weaklyContractible_circle`.
 - `forall_exists_naturalFiller_circle_three_iff`: all uniform `3`-boundaries over the circle
   fill **iff** `π₂(U F circle, x)` is trivial at every vertex. This only reduces the claim.
-  The vanishing of `π₂` for the free Kan replacement of the circle is **not** proved, so
-  "all uniform 3-boundaries over the circle extend" is still open here.
+  (Resolved in section 6 below.)
+
+### 6. The circle in dimension `≥ 3` (follow-up branch `claude/circle-pi2-and-recipes`, `CircleCover.lean`)
+
+The proof goes through a universal cover. It does **not** prove that `circle ⟶ BZ` is a weak
+equivalence, and it does not use `π₂` or any group structure.
+
+- `fibration_of_horn`: a relative horn-lifting criterion for Kan fibrations.
+- For a Kan complex `B` and a map `φ : B ⟶ BZ` (an integer `1`-cocycle on `B`):
+  `Cover.P φ` is the explicit pullback `B ×_BZ EZ` with fibre `ℤ` (a simplex is a simplex of `B`
+  and the integer label of its vertex `0`). `fibration_pr`, `kanComplex_P`.
+- `Cover.M`: a twisted mapping object of sections over the cover, `fibration_Mpr`. A section of it
+  over a contractible input, together with a walk along `ℤ` (`walkV`, `walkE`) driven by a
+  loop of cocycle value `1` at an anodyne base point, gives `isContractibleKan_P`: if `A ⟶ B` is
+  anodyne and `A` carries a loop `ℓ` with `φ ℓ = 1`, then `P φ` is a contractible Kan complex.
+- `extends_of_isContractibleKan_P`: then every `∂Δ[k+3] ⟶ B` extends to `Δ[k+3]`.
+  The sphere lifts to `P φ` because the cocycle restricted to `∂Δ[k+3]` (`k + 3 ≥ 3`) is a
+  coboundary (`exists_third`, `glue_boundary`). It is filled there and pushed down.
+- `BZ_extends`, `subsingleton_homotopyClasses_BZ`: the same for `BZ` itself (its higher classes
+  are trivial).
+- `circleCoc`: the extension `U F circle ⟶ BZ` of `circle.toBZ`. `coc_loop`: the loop has
+  value `1`. `isContractibleKan_circleCover`: the universal cover of `U F circle` is contractible.
+- **`forall_exists_naturalFiller_circle_three`**: every uniform `3`-boundary over the simplicial
+  circle has a strictly natural filler. `exists_naturalFiller_circle`: the same in every dimension
+  `k + 3`. `subsingleton_homotopyClasses_circle`, `subsingleton_homotopyClasses_two_circle`:
+  `π_(k+2)(U F circle, η a)` is trivial. This is the right-hand side of
+  `forall_exists_naturalFiller_circle_three_iff`.
+
+### 7. Native recipe bridge and natural fixed-recipe tetrahedra (`Recipes.lean`)
+
+- `ChosenKan.toNKan`: every chosen Kan complex is a native
+  `HigherLambdaModel.Lambda.ExtensionalKan.KanComplex`. Native horns are glued into Mathlib horns
+  and filled by the chosen filler. `ChosenKan.Hom.toN`: strict maps commute with native faces,
+  degeneracies and fillers (`NKan.Hom`).
+- `NKan.Hom.*_map`: preservation of the repository's fixed recipes, as used in the two boundaries:
+  `compSimplex/compPath/compTriangle`, `reflPath`, `reflPath2`, `symmPath2`,
+  `sourceDegenerateTriangle`, `triangleComparisonSimplex`, `trianglePath2`, `assocTriangle`,
+  `associatorPath2`, `whiskerRightTriangle`, `whiskerRightPath2`, `whiskerLeftSimplex`,
+  `whiskerLeftPath2`, `whiskerLeftWhiskerRightMidPath2`, `whiskerLeftCompTriangle`,
+  `pentagonRightBackTriangle`, `pentagonInnerBackTriangle`, `pentagonInnerRightReflSimplex`,
+  `pentagonInnerRightFrontPath2`. Each is stated at the level of simplices, with arbitrary target
+  arguments whose simplices are the images.
+- `NKan.Hom.mixedTet`, `NKan.Hom.pentagonPath3`: transported tetrahedra keep the exact recipe
+  faces, in order `d₀, d₁, d₂, d₃`.
+- For data `α, η, δ` (resp. `p, q, r, s`) in `U F A`, for any `A`:
+  `mixedFiller K x` is a `Tetrahedron` of `K` with faces
+  `reflPath2 (reflPath d)`, `symmPath2 (associatorPath2 α γ δ)`,
+  `whiskerRightPath2 (whiskerLeftPath2 α η) δ`, `whiskerLeftWhiskerRightMidPath2 α η δ` at the
+  transported data. `mixedFiller_strict` proves strict naturality, and
+  `mixedBoundary_naturalFiller` proves that the uniform boundary `mixedBoundary` has a strictly
+  natural filler (`IsNaturalFiller`, via `NatOp.equiv`) whose value at `(K, x)` is that
+  tetrahedron. `pentagonFiller`, `pentagonFiller_strict` and `pentagonBoundary_naturalFiller`
+  do the same for the inner-right pentagon `Path3` from `pentagonInnerRightFrontPath2 p q r s`
+  to `reflPath2 (compPath q (compPath r s))`.
+  The chosen composite faces are the recipes of each `K` itself and are not changed. The
+  fillers come from the repository's own native constructions in `U F A`
+  (`mixedNormalizedBoundary_native`, and `frontSeedFS2_native`, which uses choice), transported
+  along the strict extensions.
 
 ## What remains
 
@@ -161,9 +217,21 @@ The circle (`Circle.lean`):
   equivalence iff `WeaklyContractible A`). The comparison with combinatorial homotopy sets of a
   Kan replacement is `weaklyContractible_iff_isWeakEquivToPoint`. No comparison with
   topological homotopy groups or with `|A|` is formalized.
-- **Circle, dimension 3.** `π₂` of `U F circle` (equivalently of any Kan replacement of the
-  circle) is not shown to vanish. A proof would need, e.g., the universal cover or a
-  computation through `BZ`, i.e. that `circle ⟶ BZ` is a weak equivalence.
+- **Circle versus `BZ`.** Higher classes of `U F circle` and of `BZ` are shown to vanish
+  (section 6). It is **not** shown that `circleCoc : U F circle ⟶ BZ` is a weak equivalence: the
+  `π₀`/`π₁` comparison (that the loop generates `π₁(U F circle)` freely) is missing, and so is a
+  comparison of `π₁` with `ℤ` as a group, since no group structure is defined.
+- **Topological realization.** Nothing compares `circle`, `U F circle` or `BZ` with `|S¹|` or
+  with topological homotopy groups. Geometric realization is not used anywhere.
+- **Representing shapes for the recipe boundaries.** `mixedBoundary` and `pentagonBoundary` take
+  their data in `U F A` for an arbitrary `A`. The representing shapes are not constructed: for
+  example the wedge of an edge, a `2`-simplex with degenerate `d₀` and an edge (for `α, η, δ`),
+  or the spine of `Δ[4]` (for `p, q, r, s`). The step "natural in arbitrary data of every `K`"
+  therefore still needs such an `A` and a choice of `x`.
+- **Other fixed-recipe boundaries.** Only the mixed-whiskering normalized boundary and the
+  inner-right pentagon front 3-cell are treated. The other recipes of the native interface
+  (e.g. `transPath2`, inverses, the full pentagon) have no preservation lemma yet. Each
+  follows the same pattern.
 - **Group structure.** `HomotopyClasses` is only a set. The criteria use triviality, which
   needs no group law. Composition, abelianness for `n ≥ 2` and the action of `π₁` are absent.
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
@@ -182,4 +250,6 @@ The circle (`Circle.lean`):
   (`ChosenKan.ofKanComplex`), this is the natural reading, but no separate statement for bare
   Kan complexes is given.
 - The default targets and the Comparator selection are unchanged. Only `lake build
-  NaturalCoherence`, the audit and the tests were rerun for this branch.
+  NaturalCoherence`, the audit and the tests were rerun for this branch. `NaturalCoherence` now
+  imports `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells`
+  (through `Recipes.lean`), so building it also builds those modules.

@@ -114,4 +114,47 @@ example : SSet.boundary.ι 2 ≫ circleBoundary.{u} = circle.loop ≫ unit _ :=
 example : ¬ IsWeakEquivToPoint circle.{u} :=
   fun h => not_weaklyContractible_circle (weaklyContractible_iff_isWeakEquivToPoint.2 h)
 
+/-- **Circle, dimension 3.** Every uniform 3-boundary over the circle has a strictly natural
+filler, with no hypothesis. -/
+example (b : UniformBoundary circle.{u} 3) :
+    ∃ ω : NatOp circle.{u} (Δ[3] : SSet.{u}), ∀ (K : ChosenKan.{u}) (x : circle.{u} ⟶ K.X),
+      ∂Δ[3].ι ≫ ω.op K x = b.eval K x :=
+  forall_exists_naturalFiller_circle_three b
+
+/-- … and `π₂ (U F circle)` vanishes at every input vertex. -/
+example (a : circle.{u} _⦋0⦌) :
+    Subsingleton (HomotopyClasses (free circle.{u}).X 2 ((unit _).app _ a)) :=
+  subsingleton_homotopyClasses_two_circle a
+
+/-! ### Natural fixed-recipe tetrahedra -/
+
+section Recipes
+
+open HigherLambdaModel.Lambda ChosenKan
+
+/-- The mixed-whiskering tetrahedron at the circle's base point with reflexive data: its `d₁`
+face is the chosen `symmPath2 (associatorPath2 _ _ _)` of `K`, and it is strictly natural. -/
+example (K L : ChosenKan.{0}) (f : K ⟶ L) (x : circle.{0} ⟶ K.X) :
+    let a : (free circle.{0}).toNKan.Obj := (unit circle).app _ (yonedaEquiv circle.base)
+    let ρ := (free circle.{0}).toNKan.reflPath a
+    K.toNKan.face 2 1 (mixedFiller ρ ((free circle).toNKan.reflPath2 ρ) ρ K x).simplex =
+        (K.toNKan.symmPath2 (K.toNKan.associatorPath2 ((liftN K x).path ρ) ((liftN K x).path ρ)
+          ((liftN K x).path ρ))).simplex ∧
+      f.hom.app _ (mixedFiller ρ ((free circle).toNKan.reflPath2 ρ) ρ K x).simplex =
+        (mixedFiller ρ ((free circle).toNKan.reflPath2 ρ) ρ L (x ≫ f.hom)).simplex :=
+  ⟨(mixedFiller _ _ _ K x).face1, mixedFiller_strict _ _ _ f x⟩
+
+/-- The mixed and pentagon uniform boundaries have strictly natural fillers for any data in
+`U F A`. -/
+example (A : SSet.{0}) {a b c d e : (free A).toNKan.Obj}
+    (p : (free A).toNKan.PathSpace a b) (q q' : (free A).toNKan.PathSpace b c)
+    (η : (free A).toNKan.Path2 q q') (r : (free A).toNKan.PathSpace c d)
+    (s : (free A).toNKan.PathSpace d e) :
+    (∃ ω, IsNaturalFiller (mixedBoundary p η r) ω) ∧
+      ∃ ω, IsNaturalFiller (pentagonBoundary p q r s) ω :=
+  ⟨(mixedBoundary_naturalFiller p η r).imp fun _ h => h.1,
+    (pentagonBoundary_naturalFiller p q r s).imp fun _ h => h.1⟩
+
+end Recipes
+
 end NaturalCoherence.Tests
