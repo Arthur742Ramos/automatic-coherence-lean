@@ -289,3 +289,17 @@ theorem not_weaklyContractible_boundaryOne : ¬ WeaklyContractible (∂Δ[1] : S
     (exists_naturalFiller_of_weaklyContractible h _)
 
 end NaturalCoherence
+
+namespace NaturalCoherence
+
+/-- **A positive instance.** `Δ[0]` is weakly contractible. -/
+theorem weaklyContractible_stdSimplex_zero : WeaklyContractible (Δ[0] : SSet.{u}) := by
+  intro Z _
+  have h : toPt (Δ[0] : SSet.{u}) = 𝟙 _ := stdSimplex.isTerminalObj₀.hom_ext _ _
+  rw [h, MonoidalClosed.pre_id]
+  have : mapπ₀ ((𝟙 (ihom (Δ[0] : SSet.{u})) : ihom Δ[0] ⟶ ihom Δ[0]).app Z) = id :=
+    funext fun c => mapπ₀_id_apply c
+  rw [this]
+  exact Function.bijective_id
+
+end NaturalCoherence

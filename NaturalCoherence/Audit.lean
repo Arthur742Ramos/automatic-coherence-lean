@@ -26,3 +26,37 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.fiber_kanComplex
 #print axioms NaturalCoherence.fiber_contractible
 #print axioms NaturalCoherence.exists_naturalFiller
+-- Weak contractibility and the general natural-filler theorem
+#print axioms NaturalCoherence.nonempty_edge_of_rlp
+#print axioms NaturalCoherence.exists_lift_of_π₀_eq
+#print axioms NaturalCoherence.mapπ₀_injective_of_rlp
+#print axioms NaturalCoherence.pre_app_rlp_of_anodyne
+#print axioms NaturalCoherence.isContractibleKan_free_of_surjective
+#print axioms NaturalCoherence.isContractibleKan_free
+#print axioms NaturalCoherence.fiber_isContractibleKan
+#print axioms NaturalCoherence.fiber_extend
+#print axioms NaturalCoherence.nonempty_naturalFillers_zero
+#print axioms NaturalCoherence.exists_naturalFiller_of_weaklyContractible
+#print axioms NaturalCoherence.exists_naturalFillers_one
+-- Obstruction
+#print axioms NaturalCoherence.weaklyContractible_of_isContractibleKan_free
+#print axioms NaturalCoherence.weaklyContractible_iff_isContractibleKan_free
+#print axioms NaturalCoherence.exists_naturalFiller_iff
+#print axioms NaturalCoherence.exists_naturalFiller_iff_nonempty
+#print axioms NaturalCoherence.forall_exists_naturalFiller_iff
+#print axioms NaturalCoherence.exists_boundary_without_naturalFiller
+#print axioms NaturalCoherence.not_exists_naturalFiller_twoPointBoundary
+#print axioms NaturalCoherence.not_weaklyContractible_boundaryOne
+#print axioms NaturalCoherence.weaklyContractible_stdSimplex_zero
+-- Strict versus ordinary naturality
+#print axioms NaturalCoherence.OrdNatOp.exists_factor
+#print axioms NaturalCoherence.OrdNatOp.equiv
+#print axioms NaturalCoherence.exists_ordinaryHornFiller_iff
+#print axioms NaturalCoherence.horn_two_one_not_retract
+#print axioms NaturalCoherence.not_exists_ordinaryFiller_horn_two_one
+#print axioms NaturalCoherence.strict_not_ordinary_horn_two_one
+-- Examples
+#print axioms NaturalCoherence.weaklyContractible_of_contraction
+#print axioms NaturalCoherence.weaklyContractible_stdSimplex
+#print axioms NaturalCoherence.weaklyContractible_horn_two_one
+#print axioms NaturalCoherence.horn_two_one_strict_vs_ordinary

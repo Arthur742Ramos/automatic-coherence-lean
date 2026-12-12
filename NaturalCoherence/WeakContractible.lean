@@ -2,6 +2,22 @@ import NaturalCoherence.NaturalFillers
 import Mathlib.AlgebraicTopology.SimplicialSet.PiZero
 import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexColimits
 
+/-!
+# Natural fillers from weak contractibility of the input shape
+
+* `WeaklyContractible A`: for every Kan complex `Z`, precomposition with `A ⟶ Δ[0]` is a bijection
+  `π₀ Fun(Δ[0], Z) ≃ π₀ Fun(A, Z)` (Kan-complex test for `A ⟶ Δ[0]` being a weak homotopy
+  equivalence; Mathlib does not yet define weak equivalences of simplicial sets).
+* `isContractibleKan_free`: weak contractibility of `A` makes `U F A ⟶ *` a trivial fibration.
+  Only surjectivity at the single Kan complex `U F A` is used
+  (`isContractibleKan_free_of_surjective`). The proof combines Mathlib's pushout-product results
+  for anodyne extensions and Kan fibrations with path lifting of components
+  (`exists_lift_of_π₀_eq`) and `π₀`-injectivity of trivial fibrations (`mapπ₀_injective_of_rlp`).
+* The general natural-filler theorem: `fiber_isContractibleKan` (parameterized fiber),
+  `fiber_extend`, `nonempty_naturalFillers_zero` and `exists_naturalFiller_of_weaklyContractible`
+  (degree zero), `exists_naturalFillers_one` (uniqueness up to natural homotopy).
+-/
+
 open CategoryTheory Limits Simplicial SSet MonoidalCategory MonoidalClosed
   CartesianMonoidalCategory HomotopicalAlgebra
 

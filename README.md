@@ -83,6 +83,16 @@ interface; it does not verify a replacement with a categorical function space. T
 realization–singular theorem is about Mathlib's arbitrary Kan complexes and does not use the
 legacy reflexive interface.
 
+## Research tranche: natural coherence for chosen Kan complexes
+
+The separate library `NaturalCoherence` (not a default target, not in the Comparator selection)
+formalizes strictly natural horn fillers on chosen Kan complexes. It covers the free chosen Kan
+complex `F ⊣ U`, the general natural-filler theorem from weak contractibility of the input
+shape, the obstruction corollary, and strict versus ordinary naturality with the inner
+`2`-horn example. Status, exact theorem names and open items are in
+[NaturalCoherence/STATUS.md](NaturalCoherence/STATUS.md). Build with
+`lake build NaturalCoherence`.
+
 ## Production and review
 
 The original Lean 4.24 development was written mostly by AI coding agents under the direction
