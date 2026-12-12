@@ -88,12 +88,87 @@ in one fixed universe.
   contractible Kan complex of strictly natural fillers, while the horn has no ordinarily
   natural filler.
 
+### 5. Fixed-dimension obstruction (follow-up branch `claude/fixed-dim-obstruction`)
+
+Reusable infrastructure:
+
+- `BoundaryDesc.lean`: `∂Δ[n]` as a multicoequalizer (`boundary.isColimit`), compatible face
+  families `boundary.IsCompatible` and gluing `IsCompatible.desc`, with `ι_desc`.
+- `Spheres.lean`, for a Kan complex `Z` (no geometric realization is used):
+  - `FreelyNull b`: `b : ∂Δ[n] ⟶ Z` lies in the component of a constant map in
+    `π₀ Fun(∂Δ[n], Z)`. `homotopy_extension` and `extends_iff_freelyNull`: `b` extends to
+    `Δ[n]` iff `b` is freely null.
+  - `HomotopyClasses Z n x`: pointed `n`-spheres `PtSimplex Z n x` modulo
+    `PtSimplex.RelStruct₀` (equivalence closure). This is the set `π_n(Z, x)`. No group
+    structure is defined. `subsingleton_homotopyClasses_iff`: it is trivial iff every pointed
+    sphere is `RelStruct₀`-related to the constant one.
+  - `extends_iff_pointed`: for `n ≥ 1`, a boundary extends iff the pointed sphere obtained by
+    moving it along a horn filler is null. `forall_extends_iff_subsingleton`: every
+    `b : ∂Δ[n+2] ⟶ Z` extends iff `π_(n+1)(Z, x)` is trivial at every vertex `x`.
+  - `extends_zero_iff` (n = 0: `Z` has a vertex), `extends_one_iff` (n = 1: the two endpoints
+    lie in one component of `Z`), `forall_extends_one_iff`.
+
+Bridge with standard weak contractibility (`FixedDim.lean`):
+
+- `KanHomotopicallyTrivial Z`: `Z` is nonempty, `π₀ Z` is a subsingleton and every
+  `HomotopyClasses Z (n+1) x` is a subsingleton. `isContractibleKan_iff_homotopicallyTrivial`.
+- `IsWeakEquivToPoint A`: some anodyne mono `A ⟶ Z` into a Kan complex has `Z`
+  homotopically trivial. That is, `A ⟶ Δ[0]` induces isomorphisms on `π₀` and on all
+  combinatorial homotopy sets of a fibrant replacement.
+  `weaklyContractible_iff_isWeakEquivToPoint` proves that this is equivalent to the
+  mapping-space test `WeaklyContractible A`. `IsWeakEquivToPoint.homotopicallyTrivial` shows the
+  choice of replacement does not matter.
+  This concerns the simplicial set `A` (combinatorial homotopy groups of a Kan replacement). It
+  says nothing about contractibility of `|A|`.
+
+Natural fillers in a fixed dimension `n`. Each statement concerns one `n` only:
+
+- `exists_naturalFiller_iff_freelyNull`: a uniform `n`-boundary `b` has a strictly natural
+  filler iff `b`, as a map `∂Δ[n] ⟶ U F A`, is freely null.
+- `exists_naturalFiller_iff_pointed`: equivalently, for `n ≥ 1`, the associated pointed sphere
+  is null.
+- `forall_exists_naturalFiller_iff_homotopyClasses`: all uniform `(n+2)`-boundaries fill iff
+  `π_(n+1)(U F A, x)` is trivial at every vertex `x`.
+  `forall_exists_naturalFiller_iff_homotopyClasses_unit`: it suffices to check the vertices
+  `η a` coming from the input.
+- `exists_naturalFiller_zero_iff`, `nonempty_vertices_of_free`: in dimension `0`, a filler
+  exists iff `A` is nonempty.
+- `exists_naturalFiller_one_iff`, `forall_exists_naturalFiller_one_iff`: in dimension `1`,
+  stated in `U F A`.
+- `mapπ₀_unit_bijective`: the unit induces a bijection `π₀ A ≃ π₀ (U F A)`.
+  `exists_naturalFiller_unit_one_iff`: the boundary `(η a₀, η a₁)` fills iff `a₀` and `a₁` lie
+  in one component of `A`. `forall_exists_naturalFiller_one_iff_input`: all uniform
+  `1`-boundaries fill iff `π₀ A` is a subsingleton (vacuously true for empty `A`, which has
+  no uniform boundaries).
+
+The circle (`Circle.lean`):
+
+- `circle`: `Δ[1]` with its endpoints glued (a pushout). `BZ`: an explicit Kan complex of
+  integer `1`-cocycles (`kanComplex_BZ`, horn filling by `Cocycle.glue`), with
+  `circle.toBZ` sending the loop to `1`.
+- `circleBoundary`: the uniform `2`-boundary with faces `(e, e, ℓ)` (constant edge twice,
+  loop). `not_exists_naturalFiller_circleBoundary`: it has no strictly natural filler.
+  `not_weaklyContractible_circle`.
+- `forall_exists_naturalFiller_circle_three_iff`: all uniform `3`-boundaries over the circle
+  fill **iff** `π₂(U F circle, x)` is trivial at every vertex. This only reduces the claim.
+  The vanishing of `π₂` for the free Kan replacement of the circle is **not** proved, so
+  "all uniform 3-boundaries over the circle extend" is still open here.
+
 ## What remains
 
 - **Mathlib weak equivalences.** `WeaklyContractible` is the Kan-test definition. Once Mathlib
   has the Kan–Quillen weak equivalences, show they agree with it (e.g. `A ⟶ Δ[0]` is a weak
-  equivalence iff `WeaklyContractible A`). Comparisons with homotopy groups or with
-  contractibility of `|A|` are not formalized.
+  equivalence iff `WeaklyContractible A`). The comparison with combinatorial homotopy sets of a
+  Kan replacement is `weaklyContractible_iff_isWeakEquivToPoint`. No comparison with
+  topological homotopy groups or with `|A|` is formalized.
+- **Circle, dimension 3.** `π₂` of `U F circle` (equivalently of any Kan replacement of the
+  circle) is not shown to vanish. A proof would need, e.g., the universal cover or a
+  computation through `BZ`, i.e. that `circle ⟶ BZ` is a weak equivalence.
+- **Group structure.** `HomotopyClasses` is only a set. The criteria use triviality, which
+  needs no group law. Composition, abelianness for `n ≥ 2` and the action of `π₁` are absent.
+- **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
+  horn filler, then test). There is no general statement about free homotopy classes of
+  spheres as `π₁`-orbits.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so this branch does not map its numbered statements to Lean names. The
   "nonretracting inner 2-horn" example is formalized as above: no retraction

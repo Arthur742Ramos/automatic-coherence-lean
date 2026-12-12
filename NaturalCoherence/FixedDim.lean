@@ -38,6 +38,15 @@ instance (`exists_naturalFiller_iff`):
   lie in one component of `U F A`; `exists_naturalFiller_unit_one_iff` translates this to the
   input: for vertices `a₀ a₁` of `A`, the boundary `(a₀, a₁)` has a filler iff `a₀` and `a₁` lie
   in one component of `A`.
+
+## Translating through the unit
+
+* `mapπ₀_unit_bijective`: the unit `A ⟶ U F A` is a bijection on connected components (via maps to
+  discrete chosen Kan complexes, all of which are strict: `toDiscHom`).
+* `forall_exists_naturalFiller_one_iff_input`: all uniform `1`-boundaries have fillers iff `A` has
+  at most one component.
+* `forall_exists_naturalFiller_iff_homotopyClasses_unit`: all uniform `(n + 1)`-boundaries have
+  fillers iff `HomotopyClasses (U F A) n (unit a)` is trivial for every vertex `a` of `A`.
 -/
 
 open CategoryTheory Limits Simplicial SSet MonoidalCategory MonoidalClosed
