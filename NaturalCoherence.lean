@@ -10,3 +10,4 @@ import NaturalCoherence.BoundaryDesc
 import NaturalCoherence.Spheres
 import NaturalCoherence.FixedDim
 import NaturalCoherence.Circle
+import NaturalCoherence.CircleCover
