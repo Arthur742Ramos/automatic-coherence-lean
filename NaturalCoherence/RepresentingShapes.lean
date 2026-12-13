@@ -446,8 +446,9 @@ noncomputable def equiv (Z : SSet.{0}) : (Spine ⟶ Z) ≃ Simplices Z where
     · exact e₂_desc D
     · exact e₃_desc D
 
-/-- The map from the spine to `Δ[4]` sending its edges to `{0,1}, {1,2}, {2,3}, {3,4}`. It is
-not shown here to be a monomorphism (or to agree with Mathlib's spine). -/
+/-- The map from the spine to `Δ[4]` sending its edges to `{0,1}, {1,2}, {2,3}, {3,4}`. It is a
+monomorphism (`Spine.toStdSimplex_mono`, in `SpineMono.lean`); its image is not compared here with
+Mathlib's spine-type subcomplexes. -/
 noncomputable def toStdSimplex : Spine ⟶ (Δ[4] : SSet.{0}) :=
   desc
     { p := stdSimplex.edge 4 0 1 (by decide)

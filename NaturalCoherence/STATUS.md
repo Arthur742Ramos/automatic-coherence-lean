@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-25, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-26, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -306,7 +306,7 @@ Representing shapes (`RepresentingShapes.lean`). Everything is at universe `0`, 
   `Mixed.weaklyContractible`.
 - **`Shape.Spine`**: the `4`-edge spine, as an iterated edge gluing. `Spine.equiv`: maps out of it
   are four composable edges. `Spine.weaklyContractible`. `Spine.toStdSimplex`: the map to `Δ[4]`
-  with the edges `{0,1}, {1,2}, {2,3}, {3,4}`.
+  with the edges `{0,1}, {1,2}, {2,3}, {3,4}` (a monomorphism: section 26).
 - `ChosenKan.MixedData K` (native `α, η : Path2 β γ, δ`) and `ChosenKan.PentagonData K` (native
   composable `p, q, r, s`), with `ext` from the simplices.
   **`mixedEquiv : (Mixed ⟶ U K) ≃ MixedData K`**, **`spineEquiv : (Spine ⟶ U K) ≃
@@ -985,6 +985,19 @@ for these spaces, not for an arbitrary Kan complex. The group is defined by tran
 winding number, and `π₁Group_mul` / `π₁Group_one` are the statements that its operations are the
 loop operations.
 
+### 26. The spine embeds in `Δ[4]` (`SpineMono.lean`)
+
+- `glueEdge.desc_mono`: a map out of `glueEdge v 1` is a monomorphism if its restriction to the
+  old part is one and some `r : Z ⟶ Δ[1]` retracts the new edge and collapses the old part to the
+  vertex `0`. The gluing square is checked to be a pullback degreewise (`Types.isPullback_iff`),
+  and Mathlib's adhesive lemma `IsPushout.desc_mono_of_isPullback` concludes.
+  `glueEdge.desc_comp_eq`: the collapsing condition passes to a glued edge.
+- `Spine.retr k : Δ[4] ⟶ Δ[1]` (`{0, …, k} ↦ 0`, the rest `↦ 1`); `edge_retr₀ … edge_retr₃`.
+- **`Spine.toStdSimplex_mono`**: the spine embeds in `Δ[4]`. `Spine.isoRange`: `Spine` is
+  isomorphic to `Subcomplex.range Spine.toStdSimplex` (`isoRange_hom_ι`).
+- Tests: section `SpineMono` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
+  (10 declarations). The finite checks use the kernel `decide`, not `native_decide`.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -1006,9 +1019,10 @@ loop operations.
   listed in sections 7–8, (section 19) for the full explicit pentagon witness, and (section 23)
   for the coinverse and inverse recipes. Recipes of the native interface that are not used by
   these constructions (e.g. the interchange cells `interchangePrime*`) are not done.
-- **Spine versus Mathlib's spine.** `Shape.Spine` is an iterated pushout. `Spine.toStdSimplex`
-  maps it to `Δ[4]` with the right edges, but it is not shown to be a monomorphism or to be
-  isomorphic to a spine subcomplex of `Δ[4]`. Nothing above depends on this.
+- **Spine versus Mathlib's spine.** `Spine.toStdSimplex` is a monomorphism and `Spine` is
+  isomorphic to its image (section 26). Not done: identifying that image with a named spine-type
+  subcomplex of `Δ[4]` (e.g. the union of the faces `stdSimplex.face {i, i+1}`). Nothing above
+  depends on this.
 - **Track criterion, general form.** The criterion is proved when the faces `d₀` and `d₁` are
   `2`-cells (`γ.toTriangle`, `β.toTriangle`), either against a reference tetrahedron
   (`nonempty_tetrahedron_iff_track`) or against the track read off from `d₀, d₂, d₃`

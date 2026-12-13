@@ -830,4 +830,22 @@ example (x : BZ.{0} _⦋0⦌) {f g fg : BZ.{0}.PtSimplex 1 x} (h : PtSimplex.Mul
 
 end CircleGroup
 
+section SpineMono
+
+open CategoryTheory Simplicial SSet NaturalCoherence.Shape
+
+/-- The spine of `Δ[4]` embeds in `Δ[4]`. -/
+example : Mono Spine.toStdSimplex := Spine.toStdSimplex_mono
+
+/-- Two maps into the spine agreeing after the inclusion agree. -/
+example {W : SSet.{0}} (g h : W ⟶ Spine) (e : g ≫ Spine.toStdSimplex = h ≫ Spine.toStdSimplex) :
+    g = h :=
+  (cancel_mono _).1 e
+
+/-- The retraction used for the last edge. -/
+example : SSet.yonedaEquiv.symm (stdSimplex.edge 4 3 4 (by decide)) ≫ Spine.retr 3 = 𝟙 _ :=
+  Spine.edge_retr₃
+
+end SpineMono
+
 end NaturalCoherence.Tests
