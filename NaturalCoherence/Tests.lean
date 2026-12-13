@@ -652,4 +652,69 @@ noncomputable example : IK.A (cls Term.I) ≃+* ℤ := IK.eI
 
 end LambdaKanBridge
 
+section GNerveGauge
+
+open HigherLambdaModel.Lambda.ExtensionalKan GAKan
+
+/-- Unitor labels and the triangle law, for an arbitrary `b`. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) {u v w : (GAKan b).Obj}
+    (p : (GAKan b).PathSpace u v) (q : (GAKan b).PathSpace v w) :
+    lab b ((GAKan b).leftUnitorPath2 p).simplex = -b 1 (gv b p.simplex) ∧
+      lab b ((GAKan b).rightUnitorPath2 p).simplex = -b (gv b p.simplex) 1 ∧
+      Nonempty ((GAKan b).Path3
+        ((GAKan b).whiskerRightPath2 ((GAKan b).rightUnitorPath2 p) q)
+        ((GAKan b).transPath2 ((GAKan b).associatorPath2 p ((GAKan b).reflPath v) q)
+          ((GAKan b).whiskerLeftPath2 p ((GAKan b).leftUnitorPath2 q)))) :=
+  ⟨lab_leftUnitorPath2 p, lab_rightUnitorPath2 p, triangle p q⟩
+
+/-- A non-normalized `b` (`b g h = g`): the right unitor at the edge `1` is not trivial. -/
+example : ¬ Nonempty ((GAKan (fun g _ : Multiplicative ℤ => g.toAdd)).Path3
+    ((GAKan _).rightUnitorPath2 (Example.edge' _ 1)) (eqPath2 (compPath_reflPath_right _))) := by
+  rw [rightUnitor_trivial_iff, Example.gv_edge']
+  decide
+
+/-- The canonical pentagon is the label `3`-cell. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) {t u v w x : (GAKan b).Obj}
+    (p : (GAKan b).PathSpace t u) (q : (GAKan b).PathSpace u v) (r : (GAKan b).PathSpace v w)
+    (s : (GAKan b).PathSpace w x)
+    (h : lab b (pentagonShort p q r s).simplex = lab b (pentagonLong p q r s).simplex) :
+    (canonicalPentagon b p q r s).simplex = (path3OfLab _ _ h).simplex :=
+  canonicalPentagon_eq_path3OfLab p q r s h
+
+/-- The gauge cochain `c(g) = g³` on `ℤ`. -/
+def cubeGauge : GaugeCochain (Multiplicative ℤ) ℤ where
+  toFun g := g.toAdd ^ 3
+  map_one := rfl
+  map_inv g := by simp [Odd.neg_pow (by decide : Odd 3)]
+
+/-- The gauge `b ↦ b + δc` for `c(g) = g³` changes the composition labels: over `(1, 1)` from
+`b 1 1 = 1` to `1 + 1 - 8 + 1 = -5`, but carries the associator and the canonical pentagon of
+`b` to those of `b + δc`. -/
+example :
+    gaugeCochain Example.b cubeGauge (Multiplicative.ofAdd 1) (Multiplicative.ofAdd 1) = -5 ∧
+      gmap cubeGauge Example.b 2
+          ((GAKan Example.b).associatorPath2 (Example.edge 1) (Example.edge 1)
+            (Example.edge 1)).simplex =
+        ((GAKan (gaugeCochain Example.b cubeGauge)).associatorPath2
+          (tPath cubeGauge (Example.edge 1)) (tPath cubeGauge (Example.edge 1))
+          (tPath cubeGauge (Example.edge 1))).simplex ∧
+      gmap cubeGauge Example.b 3
+          (canonicalPentagon Example.b (Example.edge 1) (Example.edge 2) (Example.edge 3)
+            (Example.edge 4)).simplex =
+        (canonicalPentagon (gaugeCochain Example.b cubeGauge) (tPath cubeGauge (Example.edge 1))
+          (tPath cubeGauge (Example.edge 2)) (tPath cubeGauge (Example.edge 3))
+          (tPath cubeGauge (Example.edge 4))).simplex :=
+  ⟨rfl, gauge_associatorPath2 _ _ _ _, gauge_canonicalPentagon _ _ _ _ _⟩
+
+/-- The gauge is an isomorphism of simplicial sets, and it commutes with the chosen fillers of
+horns of dimension `≥ 3` and with the chosen composition fillers. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) (c : GaugeCochain G A)
+    (Λ : Horn (GAKan b).toSimplicialSet 2 1) (Λ' : Horn (GAKan b).toSimplicialSet 1 1) :
+    (gaugeIso c).hom = gaugeHom c ∧
+      gmap c b 3 ((GAKan b).fill Λ) = (GAKan (gaugeCochain b c)).fill (gaugeHorn c Λ) ∧
+      gmap c b 2 ((GAKan b).fill Λ') = (GAKan (gaugeCochain b c)).fill (gaugeHorn c Λ') :=
+  ⟨rfl, gauge_fill c Λ, gauge_fill_inner c Λ'⟩
+
+end GNerveGauge
+
 end NaturalCoherence.Tests

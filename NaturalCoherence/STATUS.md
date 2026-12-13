@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-19, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-20, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -520,15 +520,13 @@ The product example (`GNerveProduct.lean`), for any group `G` and any `A`:
 
 Remaining gaps for section 14:
 - Only `Λ[2, 1]` fillers are prescribed. The labels of all recipes above are forced, whatever the
-  `3`-dimensional fillers are. Nothing is said about a `Path3` that is *built* by the native
-  pentagon recipes (`pentagonInnerRightFrontPath2` etc.). `pentagon` is the existence of a `Path3`
-  between the label-equal composites, obtained from the `Path3` criterion.
+  `3`-dimensional fillers are. `pentagon` is the existence of a `Path3` between the label-equal
+  composites, obtained from the `Path3` criterion. (Section 20 adds the `Path3` *built* by the
+  native pentagon recipes and identifies it with the label `3`-cell.)
 - `π₂` of the carrier of `GAKan b` is not computed, and neither is `π₁` (that would be `G`). Only
   `KA2Kan A` has its `π₂` computed.
-- Changing `b` by a coboundary (`b' = b + δc`) should give equivalent models. This is not
-  formalized. The example only shows variation: the associator class is nontrivial for
-  `g * h²` and trivial for `b = 0`.
-- Normalization of `b` (`b 1 g = b g 1 = 0`) is not assumed. The unitors' labels are not computed.
+- (Section 20: the gauge `b ↦ b + δc`, the unitor labels and the canonical pentagon.)
+- Normalization of `b` (`b 1 g = b g 1 = 0`) is not assumed.
 
 ### 15. Semantic λ-model tranche: full retracts collapse, Church–Rosser, restricted models (`LambdaChurchRosser.lean`, `LambdaFullRetract.lean`, `LambdaRestricted.lean`)
 
@@ -686,8 +684,8 @@ Scope of section 16:
   (`val_reductionSeq_in_eq`).
 - Only the inner `2`-horn filler is prescribed. `KA2Kan_eq_KA2c` identifies the classical choice
   with a constant, but `classicalChoice A` itself is not computed.
-- Not done (fallback item of the brief): unitor/gauge laws of the product `N(G) × K(A, 2)` under
-  `b ↦ b + δc` and a canonical pentagon `Path3`.
+- (Done in section 20: unitor/gauge laws of the product `N(G) × K(A, 2)` under `b ↦ b + δc` and a
+  canonical pentagon `Path3`.)
 
 ### 17. Compatible fixed shells (Appendix B) and the native fixed pentagon (`FixedShells.lean`, `FixedPentagon.lean`)
 
@@ -815,6 +813,50 @@ For every choice-preserving map `F : NKan.Hom K L` (fields `map_face`, `map_dege
 Scope: naturality is strict and stated for the paths `F.path p, …`. It is about the explicit
 witness of section 17. It says nothing about the repository's `pentagonWitness_native`, which uses
 a chosen reflexive back tetrahedron; its naturality is not addressed.
+
+### 20. Unitors, gauge invariance and the canonical pentagon in `N(G) × K(A, 2)` (`GNerveGauge.lean`)
+
+For an arbitrary `b : G → G → A` (no normalization):
+
+- **Unitors**: `lab_leftUnitorPath2` (`-b 1 g`), `lab_rightUnitorPath2` (`-b g 1`).
+  `leftUnitor_trivial_iff`, `rightUnitor_trivial_iff`: a unitor is joined to the transported
+  identity `2`-cell iff `b 1 g = 0` (resp. `b g 1 = 0`). **`triangle`**: the native triangle law
+  `ρ_p ▷ q ⇛ α(p, 1, q) · (p ◁ λ_q)` holds for every `b`.
+- **Rigidity**: `GA.eq_of_faces`: a simplex of `N(G) × K(A, 2)` of dimension `≥ 3` is determined
+  by all of its faces but one. Hence `fill_eq_of_isFiller` (in `GAKan b` the chosen filler of a
+  horn of dimension `≥ 3` is its only filler) and `path3_simplex_eq` (any two `Path3 α β` are
+  the same simplex).
+- **Canonical pentagon**: `canonicalPentagon b p q r s := NKan.pentagonWitnessExplicit (GAKan b) …`,
+  the `3`-cell built by the native pentagon recipes from the explicit back contraction
+  (section 17), with no use of the label criterion. `canonicalPentagon_eq_path3OfLab`: it is the
+  label `3`-cell `path3OfLab`.
+- **Gauge**: `GaugeCochain G A` (`c 1 = 0`, `c g⁻¹ = -c g`; both are needed so that the outer
+  normalization `x p q p = 0` of the label cocycles is kept). `gaugeHom c : GA G A ⟶ GA G A`
+  adds `c g₁₂ - c g₀₂ + c g₀₁` to every label; `gaugeIso c` (inverse `gaugeHom c.neg`).
+  With `b' = gaugeCochain b c = b + δc`:
+  - `coboundary_gaugeCochain`: `δ(b + δc) = δb`.
+  - `gauge_compSimplex`, `gauge_fill_inner`: the gauge carries the chosen composition triangles
+    of `b` to those of `b'`. `gauge_fill`: it commutes with the chosen fillers of every horn of
+    dimension `≥ 3` (by rigidity).
+  - `lab_gaugePath2`, `nonempty_path3_gauge_iff`: `2`-cell labels are invariant, so `Path3`
+    existence is preserved and reflected.
+  - `gauge_associatorPath2`, `gauge_leftUnitorPath2`, `gauge_rightUnitorPath2`,
+    `gauge_pentagonLong`, `gauge_pentagonShort`, **`gauge_canonicalPentagon`**: the gauge carries
+    each of these native cells of `b` to the corresponding cell of `b'`, as equations of
+    simplices (the paths are moved by `tPath`, which is the identity on simplices).
+- Tests: section `GNerveGauge` of `Tests.lean`. It includes a non-normalized `b` whose right
+  unitor is not trivial, and the gauge `c(g) = g³` on `ℤ`, which changes `b 1 1 = 1` into `-5`
+  but carries the associator and canonical pentagon. Audit: appended to `FixedShellsAudit.lean`
+  (56 declarations).
+
+Not done in this section:
+- The chosen fillers of outer `2`-horns and of `1`-horns of `GAKan b` are classical in both
+  models. The gauge is not shown to commute with them, so `gaugeIso` is not packaged as a
+  choice-preserving `NKan.Hom`. The results above do not depend on those fillers (they go
+  through labels and rigidity).
+- The gauge (with `c 1 = 0`) leaves `b 1 g` and `b g 1` unchanged. So it cannot normalize `b`,
+  and the unitor labels are gauge invariant rather than removable.
+- `π₁`, `π₂` of the carrier of `GAKan b` are still not computed.
 
 ## What remains
 
