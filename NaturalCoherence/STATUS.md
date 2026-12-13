@@ -1760,9 +1760,102 @@ and `lake env lean NaturalCoherence/Audit.lean`. There are 31 new audit entries,
 and each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new
 axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
 
+### 37. Low pointed homotopy classes of the actual spheres; the class set behind `π₂ (Sing S³)` is a singleton; the missed-point criterion (`SphereApprox.lean`, `SphereLowHomotopy.lean`)
+
+Built on public `main` at `95c0374` (sections 34-36). The spheres are still
+`Sⁿ⁺¹ = Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1` with Mathlib's singular complex. No
+homotopy group of a sphere is assumed, no degree is defined, no axiom is added, and no `K(A, n)`
+or other algebraic model stands in for a sphere. Brouwer (section 36) is not reproved.
+
+Scope of "trivial" in this section: the **set** `HomotopyClasses (Sing Sⁿ⁺¹) (k + 1) x` of pointed
+classes is a singleton (it contains the constant class `HomotopyClasses.one`). No group law is
+constructed on these sets, so `S3.pi2_trivial`, `S3.pi1_trivial` and `S2.pi1_trivial` are
+statements about singleton sets of pointed classes, not about a constructed group.
+
+**Generic topology** (`SphereApprox.lean`, only Mathlib). `E` a finite-dimensional real inner
+product space, `X` compact with a continuous injection `π : X → V`, `finrank V + 1 < finrank E`:
+- **`nullHomotopyRel_of_finrank_lt`**: every continuous `f : X → sphere (0 : E) 1` with `f = t₀` on
+  `B ⊆ X` is homotopic to the constant map `t₀` relative to `B` (Mathlib's `HomotopyRel`).
+- Steps: `exists_differentiable_near` (Stone–Weierstrass for the subalgebra of `F ∘ π`, `F`
+  differentiable; `diffSubalgebra_separatesPoints` uses `SeparatingDual`), `exists_missed` (the
+  cone `(v, s) ↦ s • G v` has range with dense complement by Mathlib's
+  `Differentiable.dense_compl_range_of_finrank_lt_finrank`, which gives a unit vector `p` far
+  from `t₀` that is no direction of `G`), the cut-off `cutoff` and the normalized deformation
+  `f ≃ f₁` (relative to `B`), and **`homotopyRelConstOfMissed`**: a map missing `p` (with
+  `t₀ ≠ p`) is contracted relative to `B` along Mathlib's `stereographic` projection from `p`.
+
+**Actual spheres** (`SphereLowHomotopy.lean`, namespace `ActualSpheres`). `coords k` (the first
+`k + 1` barycentric coordinates) injects `Δᵏ⁺¹` into `ℝᵏ⁺¹`; the comparison is section 34's
+`homotopyClasses_mk_eq_one_iff`.
+- **`homotopyClasses_eq_one_of_lt`**, **`subsingleton_homotopyClasses_of_lt`**: for `k < n`,
+  `HomotopyClasses (Sing Sⁿ⁺¹) (k + 1) x` is a singleton at **every** vertex `x`
+  (`exists_pt_eq`). `nonempty_relStruct₀_of_lt`, `boundary_extends_of_lt` (every
+  `∂Δ[k + 2] ⟶ Sing Sⁿ⁺¹` extends, via section 5's `forall_extends_iff_subsingleton`).
+- **`S3.pi2_trivial`** (the set of pointed `2`-classes of `Sing S³` is a singleton at every
+  vertex), `S3.pi1_trivial`, `S3.triangle_relStruct₀`, `S3.every_boundary_three_extends`,
+  `S3.every_boundary_two_extends`, `S2.pi1_trivial`, `S2.every_boundary_two_extends`. These are
+  singleton sets of pointed classes; no group law is constructed.
+- **Missed-point criterion, any dimension** (`homotopyClasses_eq_one_of_not_surjective`): a
+  pointed simplex of `Sing Sⁿ⁺¹` whose map misses a point is in the constant class. With
+  section 36: `surjective_of_class_eq_sigma` (every pointed simplex in the class of `sigma n` is
+  surjective), `surjective_cont_sigma`, `class_ne_of_missed`.
+- Pointed tetrahedra of `S³` (boundary at the base point): `S3.tetrahedron_class_eq_one_of_missed`
+  (a pointed tetrahedron missing a point lies in the constant class; the tetrahedron itself need
+  not be constant), `S3.class_ne_sigma_of_missed` (it is not in the class of `sigma 2`),
+  `S3.surjective_of_class_eq_sigma`. The same for pointed triangles of `S²`:
+  `S2.triangle_class_eq_one_of_missed`, `S2.class_ne_sigma_of_missed`,
+  `S2.surjective_of_class_eq_sigma`.
+- The test of the generic theorem (`SphereLowHomotopyTests`) is stated for an arbitrary compact
+  space with a continuous injection into `ℝ²` and target `S³`, not for a specific square.
+
+**Inequivalence versus numerical degree.** Sections 34 and 36 (PR #34) already prove, without any
+degree, that the class of `sigma n` differs from the constant class: `S2.class_ne_one`,
+`S2.isEmpty_relStruct₀`, `S2.no_filler`, `S3.class_ne_one`, `S3.isEmpty_homotopyRel`,
+`S3.isEmpty_relStruct₀`, `S3.no_filler`. That is an inequivalence of two classes, not the
+computation of a number. This section adds the criterion that separates the two classes
+geometrically (missing a point forces the constant class), still without defining a degree.
+
+**Not done, with the exact missing bridge.**
+- **`π₂ (Sing S²) ≃ ℤ`.** Not proved. What is proved about this set: it is not a singleton
+  (`S2.not_subsingleton`, section 36), the class of `sigma 1` is not the constant class, and every
+  non-surjective pointed triangle is in the constant class. A bijection with `ℤ` needs one of:
+  (a) the homotopy lifting property of the Hopf map `S³ → S²` for `Δ² × I` relative to
+  `∂Δ² × I ∪ Δ² × {0}` (a Serre fibration with fibre `S¹`), giving the connecting bijection
+  `π₂ (S²) ≃ π₁ (S¹)`. Of the other inputs of that exact sequence, the following are available as
+  statements about sets: the pointed class sets of `Sing S³` in dimensions `2` and `1` are
+  singletons (this section) and `π₁ (S¹) ≃ ℤ` (Mathlib, section 31). Or
+  (b) a degree theory or a computation of `H₂ (S²)`. Mathlib at this pin has neither the
+  lifting property nor Mayer–Vietoris/excision. A group structure on `HomotopyClasses` is also
+  not in the repository (section 36), so "`= ℤ`" could at present only mean a bijection of sets.
+- **Numerical degree of the quotient triangle `sigma 1`, of `sigma 2`, and of the unitors.** No
+  degree map is defined, so no number (in particular neither `1` for `sigma 1` nor the normalized
+  label `-1` for the unitors) is claimed. The orientation convention that such a statement would
+  have to fix is the one of `q n` (`SphereQuotient.lean`): vertex order of `Δⁿ⁺¹`, boundary to
+  `south = -u`, barycenter to `north = u`, with `u = (1/√(n+2), …)`. The unitor labels of the
+  repository (`lab_leftUnitorPath2 = -b 1 g`, `lab_rightUnitorPath2 = -b g 1`, section 20) live in
+  `N(G) × K(A, 2)`; there is no chosen Kan structure on `Sing S²` in the repository whose
+  composition of the degenerate loop is `sigma 1`, so the actual-`S²` unitors are not defined
+  here and are not identified.
+- **`S³` tetrahedra: constant class versus class of `sigma 2`.** What is available is the constant
+  class (that of the constant tetrahedron, which by the criterion above also contains every
+  non-surjective pointed tetrahedron) and the class of `sigma 2`, which differs (section 36). No
+  degree is attached to either. A statement `deg (sigma 2) = 1` would need
+  `π₃ (S³) ≃ ℤ`, which is further away than `π₂ (S²)` (no Freudenthal suspension, no Hopf degree
+  theorem at this pin).
+
+Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
+`Audit.lean`, `Tests.lean` (section `SphereLowHomotopyTests`, with `#guard_msgs` axiom checks),
+`FixedShellsAudit.lean`, `FixedShellsTests.lean`. There are 40 new audit entries (1033 in total); each new declaration depends on at most
+`propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
+The toolchain and the Mathlib pin are unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
+- (Singleton pointed class sets in dimensions `1`, `2` of `Sing S³` and dimension `1` of
+  `Sing S²`: done in section 37; no group law constructed.)
+- **`π₂ (Sing S²) ≃ ℤ` and numerical degrees** (quotient triangle, unitors, `S³` tetrahedra):
+  open; the exact missing bridge is in section 37.
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is

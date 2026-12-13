@@ -1604,4 +1604,85 @@ info: 'NaturalCoherence.ActualSpheres.S3.isEmpty_relStruct₀' depends on axioms
 
 end SphereNonContractibleTests
 
+namespace SphereLowHomotopyTests
+
+open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops
+
+/-- The generic theorem with target `S³ ⊆ ℝ⁴`, for any compact space `X` with a continuous
+injection into `ℝ²` (not a specific square). -/
+example (X : Type) [TopologicalSpace X] [CompactSpace X] (π : X → EuclideanSpace ℝ (Fin 2))
+    (hπ : Continuous π) (hinj : Function.Injective π)
+    (f : C(X, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (t₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+    (B : Set X) (hB : ∀ x ∈ B, f x = t₀) :
+    Nonempty (f.HomotopyRel (ContinuousMap.const X t₀) B) :=
+  SphereApprox.nullHomotopyRel_of_finrank_lt π hπ hinj (by simp) f t₀ B hB
+
+/-- The sets of pointed classes underlying `π₂ (Sing S³)`, `π₁ (Sing S³)` and `π₁ (Sing S²)` are
+singletons at every vertex (no group law is constructed). -/
+example (x : (TopCat.toSSet.obj (SphT 2)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 2 x) := S3.pi2_trivial x
+example (x : (TopCat.toSSet.obj (SphT 2)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 1 x) := S3.pi1_trivial x
+example (x : (TopCat.toSSet.obj (SphT 1)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 1)) 1 x) := S2.pi1_trivial x
+/-- In every dimension below the top. -/
+example (x : (TopCat.toSSet.obj (SphT 7)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 7)) 5 x) :=
+  subsingleton_homotopyClasses_of_lt (k := 4) (by norm_num) x
+
+/-- At the south pole, the pointed sphere set in degree 2 of `S³` is a singleton, while in degree 3
+it is not (section 36): the dimension bound is sharp for `S³`. -/
+example : Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 2 (pt (south 2))) ∧
+    ¬ Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 3 (pt (south 2))) :=
+  ⟨S3.pi2_trivial _, not_subsingleton 2⟩
+
+/-- The set of pointed `2`-classes of `Sing S²` is not a singleton, while that of `Sing S³` is. -/
+example : ¬ Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 1)) 2 (pt (south 1))) ∧
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 2 (pt (south 2))) :=
+  ⟨S2.not_subsingleton, S3.pi2_trivial _⟩
+
+/-- Every `∂Δ[3] ⟶ Sing S³` fills. -/
+example (b : (∂Δ[3] : SSet.{0}) ⟶ TopCat.toSSet.obj (SphT 2)) :
+    ∃ τ : Δ[3] ⟶ TopCat.toSSet.obj (SphT 2), ∂Δ[3].ι ≫ τ = b := S3.every_boundary_three_extends b
+
+/-- A pointed tetrahedron of `S³` that misses a point (not necessarily a constant tetrahedron) lies
+in the constant class and not in the class of `sigma 2`. -/
+example (f : (TopCat.toSSet.obj (SphT 2)).PtSimplex 3 (pt (south 2)))
+    (hf : ¬ Function.Surjective (cont f.map)) :
+    HomotopyClasses.mk f = HomotopyClasses.one ∧ HomotopyClasses.mk f ≠ HomotopyClasses.mk (sigma 2) :=
+  ⟨S3.tetrahedron_class_eq_one_of_missed _ f hf, S3.class_ne_sigma_of_missed f hf⟩
+example (f : (TopCat.toSSet.obj (SphT 1)).PtSimplex 2 (pt (south 1)))
+    (hf : HomotopyClasses.mk f = HomotopyClasses.mk (sigma 1)) : Function.Surjective (cont f.map) :=
+  S2.surjective_of_class_eq_sigma f hf
+
+/--
+info: 'NaturalCoherence.SphereApprox.nullHomotopyRel_of_finrank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms SphereApprox.nullHomotopyRel_of_finrank_lt
+/--
+info: 'NaturalCoherence.ActualSpheres.S3.pi2_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S3.pi2_trivial
+/--
+info: 'NaturalCoherence.ActualSpheres.S2.pi1_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S2.pi1_trivial
+/--
+info: 'NaturalCoherence.ActualSpheres.homotopyClasses_eq_one_of_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms homotopyClasses_eq_one_of_not_surjective
+/--
+info: 'NaturalCoherence.ActualSpheres.S3.class_ne_sigma_of_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S3.class_ne_sigma_of_missed
+
+end SphereLowHomotopyTests
+
 end NaturalCoherence.Tests
