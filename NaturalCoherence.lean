@@ -63,3 +63,4 @@ import NaturalCoherence.BallNoRetraction
 import NaturalCoherence.SphereNonContractible
 import NaturalCoherence.SphereApprox
 import NaturalCoherence.SphereLowHomotopy
+import NaturalCoherence.QuasiCore

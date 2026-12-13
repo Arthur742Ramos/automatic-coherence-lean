@@ -1618,6 +1618,8 @@ Not done:
 - Free homotopy versus based. Not needed: the criterion is free (contractibility), and the
   converse direction goes through simplicial contractibility.
 - A general maximal Kan core for simplicial categories with empty or contractible mapping spaces.
+  (Section 39 does this for simplicial sets/quasicategories, conditional on Joyal's theorem for
+  the Kan-dependent parts.)
   Section 31 covers preorders only. It was not attempted, because the sphere route gave exact
   reductions plus a verified `S¹` case.
 
@@ -1899,6 +1901,109 @@ otherwise is corrected. Also `pointEquiv`, `pointInput`, `basept_pointInput`, `c
 - Tests: section `NaturalLoopComparisonTests` of `Tests.lean` (with `#uses` guards that
   `classAt_compose` reaches `mapPath2_transPath2` and `nativeLift_strict`, and `classAt_inverse`
   reaches `mapPath2_symmPath2`). Axioms: section 38 of `FixedShellsAudit.lean` (`#guard_msgs`).
+
+### 39. The maximal Kan core with empty or contractible mapping spaces (`QuasiCore.lean`)
+
+Built on `95c0374` (after sections 35 and 36). Namespace `NaturalCoherence.QuasiCore`. This is the
+general geometric core that section 31 did only for nerves of preorders, and the matching
+conditional CHPO/sphere statement.
+
+**What the pinned Mathlib has and lacks.** It has `Quasicategory`, inner fibrations, the homotopy
+category, `Edge.InvStruct` and `PtSimplex`/`RelStruct`. It has no mapping spaces (left, right or
+balanced), no core, and no Joyal theorem (the core of a quasicategory is Kan). The first two are
+built here. The third is not proved, and it appears only as an explicit
+`[KanComplex (core X)]` hypothesis.
+
+**Definitions.**
+- `shiftHom`/`Dec X`: the left cone `[n] ↦ [n + 1]` and the décalage `(Dec X)_n = X_{n+1}`.
+- `LMap X x y`, the left mapping space `Hom^L_X(x, y)`: the subcomplex of `Dec X` of
+  `(n + 1)`-simplices with vertex `0` at `x` and `0`-th face constant at `y`. `lmapMap` gives
+  functoriality. `lmapZeroEquivEdge` shows its vertices are the edges `x → y`.
+- `IsInvEdge` (an `InvStruct` exists) and `core X`: the simplices all of whose edges are
+  invertible. `vertex_mem_core` puts every vertex in it.
+- The hypothesis: `EmptyOrContractibleMaps X := ∀ x y, IsEmpty (LMap X x y)₀ ∨
+  IsContractibleKan (LMap X x y)`. Contractibility is in the Kan form (every sphere bounds). For a
+  quasicategory `Hom^L` is a Kan complex, so this is weak contractibility. That `Hom^L` is Kan is
+  itself not formalized (see the gaps below). The hypothesis is about whole mapping spaces,
+  endomorphism spaces included. It is not antisymmetry of the homotopy preorder.
+
+**Theorem A: the core's mapping spaces are the invertible components.**
+- `mem_core_of_vEdge`: an `(n + 1)`-simplex whose `0`-th face is constant lies in the core when
+  its vertex edges `0 → k + 1` do. Every other edge is degenerate.
+- `core_lmap_full`: a simplex of `Hom^L_X(x, y)` comes from `Hom^L_{core X}(x, y)` once its
+  vertices do. `allSpheresFill_of_full`: full monomorphisms inherit sphere filling.
+- **`core_emptyOrContractibleMaps`**: the hypothesis passes from `X` to `core X`. No
+  quasicategory assumption is needed.
+
+**Theorem B: positive homotopy from the endomorphism space.** `ptLMap` sends a pointed
+`(n + 1)`-simplex at `x` to a pointed `n`-simplex of `Hom^L_K(x, x)` at the degenerate edge.
+- `relStruct₀_of_lmap`: a filler of its pointed sphere there is a `RelStruct₀` to the constant
+  simplex in `K`.
+- `homotopyClasses_subsingleton_of_lmap`, `homotopyClasses_subsingleton`: every
+  `HomotopyClasses K (n + 1) x` is a singleton set of pointed classes. No Kan hypothesis.
+
+**Main results.**
+- **`core_homotopyClasses_subsingleton`**: under the hypothesis, the core has trivial positive
+  homotopy classes (singleton sets) at every vertex, in every degree. No Kan hypothesis.
+- With an explicit Kan hypothesis:
+  - `core_spheres_extend`: assuming `[KanComplex (core X)]` (Joyal's theorem, taken as a
+    hypothesis, not proved), every sphere of dimension `≥ 1` in the core bounds.
+  - `π₀_eq_iff_lmap_nonempty` (any Kan `K`): the components are the classes under edges.
+  - `isContractibleKan_of_connected` (any Kan `K`): a connected Kan complex satisfying the
+    hypothesis is contractible in the Kan sense `IsContractibleKan` (every sphere bounds). This is
+    not topological contractibility of `|K|` (see the gaps).
+- **Comparison sets.** `LPath2`/`LPath3`/`Comparison` use the native `Path2`/`Path3` boundary
+  conventions. `comparison_unique` and **`core_comparison_unique`**: between parallel
+  (invertible) edges the comparison set is a singleton, so the comparison torsor is trivial.
+- **Realization.** All of these assume `[KanComplex K]` (for `core_realization_nullRel`:
+  `[KanComplex (core X)]`, i.e. Joyal's theorem as a hypothesis). They go through
+  `AutomaticCoherence.MainTheorem.realizationUnit_isHomotopyEquivalence` (free nullity
+  transported along the homotopy `g ≫ η ≃ 𝟙`).
+  - `realization_spheres_extend`, `realization_homotopyClasses_subsingleton`: the same holds for
+    `Sing |K|` at every point.
+  - `realization_nullRel`, `core_realization_nullRel`: every continuous `Δⁿ⁺¹ → |K|` with boundary
+    at `t₀` is null-homotopic relative to the boundary. This is vanishing of relative-simplex
+    homotopy at every point, not topological contractibility of the components of `|K|`.
+- **Conditional sphere incompatibility.**
+  - `not_retract_sphere`: a simplicial set with contractible `Hom^L(x, x)` at the image of the
+    south pole does not retract onto `Sing Sⁿ⁺¹`.
+  - `not_retract_sphere_of_maps`, `core_not_retract_sphere`: the same under the hypothesis. This
+    uses the unconditional `sigma_class_ne_one'` (section 36) and no Kan hypothesis.
+  - Nothing is claimed about the existence or properties of a `K∞`. A candidate `K∞`, or its
+    core, that satisfies the hypothesis cannot carry a sphere retract. This is conditional on the
+    hypothesis `EmptyOrContractibleMaps`; it is not a CHPO contradiction for an antisymmetric
+    homotopy preorder (antisymmetry does not imply the hypothesis; see
+    `based_sphere_antisymmetric_not_hypothesis` below).
+
+**Examples and precision.**
+- `disc_emptyOrContractibleMaps`.
+- `nerve_emptyOrContractibleMaps`: any preorder, not only posets.
+- `mem_core_nerve_iff`: the core of `nerve P` is the chains with pairwise equivalent vertices.
+  In the tests, the indiscrete preorder on two points gives a non-discrete core with trivial
+  positive classes. This goes beyond section 31's discrete poset core.
+- `sphere_not_emptyOrContractibleMaps`: `Sing Sⁿ⁺¹` fails the hypothesis.
+- `based_sphere_antisymmetric_not_hypothesis`: `S(Sⁿ⁺¹, south)` has one vertex, so its homotopy
+  preorder is the one-point poset. Yet its `πₙ₊₁` classes are nontrivial and the hypothesis fails.
+  Antisymmetry is not enough.
+
+**Gaps (not assumed anywhere except as named hypotheses).**
+- Joyal's theorem `KanComplex (core X)` for quasicategories.
+- That `Hom^L_X(x, y)` is Kan for a quasicategory.
+- Comparison of `Hom^L` with `Hom^R` or with the fibres of `Fun(Δ[1], X) ⟶ X × X`.
+- Topological contractibility of components of `|core X|`. That would need Whitehead's theorem
+  for CW complexes, which the pinned Mathlib lacks. The realized statement is vanishing of
+  relative-simplex homotopy at every point.
+- Bridge of `Comparison` to the native `VerticalClasses.Hom` (native `KanComplex` is a different
+  simplicial-set type), so native `carrierPi2` triviality is not derived here.
+- `Sing ℝ` and other contractible Kan complexes are not shown to satisfy the hypothesis. That
+  needs `Hom^L` spheres as spheres of `K`, which needs joins.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `QuasiCoreTests`, with `#guard_msgs` axiom
+checks) and `lake env lean NaturalCoherence/Audit.lean`. There are 76 new audit entries (1109 in
+`Audit.lean` in total, after section 37's 40), and each
+depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, axiom or
+`native_decide`. The toolchain and Mathlib pin are unchanged.
 
 ## What remains
 

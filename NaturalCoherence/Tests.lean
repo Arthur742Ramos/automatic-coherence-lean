@@ -1775,4 +1775,121 @@ preservation of `transPath2`; the inverse through strict preservation of `symmPa
 
 end NaturalLoopComparisonTests
 
+/-! ### Section 39: maximal Kan core with empty-or-contractible mapping spaces -/
+
+section QuasiCoreTests
+
+open QuasiCore ActualSpheres SphereQuotient Geometric Based
+
+/-- The core inherits the hypothesis, for every simplicial set (no quasicategory hypothesis). -/
+example (X : SSet.{u}) (h : EmptyOrContractibleMaps X) :
+    EmptyOrContractibleMaps (core X : SSet.{u}) :=
+  core_emptyOrContractibleMaps h
+
+/-- Main theorem: trivial positive homotopy classes of the core, in every degree. -/
+example (X : SSet.{u}) [Quasicategory X] (h : EmptyOrContractibleMaps X)
+    (x : (core X : SSet.{u}) _⦋0⦌) : Subsingleton (HomotopyClasses (core X : SSet.{u}) 3 x) :=
+  core_homotopyClasses_subsingleton h x 2
+
+/-- With the core Kan (Joyal, assumed), every `3`-sphere in the core bounds. -/
+example (X : SSet.{u}) [KanComplex (core X : SSet.{u})] (h : EmptyOrContractibleMaps X)
+    (b : (∂Δ[4] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ σ : Δ[4] ⟶ (core X : SSet.{u}), ∂Δ[4].ι ≫ σ = b :=
+  core_spheres_extend h 2 b
+
+/-- Trivial comparison torsor between parallel invertible edges of the core. -/
+example (X : SSet.{u}) (h : EmptyOrContractibleMaps X) {x y : (core X : SSet.{u}) _⦋0⦌}
+    (p q : (LMap (core X : SSet.{u}) x y) _⦋0⦌) :
+    Nonempty (Comparison p q) ∧ Subsingleton (Comparison p q) :=
+  core_comparison_unique h p q
+
+/-- Contractible components: a connected Kan complex satisfying the hypothesis is contractible. -/
+example (K : SSet.{u}) [KanComplex K] (h : EmptyOrContractibleMaps K) (x₀ : K _⦋0⦌)
+    (hc : ∀ x y : K _⦋0⦌, Nonempty ((LMap K x y) _⦋0⦌)) : IsContractibleKan K :=
+  isContractibleKan_of_connected h x₀ hc
+
+/-! Nerves of preorders: a poset and a non-antisymmetric preorder. -/
+
+example : EmptyOrContractibleMaps (nerve (Fin 3)) := nerve_emptyOrContractibleMaps _
+
+example (x : (core (nerve (Fin 3)) : SSet.{0}) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (core (nerve (Fin 3)) : SSet.{0}) 1 x) :=
+  nerve_core_homotopyClasses_subsingleton _ x 0
+
+/-- The indiscrete preorder on two points: every pair is comparable both ways. -/
+structure Indisc : Type where
+  b : Bool
+
+instance : Preorder Indisc where
+  le _ _ := True
+  le_refl _ := trivial
+  le_trans _ _ _ _ _ := trivial
+
+/-- The edge `false → true` of `nerve Indisc` lies in the core, between distinct vertices: the
+core is **not** discrete, unlike the poset case of section 31. -/
+example : ∃ s : (nerve Indisc) _⦋1⦌, s ∈ (core (nerve Indisc)).obj (Opposite.op ⦋1⦌) ∧
+    s.obj 0 ≠ s.obj 1 :=
+  ⟨ComposableArrows.mk₁ (homOfLE (show (⟨false⟩ : Indisc) ≤ ⟨true⟩ from trivial)),
+    (mem_core_nerve_iff _).2 (fun _ _ => trivial), fun h => Bool.false_ne_true (congrArg Indisc.b h)⟩
+
+example (x : (core (nerve Indisc) : SSet.{0}) _⦋0⦌) (n : ℕ) :
+    Subsingleton (HomotopyClasses (core (nerve Indisc) : SSet.{0}) (n + 1) x) :=
+  nerve_core_homotopyClasses_subsingleton _ x n
+
+/-- Discrete simplicial sets (mapping spaces empty or a point). -/
+example (T : Type u) (x : disc T _⦋0⦌) (n : ℕ) :
+    Subsingleton (HomotopyClasses (disc T) (n + 1) x) :=
+  homotopyClasses_subsingleton (disc_emptyOrContractibleMaps T) x n
+
+/-! Precision: the hypothesis fails for spheres, and antisymmetry is not enough. -/
+
+example : ¬ EmptyOrContractibleMaps (TopCat.toSSet.obj (SphT 0)) :=
+  sphere_not_emptyOrContractibleMaps 0
+
+example : ¬ EmptyOrContractibleMaps (TopCat.toSSet.obj (SphT 1)) :=
+  sphere_not_emptyOrContractibleMaps 1
+
+/-- One vertex (one-point homotopy poset), yet `π₂` is nontrivial and the hypothesis fails. -/
+example : Subsingleton ((basedSubcomplex (pt (T := SphT 1) (south 1)) : SSet.{0}) _⦋0⦌) ∧
+    ¬ EmptyOrContractibleMaps (basedSubcomplex (pt (T := SphT 1) (south 1)) : SSet.{0}) :=
+  ⟨(based_sphere_antisymmetric_not_hypothesis 1).1,
+    (based_sphere_antisymmetric_not_hypothesis 1).2.2⟩
+
+/-! Conditional sphere incompatibility. -/
+
+example (X : SSet.{0}) (h : EmptyOrContractibleMaps X)
+    (s : TopCat.toSSet.obj (SphT 1) ⟶ (core X : SSet.{0}))
+    (r : (core X : SSet.{0}) ⟶ TopCat.toSSet.obj (SphT 1)) (hsr : s ≫ r = 𝟙 _) : False :=
+  core_not_retract_sphere h 1 s r hsr
+
+/-! Realization. -/
+
+example (K : SSet.{0}) [KanComplex K] (h : EmptyOrContractibleMaps K) (t₀ : SSet.toTop.obj K)
+    (f : (TopCat.toSSet.obj (SSet.toTop.obj K)).PtSimplex 2 (pt t₀)) :
+    Nonempty ((SingularLoops.cont f.map).HomotopyRel (ContinuousMap.const _ t₀)
+      (SingularRelHomotopy.boundarySet 2)) :=
+  realization_nullRel h 1 t₀ f
+
+/--
+info: 'NaturalCoherence.QuasiCore.core_homotopyClasses_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_homotopyClasses_subsingleton
+
+/--
+info: 'NaturalCoherence.QuasiCore.core_not_retract_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_not_retract_sphere
+
+/--
+info: 'NaturalCoherence.QuasiCore.core_realization_nullRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_realization_nullRel
+
+end QuasiCoreTests
+
 end NaturalCoherence.Tests
