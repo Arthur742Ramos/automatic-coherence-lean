@@ -12,3 +12,4 @@ import NaturalCoherence.FixedDim
 import NaturalCoherence.Circle
 import NaturalCoherence.CircleCover
 import NaturalCoherence.Recipes
+import NaturalCoherence.Shapes
