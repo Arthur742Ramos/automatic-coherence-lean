@@ -755,9 +755,112 @@ Not done here, and why:
   the comparison of simplicial `πₙ (Sing T)` with topological homotopy groups.
 - The `πₙ` bridge is a bijection of underlying pointed sets; there is no group law on
   `HomotopyClasses` in the repository.
-- Maximal Kan subcomplex / core constructions were not started.
+- Maximal Kan subcomplex / core constructions were not started (done for nerves of preorders
+  in section 18).
 - The geometric fixed pentagon shells and Appendix A/B belong to another session and are not
   touched here.
+
+### 18. Geometric/topological tranche: a concrete interval composite, the singular circle, poset cores (`IntervalExample.lean`, `CoveringLift.lean`, `SingularLoops.lean`, `SingularCircle.lean`, `PosetCore.lean`)
+
+Built on top of section 17 (branch `claude/semantic-lambda-tranche` at `15bd95a`, PR #13). All
+spaces are actual topological spaces and all simplicial sets are Mathlib's singular complexes
+`TopCat.toSSet.obj T` or their based-vertex subcomplexes. No algebraic `K(A, n)` stands in for a
+space. The Appendix A/B worker (#24) is not touched.
+
+**Interval composite** (`IntervalExample.lean`, namespace `NaturalCoherence.IntervalExample`).
+In `S([0, 1], 0)` (`SI = basedSingular [0, 1] 0`), with barycentric weights `x₀, x₁, x₂`:
+- the loop `e = x₀ x₁` (`eB`), not the degenerate edge (`eB_ne_degenerate`: value `1/4` at the
+  midpoint);
+- the triangle `σ = x₀ x₁ + x₁ x₂ + 2 x₀ x₂` (`tB`), values in `[0, 1]` (`tFun_mem`), all vertices
+  at `0`;
+- exact faces: `δ₀_tB : d₀ σ = e`, `δ₂_tB : d₂ σ = e`, `δ₁_tB : d₁ σ = e ⋆ e`, where
+  `e ⋆ e = 2 x₀ x₁` (`eeB`), and `eeB_ne_eB : e ⋆ e ≠ e` (`1/2` against `1/4` at the midpoint);
+- `hornEE` is the `(2, 1)`-horn `(d₀, d₂) = (e, e)`, `tri_fills`, `tri_composite`;
+- extension to a full Kan structure: `overrideKan K h₀ τ hτ` changes the chosen filler of one
+  `(2, 1)`-horn of any `ChosenKan` and keeps every other filler; `chosenKan` is
+  `overrideKan (ChosenKan.ofKanComplex SI) hornEE triMap tri_fills`, a chosen filler for every
+  horn `Λ[n + 1, i]` of every dimension. `chosenKan_fill_hornEE`: its filler of `(e, e)` is exactly
+  `σ`; `chosenKan_composite`: its composite `d₁ (fill (e, e))` is `e ⋆ e`, and `e ⋆ e ≠ e`, `e`
+  nonconstant.
+
+**Lifting along coverings; `πₙ (Sing S¹) = 0` for `n ≥ 2`** (`CoveringLift.lean`).
+- `contract`: the straight-line contraction of `StdSimplex ℝ (Fin (k + 1))` onto vertex `0`.
+- `exists_lift_of_faces_const`: for a covering map `p` (Mathlib `IsCoveringMap`), a singular
+  simplex of dimension `m + 2` whose faces are constant at `b` lifts, from any `e` over `b`, to a
+  singular simplex with faces constant at `e`. Homotopy lifting (`IsCoveringMap.liftHomotopy`)
+  along `contract`; faces are connected and fibres discrete (`const_of_fiber`).
+- `subsingleton_homotopyClasses_of_covering`: for a surjective covering `E → B`, triviality of
+  `HomotopyClasses (Sing E) (n + 2) y` at every vertex gives it for `Sing B`. The relating
+  `(n + 3)`-simplex in `Sing E` is pushed down (`Based.pushRel`).
+- `subsingleton_homotopyClasses_real`: `Sing ℝ` has trivial classes in every degree
+  (simplicially contractible, section 17).
+- **`subsingleton_homotopyClasses_circle`**: for Mathlib's `Circle` and `Circle.exp : ℝ → S¹`,
+  `HomotopyClasses (Sing S¹) (n + 2) x` is trivial at every vertex (`π₂ = π₃ = ⋯ = 0`).
+  `subsingleton_homotopyClasses_basedCircle`: the same for `S(S¹, z)`.
+
+**Based singular loops and the fundamental group** (`SingularLoops.lean`).
+- `loopEquiv T t₀ : (Sing T).PtSimplex 1 (pt t₀) ≃ Path t₀ t₀` (parametrised by Mathlib's
+  `StdSimplex.homeomorphI`); `basedLoopEquiv` for `S(T, t₀)`.
+- `homotopyOfRelStruct₀`: a singular triangle `d₀ = f`, `d₁ = g`, `d₂ = const` gives an explicit
+  `Path.Homotopy` (the triangle on the segments `((1 - u)(1 - s), u(1 - s), s)`).
+- `toFundamentalGroup T t₀ : HomotopyClasses (Sing T) 1 (pt t₀) → FundamentalGroup T t₀`, well
+  defined by the previous item, and `toFundamentalGroup_surjective`.
+
+**`π₁ (Sing S¹)` is `π₁ (S¹)`** (`SingularCircle.lean`).
+- `relStruct₀_of_homotopic`: path-homotopic singular loops of `Sing S¹` are related by a singular
+  triangle. Lift both from `r` over `t₀`, the endpoints agree
+  (`liftPath_apply_one_eq_of_homotopicRel`), fill the boundary (lift, lift, constant) in `Sing ℝ`,
+  push down.
+- `toFundamentalGroup_circle_bijective`, `circlePi1Equiv t₀`. `circlePi1EquivMul t₀ e` composes
+  with Mathlib's `IsAddQuotientCoveringMap.fundamentalGroupEquiv` for `Circle.exp` (deck group
+  `ℤ ∙ 2π`). `basedCirclePi1Equiv` for `S(S¹, t₀)`. These are bijections of sets. The repository
+  has no group law on `HomotopyClasses`, so the group structure is Mathlib's, transported.
+
+**Maximal Kan core with empty-or-point morphism spaces** (`PosetCore.lean`). Here a category
+whose hom-sets are empty or a point is a preorder `P`, with Mathlib's `nerve P`.
+- `nerve_le_of_kan`: for a Kan complex `K` and `g : K ⟶ nerve P`, every edge goes to an arrow
+  `p ≤ q` with `q ≤ p` (fill `Λ[2, 0]` with a degenerate edge and the edge).
+  `vertices_equiv_of_kan`: all vertices of the image of a simplex are pairwise equivalent.
+- Posets: `vertices_eq_of_kan` (images are constant chains), `factor_of_kan` (every such `g`
+  factors through `discToNerve : disc P ⟶ nerve P`, injective in each degree:
+  `discToNerve_injective`), `kanComplex_disc` (`disc T` is Kan). **`maximal_kan_core`**: the
+  constant chains form a Kan subcomplex containing the image of every map from a Kan complex.
+- **Conditional CHPO contradiction** `not_kan_realizes_lt`: if `a < b`, no edge of a Kan complex
+  maps to the arrow `a ≤ b` under a simplicial map to the nerve. So a model that realizes a
+  nontrivial (antisymmetric) CHPO order by edges of a Kan complex, through a map to its nerve, is
+  contradictory. This is conditional on that realization hypothesis. Section 15 notes the
+  symmetric-order case (`kan_pathRel_collapse`). Nothing is claimed about Scott-continuous
+  admissibility.
+
+Blocked, with the exact missing prerequisite:
+- **`K(S²)` (degree one versus degree zero, exact unitor obstruction).** It needs a pointed
+  `2`-simplex of `Sing S²` that is not `RelStruct₀`-related to the constant one, i.e.
+  `π₂(S²) ≠ 0`. The pinned Mathlib has no degree theory, no Hurewicz theorem and no computation
+  of `π_n(Sⁿ)` (there is no `π_ n (sphere …)` result). Distinctness of two singular simplices with
+  the same boundary is easy, but it is not the obstruction asked for and is not recorded as such.
+- **`K(S³)` (distinct same-boundary tetrahedra, relative homotopy obstruction).** Same gap, with
+  `π₃(S³) ≠ 0`.
+- Lifting along coverings only kills `πₙ`, `n ≥ 2`, of spaces with contractible covers. It says
+  nothing about simply connected spheres.
+- Converse of `homotopic_of_relStruct₀` for a general space: building a singular triangle from a
+  path homotopy needs a continuous collapse of a square onto a triangle. Not done. For `S¹` it is
+  bypassed through the cover.
+- Marked simplicial sets / marked posets and simplicial categories with contractible but not
+  discrete mapping spaces: not treated. The core theorem is for nerves of preorders only.
+- Comparison of `HomotopyClasses (Sing |X|)` with `HomotopyClasses X` for a general Kan `X`
+  through the main theorem (`realizationUnit_isHomotopyEquivalence`): not stated. Transport of
+  classes along a simplicial homotopy equivalence (with base-point change) is not in the
+  repository.
+- `circle`/`BZ` (combinatorial, sections 6 and 8 and main's `CircleGroup`, #22) are not compared
+  with `Sing S¹`. A cocycle `Sing S¹ ⟶ BZ` read off from lifts would make that comparison
+  possible. Main is not merged into this branch: the merge conflicts in `NaturalCoherence.lean`
+  and `Tests.lean`.
+
+Verification for this section: `lake build NaturalCoherence`, default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `GeometricSphereTests`) and
+`lake env lean NaturalCoherence/Audit.lean`. The audit has 905 declarations, each depending only
+on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain
+(`leanprover/lean4:v4.35.0`) and the Mathlib pin are unchanged.
 
 ## What remains
 

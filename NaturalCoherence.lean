@@ -30,3 +30,8 @@ import NaturalCoherence.LambdaKanBridge
 import NaturalCoherence.HomotopyDiagonal
 import NaturalCoherence.BasedSubcomplex
 import NaturalCoherence.GeometricExamples
+import NaturalCoherence.IntervalExample
+import NaturalCoherence.CoveringLift
+import NaturalCoherence.SingularLoops
+import NaturalCoherence.SingularCircle
+import NaturalCoherence.PosetCore

@@ -723,4 +723,49 @@ example : SimpliciallyContractible ((ihom (TopCat.toSSet.obj (TopCat.of PEmpty.{
 
 end HomotopyDiagonalTests
 
+/-! ### Geometric/topological tranche -/
+
+namespace GeometricSphereTests
+
+open Geometric Based IntervalExample CoveringLift SingularLoops SingularCircle PosetCore
+
+/-- The interval: exact faces of the chosen triangle and `e ⋆ e ≠ e`, `e` nonconstant. -/
+example : SI.δ 0 tB = eB ∧ SI.δ 2 tB = eB ∧ SI.δ 1 tB = eeB ∧ eeB ≠ eB ∧ eB ≠ SI.σ 0 default :=
+  ⟨δ₀_tB, δ₂_tB, δ₁_tB, eeB_ne_eB, eB_ne_degenerate⟩
+
+/-- The chosen Kan structure on `S([0, 1], 0)` fills the horn `(e, e)` by `σ`. -/
+example : chosenKan.fill hornEE = triMap := chosenKan_fill_hornEE
+
+/-- Overriding one `(2, 1)`-horn keeps a chosen Kan structure (on any chosen Kan complex). -/
+example (K : ChosenKan.{0}) (h₀ : (Λ[2, 1] : SSet.{0}) ⟶ K.X) (τ : Δ[2] ⟶ K.X)
+    (hτ : Λ[2, 1].ι ≫ τ = h₀) : (overrideKan K h₀ τ hτ).fill h₀ = τ :=
+  overrideKan_fill_self K h₀ τ hτ
+
+/-- `π₂ (Sing S¹)` (and `π₃`) vanish at every vertex; also for the based subcomplex. -/
+example (x : (TopCat.toSSet.obj S1) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj S1) 2 x) :=
+  CoveringLift.subsingleton_homotopyClasses_circle 0 x
+example (x : (TopCat.toSSet.obj S1) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj S1) 3 x) :=
+  CoveringLift.subsingleton_homotopyClasses_circle 1 x
+example (z : S1) : Subsingleton (HomotopyClasses (basedSingular S1 z) 2 (basePt (pt z))) :=
+  subsingleton_homotopyClasses_basedCircle 0 z
+
+/-- Singular loops are loops; `π₁ (Sing S¹) ≃ π₁ (S¹)`. -/
+noncomputable example (T : TopCat.{0}) (t₀ : T) :
+    (TopCat.toSSet.obj T).PtSimplex 1 (pt t₀) ≃ Path t₀ t₀ := loopEquiv T t₀
+example (T : TopCat.{0}) (t₀ : T) : Function.Surjective (toFundamentalGroup T t₀) :=
+  toFundamentalGroup_surjective T t₀
+example (t₀ : S1) : Function.Bijective (toFundamentalGroup S1 t₀) :=
+  toFundamentalGroup_circle_bijective t₀
+
+/-- Poset cores: any Kan complex sees only constant chains; a strict inequality is never
+realized by an edge of a Kan complex. -/
+example (K : SSet.{0}) [KanComplex K] (g : K ⟶ nerve ℕ) (e : K _⦋1⦌) (h0 : (g.app _ e).obj 0 = 0)
+    (h1 : (g.app _ e).obj 1 = 1) : False :=
+  not_kan_realizes_lt g (show (0 : ℕ) < 1 by decide) e h0 h1
+example : KanComplex (disc Bool) := inferInstance
+
+end GeometricSphereTests
+
 end NaturalCoherence.Tests
