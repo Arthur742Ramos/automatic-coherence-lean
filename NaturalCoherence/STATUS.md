@@ -7,8 +7,8 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # section 17, checked with #guard_msgs
-lake env lean NaturalCoherence/FixedShellsTests.lean  # section 17 regression tests
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-19, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
 There is no `sorry`, `admit`, custom axiom or `native_decide` in the tranche.
@@ -753,10 +753,9 @@ choice.
 
 Not done in this section:
 - (Done in section 18: the last index and shells of `1`-simplices.)
-- Strict naturality of the downstream route `pentagonPath3OfBackComparisonReflPath3` (the
-  step-1/2/3 boundary cores and the comparisons built from them) is not proved, so neither
-  `pentagonWitnessExplicit` nor `frontSeedFS2Explicit` is shown strictly natural; only their
-  back-contraction input is. `pentagonTransportSecond_eq_output` is not stated.
+- (Done in section 19: strict naturality of the downstream route
+  `pentagonPath3OfBackComparisonReflPath3`, hence of `pentagonWitnessExplicit` and
+  `frontSeedFS2Explicit`.) `pentagonTransportSecond_eq_output` is not stated.
 - Appendix A (transport of split durations and the defect cocycle, comparison of both back tracks
   with faithful left whiskering) is not addressed. The manuscript is not in the repository and
   the duration/cocycle material lives in the geometric-realization modules
@@ -783,6 +782,40 @@ Not done in this section:
   `EdgeShell.fillerOfTrack_map`.
 - Tests and audit: appended to `FixedShellsTests.lean` and `FixedShellsAudit.lean`.
 
+### 19. Strict naturality of the full explicit pentagon witness (`FixedPentagonNaturality.lean`)
+
+For every choice-preserving map `F : NKan.Hom K L` (fields `map_face`, `map_degen`, `map_fill`):
+
+- `NKan.Hom.pentagonWitnessExplicit_map`: `(pentagonWitnessExplicit L (F p) (F q) (F r) (F s)).simplex
+  = F.map 3 (pentagonWitnessExplicit K p q r s).simplex`. This is an equation of `3`-simplices for
+  the actual pentagon 3-cell (`FixedRecipe.PentagonWitness`), with no hypothesis on `K`, `L` or
+  the paths.
+- `NKan.Hom.frontSeedFS2Explicit_map`: the same for the front-refl seed obtained from it through
+  `FixedRecipe.frontOfPentagon`.
+- The two adapters are natural at arbitrary corresponding inputs, not only at the explicit one:
+  `pentagonPath3OfBackComparisonReflPath3_map` (any back contraction `β` and any `β'` over the
+  image paths with `β'.simplex = F.map 3 β.simplex`) and
+  `pentagonInnerRightFrontReflPath3OfPentagonPath3_map` (any pentagon cell). Intermediate steps:
+  `pentagonBackComparisonReflPath3OfPentagonPath3_map`, `pentagonInnerRightFrontReflPath3OfBackPath3_map`,
+  `pentagonBackComparisonFromLoopContraction_map`, `pentagonBoundaryTetrahedronFromMiddleComparison_map`,
+  `pentagonBackNormalizationTetrahedronFromBackContract_map`, `pentagonRawAlternativePath3_map`,
+  `pentagonRawLeftComparisonPath3_map`, `pentagonRawBigComparisonTetrahedron_map`.
+- Every pentagon-specific tetrahedron of the route at the transported data: back/front comparison,
+  front bridge, step-1, step-12, step-123 and right boundary cores, the raw RHS simplex, 2-cell and
+  tetrahedron, the inner-right refl candidate, and the three non-exact filler tetrahedra.
+- Generic map lemmas at arbitrary corresponding data: `transFillerTetrahedron`,
+  `whiskerLeftTetrahedron`, `whiskerRightTetrahedron`, `associatorTetrahedron`,
+  `tetrahedronReplaceFace1`, `tetrahedronComparisonTetrahedron`, `tetrahedronFace0Path3`,
+  `tetrahedronFace2Path3`, `tetrahedronFace3Path3`.
+- Side conditions are discharged by `map_tac`, a recursive tactic that only applies proved `_map`
+  lemmas, the definitional `F.path`/`F.obj` equations and reducible `rfl`.
+- Tests and audit: appended to `FixedShellsTests.lean` (including an instance along the map
+  induced by a morphism of chosen Kan complexes) and `FixedShellsAudit.lean` (40 declarations).
+
+Scope: naturality is strict and stated for the paths `F.path p, …`. It is about the explicit
+witness of section 17. It says nothing about the repository's `pentagonWitness_native`, which uses
+a chosen reflexive back tetrahedron; its naturality is not addressed.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -801,8 +834,8 @@ Not done in this section:
   for `n ≥ 2` and the action of `π₁` are also absent.
 - **Fixed-recipe boundaries.** Two boundaries are treated: the mixed-whiskering normalized
   boundary and the inner-right pentagon front 3-cell. Preservation is proved for the recipes
-  listed in sections 7–8. Any other recipe of the native interface (e.g. the full pentagon, the
-  coinverse recipes) follows the same pattern but is not done.
+  listed in sections 7–8, and (section 19) for the full explicit pentagon witness. Other recipes
+  of the native interface (e.g. the coinverse recipes) follow the same pattern but are not done.
 - **Spine versus Mathlib's spine.** `Shape.Spine` is an iterated pushout. `Spine.toStdSimplex`
   maps it to `Δ[4]` with the right edges, but it is not shown to be a monomorphism or to be
   isomorphic to a spine subcomplex of `Δ[4]`. Nothing above depends on this.

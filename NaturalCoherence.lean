@@ -30,3 +30,4 @@ import NaturalCoherence.LambdaKanBridge
 import NaturalCoherence.FixedShells
 import NaturalCoherence.FixedPentagon
 import NaturalCoherence.FixedShellsLast
+import NaturalCoherence.FixedPentagonNaturality
