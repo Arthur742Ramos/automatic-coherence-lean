@@ -983,7 +983,10 @@ Honest gaps:
   "normalized defect" and "four word-compatible faces" are matched to the task description, not
   to numbered manuscript statements; no claim of complete Appendix A or manuscript coverage is
   made.
-- Tests: section `AppendixATests` of `Tests.lean`. Axioms: appended to `FixedShellsAudit.lean`.
+- Tests: section `AppendixATests` of `Tests.lean` (instances at arbitrary and repeated paths, the
+  plane `ℝ × ℝ`, and the `#uses` closure checks, including a positive control through a theorem
+  proof). Axioms: appended to `FixedShellsAudit.lean` with `#guard_msgs` (37 declarations, each
+  at most `propext`, `Classical.choice`, `Quot.sound`).
 
 ## What remains
 

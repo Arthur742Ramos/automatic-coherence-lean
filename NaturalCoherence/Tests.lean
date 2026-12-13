@@ -823,11 +823,12 @@ example (p : Path (0 : ℝ) 1) {q r : Path (1 : ℝ) 2} (f g : PObj q ⟶ PObj r
 /-- The normalized defect vanishes and the transport composes, for a split-duration word in
 the plane `ℝ × ℝ`. -/
 example (γ : Path ((0 : ℝ), (0 : ℝ)) (1, 0)) (δ : Path ((1 : ℝ), (0 : ℝ)) (1, 1)) :
-    splitTransport γ δ (n := 1) (m := 3) (n' := 2) (m' := 2) (by norm_num) (by norm_num)
-        (by norm_num) (by norm_num) ≫
-      splitTransport γ δ (by norm_num) (by norm_num) (n'' := 5) (m'' := 1) (by norm_num)
-        (by norm_num) =
-      splitTransport γ δ (by norm_num) (by norm_num) (by norm_num) (by norm_num) ∧
+    splitTransport γ δ (by norm_num : 0 < 1) (by norm_num : 0 < 3) (by norm_num : 0 < 2)
+        (by norm_num : 0 < 2) ≫
+      splitTransport γ δ (by norm_num : 0 < 2) (by norm_num : 0 < 2) (by norm_num : 0 < 5)
+        (by norm_num : 0 < 1) =
+      splitTransport γ δ (by norm_num : 0 < 1) (by norm_num : 0 < 3) (by norm_num : 0 < 5)
+        (by norm_num : 0 < 1) ∧
     defect (γ.trans δ) assocWarp idWarp transReflWarp = 𝟙 _ :=
   ⟨splitTransport_trans _ _ _ _ _ _ _ _, defect_eq_id _ _ _ _⟩
 
@@ -848,13 +849,16 @@ open Lean in
 partial def usedConsts (env : Environment) (n : Name) : NameSet :=
   go {} [n]
 where
-  go (seen : NameSet) : List Name → NameSet
+  go (seen : NameSet) (todo : List Name) : NameSet :=
+    match todo with
     | [] => seen
     | m :: rest =>
-      if seen.contains m then go seen rest else
-        match env.find? m with
-        | some ci => go (seen.insert m) (ci.getUsedConstantsAsSet.toList ++ rest)
-        | none => go (seen.insert m) rest
+      if seen.contains m then go seen rest
+      else
+        let next := match env.find? m with
+          | some ci => ci.getUsedConstantsAsSet.toList
+          | none => []
+        go (seen.insert m) (next ++ rest)
 
 open Lean Elab Command in
 /-- `#uses d n` reports whether the closure of `d` contains `n`. -/
@@ -886,6 +890,12 @@ elab "#uses " d:ident n:ident : command => do
 #guard_msgs in
 #uses HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonWitness_native
   HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonReflexiveBackTetrahedron
+
+-- Positive control through a theorem proof (the closure does not stop at proof bodies).
+/-- info: true -/
+#guard_msgs in
+#uses HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.pentagonClass
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonWitness_native
 
 end AppendixATests
 
