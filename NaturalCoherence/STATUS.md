@@ -1345,7 +1345,8 @@ Blocked, with the exact missing prerequisite:
 - **`K(S³)` (distinct same-boundary tetrahedra, relative homotopy obstruction).** Same gap, with
   `π₃(S³) ≠ 0`.
 - (Section 34 reduces both items exactly to `¬ ContractibleSpace S²`, `¬ ContractibleSpace S³`
-  and proves the `S¹` case unconditionally; the two non-contractibility statements remain open.)
+  and proves the `S¹` case unconditionally. Section 36 proves both non-contractibility
+  statements, so both items are now done unconditionally.)
 - Lifting along coverings only kills `πₙ`, `n ≥ 2`, of spaces with contractible covers. It says
   nothing about simply connected spheres.
 - Converse of `homotopic_of_relStruct₀` for a general space: building a singular triangle from a
@@ -1592,7 +1593,7 @@ Proved unconditionally:
   `S3.same_boundary`), and the exact equivalences `S2.class_ne_iff`, `S3.class_ne_iff` and
   `S3.homotopyRel_iff`.
 
-**Open, with the exact missing input.** `SphereNotContractible 1` (`S²`) and
+**Open at the time of this section (closed by section 36).** `SphereNotContractible 1` (`S²`) and
 `SphereNotContractible 2` (`S³`). The pinned Mathlib has no Brouwer fixed point theorem, no
 no-retraction theorem for balls, no degree theory, no Mayer–Vietoris/excision for singular
 homology (only homotopy invariance and `H₀`), and no computation of `π_n Sⁿ`. The repository has
@@ -1695,12 +1696,73 @@ transitive `π₂`-set. Freeness together with the singleton comparison set give
   most `propext`, `Classical.choice` and `Quot.sound`. The map constructions use only `propext`
   and `Quot.sound`.
 
+### 36. No-retraction, Brouwer, and non-contractibility of every sphere (`BallNoRetraction.lean`, `SphereNonContractible.lean`)
+
+Built on `6861114` (section 34). This closes the criterion section 34 left open:
+`SphereNotContractible 1` and `SphereNotContractible 2` are now theorems, and so are the
+`S²`/`S³` obstructions. There is no hypothesis and no axiom, and `K(A, 2)` plays no part. The
+spheres are still `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1`.
+
+**Route.** The proof is analytic. It does not use Sperner's lemma or homology. Sperner would
+need a simplicial-complex parity theory (door counting on iterated subdivisions with labels),
+and Mathlib has none at this pin. Every analytic ingredient, however, is already in Mathlib:
+change of variables, smoothing by convolution, Lagrange interpolation, a degree bound for
+`det (X • A + B)`, and the Banach fixed point theorem. The argument is Kannai's proof of the
+no-retraction theorem, for `E = ℝᴺ`, any `N`:
+
+- `no_C1_retraction`: there is no `r` that is `C¹` on an open `U ⊇ B̄`, has `‖r‖ = 1` on `B̄`
+  and `r = id` on the sphere. Put `g = r - id` on `B̄` and `0` outside. It is `C`-Lipschitz on
+  `E`: on `B̄` by the mean value inequality, and across the sphere by `norm_sub_radial_le`. For
+  `0 < t < 1/(C+1)`, `f_t = id + t • g` is injective on `E`, and it maps the open ball onto
+  itself (Banach fixed point theorem for `y - t • g`). On the ball, `Df_t = id + t (Dr - id)`
+  has positive determinant (`det_pos_of_norm_lt`). Change of variables gives
+  `∫_ball det Df_t = vol ball`. For each `x`, `t ↦ det (id + t (Dr x - id))` is a polynomial
+  of degree `≤ N` (`exists_poly_det`, via `Polynomial.natDegree_det_X_add_C_le`). Lagrange
+  interpolation at `N + 1` nodes in `(0, 1/(C+1))` (`interp`) moves the identity to `t = 1`:
+  `∫_ball det Dr = vol ball > 0`. But `det Dr = 0`, because `⟪r, Dr v⟫ = 0` and
+  `r ≠ 0` (`det_fderiv_eq_zero_of_norm_eq_one`). Contradiction.
+- `exists_fixedPoint_of_C1`: Brouwer for `C¹` maps `h` with `h(B̄) ⊆ B̄`. A fixed-point-free
+  `h` gives `r x = x + λ(x)(x - h x)`, where `λ` is the nonnegative root of
+  `‖x + λ(x - h x)‖ = 1`. The discriminant is positive on a neighbourhood of `B̄`, so `r` is
+  `C¹` there, and `r = id` on the sphere.
+- `exists_fixedPoint`: **Brouwer's fixed point theorem** for continuous `h`. The fixed-point
+  defect has a positive minimum `δ` on `B̄`. Mathlib's convolution smoothing gives a smooth map
+  within `δ/2`, which is rescaled into `B̄` and still has no fixed point.
+- `no_retraction`: no continuous retraction `B̄ → S` (apply Brouwer to `-r ∘ radial`).
+- **`not_contractibleSpace_sphere`**: the unit sphere of `ℝᴺ` is not contractible, for every
+  `N`. A contraction `H` factors through the cone quotient `I × S → B̄`, `(s, y) ↦ (1 - s) y`
+  (compact to Hausdorff, as in section 34). This gives a retraction `R`, and `-R ∘ radial`
+  has no fixed point.
+
+**Consequences** (`SphereNonContractible.lean`, namespace `ActualSpheres`):
+- `sphereNotContractible n` for all `n`, including `sphereNotContractible_one` (`S²`) and
+  `sphereNotContractible_two` (`S³`). For `n = 0` this is a second proof, independent of the
+  `π₁` proof in section 34.
+- For every `n`: `sigma_class_ne_one'`, `isEmpty_relStruct₀`, `isEmpty_homotopyRel`, `no_filler`,
+  `not_subsingleton`.
+- `S2.class_ne_one`, `S2.isEmpty_relStruct₀`, `S2.no_filler` (the boundary
+  `(sigma 1, const, const, const)` of `Δ[3]` has no filler), and `S2.not_subsingleton`. This is
+  the degree-one versus degree-zero obstruction in `π₂ (Sing S²)`.
+- `S3.isEmpty_homotopyRel` (the two tetrahedra with the same boundary are not homotopic relative
+  to `∂Δ³`), `S3.class_ne_one`, `S3.isEmpty_relStruct₀` and `S3.no_filler`.
+
+The conditional statements of section 34 are unchanged; the new ones instantiate them.
+
+Not done: Sperner's lemma, simplicial or singular homology of spheres, and degree theory. None of
+them is needed now. The general-dimension `π_n Sⁿ ≠ 0` (as non-triviality of the class of
+`sigma n`) is proved for every `n`, but no group structure or `≅ ℤ` computation is attempted.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `SphereNonContractibleTests`, with
+`#guard_msgs` axiom checks for `no_C1_retraction`, `not_contractibleSpace_sphere`,
+`S2.class_ne_one`, `S2.isEmpty_relStruct₀`, `S3.isEmpty_homotopyRel` and `S3.isEmpty_relStruct₀`),
+and `lake env lean NaturalCoherence/Audit.lean`. There are 31 new audit entries, 993 in total,
+and each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new
+axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
+
 ## What remains
 
-- **Non-contractibility of `S²` and `S³`.** Section 34 reduces the `K(S²)` and `K(S³)`
-  obstructions exactly to `SphereNotContractible 1` and `SphereNotContractible 2`. Proving them
-  needs Brouwer/no-retraction, degree theory or a homology computation of spheres, none of which
-  is in the pinned Mathlib.
+- (Non-contractibility of `S²` and `S³`: done in section 36.)
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is

@@ -1534,4 +1534,74 @@ not through the geometric torsor; the `π₂` collapse goes through the torsor's
 
 end FreePointComparisonTests
 
+namespace SphereNonContractibleTests
+
+open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops BallNoRetraction
+
+/-- Brouwer, no-retraction and non-contractibility in an arbitrary dimension. -/
+example (N : ℕ) (h : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)) (hh : Continuous h)
+    (hm : ∀ x, ‖x‖ ≤ 1 → ‖h x‖ ≤ 1) : ∃ x, ‖x‖ ≤ 1 ∧ h x = x := exists_fixedPoint hh hm
+example (N : ℕ) (r : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
+    (hr : ContinuousOn r (Metric.closedBall 0 1)) (hS : ∀ x, ‖x‖ ≤ 1 → ‖r x‖ = 1)
+    (hid : ∀ x, ‖x‖ = 1 → r x = x) : False := no_retraction hr hS hid
+example (N : ℕ) : ¬ ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin N)) 1) :=
+  not_contractibleSpace_sphere
+
+/-- `S²` and `S³` (the very spheres of `ActualSpheres`) are not contractible. -/
+example : ¬ ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+  sphereNotContractible_one
+example : ¬ ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
+  sphereNotContractible_two
+example : SphereNotContractible 1 ∧ SphereNotContractible 2 :=
+  ⟨sphereNotContractible_one, sphereNotContractible_two⟩
+/-- The independent proof agrees with the `π₁` proof for `S¹`. -/
+example : SphereNotContractible 0 := sphereNotContractible 0
+
+/-- The `S²` obstruction, unconditionally. -/
+example : HomotopyClasses.mk (sigma 1) ≠ HomotopyClasses.one := S2.class_ne_one
+example : IsEmpty (PtSimplex.RelStruct₀ (sigma 1) RelativeMorphism.const) := S2.isEmpty_relStruct₀
+example : ¬ ∃ τ : Δ[3] ⟶ TopCat.toSSet.obj (SphT 1), ∂Δ[3].ι ≫ τ = NaturalCoherence.sphere (sigma 1) :=
+  S2.no_filler
+
+/-- The `S³` obstruction, unconditionally. -/
+example : IsEmpty ((q 2).HomotopyRel (ContinuousMap.const _ (south 2)) (boundarySet 3)) :=
+  S3.isEmpty_homotopyRel
+example : IsEmpty (PtSimplex.RelStruct₀ (sigma 2) RelativeMorphism.const) := S3.isEmpty_relStruct₀
+example : HomotopyClasses.mk (sigma 2) ≠ HomotopyClasses.one := S3.class_ne_one
+
+/--
+info: 'NaturalCoherence.BallNoRetraction.no_C1_retraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms no_C1_retraction
+/--
+info: 'NaturalCoherence.BallNoRetraction.not_contractibleSpace_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms not_contractibleSpace_sphere
+/--
+info: 'NaturalCoherence.ActualSpheres.S2.class_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S2.class_ne_one
+/--
+info: 'NaturalCoherence.ActualSpheres.S2.isEmpty_relStruct₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S2.isEmpty_relStruct₀
+/--
+info: 'NaturalCoherence.ActualSpheres.S3.isEmpty_homotopyRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S3.isEmpty_homotopyRel
+/--
+info: 'NaturalCoherence.ActualSpheres.S3.isEmpty_relStruct₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S3.isEmpty_relStruct₀
+
+end SphereNonContractibleTests
+
 end NaturalCoherence.Tests
