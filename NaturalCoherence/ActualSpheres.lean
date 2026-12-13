@@ -37,6 +37,9 @@ So for `Sⁿ⁺¹` the negative statement "the degree-one class is not the degre
   `SphereNotContractible 2` are **open hypotheses** here. The theorems in the `S2`, `S3`
   sections are stated as exact equivalences with them, and as implications from them; nothing
   is assumed beyond the displayed hypothesis.
+* (Closed downstream: `SphereNonContractible.lean` proves `sphereNotContractible n` for every
+  `n`, from the no-retraction theorem of `BallNoRetraction.lean`, and states the `S2`/`S3`
+  obstructions unconditionally.)
 -/
 
 open CategoryTheory Simplicial SSet TopCat Convexity
