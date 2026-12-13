@@ -58,5 +58,6 @@ import NaturalCoherence.SingularRelHomotopy
 import NaturalCoherence.SphereQuotient
 import NaturalCoherence.ActualSpheres
 import NaturalCoherence.FreePointComparison
+import NaturalCoherence.NaturalLoopComparison
 import NaturalCoherence.BallNoRetraction
 import NaturalCoherence.SphereNonContractible

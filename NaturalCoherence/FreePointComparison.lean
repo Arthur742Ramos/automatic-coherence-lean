@@ -40,9 +40,12 @@ contractible free object this torsor is a singleton, hence:
 generated vertices (fillers of decorated `Λ[1, i]`-horns are edges with new endpoints). That they
 differ from `gen` is not proved, and nothing here assumes they are equal to `gen`: every result is
 stated for arbitrary vertices, and `exists_path_gen` only joins each vertex to `gen`.
-A *uniform loop* is a native loop `p : PathSpace gen gen` of the universal object; by
-`NativeNatOp.equiv` it is the same thing as a natural loop operation on pointed native Kan
-complexes.
+A *uniform loop* is a native loop `p : PathSpace gen gen` of the universal object. A generic
+`NativeNatOp Δ[0] Δ[1]` alone does not give a natural pointed loop: by `NativeNatOp.equiv` it is an
+edge `Δ[1] ⟶ obj Δ[0]` whose endpoints need not be `gen`. Natural pointed loops (a loop at the base
+point of every pointed native Kan complex, natural in strict maps) are `NaturalLoop` in
+`NaturalLoopComparison.lean`, and `NaturalLoop.equiv : NaturalLoop ≃ UniformLoop` identifies them
+with uniform loops.
 
 * **`universalClass p q`**: for any two uniform loops, the unique comparison class, and
   `universalClass_unique`, `universalClass_eq_ofPath2`.

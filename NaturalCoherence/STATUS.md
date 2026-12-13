@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33 and 35, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33, 35 and 37, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1760,6 +1760,57 @@ and `lake env lean NaturalCoherence/Audit.lean`. There are 31 new audit entries,
 and each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new
 axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
 
+### 37. Natural pointed loops, natural comparison families and their coherence (`NaturalLoopComparison.lean`)
+
+Built on section 35 (namespace `NaturalCoherence.FreePoint`, reusing its `mapPath`, `mapPath2`,
+`mapPath3`, `mapHom`, `K0`, `gen`, `UniformLoop`, `universalClass`, `ev` and `evClass`). The
+pointed-family results are ported from draft PR #36 (`NativeUniversalComparison.lean`); the parts
+of #36 that duplicated section 35 are not re-added.
+
+**Strict maps preserve the chosen vertical structure (new).** `transPath2` and `symmPath2` are
+faces of chosen fillers of `3`-horns, so for a native map `f` with
+`NativeStrict f K.nativeFill L.nativeFill`:
+- **`mapPath2_transPath2`**, **`mapPath2_symmPath2`**: equalities of native `2`-cells.
+- **`mapHom_compose`**, **`mapHom_inverse`**: compatibility of `mapHom` with
+  `VerticalClasses.compose` and `VerticalClasses.inverse`.
+- `mapHom_identity` (no strictness needed).
+
+**Explicit transport.** `Path2.recast`, `Path3.recast`, `Hom.recast` read a cell or class with
+other names for its boundary edges, given equalities of edge simplices; `Hom.recast_rfl`,
+`Hom.recast_recast`, `Hom.recast_identity`, `mapHom_recast`, and (new) `Hom.recast_compose`,
+`Hom.recast_inverse`.
+
+**Natural pointed loops (from #36).** `NaturalLoop`: a loop at the base point of every pointed
+native Kan complex `(T, x)`, natural in strict native maps.
+**`NaturalLoop.equiv : NaturalLoop ≃ UniformLoop`** (Yoneda, #36's `UniformLoop.equiv`). A generic
+`NativeNatOp Δ[0] Δ[1]` corresponds to an edge of `obj Δ[0]` with arbitrary endpoints, so it does
+not by itself give a natural pointed loop; the docstring of `FreePointComparison.lean` that said
+otherwise is corrected. Also `pointEquiv`, `pointInput`, `basept_pointInput`, `comp_pointInput`.
+
+**Natural comparison families (from #36).** `classAt ℓ ℓ' T x := Hom.recast _ _ (evClass T x _ _)`.
+- **`classAt_natural`**: `pushAt ℓ ℓ' g hg x (classAt ℓ ℓ' T x) = classAt ℓ ℓ' T' (g ∘ x)`, an
+  equality after explicit transport (section 35's `evClass_natural` is the `HEq` form).
+- `classAt_universal`, `classAt_self`.
+- **`natural_family_unique`**: every natural family of comparison classes is `classAt`.
+
+**Coherence (new).**
+- `universalClass_compose`, `universalClass_inverse`, `evClass_compose`, `evClass_inverse`.
+- **`classAt_compose`**: `compose T (classAt ℓ ℓ' T x) (classAt ℓ' ℓ'' T x) = classAt ℓ ℓ'' T x`.
+- **`classAt_inverse`**: `inverse T (classAt ℓ ℓ' T x) = classAt ℓ' ℓ T x`.
+- `pushAt_compose`, `pushAt_inverse`: the naturality transport along a strict map commutes with
+  composition and inverses.
+
+**Scope.**
+- Compatibility with composition and inverses is proved for strict native maps only (the hypothesis
+  `NativeStrict`; `ev` is strict by `nativeLift_strict`). Nothing is claimed for non-strict maps.
+- `classAt ℓ ℓ' T x` is one element of the `π₂`-torsor `VerticalClasses.Hom T _ _`; it is not
+  claimed to be the only class in `T`. Uniqueness is for natural families only.
+- Not done: horizontal composition/whiskering of natural classes, and higher (`Path3`-level)
+  coherence of the witnesses; only classes are treated.
+- Tests: section `NaturalLoopComparisonTests` of `Tests.lean` (with `#uses` guards that
+  `classAt_compose` reaches `mapPath2_transPath2` and `nativeLift_strict`, and `classAt_inverse`
+  reaches `mapPath2_symmPath2`). Axioms: section 37 of `FixedShellsAudit.lean` (`#guard_msgs`).
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -1810,7 +1861,10 @@ axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
   special case of loops at the generator of the free object on `Δ[0]`: there, the exact-track
   comparison class of two uniform loops is unique and is transported naturally along strict
   pointed maps. Witnesses are not claimed unique (only joined by an exact `Path3`), and the general
-  arbitrary-base-point case is unchanged.
+  arbitrary-base-point case is unchanged. Section 37 adds natural pointed loops
+  (`NaturalLoop.equiv`), uniqueness of natural comparison families, and their compatibility with
+  vertical composition and inverses (from strict preservation of `transPath2` and `symmPath2`).
+  Still open: horizontal composition and whiskering of these classes.
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
   are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
