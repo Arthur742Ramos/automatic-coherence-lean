@@ -93,7 +93,7 @@ theorem backTracks_agree {a b c d e : B}
     (cP_QR : P ≫ QR ≅ P_QR) (cQ_RS : Q ≫ RS ≅ Q_RS) (cPQR_S : PQ_R ≫ S ≅ PQR_S)
     (A1 : P ≫ QR ⟶ PQ_R) (A2 : PQ ≫ RS ⟶ PQR_S) (L : QR ≫ S ⟶ Q_RS)
     (As : PQ_R ⟶ P_QR) (W : P_QR ≫ S ⟶ PQR_S)
-    (Rt It : P ≫ Q_RS ⟶ PQR_S) [IsIso L]
+    (Rt It : P ≫ Q_RS ⟶ PQR_S) (hLi : IsIso L)
     (hA1 : cPQ.hom ▷ R ≫ cPQ_R.hom = (α_ P Q R).hom ≫ P ◁ cQR.hom ≫ A1)
     (hA2 : cPQ_R.hom ▷ S ≫ cPQR_S.hom = (α_ PQ R S).hom ≫ PQ ◁ cRS.hom ≫ A2)
     (hR : cPQ.hom ▷ RS ≫ A2 = (α_ P Q RS).hom ≫ P ◁ cQ_RS.hom ≫ Rt)
@@ -102,6 +102,7 @@ theorem backTracks_agree {a b c d e : B}
     (hW : As ▷ S ≫ W = cPQR_S.hom)
     (hI : cP_QR.hom ▷ S ≫ W = (α_ P QR S).hom ≫ P ◁ L ≫ It) :
     It = Rt := by
+  have := hLi
   have E1 : (α_ P QR S).hom ≫ P ◁ L ≫ It = A1 ▷ S ≫ cPQR_S.hom := by
     rw [← hI, ← hAs, comp_whiskerRight, Category.assoc, hW]
   have E2 : (α_ P Q R).hom ▷ S ≫ (P ◁ cQR.hom) ▷ S ≫ A1 ▷ S ≫ cPQR_S.hom =
@@ -135,7 +136,7 @@ theorem backTracks_agree {a b c d e : B}
 
 /-- Cancellation: if `It = (P ◁ J) ≫ Rt` and the two back tracks agree, then `P ◁ J = 𝟙`, hence
 `J = 𝟙` when `P` has a reversal. -/
-theorem front_eq_id_of_cancellation {a b c : B} {P : a ⟶ b} {X Y : b ⟶ c} (g : b ⟶ a)
+theorem front_eq_id_of_cancellation {a b c : B} {P : a ⟶ b} {X : b ⟶ c} {Y : a ⟶ c} (g : b ⟶ a)
     (e₀ : g ≫ P ≅ 𝟙 b) (J : X ⟶ X) (It Rt : P ≫ X ⟶ Y) [IsIso Rt]
     (hcand : It = P ◁ J ≫ Rt) (hback : It = Rt) : J = 𝟙 X := by
   apply whiskerLeft_injective_of_reversal P g e₀
@@ -219,7 +220,8 @@ theorem transport_self (Γ : Path x y) (w : Path (0 : I) 1) :
 
 theorem transport_trans (Γ : Path x y) (w w' w'' : Path (0 : I) 1) :
     transport Γ w w' ≫ transport Γ w' w'' = transport Γ w w'' := by
-  simp only [transport, Category.assoc, Groupoid.inv_comp_assoc]
+  simp only [transport, Category.assoc]
+  rw [← Category.assoc (Groupoid.inv _), Groupoid.inv_comp, Category.id_comp]
 
 /-- The normalized defect of three warps: the loop of transports. -/
 noncomputable def defect (Γ : Path x y) (w₁ w₂ w₃ : Path (0 : I) 1) :
@@ -317,7 +319,7 @@ section Paths
 
 variable {X : Type*} [TopologicalSpace X]
 
-local instance instAppendixAPathBicategory : Bicategory (GeometricPathVertex X) :=
+noncomputable local instance instAppendixAPathBicategory : Bicategory (GeometricPathVertex X) :=
   pathBicategory X
 
 /-- Whiskering by a fixed geometric path is faithful on genuine track classes; the inverse uses
@@ -362,6 +364,10 @@ noncomputable abbrev tri {a b c : K.Obj} {p : K.PathSpace a b} {m : K.PathSpace 
     {q : K.PathSpace b c} (τ : K.Triangle p m q) :
     PObj ((K.realizedEdge p).trans (K.realizedEdge q)) ⟶ PObj (K.realizedEdge m) :=
   classOf (K.realizedTriangleHomotopy τ)
+
+theorem tri_isIso {a b c : K.Obj} {p : K.PathSpace a b} {m : K.PathSpace a c}
+    {q : K.PathSpace b c} (τ : K.Triangle p m q) : IsIso (tri K τ) :=
+  ⟨⟨Groupoid.inv _, Groupoid.comp_inv _, Groupoid.inv_comp _⟩⟩
 
 /-- Realized chosen compositor. -/
 noncomputable abbrev comp {a b c : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c) :
@@ -439,7 +445,7 @@ theorem innerBack_class :
 
 section Back
 
-local instance instAppendixANativePathBicategory {X : Type*} [TopologicalSpace X] :
+noncomputable local instance instAppendixANativePathBicategory {X : Type*} [TopologicalSpace X] :
     Bicategory (GeometricPathVertex X) := pathBicategory X
 
 /-- **The two back tracks agree**: the realized classes of the inner and the right back
@@ -449,8 +455,6 @@ theorem realized_innerBack_eq_rightBack :
   let X := K.toSimplicialSet.realization
   let V := fun x : K.Obj => (⟨K.toSimplicialSet.realizedVertex x⟩ : GeometricPathVertex X)
   let E := fun {x y : K.Obj} (u : K.PathSpace x y) => (PObj (K.realizedEdge u) : V x ⟶ V y)
-  have hL : IsIso (tri K (K.whiskerLeftCompTriangle q r s)) :=
-    ⟨Groupoid.inv _, Groupoid.comp_inv _, Groupoid.inv_comp _⟩
   exact backTracks_agree (B := GeometricPathVertex X)
     (a := V a) (b := V b) (c := V c) (d := V d) (e := V e)
     (P := E p) (Q := E q) (R := E r) (S := E s) (PQ := E (K.compPath p q))
@@ -465,6 +469,7 @@ theorem realized_innerBack_eq_rightBack :
     (tri K (K.whiskerLeftCompTriangle q r s)) (classOf (K.realizedPath2 (K.associatorPath2 p q r)))
     (tri K (K.whiskerRightTriangle (K.associatorPath2 p q r) s))
     (tri K (K.pentagonRightBackTriangle p q r s)) (tri K (K.pentagonInnerBackTriangle p q r s))
+    (tri_isIso K (K.whiskerLeftCompTriangle q r s))
     (assocTriangle_class K p q r) (assocTriangle_class K (K.compPath p q) r s)
     (rightBack_class K p q r s) (whiskerLeftCompTriangle_class K q r s)
     (by
@@ -499,7 +504,7 @@ theorem realized_innerBack_eq_whisker_front :
   simp only [classOf_hcomp, classOf_refl] at nat
   rw [rid, K.realized_pinched_transport (K.pentagonInnerRightFrontPath2 p q r s),
     ← Category.id_comp (𝟙 (PObj P)), horizontal_comp] at h
-  simp only [Category.assoc, Category.id_comp] at h
+  simp only [Category.assoc] at h
   rw [← Category.assoc (classOf (Path.Homotopy.transAssoc _ _ _)), as, nat] at h
   exact (cancel_epi _).1 h
 
