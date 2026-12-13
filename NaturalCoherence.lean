@@ -52,3 +52,6 @@ import NaturalCoherence.CoveringLift
 import NaturalCoherence.SingularLoops
 import NaturalCoherence.SingularCircle
 import NaturalCoherence.PosetCore
+import NaturalCoherence.SingularRelHomotopy
+import NaturalCoherence.SphereQuotient
+import NaturalCoherence.ActualSpheres
