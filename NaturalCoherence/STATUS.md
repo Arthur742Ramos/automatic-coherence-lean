@@ -1838,12 +1838,87 @@ Verification: `lake build NaturalCoherence`, the default `lake build`, and the f
 `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
 The toolchain and the Mathlib pin are unchanged.
 
+### 38. `π₂ (Sing S²) ≃ ℤ` through the Hopf fibration; the orientation of the quotient triangle (`CircleWinding.lean`, `HopfBundle.lean`, `SingularRelHomotopyEq.lean`, `SphereTwoPi.lean`, `SphereTwoPiOrientation.lean`)
+
+Built on PR #37 at `161d819` (section 37). The spheres are the actual ones of sections 34-37
+(`S² = Sph 1 ⊆ ℝ³`, `S³ = Sph 2 ⊆ ℝ⁴`, Mathlib's singular complex). No homotopy group of a sphere
+is assumed, no axiom is added, no algebraic model stands in for a sphere. The only homotopical
+inputs are section 37's unconditional `nonempty_relStruct₀_of_lt` / `nullHomotopyRel_of_finrank_lt`
+for `S³`, and Mathlib's covering-space path lifting for `exp : ℝ → S¹`.
+
+**Statement and its form.** `HomotopyClasses` carries no group law in the repository (section 36),
+so the result is a **bijection of pointed sets** (base class ↦ `0`), not a group isomorphism:
+- **`SphereTwoPi.pi2Equiv b : HomotopyClasses (Sing S²) 2 (pt (b 0)) ≃ ℤ`** for every orthonormal
+  frame `b` of `ℝ³` (`pi2Equiv_apply`, `degClass_one`), and **`exists_pi2Equiv y`**: such an `e`
+  with `e one = 0` exists at **every** vertex `y` (`exists_frame`).
+- **`pi2EquivS : HomotopyClasses (Sing S²) 2 (pt (south 1)) ≃ ℤ`** with
+  **`pi2EquivS_sigma : pi2EquivS [sigma 1] = 1`** and `pi2EquivS_one`; `pi2EquivS_symm_one`,
+  `sigma_one_class_ne_one`.
+
+**Circle winding** (`CircleWinding.lean`, only Mathlib). Real lifts of circle paths
+(`exists_lift`, from `Circle.isCoveringMap_exp`), the angle `angle γ = θ 1 - θ 0` and its
+additivity (`angle_pmul`, `angle_pinv`, `angle_trans`, `angle_eq_add_of_trans`), invariance under
+homotopies of closed loops (`angle_eq_of_homotopy`, by `liftHomotopy`), the winding number
+`wind` (`angle_eq_wind`, `wind_eq_of_angle_eq`), and `exists_closed_lift_of_angle_eq_zero`.
+
+**The concrete Hopf bundle** (`HopfBundle.lean`). `hopfR (z, w) = (|z|² - |w|², 2 Re z̄w, 2 Im z̄w)`
+on `ℝ⁴`, `hopfS b : S³ → S²` (`hopf b v = b.repr.symm (hopfR v)`), the fibre over `b 0` is the
+circle `{v₂ = v₃ = 0}` (`mem_fiber_iff`, `fiber_norm`), fibres are circle orbits
+(`eq_phase_of_hopfR_eq`), `SU(2)` multiplication `suMul`, `suMulStar` (`suMul_suMulStar`,
+`suMulStar_self`, `suMul_fiber`). **Explicit local sections**: `sectionFun u₀ y =
+normalize (proj (b.repr y) u₀)` with the Pauli projector `proj`, continuous and a section on
+`{y ≠ -hopf u₀}` (`continuousOn_sectionFun`, `hopf_sectionFun`). **Relative lifting**
+(`exists_lift`): for a compact `K`, a contraction `Φ : I × K → K` to `c` fixing `c`, any
+`h : K → S²` and `v₀` over `h c` have a lift `L : K → S³` with `L c = v₀`; it is built by
+iterated projections along the contraction with a uniform step (`exists_uniform_delta`,
+`iterP_spec`, `exists_lift_coord`). It is applied to `Δ²` (straight-line contraction to the vertex
+`0`) and to `I × Δ²` (contraction to `(0, 0)`), i.e. the simplex and cylinder pairs.
+
+**Simplicial versus topological relative homotopy** (`SingularRelHomotopyEq.lean`).
+**`homotopyClasses_mk_eq_mk_iff`**: `mk f = mk g ↔ Nonempty (cont f ≃ cont g rel ∂Δⁿ⁺¹)` for
+pointed simplices of any `Sing T` (via the quotient map `interp : I × Δⁿ⁺¹ → Δⁿ⁺²`,
+`isQuotientMap_interp`, `homotopyRelOfRelStruct₀'`, `relStruct₀OfHomotopyRel'`).
+
+**The degree** (`SphereTwoPi.lean`). `deg f` = winding number of the boundary circle loop
+`0 → 1 → 2 → 0` of a Hopf lift of `f : Δ² → S²` (`bdLoop`, `loopC`).
+- Well defined: independent of the lift (`angle_loopC_eq_of_lift`: two lifts differ by a circle
+  valued map on `Δ²`, whose boundary loop is null, `angle_bd_eq_zero`), and invariant under
+  homotopy rel `∂Δ²` (`deg_eq_of_homotopyRel`: lift the homotopy on `I × Δ²`), so
+  `degClass b` descends to classes (`deg_eq_of_mk_eq`).
+- **Surjective** (`exists_deg_eq`, `degClass_surjective`): the fibre loop of winding `n` bounds a
+  singular triangle of `S³` (`π₁ (Sing S³)` trivial), whose Hopf image has degree `n`.
+- **Injective** (`homotopyRel_of_deg_eq`, `degClass_injective`): equal degrees give equal boundary
+  angles; the relative phase extends over `Δ²` (`exists_phase`: real lifts along the three edges
+  glued at the vertices, then Tietze); after correcting the lift, `k = L_f⁻¹ L_g' : Δ² → SU(2) = S³`
+  is `1` on `∂Δ²`, hence null-homotopic rel `∂Δ²` (`nullHomotopyRel_of_finrank_lt`), and
+  `hopf (L_f · K)` is a homotopy rel `∂Δ²` from `g` to `f`.
+
+**Orientation of the quotient triangle** (`SphereTwoPiOrientation.lean`). Explicit frame `bS`:
+`bS 0 = -(1,1,1)/√3 = south`, `bS 1 = (2,-1,-1)/√6`, `bS 2 = (0,1,-1)/√2` (`base_bS`). Explicit lift
+of the actual quotient map `q 1` (`liftC`, `hopfS_liftC`):
+`L x = (sin(πg/2)⟪n̂,bS 1⟫, -sin(πg/2)⟪n̂,bS 2⟫, cos(πg/2), 0)`, `g` the gauge, `n̂` the radial
+direction. On each edge the boundary circle path stays in an open half plane, and its angle is
+`-2π/3` (`angle_eq_of_re_pos`, `angle_edge`), so `angle_loopC_liftC = -2π` and
+**`deg_sigmaS : deg sigmaS = -1`** for `sigma 1` read at `pt (base bS)`. `pi2EquivS` is the
+negated degree, normalised so that `[sigma 1] ↦ 1`. The sign `-1` is relative to the frame `bS`
+(how `deg` changes with the frame is not formalised); it is not identified with the unitor label
+`-b 1 g` of section 20, which lives in `N(G) × K(A, 2)` (see section 37).
+
+**Not done.** No group structure on `HomotopyClasses` (so no group isomorphism); no
+`π₃ (S³)` statement; no actual-`S²` unitors.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
+(`Tests.lean` section `SphereTwoPiTests` with `#guard_msgs` axiom checks). 87 new audit entries
+(1120 in total); each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No
+`sorry`, no new axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
 - (`π₁`, `π₂` of `Sing S³` and `π₁` of `Sing S²` trivial: done in section 37.)
-- **`π₂ (Sing S²) ≃ ℤ` and numerical degrees** (quotient triangle, unitors, `S³` tetrahedra):
-  open; the exact missing bridge is in section 37.
+- (`π₂ (Sing S²) ≃ ℤ` as pointed sets and the degree of the quotient triangle: done in
+  section 38.)
+- **Numerical degrees of the unitors and of `S³` tetrahedra**: open (section 37 lists the bridges).
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is

@@ -62,3 +62,8 @@ import NaturalCoherence.BallNoRetraction
 import NaturalCoherence.SphereNonContractible
 import NaturalCoherence.SphereApprox
 import NaturalCoherence.SphereLowHomotopy
+import NaturalCoherence.CircleWinding
+import NaturalCoherence.HopfBundle
+import NaturalCoherence.SingularRelHomotopyEq
+import NaturalCoherence.SphereTwoPi
+import NaturalCoherence.SphereTwoPiOrientation
