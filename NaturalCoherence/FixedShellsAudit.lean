@@ -1,7 +1,7 @@
-import NaturalCoherence.FixedPentagonNaturality
+import NaturalCoherence.GNerveGauge
 
 /-!
-# Axiom audit for the fixed-shell and fixed-pentagon tranche
+# Axiom audit for STATUS sections 17-20 (fixed shells, native pentagon, gauge)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -556,3 +556,227 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.NKan.Hom.frontSeedFS2Explicit_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.NKan.Hom.frontSeedFS2Explicit_map
+
+/-- info: 'NaturalCoherence.GA.fst_eq_of_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GA.fst_eq_of_face
+
+/-- info: 'NaturalCoherence.GA.snd_eq_of_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GA.snd_eq_of_face
+
+/-- info: 'NaturalCoherence.exists_fin_avoid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.exists_fin_avoid
+
+/-- info: 'NaturalCoherence.GA.eq_of_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GA.eq_of_faces
+
+/-- info: 'NaturalCoherence.GAKan.eq_of_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.eq_of_faces
+
+/-- info: 'NaturalCoherence.GAKan.fill_eq_of_isFiller' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.fill_eq_of_isFiller
+
+/-- info: 'NaturalCoherence.GAKan.path3_simplex_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.path3_simplex_eq
+
+/-- info: 'NaturalCoherence.GAKan.lab_leftUnitorPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_leftUnitorPath2
+
+/-- info: 'NaturalCoherence.GAKan.lab_rightUnitorPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_rightUnitorPath2
+
+/-- info: 'NaturalCoherence.GAKan.triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.triangle
+
+/-- info: 'NaturalCoherence.GAKan.eqPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.eqPath2
+
+/-- info: 'NaturalCoherence.GAKan.lab_eqPath2_def' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_eqPath2_def
+
+/-- info: 'NaturalCoherence.GAKan.compPath_reflPath_left' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.compPath_reflPath_left
+
+/-- info: 'NaturalCoherence.GAKan.compPath_reflPath_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.compPath_reflPath_right
+
+/-- info: 'NaturalCoherence.GAKan.leftUnitor_trivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.leftUnitor_trivial_iff
+
+/-- info: 'NaturalCoherence.GAKan.rightUnitor_trivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.rightUnitor_trivial_iff
+
+/-- info: 'NaturalCoherence.GAKan.canonicalPentagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.canonicalPentagon
+
+/-- info: 'NaturalCoherence.GAKan.canonicalPentagon_eq_path3OfLab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.canonicalPentagon_eq_path3OfLab
+
+/-- info: 'NaturalCoherence.GaugeCochain' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GaugeCochain
+
+/-- info: 'NaturalCoherence.GaugeCochain.neg' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GaugeCochain.neg
+
+/-- info: 'NaturalCoherence.GaugeCochain.delta' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GaugeCochain.delta
+
+/-- info: 'NaturalCoherence.gaugeCochain' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeCochain
+
+/-- info: 'NaturalCoherence.coboundary_gaugeCochain' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.coboundary_gaugeCochain
+
+/-- info: 'NaturalCoherence.Cocycle1G.C.swap' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cocycle1G.C.swap
+
+/-- info: 'NaturalCoherence.gaugeTerm' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeTerm
+
+/-- info: 'NaturalCoherence.gaugeLabel' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeLabel
+
+/-- info: 'NaturalCoherence.gaugeSimplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeSimplex
+
+/-- info: 'NaturalCoherence.gaugeHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeHom
+
+/-- info: 'NaturalCoherence.gaugeSimplex_gaugeSimplex_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeSimplex_gaugeSimplex_neg
+
+/-- info: 'NaturalCoherence.gaugeIso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.gaugeIso
+
+/-- info: 'NaturalCoherence.GAKan.gmap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap
+
+/-- info: 'NaturalCoherence.GAKan.gmap_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap_face
+
+/-- info: 'NaturalCoherence.GAKan.gmap_degen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap_degen
+
+/-- info: 'NaturalCoherence.GAKan.gmap_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap_one
+
+/-- info: 'NaturalCoherence.GAKan.gmap_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap_zero
+
+/-- info: 'NaturalCoherence.GAKan.tObj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.tObj
+
+/-- info: 'NaturalCoherence.GAKan.tPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.tPath
+
+/-- info: 'NaturalCoherence.GAKan.gv_tPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gv_tPath
+
+/-- info: 'NaturalCoherence.GAKan.lab_gmap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_gmap
+
+/-- info: 'NaturalCoherence.GAKan.gauge_compSimplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_compSimplex
+
+/-- info: 'NaturalCoherence.GAKan.gaugeHorn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gaugeHorn
+
+/-- info: 'NaturalCoherence.GAKan.gauge_fill_inner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_fill_inner
+
+/-- info: 'NaturalCoherence.GAKan.gauge_fill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_fill
+
+/-- info: 'NaturalCoherence.GAKan.gaugePath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gaugePath2
+
+/-- info: 'NaturalCoherence.GAKan.lab_gaugePath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_gaugePath2
+
+/-- info: 'NaturalCoherence.GAKan.nonempty_path3_gauge_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.nonempty_path3_gauge_iff
+
+/-- info: 'NaturalCoherence.GAKan.gmap_path2_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap_path2_eq
+
+/-- info: 'NaturalCoherence.GAKan.gmap_path3_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gmap_path3_eq
+
+/-- info: 'NaturalCoherence.GAKan.gauge_associatorPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_associatorPath2
+
+/-- info: 'NaturalCoherence.GAKan.gauge_leftUnitorPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_leftUnitorPath2
+
+/-- info: 'NaturalCoherence.GAKan.gauge_rightUnitorPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_rightUnitorPath2
+
+/-- info: 'NaturalCoherence.GAKan.lab_pentagonLong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_pentagonLong
+
+/-- info: 'NaturalCoherence.GAKan.lab_pentagonShort' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.lab_pentagonShort
+
+/-- info: 'NaturalCoherence.GAKan.gauge_pentagonLong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_pentagonLong
+
+/-- info: 'NaturalCoherence.GAKan.gauge_pentagonShort' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_pentagonShort
+
+/-- info: 'NaturalCoherence.GAKan.gauge_canonicalPentagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.GAKan.gauge_canonicalPentagon

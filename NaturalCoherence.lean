@@ -31,3 +31,4 @@ import NaturalCoherence.FixedShells
 import NaturalCoherence.FixedPentagon
 import NaturalCoherence.FixedShellsLast
 import NaturalCoherence.FixedPentagonNaturality
+import NaturalCoherence.GNerveGauge
