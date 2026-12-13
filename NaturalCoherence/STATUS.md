@@ -237,6 +237,56 @@ equivalence, and it does not use `π₂` or any group structure.
   - `circleCoc_weakEquiv`: `circleCoc : U F circle ⟶ BZ` is a bijection on `π₀`, a bijection on
     `π₁` at every vertex, and the higher homotopy classes of both sides vanish at every vertex.
 
+### 9. Constructor equations, combined unital decorated routes, strict naturality (follow-up branch `claude/unital-decorated-routes`)
+
+Exact equations for the fixed constructors (`AutomaticCoherence/NativeGeometricConstructorEquations.lean`,
+namespace `ConstructorEquations`). Each is solved for the realized track class, oriented as
+"inverse source comparison, geometric operation, target comparison":
+`identity`, `vertical`, `inverse` (+ `inverse_cancel_left/right[_path3]`), `comparison`
+(first track inverted, then the second; `comparison_self`, `comparison_trans`, `comparison_swap`),
+`whiskerLeft` / `whiskerRight` (conjugated by the chosen source and target composition tracks),
+`associator` (with `assocSource`, `assocTarget` and the geometric `transAssoc`), `leftUnitor`,
+`rightUnitor`, plus `whisker*_identity`, `whisker*_vertical`, `interchange_path3`, and
+`path3_iff_class`.
+
+Combined unital decorated routes (`AutomaticCoherence/EqualDurationUnitalDecorated.lean`,
+namespace `EqualDuration.Unital`). These are neither the unit-free `FillerTrees.Decorated` theorem
+nor the undecorated unital theorem. Words carry indexed labelled leaves `Expr.leaf p` and formal
+units `Expr.unit`. A formal unit takes zero time (`len .unit = 0`). It is not the labelled degenerate
+edge (`unit_ne_degenerate_leaf`). `Decorated` interleaves invertible structural steps (`Route`,
+with unitors) and arbitrary parallel leaf actions (`Action`) in any fixed vertical
+parenthesization. `selectedDecorated` uses only the fixed chosen constructors.
+- `decorated_transport`, `decorated_normal_form`: `J(D) = (u T)⁻¹ ≫ timedDecorated D ≫ u U` in
+  the common equal-duration reference coordinates (`uniform T`), empty words included.
+- `decorated_classification`: same labelled endpoints, then one native `Path3` exists iff the
+  transported tracks agree.
+- `moveAction`, `decorated_single_leaf_track`, `decorated_single_leaf_path3`: normal form
+  "one parallel leaf action, then one structural route".
+- `uniform_eq_of_len_zero`, `uniform_leaf_empty`, `timed_empty`, `empty_word_coherent`.
+- Consequences: `structural_insensitive`, `decorated_pentagon`, `decorated_triangle`,
+  `decorated_interchange`, `decorated_leaves_comp`, `decorated_leaves_id`.
+- Tests (`EqualDurationUnitalDecoratedTests.lean`): `interleaved_path3`, where units are
+  interleaved with two nontrivial leaf actions, scheduled two ways, with a unit round trip.
+  `loop_comparison`: a loop `H` between formal units gives a `Path3` iff `H` is `Path3`-trivial.
+  `loop_no_path3`: the negative case. Also formal unit vs degenerate edge, and empty words.
+  Axioms: `AuditEqualDurationUnitalDecorated.lean` (40 declarations, at most `propext`,
+  `Classical.choice`, `Quot.sound`).
+
+Strict naturality (`NaturalCoherence/UnitalStructural.lean`): `leftUnitorPath2_map`,
+`rightUnitorPath2_map`; transport `mapExpr`/`mapRoute`/`mapAction`/`mapDecorated`; `edge_map`,
+`selected_map`, `selectedLeaf_map`, `selectedDecorated_map`, `ChosenKan.selectedDecorated_strict`.
+Every structural witness, leaf action and combined decorated route is preserved as a simplex by
+maps that commute with faces, degeneracies and the chosen fillers, at the transported
+representing data.
+
+Not done in section 9:
+- The `Path3`s given by `decorated_classification` are obtained by choice. Their strict naturality
+  would need representing shapes and natural fillers (as for the mixed and pentagon boundaries in
+  `Shapes.lean`) for every decorated boundary. This is not formalized.
+- The negative test is conditional on a loop with nontrivial track class. No concrete Kan complex
+  with a nontrivial realized `π₂` class is formalized here.
+- No torsor/zero-detection bridge was attempted.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
