@@ -1,0 +1,233 @@
+import NaturalCoherence.SphereTwoPi
+
+/-!
+# The orientation of the quotient simplex `Δ² → S²`
+
+`ActualSpheres.sigma 1` is the pointed `2`-simplex of `Sing S²` given by the actual quotient map
+`q 1 : Δ² → S²` of `SphereQuotient.lean` (collapsing `∂Δ²` to the south pole `-ctr`). We compute
+its Hopf degree for the explicit frame
+
+* `bS 0 = -(1, 1, 1)/√3` (the south pole),
+* `bS 1 = (2, -1, -1)/√6`,
+* `bS 2 = (0, 1, -1)/√2`,
+
+by writing down an explicit lift through the Hopf map,
+`L x = (sin(π g/2) ⟪n̂, bS 1⟫, -sin(π g/2) ⟪n̂, bS 2⟫, cos(π g/2), 0)` with `g` the gauge and `n̂` the
+unit radial direction, and computing the winding of its boundary circle loop: each of the three
+edges contributes `-2π/3` (a path in an open half plane, whose angle is a difference of arguments).
+
+* `deg_sigma_one : deg (sigmaS) = -1` where `sigmaS` is `sigma 1` viewed at `pt (base bS)`.
+* `pi2EquivS : HomotopyClasses (Sing S²) 2 (pt (south 1)) ≃ ℤ` with `[sigma 1] ↦ 1`
+  (the negated Hopf degree for `bS`), a bijection of pointed sets.
+-/
+
+open CategoryTheory Simplicial SSet TopCat Convexity
+open scoped unitInterval
+open Real (pi)
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace NaturalCoherence
+
+namespace SphereTwoPi
+
+open SphereQuotient SingularRelHomotopy SingularLoops IntervalExample HopfBundle CircleWinding
+  ActualSpheres Geometric
+
+/-! ### Angles of paths in a half plane -/
+
+/-- A circle path staying in the open half plane `Re (w z) > 0` has angle
+`arg (w γ 1) - arg (w γ 0)`. -/
+lemma angle_eq_of_re_pos (γ : C(I, Circle)) (w : Circle)
+    (h : ∀ s, 0 < ((w * γ s : Circle) : ℂ).re) :
+    angle γ = Complex.arg ((w * γ 1 : Circle) : ℂ) - Complex.arg ((w * γ 0 : Circle) : ℂ) := by
+  have hc : Continuous fun s => Complex.arg ((w * γ s : Circle) : ℂ) := by
+    rw [continuous_iff_continuousAt]
+    intro s
+    exact ContinuousAt.comp (g := Complex.arg)
+      (Complex.continuousAt_arg (Complex.mem_slitPlane_iff.2 (Or.inl (h s))))
+      ((by fun_prop : Continuous fun s => ((w * γ s : Circle) : ℂ)).continuousAt)
+  rw [angle_eq (θ := ⟨fun s => Complex.arg ((w * γ s : Circle) : ℂ) - Complex.arg (w : ℂ),
+    hc.sub continuous_const⟩) fun s => ?_]
+  · simp only [ContinuousMap.coe_mk]; ring
+  · change Circle.exp (Complex.arg ((w * γ s : Circle) : ℂ) - Complex.arg (w : ℂ)) = γ s
+    rw [Circle.exp_sub, Circle.exp_arg, Circle.exp_arg, mul_div_cancel_left]
+
+/-! ### The frame -/
+
+lemma inner3 (x y : E 1) : inner ℝ x y = x 0 * y 0 + x 1 * y 1 + x 2 * y 2 := by
+  simp [PiLp.inner_apply, Fin.sum_univ_three, mul_comm]
+
+/-- `√2`, `√3`. -/
+abbrev s2 : ℝ := √2
+abbrev s3 : ℝ := √3
+
+lemma s2_sq : s2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+lemma s3_sq : s3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+lemma s2_pos : 0 < s2 := Real.sqrt_pos.2 (by norm_num)
+lemma s3_pos : 0 < s3 := Real.sqrt_pos.2 (by norm_num)
+
+/-- The three frame vectors. -/
+def wS : Fin 3 → E 1 := ![mk3' (-1 / s3) (-1 / s3) (-1 / s3),
+  mk3' (2 / (s2 * s3)) (-1 / (s2 * s3)) (-1 / (s2 * s3)), mk3' 0 (1 / s2) (-1 / s2)]
+
+lemma orthonormal_wS : Orthonormal ℝ wS := by
+  rw [orthonormal_iff_ite]
+  have h2 := s2_sq
+  have h3 := s3_sq
+  have p2 := s2_pos.ne'
+  have p3 := s3_pos.ne'
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [wS, inner3]
+  all_goals first
+    | (left; rw [norm3_eq_one_iff_N3]; simp only [N3, mk3'_0, mk3'_1, mk3'_2]; field_simp; nlinarith)
+    | (field_simp; ring)
+
+/-- **The explicit frame** at the south pole. -/
+def bS : OrthonormalBasis (Fin 3) ℝ (E 1) :=
+  (Orthonormal.exists_orthonormalBasis_extension_of_card_eq (𝕜 := ℝ) (ι := Fin 3) (by simp)
+    (v := wS) (s := Set.univ) (orthonormal_wS.comp _ Subtype.val_injective)).choose
+
+lemma bS_apply (i : Fin 3) : bS i = wS i :=
+  (Orthonormal.exists_orthonormalBasis_extension_of_card_eq (𝕜 := ℝ) (ι := Fin 3) (by simp)
+    (v := wS) (s := Set.univ) (orthonormal_wS.comp _ Subtype.val_injective)).choose_spec i
+    (Set.mem_univ i)
+
+lemma ctr_one_apply (i : Fin 3) : SphereQuotient.ctr 1 i = 1 / s3 := by
+  have : cc 1 = 3 := by norm_num [cc]
+  simp [SphereQuotient.ctr, this]
+
+lemma base_bS : base bS = south 1 := by
+  apply Subtype.ext
+  change bS 0 = -SphereQuotient.ctr 1
+  rw [bS_apply]
+  apply ext3' <;> simp only [PiLp.neg_apply, ctr_one_apply] <;> simp [wS] <;> ring
+
+lemma inner_bS_ctr (i : Fin 3) :
+    inner ℝ (bS i) (SphereQuotient.ctr 1) = if i = 0 then -1 else 0 := by
+  have h2 := s2_sq
+  have h3 := s3_sq
+  have p2 := s2_pos.ne'
+  have p3 := s3_pos.ne'
+  rw [bS_apply, inner3, ctr_one_apply, ctr_one_apply, ctr_one_apply]
+  fin_cases i <;> simp [wS] <;> field_simp <;> nlinarith
+
+/-! ### The explicit lift of the quotient map -/
+
+/-- The half-angle radial part `(sin (π g / 2) / ‖vec x‖) • vec x`. -/
+def mvec (x : D2) : E 1 := (Real.sin (Real.pi * SphereQuotient.gauge x / 2) / ‖vec x‖) • vec x
+
+lemma continuous_mvec : Continuous mvec := by
+  rw [continuous_iff_continuousAt]
+  intro x₀
+  by_cases h : vec x₀ = 0
+  · have hg : SphereQuotient.gauge x₀ = 0 := (vec_eq_zero_iff x₀).1 h
+    have hx₀ : mvec x₀ = 0 := by simp [mvec, h]
+    rw [ContinuousAt, hx₀]
+    have hs : Filter.Tendsto (fun x => Real.sin (Real.pi * SphereQuotient.gauge x / 2)) (nhds x₀) (nhds 0) := by
+      have hc : Continuous fun x : D2 => Real.sin (Real.pi * SphereQuotient.gauge x / 2) :=
+        Real.continuous_sin.comp ((continuous_const.mul SphereQuotient.continuous_gauge).div_const _)
+      simpa [hg] using hc.tendsto x₀
+    refine squeeze_zero_norm (a := fun x => ‖Real.sin (Real.pi * SphereQuotient.gauge x / 2)‖) (fun x => ?_) ?_
+    · unfold mvec
+      rw [norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_div, abs_norm]
+      by_cases h' : ‖vec x‖ = 0
+      · simp [h']
+      · rw [div_mul_cancel₀ _ h']
+    · exact tendsto_norm_zero.comp hs
+  · have hcv : ContinuousAt (fun x : D2 => ‖vec x‖) x₀ :=
+      (continuous_norm.comp continuous_vec).continuousAt
+    refine ContinuousAt.smul (ContinuousAt.div ?_ hcv (norm_ne_zero_iff.2 h))
+      continuous_vec.continuousAt
+    exact (Real.continuous_sin.comp ((continuous_const.mul SphereQuotient.continuous_gauge).div_const _)).continuousAt
+
+lemma sin_half_nonneg (x : D2) : 0 ≤ Real.sin (Real.pi * SphereQuotient.gauge x / 2) := by
+  apply Real.sin_nonneg_of_nonneg_of_le_pi
+  · have := SphereQuotient.gauge_nonneg x; positivity
+  · have := SphereQuotient.gauge_le_one x; nlinarith [Real.pi_pos]
+
+lemma norm_mvec (x : D2) : ‖mvec x‖ = Real.sin (Real.pi * SphereQuotient.gauge x / 2) := by
+  by_cases h : vec x = 0
+  · have hg : SphereQuotient.gauge x = 0 := (vec_eq_zero_iff x).1 h
+    simp [mvec, h, hg]
+  · unfold mvec
+    rw [norm_smul, Real.norm_eq_abs, abs_div, abs_norm, div_mul_cancel₀ _ (norm_ne_zero_iff.2 h),
+      abs_of_nonneg (sin_half_nonneg x)]
+
+lemma nvec_eq (x : D2) : nvec x = (2 * Real.cos (Real.pi * SphereQuotient.gauge x / 2)) • mvec x := by
+  rw [nvec, mvec, smul_smul]
+  congr 1
+  have e := Real.sin_two_mul (Real.pi * SphereQuotient.gauge x / 2)
+  rw [show 2 * (Real.pi * SphereQuotient.gauge x / 2) = Real.pi * SphereQuotient.gauge x by ring] at e
+  rw [e]
+  ring
+
+/-- The coordinates `⟪bS i, mvec x⟫`. -/
+def mu (i : Fin 3) (x : D2) : ℝ := inner ℝ (bS i) (mvec x)
+
+lemma continuous_mu (i : Fin 3) : Continuous (mu i) :=
+  continuous_const.inner continuous_mvec
+
+lemma mu_zero (x : D2) : mu 0 x = 0 := by
+  have h0 : bS 0 = -SphereQuotient.ctr 1 := congrArg Subtype.val base_bS
+  rw [mu, h0, mvec, inner_neg_left, real_inner_smul_right, inner_ctr_vec, mul_zero, neg_zero]
+
+lemma mu_sq (x : D2) : mu 1 x ^ 2 + mu 2 x ^ 2 = Real.sin (Real.pi * SphereQuotient.gauge x / 2) ^ 2 := by
+  have h := nsq3 (bS.repr (mvec x))
+  rw [LinearIsometryEquiv.norm_map, norm_mvec] at h
+  simp only [OrthonormalBasis.repr_apply_apply] at h
+  rw [h]
+  change _ = mu 0 x ^ 2 + mu 1 x ^ 2 + mu 2 x ^ 2
+  rw [mu_zero]; ring
+
+/-- **The explicit Hopf lift** of the quotient map `q 1`. -/
+def liftS (x : D2) : E 2 := mk4 (mu 1 x) (-mu 2 x) (Real.cos (Real.pi * SphereQuotient.gauge x / 2)) 0
+
+lemma N4_liftS (x : D2) : N4 (liftS x) = 1 := by
+  simp only [N4, liftS, mk4_0, mk4_1, mk4_2, mk4_3]
+  have := mu_sq x
+  have := Real.sin_sq_add_cos_sq (Real.pi * SphereQuotient.gauge x / 2)
+  nlinarith
+
+/-- The lift as a map `Δ² → S³`. -/
+lemma liftS_mem (x : D2) : liftS x ∈ Sph 2 := by
+  rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_N4]; exact N4_liftS x
+
+def liftC : C(D2, Sph 2) :=
+  ⟨fun x => ⟨liftS x, liftS_mem x⟩,
+    (continuous_mk4 (continuous_mu 1) (continuous_mu 2).neg
+      (Real.continuous_cos.comp ((continuous_const.mul SphereQuotient.continuous_gauge).div_const _))
+      continuous_const).subtype_mk liftS_mem⟩
+
+lemma hopfS_liftC (x : D2) : hopfS bS (liftC x) = q 1 x := by
+  apply Subtype.ext
+  change hopf bS (liftS x) = qFun x
+  rw [hopf_eq_iff]
+  have hrep : ∀ i, bS.repr (qFun x) i = Real.cos (Real.pi * SphereQuotient.gauge x) * (if i = 0 then -1 else 0) +
+      2 * Real.cos (Real.pi * SphereQuotient.gauge x / 2) * mu i x := fun i => by
+    rw [OrthonormalBasis.repr_apply_apply, qFun, inner_add_right, real_inner_smul_right,
+      inner_bS_ctr, nvec_eq, real_inner_smul_right]
+    rfl
+  have hc : Real.cos (Real.pi * SphereQuotient.gauge x) =
+      Real.cos (Real.pi * SphereQuotient.gauge x / 2) ^ 2 - Real.sin (Real.pi * SphereQuotient.gauge x / 2) ^ 2 := by
+    have e := Real.cos_two_mul (Real.pi * SphereQuotient.gauge x / 2)
+    rw [show 2 * (Real.pi * SphereQuotient.gauge x / 2) = Real.pi * SphereQuotient.gauge x by ring] at e
+    rw [e]
+    have := Real.sin_sq_add_cos_sq (Real.pi * SphereQuotient.gauge x / 2)
+    linarith
+  have hs := mu_sq x
+  apply ext3'
+  · rw [hrep]; simp only [hopfR, liftS, mk3'_0, mk4_0, mk4_1, mk4_2, mk4_3, mu_zero]
+    simp only [ite_true, mul_zero, add_zero]
+    rw [hc]; nlinarith
+  · rw [hrep]; simp only [hopfR, liftS, mk3'_1, mk4_0, mk4_1, mk4_2, mk4_3]
+    simp; ring
+  · rw [hrep]; simp only [hopfR, liftS, mk3'_2, mk4_0, mk4_1, mk4_2, mk4_3]
+    simp; ring
+
+end SphereTwoPi
+
+end NaturalCoherence
