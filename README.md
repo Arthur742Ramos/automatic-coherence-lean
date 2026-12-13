@@ -78,10 +78,25 @@ Unital Coherence* is not yet public.
 
 The legacy higher λ-model interface uses the full function type on objects.
 [`ReflexiveKanComplex.obj_subsingleton`](AutomaticCoherence/HigherLambdaModel/Lambda/ReflexiveObjectCollapse.lean)
-shows that the object type in this interface is a subsingleton. The port preserves that
+shows that the object type in this interface is a subsingleton. The research tranche sharpens
+this (`NaturalCoherence/LambdaFullRetract.lean`): a native Kan complex underlies a reflexive or
+extensional Kan complex iff it has exactly one object, so the full semantics identifies terms
+that Church–Rosser separates. Restricted (admissible-function) semantics, with soundness for the
+repository's βη and a separating term model, is in section 15 of
+[NaturalCoherence/STATUS.md](NaturalCoherence/STATUS.md). The port preserves the legacy
 interface; it does not verify a replacement with a categorical function space. The selected
 realization–singular theorem is about Mathlib's arbitrary Kan complexes and does not use the
 legacy reflexive interface.
+
+## Research tranche: natural coherence for chosen Kan complexes
+
+The separate library `NaturalCoherence` (not a default target, not in the Comparator selection)
+formalizes strictly natural horn fillers on chosen Kan complexes. It covers the free chosen Kan
+complex `F ⊣ U`, the general natural-filler theorem from weak contractibility of the input
+shape, the obstruction corollary, and strict versus ordinary naturality with the inner
+`2`-horn example. Status, exact theorem names and open items are in
+[NaturalCoherence/STATUS.md](NaturalCoherence/STATUS.md). Build with
+`lake build NaturalCoherence`.
 
 ## Production and review
 

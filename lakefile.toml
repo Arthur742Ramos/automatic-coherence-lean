@@ -15,3 +15,8 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+# Natural coherence for chosen Kan complexes (research tranche; not a default target,
+# not part of the Comparator selection). Build with `lake build NaturalCoherence`.
+[[lean_lib]]
+name = "NaturalCoherence"

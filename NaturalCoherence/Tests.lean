@@ -1,0 +1,571 @@
+import NaturalCoherence
+
+/-!
+# Tests for the natural-coherence tranche
+
+Each `example` instantiates an exported theorem at a concrete input shape, so that a change that
+weakens a statement (for instance by adding a hypothesis) breaks this file.  Run with
+`lake env lean NaturalCoherence/Tests.lean`.
+-/
+
+open CategoryTheory Limits Simplicial SSet
+
+namespace NaturalCoherence.Tests
+
+universe u
+
+/-- Weak contractibility alone (no hypothesis on `U F A`) gives natural fillers. -/
+example (A : SSet.{u}) (hA : WeaklyContractible A) (n : ℕ) (b : UniformBoundary A n) :
+    ∃ ω : NatOp A (Δ[n] : SSet.{u}), ∀ (K : ChosenKan.{u}) (x : A ⟶ K.X),
+      ∂Δ[n].ι ≫ ω.op K x = b.eval K x :=
+  exists_naturalFiller_of_weaklyContractible hA b
+
+/-- Over the input `Δ[3]`, every uniform `2`-boundary has a natural filler at degree zero. -/
+example (b : UniformBoundary (Δ[3] : SSet.{u}) 2) : Nonempty (NaturalFillers b 0) :=
+  nonempty_naturalFillers_zero (weaklyContractible_stdSimplex 3) b
+
+/-- Over the input `Λ[2, 1]`, every `∂Δ[4]`-family of natural fillers of a uniform `1`-boundary
+extends to a `Δ[4]`-family. -/
+example (b : UniformBoundary (Λ[2, 1] : SSet.{u}) 1) (σ : (∂Δ[4] : SSet.{u}) ⟶ fiber b) :
+    ∃ τ : Δ[4] ⟶ fiber b, ∂Δ[4].ι ≫ τ = σ :=
+  fiber_extend weaklyContractible_horn_two_one b σ
+
+/-- Any two natural fillers over the input `Δ[1]` are joined by a natural homotopy. -/
+example (b : UniformBoundary (Δ[1] : SSet.{u}) 2) (F₀ F₁ : NaturalFillers b 0) :
+    ∃ H : NaturalFillers b 1, H.map (stdSimplex.δ 1) = F₀ ∧ H.map (stdSimplex.δ 0) = F₁ :=
+  exists_naturalFillers_one (weaklyContractible_stdSimplex 1) b F₀ F₁
+
+/-- The bridge is an equivalence. -/
+example (A : SSet.{u}) : WeaklyContractible A ↔ IsContractibleKan (free A).X :=
+  weaklyContractible_iff_isContractibleKan_free
+
+/-- The obstruction is genuine: two points are not weakly contractible. -/
+example : ¬ WeaklyContractible (∂Δ[1] : SSet.{u}) := not_weaklyContractible_boundaryOne
+
+/-- … and for them some uniform boundary has no natural filler. -/
+example : ∃ (n : ℕ) (b : UniformBoundary (∂Δ[1] : SSet.{u}) n),
+    ∀ ω, ¬ IsNaturalFiller b ω :=
+  exists_boundary_without_naturalFiller not_weaklyContractible_boundaryOne
+
+/-- The discrete chosen Kan complex fills horns by constants. -/
+example (n : ℕ) (i : Fin (n + 2)) (h : (Λ[n + 1, i] : SSet.{u}) ⟶ disc (ULift.{u} Bool)) :
+    ∃ t, (discKan (ULift.{u} Bool)).fill h = discConst _ t :=
+  ⟨_, rfl⟩
+
+/-- Ordinary naturality forces factorization through the input. -/
+example (A S : SSet.{u}) (s : S ⟶ A) : OrdNatOp.equiv A S (OrdNatOp.ofHom s) = s :=
+  (OrdNatOp.equiv A S).right_inv s
+
+/-- The inner `2`-horn: strict natural fillers everywhere, no ordinary filler. -/
+example : (∀ (n : ℕ) (b : UniformBoundary (Λ[2, 1] : SSet.{u}) n), IsContractibleKan (fiber b)) ∧
+    ¬ ∃ ω : OrdNatOp (Λ[2, 1] : SSet.{u}) Δ[2], ∀ K x, Λ[2, 1].ι ≫ ω.op K x = x :=
+  horn_two_one_strict_vs_ordinary
+
+/-- The chosen-filler operation is a strictly natural filler of the inner horn that is not
+ordinarily natural. -/
+example : ¬ ∃ ω' : OrdNatOp (Λ[2, 1] : SSet.{u}) Δ[2], ω'.toNatOp = strictHornFiller 1 1 :=
+  strict_not_ordinary_horn_two_one.2 _ (strictHornFiller_spec 1 1)
+
+/-! ### Fixed-dimension obstruction -/
+
+/-- A specified uniform `2`-boundary over `∂Δ[1]` has a filler iff it is freely null. -/
+example (b : UniformBoundary (∂Δ[1] : SSet.{u}) 2) :
+    (∃ ω, IsNaturalFiller b ω) ↔ FreelyNull b :=
+  exists_naturalFiller_iff_freelyNull b
+
+/-- The fixed-dimension homotopy-group criterion in the Kan complex `BZ`, for `∂Δ[2]`. -/
+example : (∀ b : (∂Δ[2] : SSet.{u}) ⟶ BZ.{u}, ∃ σ : Δ[2] ⟶ BZ, ∂Δ[2].ι ≫ σ = b) ↔
+    ∀ x : BZ.{u} _⦋0⦌, Subsingleton (HomotopyClasses BZ.{u} 1 x) :=
+  forall_extends_iff_subsingleton
+
+/-- Dimension `1` over two points: the boundary `(a₀, a₁)` fills iff `a₀ ∼ a₁` in the input. -/
+example (a₀ a₁ : (∂Δ[1] : SSet.{u}) _⦋0⦌) :
+    (∃ ω, IsNaturalFiller (BoundaryOne.desc ((unit _).app _ a₀) ((unit _).app _ a₁)) ω) ↔
+      π₀.mk a₀ = π₀.mk a₁ :=
+  exists_naturalFiller_unit_one_iff a₀ a₁
+
+/-- All uniform `3`-boundaries over `Λ[2, 1]` fill, so `π₂` of `U F Λ[2, 1]` vanishes at every
+base point coming from the input. -/
+example (a : (Λ[2, 1] : SSet.{u}) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (free (Λ[2, 1] : SSet.{u})).X 2 ((unit _).app _ a)) :=
+  forall_exists_naturalFiller_iff_homotopyClasses_unit.1
+    (fun _ => exists_naturalFiller_of_weaklyContractible weaklyContractible_horn_two_one _) a
+
+/-- The bridge: `Δ[3] ⟶ Δ[0]` is a weak homotopy equivalence in the homotopy-group sense. -/
+example : IsWeakEquivToPoint (Δ[3] : SSet.{u}) :=
+  weaklyContractible_iff_isWeakEquivToPoint.1 (weaklyContractible_stdSimplex 3)
+
+/-- … and so the free replacement of `Δ[3]` is homotopically trivial. -/
+example : KanHomotopicallyTrivial (free (Δ[3] : SSet.{u})).X :=
+  (weaklyContractible_iff_homotopicallyTrivial_of_anodyne _ (unit_anodyne _)).1
+    (weaklyContractible_stdSimplex 3)
+
+/-! ### The circle -/
+
+/-- The boundary `(e, e, ℓ)` over the circle has no strictly natural filler. -/
+example : ¬ ∃ ω, IsNaturalFiller circleBoundary.{u} ω :=
+  not_exists_naturalFiller_circleBoundary
+
+/-- Its faces are the constant edge twice and the loop. -/
+example : SSet.boundary.ι 2 ≫ circleBoundary.{u} = circle.loop ≫ unit _ :=
+  boundary.IsCompatible.ι_desc _ 2
+
+/-- The circle is not weakly contractible, so not every uniform boundary over it fills. -/
+example : ¬ IsWeakEquivToPoint circle.{u} :=
+  fun h => not_weaklyContractible_circle (weaklyContractible_iff_isWeakEquivToPoint.2 h)
+
+/-- **Circle, dimension 3.** Every uniform 3-boundary over the circle has a strictly natural
+filler, with no hypothesis. -/
+example (b : UniformBoundary circle.{u} 3) :
+    ∃ ω : NatOp circle.{u} (Δ[3] : SSet.{u}), ∀ (K : ChosenKan.{u}) (x : circle.{u} ⟶ K.X),
+      ∂Δ[3].ι ≫ ω.op K x = b.eval K x :=
+  forall_exists_naturalFiller_circle_three b
+
+/-- … and `π₂ (U F circle)` vanishes at every input vertex. -/
+example (a : circle.{u} _⦋0⦌) :
+    Subsingleton (HomotopyClasses (free circle.{u}).X 2 ((unit _).app _ a)) :=
+  subsingleton_homotopyClasses_two_circle a
+
+/-! ### Natural fixed-recipe tetrahedra -/
+
+section Recipes
+
+open HigherLambdaModel.Lambda ChosenKan
+
+/-- The mixed-whiskering tetrahedron at the circle's base point with reflexive data: its `d₁`
+face is the chosen `symmPath2 (associatorPath2 _ _ _)` of `K`, and it is strictly natural. -/
+example (K L : ChosenKan.{0}) (f : K ⟶ L) (x : circle.{0} ⟶ K.X) :
+    let a : (free circle.{0}).toNKan.Obj := (unit circle).app _ (yonedaEquiv circle.base)
+    let ρ := (free circle.{0}).toNKan.reflPath a
+    K.toNKan.face 2 1 (mixedFiller ρ ((free circle).toNKan.reflPath2 ρ) ρ K x).simplex =
+        (K.toNKan.symmPath2 (K.toNKan.associatorPath2 ((liftN K x).path ρ) ((liftN K x).path ρ)
+          ((liftN K x).path ρ))).simplex ∧
+      f.hom.app _ (mixedFiller ρ ((free circle).toNKan.reflPath2 ρ) ρ K x).simplex =
+        (mixedFiller ρ ((free circle).toNKan.reflPath2 ρ) ρ L (x ≫ f.hom)).simplex :=
+  ⟨(mixedFiller _ _ _ K x).face1, mixedFiller_strict _ _ _ f x⟩
+
+/-- The mixed and pentagon uniform boundaries have strictly natural fillers for any data in
+`U F A`. -/
+example (A : SSet.{0}) {a b c d e : (free A).toNKan.Obj}
+    (p : (free A).toNKan.PathSpace a b) (q q' : (free A).toNKan.PathSpace b c)
+    (η : (free A).toNKan.Path2 q q') (r : (free A).toNKan.PathSpace c d)
+    (s : (free A).toNKan.PathSpace d e) :
+    (∃ ω, IsNaturalFiller (mixedBoundary p η r) ω) ∧
+      ∃ ω, IsNaturalFiller (pentagonBoundary p q r s) ω :=
+  ⟨(mixedBoundary_naturalFiller p η r).imp fun _ h => h.1,
+    (pentagonBoundary_naturalFiller p q r s).imp fun _ h => h.1⟩
+
+end Recipes
+
+/-! ### Closing gaps -/
+
+/-- No horn of dimension `≥ 2` has an ordinarily natural filler; `Λ[1, i]` does. -/
+example (n : ℕ) (i : Fin (n + 2)) :
+    (∃ ω : OrdNatOp (Λ[n + 1, i] : SSet.{u}) Δ[n + 1], ∀ K x, Λ[n + 1, i].ι ≫ ω.op K x = x) ↔
+      n = 0 :=
+  exists_ordinaryHornFiller_iff_eq_zero n i
+
+/-- `π₁` of the free circle is `ℤ` at every vertex; `circleCoc` is a weak equivalence. -/
+example (x : (free circle.{u}).X _⦋0⦌) :
+    Function.Bijective (Cover.windClass circleCoc.{u} (x := x)) ∧
+      Function.Bijective (Cover.mapπ₁ circleCoc.{u} (x := x)) :=
+  ⟨windClass_bijective_circle x, circleCoc_weakEquiv.2.1 x⟩
+
+section Shapes
+
+open HigherLambdaModel.Lambda
+
+/-- The mixed tetrahedron on arbitrary data of any `K`, with exact faces, strictly natural. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b c d : K.toNKan.Obj}
+    (α : K.toNKan.PathSpace a b) {β γ : K.toNKan.PathSpace b c} (η : K.toNKan.Path2 β γ)
+    (δ : K.toNKan.PathSpace c d) :
+    K.toNKan.face 2 1 (MixedData.filler α η δ).simplex =
+        (K.toNKan.symmPath2 (K.toNKan.associatorPath2 α γ δ)).simplex ∧
+      g.hom.app _ (MixedData.filler α η δ).simplex =
+        (MixedData.filler ((ChosenKan.Hom.toN g).path α) ((ChosenKan.Hom.toN g).path2 η)
+          ((ChosenKan.Hom.toN g).path δ)).simplex :=
+  ⟨(MixedData.filler α η δ).face1, MixedData.filler_strict g α η δ⟩
+
+/-- The pentagon 3-cell on arbitrary paths of any `K`. -/
+example (K : ChosenKan.{0}) {a b c d e : K.toNKan.Obj} (p : K.toNKan.PathSpace a b)
+    (q : K.toNKan.PathSpace b c) (r : K.toNKan.PathSpace c d) (s : K.toNKan.PathSpace d e) :
+    K.toNKan.face 2 2 (PathData.filler p q r s).simplex =
+      (K.toNKan.pentagonInnerRightFrontPath2 p q r s).simplex :=
+  (PathData.filler p q r s).face2
+
+end Shapes
+
+section UnitalStructural
+
+open HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
+
+/-- A strict map sends the selected 2-cell of a decorated route with formal units interleaved
+with two leaf actions (actions, then unit deletion and an associator) to the selected 2-cell
+of the transported route. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b c : K.toNKan.Obj}
+    {p p' : K.toNKan.PathSpace a b} {q q' : K.toNKan.PathSpace b c}
+    (H : K.toNKan.Path2 p p') (G : K.toNKan.Path2 q q') :
+    let D : Decorated (Expr.node (.node (.leaf p) .unit) (.leaf q)) (.node (.leaf p') (.leaf q')) :=
+      .trans (.leaves (.node (.node (.leaf H) .unit) (.leaf G)))
+        (.structural (.trans (.assoc _ _ _) (.right _ (.unitL _))))
+    (selectedDecorated ((ChosenKan.Hom.toN g).mapDecorated D)).simplex =
+      g.hom.app _ (selectedDecorated D).simplex :=
+  ChosenKan.selectedDecorated_strict g _
+
+end UnitalStructural
+/-! ### Representing shapes, natural tetrahedra at arbitrary data, tracks -/
+
+section Shapes
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.ExtensionalKan ChosenKan Shape
+
+/-- Both representing shapes are weakly contractible, so every uniform boundary over them, of
+every dimension, has a strictly natural filler. -/
+example (n : ℕ) (b : UniformBoundary Mixed n) (b' : UniformBoundary Spine n) :
+    (∃ ω : NatOp Mixed (Δ[n] : SSet.{0}), IsNaturalFiller b ω) ∧
+      ∃ ω : NatOp Spine (Δ[n] : SSet.{0}), IsNaturalFiller b' ω :=
+  ⟨exists_naturalFiller_of_weaklyContractible Mixed.weaklyContractible b,
+    exists_naturalFiller_of_weaklyContractible Spine.weaklyContractible b'⟩
+
+/-- The mixed shape classifies native data: the classifying map of `D` reads back `α`, `η`, `δ`
+on the left edge, the pinched triangle and the right edge. -/
+example (K : ChosenKan.{0}) (D : ChosenKan.MixedData K) :
+    SSet.yonedaEquiv (Mixed.left ≫ K.mixedEquiv.symm D) = D.α.simplex ∧
+      SSet.yonedaEquiv (Mixed.tri ≫ K.mixedEquiv.symm D) = D.η.simplex ∧
+      SSet.yonedaEquiv (Mixed.right ≫ K.mixedEquiv.symm D) = D.δ.simplex := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← mixedEquiv_α, Equiv.apply_symm_apply]
+  · rw [← mixedEquiv_η, Equiv.apply_symm_apply]
+  · rw [← mixedEquiv_δ, Equiv.apply_symm_apply]
+
+/-- The four spine edges of `Δ[4]`, as native data in `U F Δ[4]`: the classified paths are the
+images of the edges `{0,1}, {1,2}, {2,3}, {3,4}` under the unit. -/
+example :
+    let D := (free (Δ[4] : SSet.{0})).spineEquiv (Spine.toStdSimplex ≫ unit _)
+    D.p.simplex = (unit _).app _ (stdSimplex.edge 4 0 1 (by decide)) ∧
+      D.s.simplex = (unit _).app _ (stdSimplex.edge 4 3 4 (by decide)) := by
+  refine ⟨?_, ?_⟩
+  · rw [spineEquiv_p, ← Category.assoc, SSet.yonedaEquiv_comp, Spine.toStdSimplex,
+      Spine.e₀_desc]
+  · rw [spineEquiv_s, ← Category.assoc, SSet.yonedaEquiv_comp, Spine.toStdSimplex,
+      Spine.e₃_desc]
+
+/-- The glued mixed boundary has, as its face `d₁`, exactly the recipe track at the universal
+data, and its value at `(K, x)` is the glued boundary at the data classified by `x`. -/
+example (K : ChosenKan.{0}) (x : Mixed ⟶ K.X) :
+    SSet.boundary.ι 1 ≫ mixedGlued = SSet.yonedaEquiv.symm mixedUniv.track.simplex ∧
+      mixedGlued.eval K x = (K.mixedEquiv x).boundary :=
+  ⟨mixedUniv.boundary_face1, mixedGlued_eval K x⟩
+
+/-- **Pentagon at the spine of `Δ[4]`.** For any natural filler of the glued pentagon boundary,
+its value at the spine of `Δ[4]` (in `U F Δ[4]`) is a `Path3` whose face `d₂` is the chosen front
+`2`-cell of those four edges, and it is carried by any strict map to the value at the transported
+edges. -/
+example {ω : NatOp Spine (Δ[3] : SSet.{0})} (hω : IsNaturalFiller pentagonGlued ω)
+    (L : ChosenKan.{0}) (f : free (Δ[4] : SSet.{0}) ⟶ L) :
+    let D := (free (Δ[4] : SSet.{0})).spineEquiv (Spine.toStdSimplex ≫ unit _)
+    (free _).toNKan.face 2 2 (pentagonCellOf hω _ D).simplex =
+        ((free _).toNKan.pentagonInnerRightFrontPath2 D.p D.q D.r D.s).simplex ∧
+      f.hom.app _ (pentagonCellOf hω _ D).simplex = (pentagonCellOf hω L (D.map f)).simplex :=
+  ⟨(pentagonCellOf hω _ _).face2, pentagonCellOf_strict hω f _⟩
+
+/-- **Mixed tetrahedra at arbitrary data**, any natural filler: exact faces and strictness. -/
+example {ω : NatOp Mixed (Δ[3] : SSet.{0})} (hω : IsNaturalFiller mixedGlued ω)
+    (K L : ChosenKan.{0}) (f : K ⟶ L) (D : ChosenKan.MixedData K) :
+    K.toNKan.face 2 1 (mixedTetOf hω K D).simplex = D.track.simplex ∧
+      K.toNKan.face 2 3 (mixedTetOf hω K D).simplex =
+        (K.toNKan.whiskerLeftWhiskerRightMidPath2 D.α D.η D.δ).simplex ∧
+      f.hom.app _ (mixedTetOf hω K D).simplex = (mixedTetOf hω L (D.map f)).simplex :=
+  ⟨(mixedTetOf hω K D).face1, (mixedTetOf hω K D).face3, mixedTetOf_strict hω f D⟩
+
+/-- **Track criterion, positive and negative directions.** The prescribed tetrahedron with face
+`d₁ = θ` exists exactly when `θ` has the recipe track; e.g. for `θ` the recipe track itself, and,
+conversely, any such tetrahedron forces a `3`-cell from the recipe track to `θ`. -/
+example (K : ChosenKan.{0}) (D : ChosenKan.MixedData K)
+    (θ : K.toNKan.Path2 (K.toNKan.compPath D.α (K.toNKan.compPath D.γ D.δ))
+      (K.toNKan.compPath (K.toNKan.compPath D.α D.γ) D.δ))
+    (T : K.toNKan.Tetrahedron (K.toNKan.reflPath2 (K.toNKan.reflPath D.d)).toTriangle
+      θ.toTriangle
+      (K.toNKan.whiskerRightPath2 (K.toNKan.whiskerLeftPath2 D.α D.η) D.δ).toTriangle
+      (K.toNKan.whiskerLeftWhiskerRightMidPath2 D.α D.η D.δ).toTriangle) :
+    Nonempty (MixedTet D) ∧ Nonempty (K.toNKan.Path3 D.track θ) :=
+  ⟨(D.track_criterion D.track).2 rfl,
+    (VerticalClasses.equal_iff_path3 _ _ _).1 ((D.track_criterion θ).1 ⟨T⟩)⟩
+
+/-- Track criterion after transport (a restatement of the criterion at `D.map f` through
+`vmap_track`): the transported recipe track is the recipe track at the transported data. -/
+example (K L : ChosenKan.{0}) (f : K ⟶ L) (D : ChosenKan.MixedData K) :
+    Nonempty (MixedTet (D.map f)) :=
+  (D.track_criterion_map f (D.map f).track).2 (D.vmap_track f)
+
+/-- Transport of tracks is a functor on local groupoids: identities, composites and inverses. -/
+example (K L : ChosenKan.{0}) (f : K ⟶ L) {a b : K.toNKan.Obj}
+    {p q r : K.toNKan.PathSpace a b} (α : VerticalClasses.Hom _ p q)
+    (β : VerticalClasses.Hom _ q r) :
+    (Hom.toN f).vmap (VerticalClasses.identity _ p) = VerticalClasses.identity _ _ ∧
+      (Hom.toN f).vmap (VerticalClasses.compose _ α β) =
+        VerticalClasses.compose _ ((Hom.toN f).vmap α) ((Hom.toN f).vmap β) ∧
+      (Hom.toN f).vmap (VerticalClasses.inverse _ α) =
+        VerticalClasses.inverse _ ((Hom.toN f).vmap α) :=
+  ⟨NKan.Hom.vmap_identity _ p, NKan.Hom.vmap_compose _ α β, NKan.Hom.vmap_inverse _ α⟩
+
+/-- **Pentagon track criterion**: a `3`-cell from the front `2`-cell to `θ` exists iff `θ` has the
+identity track; in particular to `reflPath2`. -/
+example (K : ChosenKan.{0}) (D : ChosenKan.PentagonData K) : Nonempty (PentagonCell D) :=
+  (D.track_criterion _).2 rfl
+
+/-- **Reference-free track criterion.** At any native Kan complex, the outer-horn tetrahedron
+realises the track read off from `d₀, d₂, d₃`; and any tetrahedron with `d₁ = β` forces a `3`-cell
+from that track to `β`, while one with a different track is excluded. -/
+example (K : NKan) {a b c : K.Obj}
+    {p01 : K.PathSpace a b} {p12 p13 : K.PathSpace b c} {p02 p03 : K.PathSpace a c}
+    (γ : K.Path2 p12 p13) (β : K.Path2 p02 p03)
+    (τ2 : K.Triangle p01 p03 p13) (τ3 : K.Triangle p01 p02 p12) :
+    Nonempty (K.Tetrahedron γ.toTriangle (TrackCriterion.hornTrack K γ τ2 τ3).toTriangle τ2 τ3) ∧
+      (Nonempty (K.Tetrahedron γ.toTriangle β.toTriangle τ2 τ3) →
+        Nonempty (K.Path3 (TrackCriterion.hornTrack K γ τ2 τ3) β)) ∧
+      (IsEmpty (K.Path3 (TrackCriterion.hornTrack K γ τ2 τ3) β) →
+        IsEmpty (K.Tetrahedron γ.toTriangle β.toTriangle τ2 τ3)) := by
+  refine ⟨⟨TrackCriterion.hornTetrahedron K γ τ2 τ3⟩, fun h => ?_, fun h => ?_⟩
+  · exact (VerticalClasses.equal_iff_path3 _ _ _).1
+      ((TrackCriterion.nonempty_tetrahedron_iff_hornTrack K).1 h)
+  · refine ⟨fun T => h.false (Classical.choice ?_)⟩
+    exact (VerticalClasses.equal_iff_path3 _ _ _).1
+      ((TrackCriterion.nonempty_tetrahedron_iff_hornTrack K).1 ⟨T⟩)
+
+/-- **The mixed recipe tracks agree**: the track read off from the mixed faces `d₀, d₂, d₃` is
+joined by a `3`-cell to the recipe track `symmPath2 (associatorPath2 α γ δ)`. -/
+example (K : ChosenKan.{0}) (D : ChosenKan.MixedData K) :
+    Nonempty (K.toNKan.Path3 (TrackCriterion.hornTrack _
+      (K.toNKan.reflPath2 (K.toNKan.reflPath D.d))
+      (K.toNKan.whiskerRightPath2 (K.toNKan.whiskerLeftPath2 D.α D.η) D.δ).toTriangle
+      (K.toNKan.whiskerLeftWhiskerRightMidPath2 D.α D.η D.δ).toTriangle) D.track) :=
+  (VerticalClasses.equal_iff_path3 _ _ _).1 D.hornTrack_eq
+
+/-- **The pentagon front tracks agree**: the track read off from `d₀, d₂, d₃` is trivial. -/
+example (K : ChosenKan.{0}) (D : ChosenKan.PentagonData K) :
+    Nonempty (K.toNKan.Path3 (TrackCriterion.hornTrack _
+      (K.toNKan.reflPath2 (K.toNKan.reflPath D.e))
+      (K.toNKan.pentagonInnerRightFrontPath2 D.p D.q D.r D.s).toTriangle
+      (K.toNKan.reflPath2 (K.toNKan.compPath D.q (K.toNKan.compPath D.r D.s))).toTriangle)
+      (K.toNKan.reflPath2 (K.toNKan.compPath D.q (K.toNKan.compPath D.r D.s)))) :=
+  (VerticalClasses.equal_iff_path3 _ _ _).1 D.hornTrack_eq
+
+end Shapes
+
+/-! ### Bridges between the two representing-shape interfaces -/
+
+section Bridges
+
+open HigherLambdaModel.Lambda ChosenKan
+
+/-- Both raw representing shapes are isomorphic to the canonical ones and weakly contractible. -/
+example : Nonempty (MixedData.shape ≅ Shape.Mixed) ∧ Nonempty (PathData.shape ≅ Shape.Spine) ∧
+    WeaklyContractible MixedData.shape ∧ WeaklyContractible PathData.shape :=
+  ⟨⟨MixedData.shapeIso⟩, ⟨PathData.shapeIso⟩, MixedData.shape_weaklyContractible,
+    PathData.shape_weaklyContractible⟩
+
+/-- The raw classification factors through the canonical one along the isomorphism. -/
+example (X : SSet.{0}) (f : MixedData.shape ⟶ X) :
+    MixedData.equiv X f = MixedData.classify X (MixedData.shapeIso.inv ≫ f) :=
+  MixedData.equiv_eq_classify f
+
+/-- The fillers of `Shapes.lean` are natural fillers of the glued boundaries of
+`ShapeTetrahedra.lean`, and `mixedTetOf` / `pentagonCellOf` at them return those fillers. -/
+example (K : ChosenKan.{0}) (D : ChosenKan.MixedData K) (E : ChosenKan.PentagonData K) :
+    IsNaturalFiller mixedGlued mixedFillerOp ∧ IsNaturalFiller pentagonGlued pentagonFillerOp ∧
+      (mixedTetOf isNaturalFiller_mixedFillerOp K D).simplex =
+        (NaturalCoherence.MixedData.filler D.α D.η D.δ).simplex ∧
+      (pentagonCellOf isNaturalFiller_pentagonFillerOp K E).simplex =
+        (NaturalCoherence.PathData.filler E.p E.q E.r E.s).simplex :=
+  ⟨isNaturalFiller_mixedFillerOp, isNaturalFiller_pentagonFillerOp, mixedTetOf_fillerOp K D,
+    pentagonCellOf_fillerOp K E⟩
+
+/-- The `_simplex_` recipe lemmas are literally the canonical ones. -/
+example : @NKan.Hom.transPath2_simplex_map = @NKan.Hom.transPath2_map := rfl
+example : @NKan.Hom.invPath_simplex_map = @NKan.Hom.invPath_map := rfl
+example : @NKan.Hom.rightInverseTriangle_simplex_map = @NKan.Hom.rightInverseTriangle_map := rfl
+
+end Bridges
+
+/-! ### `K(ℤ, 2)`: unequal tracks and `π₂` of the carrier -/
+
+section KZ2
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.ExtensionalKan
+open scoped Topology
+
+/-- `KZ2` is a Kan complex (Mathlib sense). -/
+example : KanComplex KZ2.{0} := inferInstance
+
+/-- An explicit unequal pair of parallel `2`-tracks at the vertex of `KZ2Kan`. -/
+example : IsEmpty (KZ2Kan.Path3 (KZ2Kan.reflPath2 (KZ2Kan.reflPath KZ2Kan.vertex))
+    (KZ2Kan.mkPath2 _ _ 1)) :=
+  KZ2Kan.isEmpty_path3_reflPath2_one _
+
+/-- `Path3` existence is equality of the carried integers. -/
+example (p q : KZ2Kan.PathSpace KZ2Kan.vertex KZ2Kan.vertex) (m n : ℤ) :
+    Nonempty (KZ2Kan.Path3 (KZ2Kan.mkPath2 p q m) (KZ2Kan.mkPath2 p q n)) ↔ m = n := by
+  rw [KZ2Kan.nonempty_path3_iff, KZ2Kan.val_mkPath2, KZ2Kan.val_mkPath2]
+
+/-- Mathlib's `π_ 2` of the carrier is `ℤ`, as a group, and is nontrivial. -/
+noncomputable example : π_ 2 _ (KZ2Kan.toSimplicialSet.realizedVertex KZ2Kan.vertex) ≃*
+    Multiplicative ℤ :=
+  KZ2Kan.pi2MulEquivInt _
+
+example : Nontrivial (π_ 2 _ (KZ2Kan.toSimplicialSet.realizedVertex KZ2Kan.vertex)) :=
+  KZ2Kan.nontrivial_pi2 _
+
+/-- The `π₂`-difference of the unequal pair is `1 ∈ ℤ`, in particular not the identity. -/
+example : KZ2Kan.pi2EquivInt KZ2Kan.vertex
+    (KZ2Kan.trackDiffPi2
+      (VerticalClasses.ofPath2 KZ2Kan (KZ2Kan.mkPath2 (KZ2Kan.reflPath KZ2Kan.vertex) _ 1))
+      (VerticalClasses.ofPath2 KZ2Kan (KZ2Kan.reflPath2 (KZ2Kan.reflPath KZ2Kan.vertex)))) =
+    1 := by
+  rw [KZ2Kan.pi2EquivInt_trackDiffPi2, KZ2Kan.trackVal_ofPath2, KZ2Kan.trackVal_ofPath2,
+    KZ2Kan.val_mkPath2, KZ2Kan.val_reflPath2]
+  rfl
+
+/-- The negative decorated-route test of `EqualDurationUnitalDecoratedTests` holds
+unconditionally in `KZ2Kan`. -/
+example : IsEmpty (KZ2Kan.Path3
+    (EqualDuration.Unital.selectedDecorated
+      (EqualDuration.Unital.Tests.withLoop
+        (KZ2Kan.mkPath2 (KZ2Kan.reflPath KZ2Kan.vertex) (KZ2Kan.reflPath KZ2Kan.vertex) 1)))
+    (EqualDuration.Unital.selectedDecorated
+      (EqualDuration.Unital.Tests.withoutLoop (KZ2Kan.reflPath KZ2Kan.vertex)))) :=
+  EqualDuration.Unital.Tests.loop_no_path3 _ (KZ2Kan.classOf_realizedPath2_ne _ one_ne_zero)
+
+end KZ2
+
+section KA2
+
+open HigherLambdaModel.Lambda.ExtensionalKan
+open scoped Topology
+
+/-- `K(A, 2)` for `A = ZMod 2` (with `2`-torsion) is a Kan complex. -/
+example : KanComplex (KA2.{0} (ZMod 2)) := inferInstance
+
+/-- `Path3` existence is equality of labels, for any `A`. -/
+example (A : Type) [AddCommGroup A] (p q : (KA2Kan A).PathSpace (KA2Kan.vertex A) (KA2Kan.vertex A))
+    (m n : A) :
+    Nonempty ((KA2Kan A).Path3 (KA2Kan.mkPath2 p q m) (KA2Kan.mkPath2 p q n)) ↔ m = n := by
+  rw [KA2Kan.nonempty_path3_iff, KA2Kan.val_mkPath2, KA2Kan.val_mkPath2]
+
+/-- `π₂` of the carrier of `K(ZMod 2, 2)` is `ZMod 2`, as a group. -/
+noncomputable example : π_ 2 _ ((KA2Kan (ZMod 2)).toSimplicialSet.realizedVertex
+    (KA2Kan.vertex (ZMod 2))) ≃* Multiplicative (ZMod 2) :=
+  KA2Kan.pi2MulEquiv _
+
+/-- An unequal pair with a `2`-torsion label. -/
+example : IsEmpty ((KA2Kan (ZMod 2)).Path3
+    ((KA2Kan (ZMod 2)).reflPath2 ((KA2Kan (ZMod 2)).reflPath (KA2Kan.vertex _)))
+    (KA2Kan.mkPath2 _ _ (1 : ZMod 2))) :=
+  KA2Kan.isEmpty_path3_reflPath2 _ one_ne_zero
+
+/-- The specialization to `ℤ` is `KZ2`, and its `π₂` isomorphism is the `KZ2Kan` one. -/
+example : KA2Kan ℤ = KZ2Kan := KA2Kan.int_eq
+example (a : KZ2Kan.Obj) : KA2Kan.pi2MulEquiv (A := ℤ) a = KZ2Kan.pi2MulEquivInt a :=
+  KA2Kan.pi2MulEquiv_int a
+
+end KA2
+
+section GNerveProduct
+
+open HigherLambdaModel.Lambda.ExtensionalKan GAKan
+
+/-- The product is a Kan complex for a nonabelian group. -/
+example : KanComplex (GA (Equiv.Perm (Fin 3)) ℤ) := inferInstance
+
+/-- For an arbitrary `b`, the chosen comparison triangle of `g, h` carries `b g h`, and the
+associator carries `δb`. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) {u v w x : (GAKan b).Obj}
+    (p : (GAKan b).PathSpace u v) (q : (GAKan b).PathSpace v w) (r : (GAKan b).PathSpace w x) :
+    lab b ((GAKan b).associatorPath2 p q r).simplex =
+      b (gv b q.simplex) (gv b r.simplex) - b (gv b p.simplex * gv b q.simplex) (gv b r.simplex) +
+        b (gv b p.simplex) (gv b q.simplex * gv b r.simplex) -
+          b (gv b p.simplex) (gv b q.simplex) :=
+  lab_associatorPath2 p q r
+
+/-- The integer example: the associator at `(1, 1, 1)` carries `2`. -/
+example : lab Example.b ((Example.K).associatorPath2 (Example.edge 1) (Example.edge 1)
+    (Example.edge 1)).simplex = 2 :=
+  Example.lab_associator_one
+
+end GNerveProduct
+
+section SemanticLambda
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.ExtensionalKan NaturalCoherence.Lambda
+open HigherLambdaModel.Lambda.Term
+
+/-- A full retract on `ℕ` is impossible (it would make `ℕ` a singleton). -/
+example (R : FullRetract ℕ) : False := by
+  haveI := R.subsingleton
+  exact absurd (Subsingleton.elim (0 : ℕ) 1) (by decide)
+
+/-- Converse: `Unit` carries a full extensional retract; `Bool` carries none. -/
+example : Nonempty (FullExtRetract Unit) := (nonempty_fullExtRetract_iff Unit).2 ⟨inferInstance⟩
+example : ¬ Nonempty (FullRetract Bool) := fun h => by
+  obtain ⟨u⟩ := (nonempty_fullRetract_iff Bool).1 h
+  exact absurd (u.uniq true ▸ u.uniq false ▸ rfl : true = false) (by decide)
+
+/-- Every reflexive Kan complex has exactly one object; the point is extensional. -/
+example (K : ReflexiveKanComplex) : Nonempty (Unique K.Obj) := ⟨reflexiveObjUnique K⟩
+example : ∃ E : ExtensionalKanComplex, E.toKanComplex = pointKan :=
+  (exists_extensional_iff pointKan).2 ⟨inferInstance⟩
+
+/-- The repository's `M[N]` is the clean β-instantiation. -/
+example (M N : Term) : M[N] = inst (cons N var) M := subst0_eq_inst N M
+
+/-- Church–Rosser and separation, for the repository's relations. -/
+example (M N : Term) (h : BetaEtaConv M N) : ∃ P, BetaEtaClosure M P ∧ BetaEtaClosure N P :=
+  church_rosser h
+example : ¬ BetaEtaConv Term.tru Term.fls := tru_not_conv_fls
+example : ¬ BetaEtaConv Term.I Term.K := I_not_conv_K
+example : ¬ BetaEtaConv Term.zero Term.one := zero_not_conv_one
+
+/-- A concrete common reduct: `I K` and `K` meet at `K`. -/
+example : ∃ P, BetaEtaClosure (Term.app Term.I Term.K) P ∧ BetaEtaClosure Term.K P := by
+  have h : BetaEtaConv (Term.app Term.I Term.K) Term.K :=
+    BetaEtaConv.step (BetaEtaStep.beta (BetaStep.beta (var 0) Term.K)) (BetaEtaConv.refl _)
+  exact church_rosser h
+
+/-- The full semantics identifies `tru` and `fls` (here in the point), which are not
+convertible; completeness fails. -/
+example : TheoryEq pointExtensional Term.tru Term.fls ∧ ¬ BetaEtaConv Term.tru Term.fls :=
+  full_not_separating _
+example : ¬ ∀ M N : Term, TheoryEq pointExtensional M N → BetaEtaConv M N :=
+  full_not_complete _
+
+/-- Lawvere, and the conditional order obstruction for the path order of a Kan complex. -/
+example {X : Type} (R : AdmRetract X) (g : X → X) (hg : R.Adm fun x => g (R.ev x x)) :
+    ∃ x, g x = x := R.lawvere g hg
+example (K : KanComplex) (R : OrderedAdmRetract K.Obj) (h : R.le = pathRel K) :
+    Subsingleton K.Obj := kan_pathRel_collapse K R h
+example : ¬ ∀ f, constRetract.Adm f := constRetract_not_forall_adm
+
+/-- Restricted models: β-soundness for the repository's `BetaStep` in any model, βη-soundness
+in extensional ones, and the full instance is the repository's `interpret`. -/
+example {X : Type} (𝓜 : AdmLambdaModel X) (M N : Term) (ρ : ℕ → X) :
+    𝓜.den (Term.app (Term.lam M) N) ρ = 𝓜.den (M[N]) ρ :=
+  𝓜.betaStep_sound (BetaStep.beta M N) ρ
+example {X : Type} (𝓜 : ExtAdmLambdaModel X) (M N : Term) (h : BetaEtaConv M N)
+    (ρ : ℕ → X) : 𝓜.den M ρ = 𝓜.den N ρ := 𝓜.conv_sound h ρ
+example (K : ReflexiveKanComplex) (M : Term) (ρ : ℕ → K.Obj) :
+    (fullModel K).den M ρ = interpret K ρ M := den_fullModel K M ρ
+
+/-- The βη term model is complete and separating, and its admissible class is proper. -/
+example (M N : Term) :
+    termModel.den M generic = termModel.den N generic ↔ BetaEtaConv M N :=
+  termModel_complete M N
+example : termModel.den Term.tru generic ≠ termModel.den Term.fls generic :=
+  termModel_separates generic
+example : termModel.den (Term.app Term.I Term.K) generic = termModel.den Term.K generic :=
+  (termModel_complete _ _).2
+    (BetaEtaConv.step (BetaEtaStep.beta (BetaStep.beta (var 0) Term.K)) (BetaEtaConv.refl _))
+example : ¬ ∀ f, termModel.Adm f := termModel_not_forall_adm
+
+end SemanticLambda
+
+end NaturalCoherence.Tests
