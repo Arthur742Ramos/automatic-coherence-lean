@@ -1484,6 +1484,9 @@ Scope and limits.
   for decorated fillers (`homEquiv`) and the anodyne, monic unit. Still open: the native form of
   the universal property for arbitrary native Kan complexes, and the natural-filling and fixed
   pointed-origin statements for native choices built on top of it.
+- **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
+  are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
+  `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)
