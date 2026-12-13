@@ -1,0 +1,329 @@
+import NaturalCoherence.SingularRelHomotopyEq
+import NaturalCoherence.HopfBundle
+import NaturalCoherence.CircleWinding
+import NaturalCoherence.SphereLowHomotopy
+
+/-!
+# `π₂ (Sing S²) ≃ ℤ` through the Hopf fibration
+
+`S² = Sph 1 ⊆ ℝ³`, `S³ = Sph 2 ⊆ ℝ⁴` and `Sing S² = TopCat.toSSet.obj (SphT 1)` as in
+`ActualSpheres.lean`. Fix a frame `b` (an orthonormal basis of `ℝ³`) with base point `b 0`, and the
+Hopf fibration `hopfS b : S³ → S²` of `HopfBundle.lean`, whose fibre over `b 0` is the circle
+`C = {v₂ = v₃ = 0}`.
+
+## The invariant
+
+A pointed `2`-simplex `f` of `Sing S²` at `b 0` is a map `Δ² → S²` sending `∂Δ²` to `b 0`. It lifts
+to `L : Δ² → S³` (`HopfBundle.exists_lift`, along the straight-line contraction of `Δ²` to its
+vertex `0`), and `L` sends `∂Δ²` into `C`. The **degree** `deg b f` is the winding number of the
+circle loop `s ↦ L (β s) ∈ C ≅ Circle`, where `β : I → ∂Δ²` runs around the boundary
+`0 → 1 → 2 → 0` (`bdLoop`).
+
+* `angle_loopC_eq_of_lift`: the angle does not depend on the lift (two lifts differ by a circle
+  valued function on `Δ²`, whose boundary loop is null).
+* `deg_eq_of_homotopyRel`: homotopic maps relative to `∂Δ²` have the same degree (lift the
+  homotopy on `I × Δ²`; the boundary loops are freely homotopic in `C`).
+-/
+
+open CategoryTheory Simplicial SSet TopCat Convexity
+open scoped unitInterval
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace NaturalCoherence
+
+namespace SphereTwoPi
+
+open SphereQuotient SingularRelHomotopy SingularLoops IntervalExample HopfBundle CircleWinding
+  ActualSpheres Geometric
+
+/-- The topological `2`-simplex. -/
+abbrev D2 := StdSimplex ℝ (Fin 3)
+
+/-- The vertex `0`. -/
+def v0 : D2 := .single 0
+
+lemma v0_mem_boundary : v0 ∈ boundarySet 2 := ⟨1, by simp [v0, StdSimplex.single]⟩
+
+/-! ### The contraction of `Δ²` to the vertex `0` -/
+
+/-- The point `(1 - s) v₀ + s x`. -/
+def ctr (s : I) (x : D2) : D2 :=
+  ofFun (fun i => (1 - (s : ℝ)) * v0.weights i + s * x.weights i)
+    (fun i => add_nonneg (mul_nonneg (sub_nonneg.2 s.2.2) (weights_nonneg' _ _))
+      (mul_nonneg s.2.1 (weights_nonneg' _ _)))
+    (by rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, sum_weights, sum_weights]
+        ring)
+
+lemma ctr_zero (x : D2) : ctr 0 x = v0 := by ext i; simp [ctr]
+
+lemma ctr_one (x : D2) : ctr 1 x = x := by ext i; simp [ctr]
+
+lemma ctr_v0 (s : I) : ctr s v0 = v0 := by ext i; simp [ctr]; ring
+
+lemma continuous_ctr : Continuous fun p : I × D2 => ctr p.1 p.2 := by
+  refine continuous_into fun i => ?_
+  change Continuous fun p : I × D2 => (1 - (p.1 : ℝ)) * v0.weights i + p.1 * p.2.weights i
+  exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul continuous_const).add
+    ((continuous_subtype_val.comp continuous_fst).mul ((continuous_w i).comp continuous_snd))
+
+/-- The contraction `I × Δ² → Δ²`. -/
+def ctrC : C(I × D2, D2) := ⟨fun p => ctr p.1 p.2, continuous_ctr⟩
+
+/-- The contraction of `I × Δ²` to `(0, v₀)`. -/
+def ctrP : C(I × (I × D2), I × D2) :=
+  ⟨fun p => (⟨(p.1 : ℝ) * p.2.1, unitInterval.mul_mem p.1.2 p.2.1.2⟩, ctr p.1 p.2.2),
+    (((continuous_subtype_val.comp continuous_fst).mul
+      (continuous_subtype_val.comp (continuous_fst.comp continuous_snd))).subtype_mk _).prodMk
+      (continuous_ctr.comp (continuous_fst.prodMk (continuous_snd.comp continuous_snd)))⟩
+
+/-! ### The boundary loop -/
+
+/-- The edge `0 → 1`. -/
+def e01 : Path v0 (.single 1) where
+  toFun s := StdSimplex.map (Fin.succAbove 2) (seg s)
+  continuous_toFun := (StdSimplex.continuous_map ℝ (Fin.succAbove (2 : Fin 3))).comp continuous_seg
+  source' := by rw [seg_zero, StdSimplex.map_single]; rfl
+  target' := by rw [seg_one, StdSimplex.map_single]; rfl
+
+/-- The edge `1 → 2`. -/
+def e12 : Path (.single 1 : D2) (.single 2) where
+  toFun s := StdSimplex.map (Fin.succAbove 0) (seg s)
+  continuous_toFun := (StdSimplex.continuous_map ℝ (Fin.succAbove (0 : Fin 3))).comp continuous_seg
+  source' := by rw [seg_zero, StdSimplex.map_single]; rfl
+  target' := by rw [seg_one, StdSimplex.map_single]; rfl
+
+/-- The edge `2 → 0`. -/
+def e20 : Path (.single 2 : D2) v0 where
+  toFun s := StdSimplex.map (Fin.succAbove 1) (seg (σ s))
+  continuous_toFun := (StdSimplex.continuous_map ℝ (Fin.succAbove (1 : Fin 3))).comp (continuous_seg.comp unitInterval.continuous_symm)
+  source' := by rw [unitInterval.symm_zero, seg_one, StdSimplex.map_single]; rfl
+  target' := by rw [unitInterval.symm_one, seg_zero, StdSimplex.map_single]; rfl
+
+/-- **The boundary loop** `β` of `Δ²`, `0 → 1 → 2 → 0`. -/
+def bdLoop : Path v0 v0 := e01.trans (e12.trans e20)
+
+lemma e01_mem (s : I) : e01 s ∈ boundarySet 2 := map_mem_boundarySet _ _
+lemma e12_mem (s : I) : e12 s ∈ boundarySet 2 := map_mem_boundarySet _ _
+lemma e20_mem (s : I) : e20 s ∈ boundarySet 2 := map_mem_boundarySet _ _
+
+lemma e1220_mem (s : I) : (e12.trans e20) s ∈ boundarySet 2 := by
+  rw [Path.trans_apply]; split_ifs
+  · exact e12_mem _
+  · exact e20_mem _
+
+lemma bdLoop_mem (s : I) : bdLoop s ∈ boundarySet 2 := by
+  rw [bdLoop, Path.trans_apply]; split_ifs
+  · exact e01_mem _
+  · exact e1220_mem _
+
+/-! ### Circle loops of lifts -/
+
+lemma continuous_toCirc {X : Type*} [TopologicalSpace X] {F : X → E 2} (hF : Continuous F)
+    (h : ∀ x, F x 0 ^ 2 + F x 1 ^ 2 = 1) : Continuous fun x => toCirc (F x) (h x) := by
+  refine Continuous.subtype_mk ?_ _
+  refine (Complex.equivRealProdCLM.symm.continuous.comp
+    (((continuous_coord4 0).comp hF).prodMk ((continuous_coord4 1).comp hF))).congr fun x => ?_
+  apply Complex.ext <;> simp
+
+lemma toCirc_congr {v w : E 2} (h : v = w) (hv : v 0 ^ 2 + v 1 ^ 2 = 1)
+    (hw : w 0 ^ 2 + w 1 ^ 2 = 1) : toCirc v hv = toCirc w hw := by
+  subst h; rfl
+
+variable (b : OrthonormalBasis (Fin 3) ℝ (E 1))
+
+/-- `L` sends the boundary of `Δ²` into the base fibre. -/
+def IsFib (L : C(D2, Sph 2)) : Prop := ∀ x ∈ boundarySet 2, hopfS b (L x) = base b
+
+/-- The circle coordinate of a lift at a boundary point. -/
+def circAt {L : C(D2, Sph 2)} (hL : IsFib b L) (x : D2) (hx : x ∈ boundarySet 2) : Circle :=
+  toCirc (L x) (fiber_norm b (hL x hx))
+
+@[simp] lemma coe_circAt {L : C(D2, Sph 2)} (hL : IsFib b L) (x : D2) (hx : x ∈ boundarySet 2) :
+    (circAt b hL x hx : ℂ) = ⟨(L x : E 2) 0, (L x : E 2) 1⟩ := rfl
+
+/-- The circle path of a lift along a path in the boundary. -/
+def edgeC {L : C(D2, Sph 2)} (hL : IsFib b L) (e : C(I, D2)) (he : ∀ s, e s ∈ boundarySet 2) :
+    C(I, Circle) :=
+  ⟨fun s => circAt b hL (e s) (he s),
+    continuous_toCirc (continuous_subtype_val.comp (L.continuous.comp e.continuous)) _⟩
+
+@[simp] lemma edgeC_apply {L : C(D2, Sph 2)} (hL : IsFib b L) (e : C(I, D2))
+    (he : ∀ s, e s ∈ boundarySet 2) (s : I) : edgeC b hL e he s = circAt b hL (e s) (he s) := rfl
+
+/-- **The boundary circle loop** of a lift. -/
+def loopC {L : C(D2, Sph 2)} (hL : IsFib b L) : C(I, Circle) :=
+  edgeC b hL bdLoop.toContinuousMap bdLoop_mem
+
+lemma loopC_closed {L : C(D2, Sph 2)} (hL : IsFib b L) : loopC b hL 0 = loopC b hL 1 := by
+  apply Circle.ext
+  simp [loopC]
+
+/-- The angle of the boundary loop is the sum of the angles along the three edges. -/
+lemma angle_loopC {L : C(D2, Sph 2)} (hL : IsFib b L) :
+    angle (loopC b hL) = angle (edgeC b hL e01.toContinuousMap e01_mem) +
+      angle (edgeC b hL e12.toContinuousMap e12_mem) +
+        angle (edgeC b hL e20.toContinuousMap e20_mem) := by
+  have h1 : angle (loopC b hL) = angle (edgeC b hL e01.toContinuousMap e01_mem) +
+      angle (edgeC b hL (e12.trans e20).toContinuousMap e1220_mem) := by
+    refine angle_eq_add_of_trans _ _ _ (Circle.ext (by simp)) fun s => ?_
+    rw [Path.trans_apply]
+    split_ifs with hs
+    · have hpt : bdLoop s = e01 ⟨2 * s, (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨s.2.1, hs⟩⟩ := by
+        rw [bdLoop, Path.trans_apply, dite_eq_left hs]
+      exact toCirc_congr (congrArg (fun x => ((L x : Sph 2) : E 2)) hpt)
+        (fiber_norm b (hL _ (bdLoop_mem s))) (fiber_norm b (hL _ (e01_mem _)))
+    · have hpt : bdLoop s = (e12.trans e20) ⟨2 * s - 1,
+          unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 hs).le, s.2.2⟩⟩ := by
+        rw [bdLoop, Path.trans_apply, dite_eq_right hs]
+      exact toCirc_congr (congrArg (fun x => ((L x : Sph 2) : E 2)) hpt)
+        (fiber_norm b (hL _ (bdLoop_mem s))) (fiber_norm b (hL _ (e1220_mem _)))
+  have h2 : angle (edgeC b hL (e12.trans e20).toContinuousMap e1220_mem) =
+      angle (edgeC b hL e12.toContinuousMap e12_mem) +
+        angle (edgeC b hL e20.toContinuousMap e20_mem) := by
+    refine angle_eq_add_of_trans _ _ _ (Circle.ext (by simp)) fun s => ?_
+    rw [Path.trans_apply]
+    split_ifs with hs
+    · have hpt : (e12.trans e20) s =
+          e12 ⟨2 * s, (unitInterval.mul_pos_mem_iff zero_lt_two).2 ⟨s.2.1, hs⟩⟩ := by
+        rw [Path.trans_apply, dite_eq_left hs]
+      exact toCirc_congr (congrArg (fun x => ((L x : Sph 2) : E 2)) hpt)
+        (fiber_norm b (hL _ (e1220_mem s))) (fiber_norm b (hL _ (e12_mem _)))
+    · have hpt : (e12.trans e20) s = e20 ⟨2 * s - 1,
+          unitInterval.two_mul_sub_one_mem_iff.2 ⟨(not_le.1 hs).le, s.2.2⟩⟩ := by
+        rw [Path.trans_apply, dite_eq_right hs]
+      exact toCirc_congr (congrArg (fun x => ((L x : Sph 2) : E 2)) hpt)
+        (fiber_norm b (hL _ (e1220_mem s))) (fiber_norm b (hL _ (e20_mem _)))
+  rw [h1, h2, add_assoc]
+
+/-- A circle valued map on `Δ²` has a null boundary loop. -/
+lemma angle_bd_eq_zero (u : C(D2, Circle)) :
+    angle (u.comp bdLoop.toContinuousMap) = 0 := by
+  let Γ : C(I × I, Circle) := ⟨fun p => u (ctr (σ p.1) (bdLoop p.2)),
+    u.continuous.comp (continuous_ctr.comp ((unitInterval.continuous_symm.comp continuous_fst).prodMk
+      (bdLoop.continuous.comp continuous_snd)))⟩
+  have h := angle_eq_zero_of_homotopy_const Γ (fun t => by simp [Γ]) (u v0)
+    (fun s => by simp [Γ, ctr_zero])
+  rw [← h]
+  exact angle_congr fun s => by simp [Γ, ctr_one]
+
+/-- **The angle of the boundary loop does not depend on the lift.** -/
+theorem angle_loopC_eq_of_lift {L L' : C(D2, Sph 2)} (hL : IsFib b L) (hL' : IsFib b L')
+    (h : ∀ x, hopfS b (L x) = hopfS b (L' x)) : angle (loopC b hL) = angle (loopC b hL') := by
+  have hR : ∀ x, hopfR (L' x : E 2) = hopfR (L x) := fun x => by
+    have := congrArg Subtype.val (h x)
+    simp only [coe_hopfS, hopf] at this
+    exact (b.repr.symm.injective this).symm
+  have key := fun x => eq_phase_of_hopfR_eq (mem_sphere_zero_iff_norm.1 (L x).2)
+    (mem_sphere_zero_iff_norm.1 (L' x).2) (hR x)
+  have hmem : ∀ x, herm (L x : E 2) (L' x) ∈ Submonoid.unitSphere ℂ := fun x => by
+    rw [Submonoid.unitSphere, Submonoid.mem_mk, Subsemigroup.mem_mk, mem_sphere_zero_iff_norm,
+      Complex.norm_def, (key x).2, Real.sqrt_one]
+  let u : C(D2, Circle) := ⟨fun x => ⟨herm (L x) (L' x), hmem x⟩,
+    (continuous_herm.comp ((continuous_subtype_val.comp L.continuous).prodMk
+      (continuous_subtype_val.comp L'.continuous))).subtype_mk hmem⟩
+  have hu : ∀ x, (u x : ℂ) = herm (L x) (L' x) := fun _ => rfl
+  have hprod : loopC b hL' = pmul (u.comp bdLoop.toContinuousMap) (loopC b hL) := by
+    ext1 s
+    apply Circle.ext
+    have k := (key (bdLoop.toContinuousMap s)).1
+    have k0 := congrArg (fun v : E 2 => v 0) k
+    have k1 := congrArg (fun v : E 2 => v 1) k
+    simp only [phase, mk4_0, mk4_1] at k0 k1
+    apply Complex.ext
+    · simp only [loopC, edgeC_apply, coe_circAt, pmul_apply, Circle.coe_mul,
+        ContinuousMap.comp_apply, hu, Complex.mul_re]
+      exact k0
+    · simp only [loopC, edgeC_apply, coe_circAt, pmul_apply, Circle.coe_mul,
+        ContinuousMap.comp_apply, hu, Complex.mul_im]
+      rw [k1]
+  rw [hprod, angle_pmul, angle_bd_eq_zero, zero_add]
+
+/-! ### The degree of a pointed `2`-simplex of `Sing S²` -/
+
+variable {b}
+
+/-- Pointed `2`-simplices of `Sing S²` at the base point of the frame. -/
+abbrev Pt2 (b : OrthonormalBasis (Fin 3) ℝ (E 1)) :=
+  (toSSet.obj (SphT 1)).PtSimplex 2 (pt (base b))
+
+lemma cont_bd (f : Pt2 b) {x : D2} (hx : x ∈ boundarySet 2) : cont f.map x = base b :=
+  cont_ptSimplex_of_mem_boundary f hx
+
+lemma isFib_of_lift (f : Pt2 b) {L : C(D2, Sph 2)} (hL : ∀ x, hopfS b (L x) = cont f.map x) :
+    IsFib b L := fun x hx => (hL x).trans (cont_bd f hx)
+
+lemma exists_lift_simplex (f : Pt2 b) :
+    ∃ L : C(D2, Sph 2), (∀ x, hopfS b (L x) = cont f.map x) ∧ L v0 = e4S :=
+  exists_lift b ctrC v0 ctr_zero ctr_one ctr_v0 (cont f.map) e4S
+    (by rw [hopfS_e4S]; exact (cont_bd f v0_mem_boundary).symm)
+
+/-- A chosen lift of a pointed `2`-simplex through the Hopf fibration. -/
+def liftOf (f : Pt2 b) : C(D2, Sph 2) := (exists_lift_simplex f).choose
+
+lemma liftOf_spec (f : Pt2 b) (x : D2) : hopfS b (liftOf f x) = cont f.map x :=
+  (exists_lift_simplex f).choose_spec.1 x
+
+/-- **The degree** of a pointed `2`-simplex of `Sing S²`: the winding number of the boundary
+loop of a lift through the Hopf fibration. -/
+def deg (f : Pt2 b) : ℤ := wind (loopC b (isFib_of_lift f (liftOf_spec f)))
+
+lemma angle_eq_of_lift (f : Pt2 b) {L : C(D2, Sph 2)} (hL : ∀ x, hopfS b (L x) = cont f.map x) :
+    angle (loopC b (isFib_of_lift f hL)) = angle (loopC b (isFib_of_lift f (liftOf_spec f))) :=
+  angle_loopC_eq_of_lift b _ _ fun x => (hL x).trans (liftOf_spec f x).symm
+
+/-- The degree can be computed from **any** lift. -/
+lemma deg_eq_of_lift (f : Pt2 b) {L : C(D2, Sph 2)} (hL : ∀ x, hopfS b (L x) = cont f.map x) :
+    deg f = wind (loopC b (isFib_of_lift f hL)) := by
+  rw [deg, wind, wind, angle_eq_of_lift f hL]
+
+lemma angle_eq_deg (f : Pt2 b) {L : C(D2, Sph 2)} (hL : ∀ x, hopfS b (L x) = cont f.map x) :
+    angle (loopC b (isFib_of_lift f hL)) = deg f * (2 * Real.pi) := by
+  rw [deg_eq_of_lift f hL]
+  exact angle_eq_wind (loopC_closed b _)
+
+/-- **Homotopy invariance**: maps homotopic relative to `∂Δ²` have the same degree. -/
+theorem deg_eq_of_homotopyRel {f g : Pt2 b}
+    (F : (cont f.map).HomotopyRel (cont g.map) (boundarySet 2)) : deg f = deg g := by
+  have hF : ∀ t x, x ∈ boundarySet 2 → F (t, x) = base b := fun t x hx =>
+    (F.eq_fst t hx).trans (cont_bd f hx)
+  obtain ⟨H, hH, -⟩ := exists_lift b ctrP ((0 : I), v0)
+    (fun p => Prod.ext (Subtype.ext (by simp [ctrP])) (ctr_zero _))
+    (fun p => Prod.ext (Subtype.ext (by simp [ctrP])) (ctr_one _))
+    (fun s => Prod.ext (Subtype.ext (by simp [ctrP])) (ctr_v0 _))
+    F.toContinuousMap e4S
+    (by rw [hopfS_e4S]; exact (hF 0 v0 v0_mem_boundary).symm)
+  let L0 : C(D2, Sph 2) := H.comp ⟨fun x => ((0 : I), x), by fun_prop⟩
+  let L1 : C(D2, Sph 2) := H.comp ⟨fun x => ((1 : I), x), by fun_prop⟩
+  have hL0 : ∀ x, hopfS b (L0 x) = cont f.map x := fun x => (hH (0, x)).trans (F.apply_zero x)
+  have hL1 : ∀ x, hopfS b (L1 x) = cont g.map x := fun x => (hH (1, x)).trans (F.apply_one x)
+  have hfib : ∀ p : I × I, hopfS b (H (p.1, bdLoop p.2)) = base b := fun p =>
+    (hH _).trans (hF _ _ (bdLoop_mem _))
+  let Γ : C(I × I, Circle) := ⟨fun p => toCirc (H (p.1, bdLoop p.2)) (fiber_norm b (hfib p)),
+    continuous_toCirc (continuous_subtype_val.comp (H.continuous.comp
+      (continuous_fst.prodMk (bdLoop.continuous.comp continuous_snd)))) _⟩
+  have hΓ := angle_eq_of_homotopy Γ (fun t => Circle.ext (by simp [Γ]))
+  have e0 : angle (slice Γ 0) = angle (loopC b (isFib_of_lift f hL0)) :=
+    angle_congr fun s => Circle.ext (by simp [Γ, loopC, L0])
+  have e1 : angle (slice Γ 1) = angle (loopC b (isFib_of_lift g hL1)) :=
+    angle_congr fun s => Circle.ext (by simp [Γ, loopC, L1])
+  rw [deg_eq_of_lift f hL0, deg_eq_of_lift g hL1, wind, wind, ← e0, ← e1, hΓ]
+
+/-- The degree is constant on homotopy classes. -/
+theorem deg_eq_of_mk_eq {f g : Pt2 b} (h : HomotopyClasses.mk f = HomotopyClasses.mk g) :
+    deg f = deg g := by
+  obtain ⟨F⟩ := homotopyClasses_mk_eq_mk_iff.1 h
+  exact deg_eq_of_homotopyRel F
+
+variable (b) in
+/-- **The degree map** `π₂ (Sing S², b 0) → ℤ`. -/
+def degClass : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt (base b)) → ℤ :=
+  Quot.lift deg fun _ _ h => deg_eq_of_mk_eq (Quot.sound h)
+
+@[simp] lemma degClass_mk (f : Pt2 b) : degClass b (HomotopyClasses.mk f) = deg f := rfl
+
+end SphereTwoPi
+
+end NaturalCoherence
