@@ -1,8 +1,9 @@
 import NaturalCoherence.LambdaRouteWeights
 import NaturalCoherence.FaithfulWhisker
+import NaturalCoherence.CoinverseNaturality
 
 /-!
-# Axiom audit for STATUS sections 17-22 (fixed shells, native pentagon, gauge, route weights, faithful whiskering)
+# Axiom audit for STATUS sections 17-23 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -939,3 +940,51 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.nonempty_path3_of_whiskerLeft_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.nonempty_path3_of_whiskerLeft_trans
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvSimplex_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvSimplex_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvPath_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvPath_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInverseTriangleCandidate_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInverseTriangleCandidate_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvToInvPath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvToInvPath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInversePath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInversePath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.invPath_mapPath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.invPath_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvPath_mapPath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvPath_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.rightInversePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.rightInversePath2_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvToInvPath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvToInvPath2_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInversePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInversePath2_mapPath

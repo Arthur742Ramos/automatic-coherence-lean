@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-22, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-23, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -930,6 +930,23 @@ faithfully here. The repository's existing duration and cocycle results
 geometric realization; they were not checked against the manuscript's Appendix A and are not
 restated natively.
 
+### 23. Strict naturality of the coinverse and inverse recipes (`CoinverseNaturality.lean`)
+
+For every `F : NKan.Hom K L` (a simplicial map preserving the chosen fillers) and arbitrary image
+data `p'` with `p'.simplex = F.map 1 p.simplex` and matching endpoints:
+
+- `coinvSimplex_map`, `coinvPath_map` (the `Λ²₂` inverse), `leftInverseTriangleCandidate_map`,
+  `leftInverseCandidatePath2_map`.
+- **`coinvToInvPath2_map`**: the comparison `coinv p ⇒ inv p` (unitors, whiskerings, associator,
+  vertical composites). **`leftInversePath2_map`**: the left contraction `inv p · p ⇒ refl b`,
+  which is the counit used by `K.nativePathEquivalence` and by section 22.
+- `*_mapPath`: the same with image data `F.path p` (also for `invPath` and `rightInversePath2`,
+  whose map lemmas were already in `Recipes.lean`).
+- `map_tac` is extended with the unitor lemmas of `UnitalStructural.lean` and the inverse and
+  coinverse lemmas.
+- Tests: end of `FixedShellsTests.lean` (including the map induced by a morphism of chosen Kan
+  complexes). Audit: appended to `FixedShellsAudit.lean` (12 declarations).
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -948,8 +965,9 @@ restated natively.
   for `n ≥ 2` and the action of `π₁` are also absent.
 - **Fixed-recipe boundaries.** Two boundaries are treated: the mixed-whiskering normalized
   boundary and the inner-right pentagon front 3-cell. Preservation is proved for the recipes
-  listed in sections 7–8, and (section 19) for the full explicit pentagon witness. Other recipes
-  of the native interface (e.g. the coinverse recipes) follow the same pattern but are not done.
+  listed in sections 7–8, (section 19) for the full explicit pentagon witness, and (section 23)
+  for the coinverse and inverse recipes. Recipes of the native interface that are not used by
+  these constructions (e.g. the interchange cells `interchangePrime*`) are not done.
 - **Spine versus Mathlib's spine.** `Shape.Spine` is an iterated pushout. `Spine.toStdSimplex`
   maps it to `Δ[4]` with the right edges, but it is not shown to be a monomorphism or to be
   isomorphic to a spine subcomplex of `Δ[4]`. Nothing above depends on this.

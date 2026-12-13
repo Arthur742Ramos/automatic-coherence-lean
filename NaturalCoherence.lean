@@ -34,3 +34,4 @@ import NaturalCoherence.FixedPentagonNaturality
 import NaturalCoherence.GNerveGauge
 import NaturalCoherence.LambdaRouteWeights
 import NaturalCoherence.FaithfulWhisker
+import NaturalCoherence.CoinverseNaturality
