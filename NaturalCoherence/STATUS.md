@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-26, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29 and 30, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -762,11 +762,9 @@ Not done in this section:
 - (Done in section 19: strict naturality of the downstream route
   `pentagonPath3OfBackComparisonReflPath3`, hence of `pentagonWitnessExplicit` and
   `frontSeedFS2Explicit`.) `pentagonTransportSecond_eq_output` is not stated.
-- Appendix A: faithful left (and right) whiskering is proved natively in section 22. Not
-  addressed: the transport of split durations and of the defect cocycle, and the comparison of
-  the manuscript's two specific back tracks. The manuscript is not in the repository and
-  the duration/cocycle material lives in the geometric-realization modules
-  (`EqualDuration*`, `NativeGeometricFillerTrees.lean`); no statement of it is formalized here.
+- Appendix A: faithful left (and right) whiskering is proved natively in section 22. The
+  split-duration transport, the normalized defect cocycle and the two back tracks are treated
+  geometrically in section 29; the gaps listed there remain.
 - The axiom lists in `FixedShellsAudit.lean` include `Classical.choice` for most declarations;
   it comes from proof automation, so the audit does not certify the absence of data-level choice.
   That `pentagonBackExplicit` contains none is checked only by its being a computable `def`.
@@ -1061,6 +1059,204 @@ strict universal extension, the anodyne unit of the *free* object, functorial na
 and the universal pointed-origin claim for native choices are not proved here.
 - Tests: section `Decorated` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`.
 
+### 28. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
+
+Homotopy analogue of `FullRetract.unique` (section 15), stated with Mathlib's mapping complex
+`X^X = (ihom X).obj X` (cartesian closed `SSet`), not with object-level functions.
+
+**Exact statement** (`HomotopyDiagonal.diagonal_contractible`): for a Kan complex `X` and a
+simplicial map `e : X ⟶ X^X` with `Function.Surjective (mapπ₀ e)`, there are a vertex `x` and
+a Mathlib `SSet.Homotopy (𝟙 X) (const x)` (a map `X ⊗ Δ[1] ⟶ X`). `diagonal_consequences` adds:
+`X` is a homotopy retract of `Δ[0]`, `X.IsConnected`, `WeaklyContractible X` and
+`IsContractibleKan X` (`X ⟶ *` lifts against all monomorphisms).
+
+Proof steps, each a separate declaration:
+1. `nonempty_of_surjective`: the component of `vtx (𝟙 X)` is hit, so `X` has a vertex.
+2. `subsetMap xa xb S`: for vertices `xa`, `xb` and `S ⊆ π₀ X`, the self-map
+   `X ⟶ disc (π₀ X) ⟶ X` through the discrete component object (`toDiscπ₀`, `discTo`);
+   `mapπ₀_subsetMap` computes it on components.
+3. `evalAt`, `evalAt_vtx`, `mapπ₀_eq_of_edge`, `actπ₀`: an edge of `X^X` evaluates to an edge of
+   `X` at every vertex, so components of `X^X` act on `π₀ X`. With two distinct components the
+   composite `π₀ X → Set (π₀ X)` would be surjective, contradicting
+   `Function.cantor_surjective` (`subsingleton_π₀_of_surjective`). Steps 1–3 need no Kan
+   hypothesis.
+4. Hence `π₀ (X^X)` is a subsingleton, `vtx (𝟙 X)` and `vtx (const x)` share a component
+   (`π₀_id_eq_const_of_surjective`), the Kan complex `X^X` (Mathlib instance) joins them by one
+   edge (`nonempty_edge_of_π₀_eq`), and an edge of `X^X` is a homotopy (`homotopyOfEdge`).
+
+Converse and retract forms:
+- `surjective_constMap`: if `X` is simplicially contractible (no Kan hypothesis), the
+  constant-map map `constMap X : X ⟶ X^X` (curry of `snd`) is surjective on components. So
+  `exists_surjective_iff_simpliciallyContractible` for Kan `X`.
+- `simpliciallyContractible_iff_isHomotopyRetractOfPoint` (Kan): a contraction is exactly a
+  homotopy retraction onto `Δ[0]`.
+- `HomotopyFullRetract X`: `ev : X ⟶ X^X`, `ab : X^X ⟶ X`, `SSet.Homotopy (ab ≫ ev) (𝟙 _)`.
+  `HomotopyFullRetract.contractible`; conversely `HomotopyFullRetract.ofContractible` contracts
+  `X^X` by postcomposition (`ihomMapHomotopy`, `ihom_map_const`). So
+  `nonempty_homotopyFullRetract_iff`: a Kan complex carries a homotopy full retract iff it is
+  simplicially contractible.
+
+Based-vertex subcomplex (`BasedSubcomplex.lean`, namespace `NaturalCoherence.Based`):
+- `basedSubcomplex y₀`: simplices of `Y` all of whose vertices are `y₀`.
+- `basedSubcomplex_kanComplex`: Kan when `Y` is. Horns `Λ[n + 2, i]` are filled in `Y`; every
+  vertex lies on a face `≠ i` (`exists_ne_ne`, `allAt_of_faces`). Horns `Λ[1, i]` are filled by
+  the degenerate edge inside the subcomplex (the filler in `Y` could have a new endpoint).
+- Vertex formula: `basedSubcomplex_vertex_unique` (exactly one vertex), hence connected.
+- Positive `π` bridge: `homotopyClassesEquiv y₀ n : HomotopyClasses (basedSubcomplex y₀) (n + 1)
+  (basePt y₀) ≃ HomotopyClasses Y (n + 1) y₀`, no Kan hypothesis (pointed simplices and the
+  `RelStruct₀` simplices relating them have all vertices at `y₀`).
+
+Geometric models (`GeometricExamples.lean`, all Mathlib singular sets `TopCat.toSSet.obj T`):
+- `kanComplex_toSSet`: every `Sing T` is Kan, from the repository's `TopCat.singular_kan` and
+  `TopCat.nnToSSetIso`. `basedSingular T t₀`, `basedSingular_kanComplex`,
+  `basedSingular_homotopyClassesEquiv`.
+- Empty: `not_surjective_empty` for `Sing ∅`; `simpliciallyContractible_ihom_of_isEmpty`
+  (mapping complexes out of a vertex-free simplicial set are contractible, so `(Sing ∅)^(Sing ∅)`
+  is, while `Sing ∅` is empty); `isEmpty_ihom_empty` (`Fun(A, Sing ∅)` has no vertex if `A` has
+  one).
+- Contractible spaces: `simpliciallyContractible_toSSet` for `ContractibleSpace T` (Mathlib's
+  `TopCat.Homotopy.toSSet`), `exists_surjective_of_contractibleSpace`, instances
+  `interval_exists_surjective` (`[0, 1]`) and `real_exists_surjective`.
+- `S⁰ = sphere (0 : ℝ) 1`: `sphereZero_components_ne` (intermediate value theorem plus Mathlib's
+  `TopCat.zerothHomotopyEquiv`), `sphereZero_not_surjective`, `sphereZero_not_contractible`.
+
+Not done here, and why:
+- `Sing Sⁿ` for `n ≥ 1` is connected, so the Cantor step says nothing; excluding a
+  component-surjective map needs `Sing Sⁿ` not contractible, i.e. a nonzero homotopy class.
+  The pinned Mathlib has neither `π₁ S¹ ≅ ℤ` in a form comparable with simplicial classes nor
+  the comparison of simplicial `πₙ (Sing T)` with topological homotopy groups.
+- The `πₙ` bridge is a bijection of underlying pointed sets; there is no group law on
+  `HomotopyClasses` in the repository.
+- Maximal Kan subcomplex / core constructions were not started.
+- The geometric fixed pentagon shells (sections 17–20, merged from another branch) are not used
+  here.
+
+### 29. Appendix A track calculation: the inner-right front face is the identity (`AppendixATracks.lean`)
+
+Integration note: this branch merges the topological branch `claude/semantic-lambda-tranche`
+(`15bd95a`, section 28 above, originally numbered 17 there) into `main` (`851c40f`, sections
+17-20). Both sides of the conflicting imports and tests were kept. A second merge brought in
+`main` at `769d71b` (sections 21-26: route weights, faithful whiskering, coinverse recipes, bare
+ordinary naturality, loop composition, spine embedding); this branch's own sections were
+renumbered from 21-22 to 27-28, and both suites were again kept. (In the integration branch `claude/integrate-25-27`, main's section 27 on decorated horns keeps its number and these sections become 28-30.) The generic bicategory lemma
+`whiskerLeft_injective_of_reversal` below has the same statement as section 22's
+`Bicategory.whiskerLeft_injective_of_iso`; it keeps its own proof so that
+`AppendixATracks.lean` still does not import `FixedPentagon.lean` (which `FaithfulWhisker.lean`
+imports), and `Tests.lean` derives each from the other.
+
+The target is `J := KanComplex.pentagonInnerRightFrontPath2 p q r s`, the front face of the
+`Horn[2,0]` filler `pentagonInnerRightReflCandidateTetrahedron` whose other faces are
+`reflPath2 (((p·q)·r)·s)`, `pentagonRightBackTriangle` and `pentagonInnerBackTriangle`.
+**`AppendixA.innerRightFront_refl`**: for every native Kan complex and all paths `p q r s`,
+`Nonempty (K.Path3 J (K.reflPath2 (q · (r · s))))`. The proof is a calculation in genuine
+topological track classes on the realization:
+
+1. Split-duration transport (`AppendixA.SplitDuration`, on top of `EqualDuration.splitWarp`):
+   `warpClass_unique` (any two tracks `Γ ∘ h`, `Γ ∘ h'` with `h, h'` homotopies of interval
+   warps have the same class), `transport`, `splitConcat`, `splitTransport`,
+   `warpTrack_eq_transport(')`, the normalized defect `defect` with `defect_eq_id`,
+   `defect_of_warpTracks` (the loop of three arbitrary warp tracks is trivial) and
+   `defect_cocycle` (four-face cocycle law). Word compatibility: `transAssoc_eq_transport`,
+   `transRefl_eq_transport` (Mathlib's associator and right unitor are split-duration transports
+   of their words).
+2. Faithful whiskering: `whiskerLeft_injective_of_reversal` (any Mathlib bicategory, a `1`-cell
+   with a reversal `g ≫ f ≅ 𝟙`), `horizontal_left_injective` (geometric paths, reversal
+   `p.symm` with Mathlib's `reflSymmTrans`).
+3. Four faces of each filler: `tetClasses` (class form of `geometric_tetrahedron_equation`),
+   `assocTriangle_class`, `whiskerLeftCompTriangle_class`, `whiskerRightTriangle_class`,
+   `rightBack_class`, `innerBack_class`.
+4. The two back tracks: `backTracks_agree` (generic bicategory lemma using the pentagon, the three
+   associator naturalities and interchange) gives `realized_innerBack_eq_rightBack`.
+5. Cancellation: `realized_innerBack_eq_whisker_front` (`[inner back] = (p ◁ [J]) ≫ [right
+   back]`, from the candidate tetrahedron), `realized_front_class_eq_id` (`[J] = 𝟙`), then
+   `innerRightFront_refl` by `KanComplex.path3_iff_relative_realized_tracks`.
+   Consequences through existing adapters: `backComparison_refl`, `pentagon_path3`.
+
+Relation to the existing witnesses: `pentagonWitness_native` (chosen reflexive back tetrahedron,
+obtained combinatorially from shell transports and horn-filler comparison) and
+`NKan.pentagonWitnessExplicit` (section 17) are Kan-internal constructions; the second is an
+actual `3`-simplex with strict naturality. The present route is geometric and yields only
+`Nonempty`. The tests check (`#uses`, with `#guard_msgs` and positive controls) that the constant
+closure of `innerRightFront_refl` / `pentagon_path3`, as visible to an importing file, contains
+neither `pentagonWitness_native`, `pentagonReflexiveBackTetrahedron` nor `pentagonBackExplicit`.
+
+Honest gaps:
+- The result is `Nonempty`: there is no explicit `3`-simplex, hence no strict naturality statement
+  for this route (unlike section 19).
+- The split-duration defect vanishes for the topological reason that warps form a convex space;
+  the ambient pentagon used in step 4 is the repository's `ambientPentagon_classes` (proved by
+  the same interval-comparison idea). Section 30 re-derives it from word transport and
+  `defect_cocycle`, proves the left unitor's word compatibility, and re-runs steps 4-5 with it.
+- The manuscript is private and not in the repository. Names such as "split-duration transport",
+  "normalized defect" and "four word-compatible faces" are matched to the task description, not
+  to numbered manuscript statements; no claim of complete Appendix A or manuscript coverage is
+  made.
+- Tests: section `AppendixATests` of `Tests.lean` (instances at arbitrary and repeated paths, the
+  plane `ℝ × ℝ`, and the `#uses` closure checks, including a positive control through a theorem
+  proof). Axioms: appended to `FixedShellsAudit.lean` with `#guard_msgs` (37 declarations, each
+  at most `propext`, `Classical.choice`, `Quot.sound`).
+
+### 30. Appendix A: left unitor word compatibility and the ambient pentagon from word transport (`AppendixAWordPentagon.lean`)
+
+Closes the two gaps of section 29 without changing section 29.
+
+1. **Left unitor word compatibility** (`SplitDuration.reflTrans_eq_transport`). Mathlib's
+   `Path.Homotopy.reflTrans p` is the split-duration transport of `p` from the warp
+   `reflTransWarp = refl · id` to the identity warp, up to the casts `along_reflTransWarp` and
+   `along_idWarp`. The pointwise fact `reflTrans p z = p (reflTrans id z)` is `rfl`
+   (`reflTrans_warp`).
+2. **The ambient pentagon from the normalized defect cocycle**
+   (`WordPentagon.pentagon_classes_of_wordTransport`, the exact statement of
+   `ambientPentagon_classes`).
+   - Generic part, for any path `Γ` and any five warps:
+     - `pentagonLoop_eq_defects`: the pentagon loop of transports is `ξ(1,2,3) ξ(1,3,4) ξ(1,4,5)`.
+     - `pentagonLoop_eq_id`: rewrite with the four-face cocycle law `defect_cocycle` on
+       `(1,3,4,5)`, then `defect_eq_id`.
+     - `pentagon_of_faces`: any five faces that are compatible with the transports of `Γ`
+       satisfy the pentagon.
+   - Geometric part: `face₁₂, face₂₃, face₃₄, face₁₅, face₅₄` show that each pentagon face (the
+     whiskered `α(p,q,r) ▷ s`, `α(p,q·r,s)`, `p ◁ α(q,r,s)`, `α(p·q,r,s)`, `α(p,q,r·s)`) is the
+     transport of the single balanced path `W = (p·q)·(r·s)` between the warps of its two
+     bracketings of the quarter-interval paths.
+3. **Connection to the back-track cancellation.** `wordPathBicategory X` repeats the fields of
+   `pathBicategory X`, except that `pentagon` is the derived one. Re-running `backTracks_agree`
+   in it, followed by the existing cancellation `realized_innerBack_eq_whisker_front`, gives:
+   - `realized_innerBack_eq_rightBack_word`
+   - `realized_front_class_eq_id_word` (`[J] = 𝟙`)
+   - `innerRightFront_refl_word` (`JF = id` as a native `Nonempty Path3`)
+   - `backComparison_refl_word`
+   - `pentagon_path3_word`
+
+Dependency guards in `Tests.lean` (`#uses` with `#guard_msgs`), section
+`AppendixAWordPentagonTests`:
+- The constant closures of `pentagon_classes_of_wordTransport`, `wordPathBicategory`,
+  `innerRightFront_refl_word`, `backComparison_refl_word` and `pentagon_path3_word` do not contain
+  `ambientPentagon_classes`. The pentagon closure also excludes `ambientPentagon`, and the
+  `innerRightFront_refl_word` closure excludes `pathBicategory`, `pentagonWitness_native` and
+  (for `pentagon_path3_word`) `pentagonBackExplicit`.
+- Positive controls: the same check finds `ambientPentagon_classes` from section 29's
+  `innerRightFront_refl` and from `pathBicategory`. It also finds `defect_cocycle` and
+  `warpTrack_eq_transport'` in the derived pentagon, and `pentagon_classes_of_wordTransport`,
+  `backTracks_agree` and `realized_innerBack_eq_whisker_front` in `innerRightFront_refl_word`.
+
+Honest scope:
+- The derivation proves the pentagon without `ambientPentagon` or `ambientPentagon_classes`. It
+  still uses the same topological input, convexity of the space of warps (`warpClass_unique`
+  through `compareInterval`). It also uses the universal quarter-interval paths and the pointwise
+  evaluation lemmas (`associator_eval`, `hcomp_eval`, `path_trans_eval`) that
+  `ambientPentagon` uses.
+- In a transport groupoid, `defect_eq_id` and the cocycle law follow from `transport_trans`.
+  The cocycle step organizes the proof; the geometric content is the word compatibility of the
+  five faces.
+- The rest of the route is unchanged: the faces of the native filler tetrahedra, the
+  realization and the singular-unit track reflection. The result is still `Nonempty`.
+- The triangle and the naturality fields of `wordPathBicategory` are those of `pathBicategory`
+  (`ambientTriangle`, `ambient_*_natural`). Only the pentagon is re-derived.
+- The manuscript is private and not in the repository. The names are this file's own, and no
+  claim of complete Appendix A coverage is made.
+- Tests: section `AppendixAWordPentagonTests` of `Tests.lean`. Axioms: section 30 of
+  `FixedShellsAudit.lean` (26 declarations, each `propext`, `Classical.choice`, `Quot.sound`).
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -1106,6 +1302,9 @@ and the universal pointed-origin claim for native choices are not proved here.
   that free object, and the natural-filling / fixed pointed-origin statements for native choices
   that would follow from it. The existing `free`, `lift_unique`, `unit_anodyne` concern ordinary
   horns only.
+- **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
+  are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
+  `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)

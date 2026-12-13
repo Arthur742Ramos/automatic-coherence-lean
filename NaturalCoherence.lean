@@ -42,3 +42,8 @@ import NaturalCoherence.DecoratedHorn
 import NaturalCoherence.NativeDecorated
 import NaturalCoherence.NativeDecoratedExample
 import NaturalCoherence.DecoratedSmallObject
+import NaturalCoherence.HomotopyDiagonal
+import NaturalCoherence.BasedSubcomplex
+import NaturalCoherence.GeometricExamples
+import NaturalCoherence.AppendixATracks
+import NaturalCoherence.AppendixAWordPentagon
