@@ -47,3 +47,8 @@ import NaturalCoherence.BasedSubcomplex
 import NaturalCoherence.GeometricExamples
 import NaturalCoherence.AppendixATracks
 import NaturalCoherence.AppendixAWordPentagon
+import NaturalCoherence.IntervalExample
+import NaturalCoherence.CoveringLift
+import NaturalCoherence.SingularLoops
+import NaturalCoherence.SingularCircle
+import NaturalCoherence.PosetCore
