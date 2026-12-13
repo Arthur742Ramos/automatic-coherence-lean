@@ -15,3 +15,7 @@ import NaturalCoherence.Recipes
 import NaturalCoherence.Shapes
 import NaturalCoherence.CircleWeq
 import NaturalCoherence.UnitalStructural
+import NaturalCoherence.RepresentingShapes
+import NaturalCoherence.ShapeTetrahedra
+import NaturalCoherence.Tracks
+import NaturalCoherence.ShapeBridges

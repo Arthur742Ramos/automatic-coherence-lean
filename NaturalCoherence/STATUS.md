@@ -285,7 +285,154 @@ Not done in section 9:
   `Shapes.lean`) for every decorated boundary. This is not formalized.
 - The negative test is conditional on a loop with nontrivial track class. No concrete Kan complex
   with a nontrivial realized `π₂` class is formalized here.
-- No torsor/zero-detection bridge was attempted.
+- The torsor/zero-detection bridge is now done in section 12.
+### 10. Representing shapes, natural tetrahedra at arbitrary data, tracks (integrated from `claude/representing-shapes-tracks`)
+
+Representing shapes (`RepresentingShapes.lean`). Everything is at universe `0`, like `Recipes.lean`.
+
+- `weaklyContractible_of_anodyne`: weak contractibility moves along anodyne monomorphisms.
+  `isIso_horn_ι_one` (`Λ[1, i] ≅ Δ[0]`), `anodyne_δ_zero_one` (vertex inclusions
+  `Δ[0] ⟶ Δ[1]`) and `anodyne_δ_zero_two` (`δ₀ : Δ[1] ⟶ Δ[2]`, through Mathlib's
+  `horn₂₂.isPushout` and `Λ[2, 2] ⟶ Δ[2]`).
+- `Shape.glueEdge v j`: an edge glued to `X` along one vertex (a pushout); `desc`, `hom_ext`,
+  `incidence`, and `glueEdge.weaklyContractible` (the old part includes anodynely).
+- `Shape.Pinched`: `Δ[2]` with `d₀` collapsed (pushout of `δ₀` along `Δ[1] ⟶ Δ[0]`). `desc`
+  from `σ` with `d₀ σ = s₀ c`; `incidence`; `hom_ext`; `Pinched.weaklyContractible`.
+- **`Shape.Mixed`**: a left edge glued by its target to the source of the pinched triangle, and a
+  right edge glued by its source to its target. `Mixed.equiv : (Mixed ⟶ Z) ≃ Mixed.Simplices Z`
+  (edge `α`, triangle `σ`, edge `δ`, with `d₀ α = d₁ d₂ σ` and `d₀ σ = s₀ (d₁ δ)`).
+  `Mixed.weaklyContractible`.
+- **`Shape.Spine`**: the `4`-edge spine, as an iterated edge gluing. `Spine.equiv`: maps out of it
+  are four composable edges. `Spine.weaklyContractible`. `Spine.toStdSimplex`: the map to `Δ[4]`
+  with the edges `{0,1}, {1,2}, {2,3}, {3,4}`.
+- `ChosenKan.MixedData K` (native `α, η : Path2 β γ, δ`) and `ChosenKan.PentagonData K` (native
+  composable `p, q, r, s`), with `ext` from the simplices.
+  **`mixedEquiv : (Mixed ⟶ U K) ≃ MixedData K`**, **`spineEquiv : (Spine ⟶ U K) ≃
+  PentagonData K`**.
+- `ChosenKan.tetBoundary`: four native triangles with the tetrahedron incidences glued into
+  `∂Δ[3] ⟶ U K` (via `BoundaryDesc`), with `ι_tetBoundary` (exact faces) and
+  `boundary_eq_tetBoundary_iff`, `tetOfBoundary`, `nonempty_tetrahedron_iff`: a native
+  tetrahedron with prescribed faces is exactly an extension of the glued boundary.
+  `tetBoundary_comp`: naturality.
+
+Natural tetrahedra at arbitrary data (`ShapeTetrahedra.lean`).
+
+- `MixedData.map`, `PentagonData.map` (transport along strict maps), `mixedUniv`, `spineUniv`
+  (universal data in `U F Mixed`, `U F Spine`). Evaluation lemmas `mixedUniv_map`,
+  `spineUniv_map`: the strict extension of `x` carries the universal data to the data classified
+  by `x`, as an equality of native data.
+- `MixedData.boundary`, `PentagonData.boundary`: the prescribed boundaries **glued from the four
+  recipe triangles**, with `boundary_face0 … boundary_face3` (order `d₀..d₃`) and
+  `boundary_map` (naturality). `mixedGlued`, `pentagonGlued`: the uniform boundaries over the
+  shapes, i.e. the glued boundary at the universal data. `mixedGlued_eval`,
+  `pentagonGlued_eval`. `mixedGlued_eq_mixedBoundary`, `pentagonGlued_eq_pentagonBoundary`
+  prove that these agree with the witness boundaries of section 7; the witness is not used to
+  define them.
+- `exists_naturalFiller_mixedGlued`, `exists_naturalFiller_pentagonGlued`: the general
+  natural-filler theorem applied to the contractible shapes. `mixedWitnessOp`,
+  `pentagonWitnessOp` with `isNaturalFiller_*`: explicit natural fillers from the native
+  witnesses.
+- For **any** natural filler `ω` (no uniqueness of choices is used): `mixedTetOf hω K D :
+  MixedTet D` and `pentagonCellOf hω K D : PentagonCell D` have exactly the prescribed recipe
+  faces at arbitrary native data `D` of every `K`. `mixedTetOf_strict`, `pentagonCellOf_strict`
+  give strict naturality with the data transported. `mixed_natural_tetrahedra`,
+  `pentagon_natural_cells` are the packaged statements. `mixedTetOf_witness`,
+  `pentagonCellOf_witness`: for the explicit witnesses these are the fillers of section 7.
+
+Composition, inverse, transport of tracks and the track criterion (`Tracks.lean`).
+
+- `NKan.Hom.transPath2_simplex_map`, `invPath_simplex_map`, `rightInverseTriangle_simplex_map`,
+  `coinvPath_simplex_map`. Since section 8 also has `transPath2_map` and `invPath_map`, the two
+  forms are related by checked bridges in `ShapeBridges.lean` (section 11).
+- `NKan.Hom.path3` (transport of `3`-cells), `NKan.Hom.vmap` (transport of track classes in the
+  repository's `VerticalClasses.Hom`) with `vmap_identity`, `vmap_compose`, `vmap_inverse`.
+  `NKan.transportTrack`: transport of a class along equalities of its boundary paths.
+- `TrackCriterion.transportTetrahedron`: a `4`-horn filler, the converse of the repository's
+  `tetrahedronPath3`. **`TrackCriterion.nonempty_tetrahedron_iff_track`**: given one tetrahedron
+  with faces `γ, α, τ₂, τ₃` (`γ`, `α` being `2`-cells), a tetrahedron with faces `γ, β, τ₂, τ₃`
+  exists iff the tracks of `α` and `β` agree.
+- **`TrackCriterion.nonempty_tetrahedron_iff_hornTrack`**, with no reference tetrahedron:
+  `hornTrack γ τ₂ τ₃` is face `1` of the chosen filler of the outer `3`-horn of `d₀ = γ`,
+  `d₂ = τ₂`, `d₃ = τ₃` (`hornTetrahedron` realises it), and a tetrahedron with faces
+  `γ, β, τ₂, τ₃` exists iff the track of `β` equals the track of `hornTrack γ τ₂ τ₃`.
+  `MixedData.hornTrack_eq`: for the mixed recipe faces the track read off from `d₀, d₂, d₃` is the
+  recipe track `symmPath2 (associatorPath2 α γ δ)`; `PentagonData.hornTrack_eq`: for the pentagon
+  front faces it is the identity track.
+- `MixedData.track_criterion`: at arbitrary native data `D`, the mixed tetrahedron with `d₁ = θ`
+  (other faces the recipe faces) exists iff the track of `θ` is the recipe track
+  `symmPath2 (associatorPath2 α γ δ)`. `MixedData.vmap_track`: along a strict map, the recipe track at `D`,
+  transported, is the recipe track at the transported data. `MixedData.track_criterion_map` is
+  the criterion at the transported data restated through `vmap_track`.
+- `PentagonData.front_track`: the front `2`-cell has the identity track at all data.
+  `PentagonData.track_criterion`, `PentagonData.vmap_front_track`.
+
+### 11. Integration of the two representing-shape tranches (`ShapeBridges.lean`)
+
+Sections 8 and 10 were developed independently. Both are kept, with every declaration, test and
+audit line. The canonical interface is that of section 10 (`Shape.Mixed`, `Shape.Spine`, the
+glued boundaries, contractibility). The raw interface of section 8 is related to it by checked
+bridges:
+
+- `MixedData.equivMixedSimplices : MixedData X ≃ Shape.Mixed.Simplices X`,
+  `PathData.equivSpineSimplices : PathData X ≃ Shape.Spine.Simplices X`, and `classify`,
+  `classify_comp` (natural in `X`).
+- `MixedData.shapeIso : MixedData.shape ≅ Shape.Mixed`, `PathData.shapeIso : PathData.shape ≅
+  Shape.Spine`, with `equiv_eq_classify` (the two classifications agree along the isomorphism).
+- `WeaklyContractible.of_iso`, hence `MixedData.shape_weaklyContractible` and
+  `PathData.shape_weaklyContractible`.
+- `ChosenKan.mixedFillerOp`, `ChosenKan.pentagonFillerOp`: the section 8 fillers at the data
+  classified by each map are natural operations, and `isNaturalFiller_mixedFillerOp`,
+  `isNaturalFiller_pentagonFillerOp` prove that they are natural fillers of `mixedGlued`,
+  `pentagonGlued`. `mixedTetOf_fillerOp`, `pentagonCellOf_fillerOp`: `mixedTetOf` and
+  `pentagonCellOf` at these fillers return the section 8 fillers.
+- The recipe lemmas `NKan.Hom.transPath2_simplex_map`, `invPath_simplex_map`,
+  `rightInverseTriangle_simplex_map` (section 10) are now proved by the canonical
+  `transPath2_map`, `invPath_map`, `rightInverseTriangle_map` (section 8); the tests check by
+  `rfl` that the two names are the same theorem.
+- In `Tests.lean`, the section 10 tests name `ChosenKan.MixedData` / `ChosenKan.PentagonData`
+  explicitly, since the top-level `MixedData` of section 8 now shadows them.
+
+### 12. Parallel comparison classes are a torsor for `π₂` of the carrier (`AutomaticCoherence/NativeGeometricPi2Torsor.lean`)
+
+Namespace `HigherLambdaModel.Lambda.ExtensionalKan`. The existing native/geometric fixed-edge
+bijection `KanComplex.realizedTrackClassEquiv` is reused; the group and the action are defined
+independently of the comparison sets.
+
+Geometric part (`Pi2Torsor`, any topological space `X`, parallel `p q : Path a b`):
+- The group: `LoopPi2 a = FundamentalGroup (Path a a) (Path.refl a)`, and
+  `pi2MulEquiv a : π_ 2 X a ≃* LoopPi2 a`, an explicit group isomorphism with Mathlib's
+  `HomotopyGroup.Pi 2` (through `homotopyGroupEquivFundamentalGroup` and the homeomorphism
+  `genLoopHomeoPath : Ω^{j ≠ i} X a ≃ₜ Path a a`).
+- The action: `act γ θ = θ ≫ whiskerEnd q γ`, with `whiskerEnd q γ = λ⁻¹ ≫ horizontal γ (𝟙 q) ≫ λ`
+  (`act_def`). `act_one`, `act_mul`, `act_comp_left`, `act_eq_whisker_left` (same action at the
+  source, by interchange: `whisker_natural`).
+- The nontrivial input: `whiskerEnd_bijective`. Postcomposition with `q` is an equivalence of hom
+  categories of `pathBicategory` (`postEquivalence`, inverse: postcomposition with `q.symm`), so
+  right whiskering is bijective on classes (`horizontal_right_bijective`).
+- `act_free`, `act_transitive`, `existsUnique_act`. `diff θ' θ` (the unique element carrying `θ`
+  to `θ'`), `diff_eq_one_iff : diff θ' θ = 1 ↔ θ' = θ`, `diff_trans`, `diff_self`, `diff_symm`.
+  `refEquiv θ : LoopPi2 a ≃ (PObj p ⟶ PObj q)` and the reference change `refEquiv_change`:
+  `refEquiv θ' γ = refEquiv θ (γ * diff θ' θ)`; `refEquiv_symm_change`.
+- With Mathlib's group: `actPi2`, `actPi2_one`, `actPi2_mul`, `existsUnique_actPi2`.
+
+Native part (`KanComplex`, carrier = the realization of `K`, base point = realized vertex `a`):
+- `carrierPi2 a`, the `MulAction` `trackMulAction` on `VerticalClasses.Hom K p q`,
+  `trackGeomEquiv_smul`, `trackSmul_ofPath2_iff` (the action on representatives, in terms of
+  realized track classes), `trackSmul_compose`.
+- `trackSmul_free`, `trackSmul_pretransitive`, `existsUnique_trackSmul`; `trackDiff`,
+  `trackDiff_smul`, `eq_trackDiff_iff`, `trackDiff_eq_one_iff`, `trackDiff_trans`;
+  `trackRefEquiv`, `trackRefEquiv_change`.
+- **`trackDiff_eq_one_iff_path3`**: for `η θ : Path2 p q`, the difference class of `[θ]` and `[η]`
+  is trivial iff there is one native `Path3 η θ`.
+- With Mathlib's `π_ 2 (realization) (realized vertex a)`: `trackPi2MulAction`,
+  `existsUnique_trackPi2Smul`, `trackDiffPi2`, `trackDiffPi2_smul`, `trackDiffPi2_trans`,
+  **`trackDiffPi2_eq_one_iff_path3`**.
+- Tests: `NativeGeometricPi2TorsorTests.lean`. Axioms: `AuditNativeGeometricPi2Torsor.lean`
+  (76 declarations, at most `propext`, `Classical.choice`, `Quot.sound`).
+
+Scope: the torsor is over `π₂` of the geometric realization. No concrete Kan complex with a
+nontrivial realized `π₂` class (and hence an explicit pair of unequal tracks) is formalized; the
+statement does not need one, but the negative direction of section 9 is still conditional.
 
 ## What remains
 
@@ -298,7 +445,8 @@ Not done in section 9:
   with topological homotopy groups. That needs the comparison between the combinatorial
   homotopy groups of a Kan complex and those of its geometric realization (Milnor's theorem). It
   is not in Mathlib at this pin, and it is theorem-sized well beyond this tranche.
-- **Group structure.** `HomotopyClasses` is only a set. The winding number identifies `π₁` of the
+- **Group structure.** `HomotopyClasses` is only a set (section 12 uses Mathlib's topological
+  `π_ 2`, which is a group, not `HomotopyClasses`). The winding number identifies `π₁` of the
   circle and of `BZ` with `ℤ` as sets. Composition of loops is not formalized, so this is not a
   group isomorphism. Mathlib at this pin has `PtSimplex.MulStruct` but no group law. Abelianness
   for `n ≥ 2` and the action of `π₁` are also absent.
@@ -306,6 +454,19 @@ Not done in section 9:
   boundary and the inner-right pentagon front 3-cell. Preservation is proved for the recipes
   listed in sections 7–8. Any other recipe of the native interface (e.g. the full pentagon, the
   coinverse recipes) follows the same pattern but is not done.
+- **Spine versus Mathlib's spine.** `Shape.Spine` is an iterated pushout. `Spine.toStdSimplex`
+  maps it to `Δ[4]` with the right edges, but it is not shown to be a monomorphism or to be
+  isomorphic to a spine subcomplex of `Δ[4]`. Nothing above depends on this.
+- **Track criterion, general form.** The criterion is proved when the faces `d₀` and `d₁` are
+  `2`-cells (`γ.toTriangle`, `β.toTriangle`), either against a reference tetrahedron
+  (`nonempty_tetrahedron_iff_track`) or against the track read off from `d₀, d₂, d₃`
+  (`nonempty_tetrahedron_iff_hornTrack`, no reference needed). This covers both recipe
+  boundaries (their `d₀` is `reflPath2 (reflPath _)`). Not done: a boundary of four arbitrary
+  triangles (`d₀` not degenerate on its first edge), and a form symmetric in all four faces.
+  The criterion singles out `d₁`.
+- **Natural fillers are not unique.** Any two natural fillers of the glued boundaries are joined
+  by a natural homotopy (`exists_naturalFillers_one`, since the shapes are weakly contractible).
+  No canonical choice is made.
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
@@ -315,7 +476,8 @@ Not done in section 9:
   complexes with all simplicial maps. Since every Kan complex admits a filler choice
   (`ChosenKan.ofKanComplex`), this is the natural reading, but no separate statement for bare
   Kan complexes is given.
-- The default targets and the Comparator selection are unchanged. Only `lake build
-  NaturalCoherence`, the audit and the tests were rerun. `NaturalCoherence` imports
-  `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells` (through
-  `Recipes.lean`), so building it also builds those modules.
+- The default targets and the Comparator selection are unchanged. `lake build NaturalCoherence`,
+  the default `lake build`, the audit and the tests were rerun for this branch. `NaturalCoherence`
+  imports `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells`
+  (through `Recipes.lean`) and `AutomaticCoherence.EqualDurationUnitalDecorated` (through
+  `UnitalStructural.lean`), so building it also builds those modules.
