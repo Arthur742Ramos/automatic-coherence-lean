@@ -1,9 +1,10 @@
 import NaturalCoherence.LambdaRouteWeights
 import NaturalCoherence.FaithfulWhisker
 import NaturalCoherence.CoinverseNaturality
+import NaturalCoherence.BareOrdinary
 
 /-!
-# Axiom audit for STATUS sections 17-23 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes)
+# Axiom audit for STATUS sections 17-24 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -988,3 +989,39 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.NKan.Hom.leftInversePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.NKan.Hom.leftInversePath2_mapPath
+
+/-- info: 'NaturalCoherence.BareOrdNatOp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.toOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.toOrd
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.ofOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.ofOrd
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.equivOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.equivOrd
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.ofHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.ofHom
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.exists_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.exists_factor
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.equiv
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.equiv_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.equiv_symm_apply
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.exists_hornFiller_iff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.exists_hornFiller_iff_eq_zero

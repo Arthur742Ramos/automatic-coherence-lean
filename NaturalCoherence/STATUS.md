@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-23, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-24, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -947,6 +947,20 @@ data `p'` with `p'.simplex = F.map 1 p.simplex` and matching endpoints:
 - Tests: end of `FixedShellsTests.lean` (including the map induced by a morphism of chosen Kan
   complexes). Audit: appended to `FixedShellsAudit.lean` (12 declarations).
 
+### 24. Ordinary naturality over bare Kan complexes (`BareOrdinary.lean`)
+
+- `BareOrdNatOp A S`: for every `X : SSet` with Mathlib's `[KanComplex X]` (no chosen fillers),
+  a map `(A ⟶ X) → (S ⟶ X)` natural for every simplicial map between Kan complexes.
+- `BareOrdNatOp.equivOrd : BareOrdNatOp A S ≃ OrdNatOp A S` (restriction along `K ↦ K.X`, and
+  extension through `ChosenKan.ofKanComplex`; an ordinarily natural operation does not see the
+  filler choice, by naturality along `𝟙`).
+- `BareOrdNatOp.exists_factor`, **`BareOrdNatOp.equiv : BareOrdNatOp A S ≃ (S ⟶ A)`**,
+  `equiv_symm_apply`.
+- **`BareOrdNatOp.exists_hornFiller_iff_eq_zero`**: `Λ[n + 1, i]` has a filler natural for all
+  maps of bare Kan complexes iff `n = 0`.
+- Tests: section `BareOrdinary` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
+  (9 declarations).
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -986,10 +1000,7 @@ data `p'` with `p'.simplex = F.map 1 p.simplex` and matching endpoints:
   spheres as `π₁`-orbits.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
-- **Ordinary naturality over unstructured Kan complexes.** `OrdNatOp` ranges over chosen Kan
-  complexes with all simplicial maps. Since every Kan complex admits a filler choice
-  (`ChosenKan.ofKanComplex`), this is the natural reading, but no separate statement for bare
-  Kan complexes is given.
+- (Ordinary naturality over unstructured Kan complexes: done in section 24.)
 - The default targets and the Comparator selection are unchanged. `lake build NaturalCoherence`,
   the default `lake build`, the audit and the tests were rerun for this branch. `NaturalCoherence`
   imports `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells`
