@@ -210,46 +210,62 @@ equivalence, and it does not use `π₂` or any group structure.
   (`mixedNormalizedBoundary_native`, and `frontSeedFS2_native`, which uses choice), transported
   along the strict extensions.
 
+### 8. Closing gaps (follow-up branch `claude/close-gaps`)
+
+- **Every horn decided** (`Ordinary.lean`). `horn_not_retract`: `Λ[n + 2, i] ⟶ Δ[n + 2]` never
+  has a retraction (it would fix two faces of the top simplex, hence the top simplex).
+  `horn_one_retract`: `Λ[1, i]` is a retract. `exists_horn_retract_iff`: `Λ[n + 1, i]` is a
+  retract iff `n = 0`. `exists_ordinaryHornFiller_iff_eq_zero`: a horn has an ordinarily natural
+  filler iff it has dimension `1`. `strict_not_ordinary_horn`: for every horn of dimension `≥ 2`,
+  the chosen filler is strictly natural and no strictly natural filler is ordinarily natural.
+- **Representing shapes** (`Shapes.lean`). `MixedData`, `PathData`, and their shapes built from
+  pushouts of standard simplices. `MixedData.equiv` and `PathData.equiv` give
+  `(shape ⟶ X) ≃ data in X`. `MixedData.filler α η δ` and `PathData.filler p q r s` give, for
+  **every** chosen Kan complex `K` and **all** native data of `K`, a `Tetrahedron` / `Path3` of
+  `K` with the exact recipe faces in order. `filler_strict` shows that a strict map `g` sends the
+  filler on the data to the filler on the transported data. `NKan.Hom.mixedTetOf` and
+  `pentagonPath3Of` transport tetrahedra onto any target data whose simplices are the images.
+- **More recipes** (`Recipes.lean`): preservation of `transPath2`, `invSimplex`, `invPath`,
+  `rightInverseTriangle`, `rightInversePath2`, `reflPath3`, `transPath3`, `symmPath3`.
+- **`circleCoc` is a weak equivalence** (`CircleWeq.lean`), in the combinatorial sense.
+  - `wind`, `windClass`: the winding number of a loop, invariant under the homotopy relation.
+  - If the cover `P φ` is contractible: `windClass_bijective` (`π₁(B, x) ≃ ℤ` at every vertex)
+    and `subsingleton_π₀`. The homotopy between loops with equal winding number is built in
+    the cover and projected.
+  - `mapπ₁`, `windClass_mapπ₁`: functoriality of `π₁`.
+  - `windClass_bijective_BZ`, `windClass_bijective_circle`.
+  - `circleCoc_weakEquiv`: `circleCoc : U F circle ⟶ BZ` is a bijection on `π₀`, a bijection on
+    `π₁` at every vertex, and the higher homotopy classes of both sides vanish at every vertex.
+
 ## What remains
 
-- **Mathlib weak equivalences.** `WeaklyContractible` is the Kan-test definition. Once Mathlib
-  has the Kan–Quillen weak equivalences, show they agree with it (e.g. `A ⟶ Δ[0]` is a weak
-  equivalence iff `WeaklyContractible A`). The comparison with combinatorial homotopy sets of a
-  Kan replacement is `weaklyContractible_iff_isWeakEquivToPoint`. No comparison with
-  topological homotopy groups or with `|A|` is formalized.
-- **Circle versus `BZ`.** Higher classes of `U F circle` and of `BZ` are shown to vanish
-  (section 6). It is **not** shown that `circleCoc : U F circle ⟶ BZ` is a weak equivalence: the
-  `π₀`/`π₁` comparison (that the loop generates `π₁(U F circle)` freely) is missing, and so is a
-  comparison of `π₁` with `ℤ` as a group, since no group structure is defined.
+- **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
+  structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
+  the Kan-test definition. `circleCoc_weakEquiv` is stated through `π₀`, `π₁` and the
+  combinatorial homotopy classes. Once Mathlib has the weak equivalences, two things remain:
+  showing they agree with these definitions, and restating `circleCoc_weakEquiv` with them.
 - **Topological realization.** Nothing compares `circle`, `U F circle` or `BZ` with `|S¹|` or
-  with topological homotopy groups. Geometric realization is not used anywhere.
-- **Representing shapes for the recipe boundaries.** `mixedBoundary` and `pentagonBoundary` take
-  their data in `U F A` for an arbitrary `A`. The representing shapes are not constructed: for
-  example the wedge of an edge, a `2`-simplex with degenerate `d₀` and an edge (for `α, η, δ`),
-  or the spine of `Δ[4]` (for `p, q, r, s`). The step "natural in arbitrary data of every `K`"
-  therefore still needs such an `A` and a choice of `x`.
-- **Other fixed-recipe boundaries.** Only the mixed-whiskering normalized boundary and the
-  inner-right pentagon front 3-cell are treated. The other recipes of the native interface
-  (e.g. `transPath2`, inverses, the full pentagon) have no preservation lemma yet. Each
-  follows the same pattern.
-- **Group structure.** `HomotopyClasses` is only a set. The criteria use triviality, which
-  needs no group law. Composition, abelianness for `n ≥ 2` and the action of `π₁` are absent.
+  with topological homotopy groups. That needs the comparison between the combinatorial
+  homotopy groups of a Kan complex and those of its geometric realization (Milnor's theorem). It
+  is not in Mathlib at this pin, and it is theorem-sized well beyond this tranche.
+- **Group structure.** `HomotopyClasses` is only a set. The winding number identifies `π₁` of the
+  circle and of `BZ` with `ℤ` as sets. Composition of loops is not formalized, so this is not a
+  group isomorphism. Mathlib at this pin has `PtSimplex.MulStruct` but no group law. Abelianness
+  for `n ≥ 2` and the action of `π₁` are also absent.
+- **Fixed-recipe boundaries.** Two boundaries are treated: the mixed-whiskering normalized
+  boundary and the inner-right pentagon front 3-cell. Preservation is proved for the recipes
+  listed in sections 7–8. Any other recipe of the native interface (e.g. the full pentagon, the
+  coinverse recipes) follows the same pattern but is not done.
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
-  repository, so this branch does not map its numbered statements to Lean names. The
-  "nonretracting inner 2-horn" example is formalized as above: no retraction
-  `Δ[2] ⟶ Λ[2, 1]`, so no ordinarily natural filler. Strict natural fillers exist for every
-  boundary over `Λ[2, 1]`. If the manuscript means a different formulation, it still needs to
-  be checked.
-- **Other horns.** Non-retraction is proved only for `Λ[2, 1]`. The general criterion
-  `exists_ordinaryHornFiller_iff` covers every horn; other horns' retractions are not decided.
+  repository, so the Lean names are not mapped to its numbered statements.
 - **Ordinary naturality over unstructured Kan complexes.** `OrdNatOp` ranges over chosen Kan
   complexes with all simplicial maps. Since every Kan complex admits a filler choice
   (`ChosenKan.ofKanComplex`), this is the natural reading, but no separate statement for bare
   Kan complexes is given.
 - The default targets and the Comparator selection are unchanged. Only `lake build
-  NaturalCoherence`, the audit and the tests were rerun for this branch. `NaturalCoherence` now
-  imports `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells`
-  (through `Recipes.lean`), so building it also builds those modules.
+  NaturalCoherence`, the audit and the tests were rerun. `NaturalCoherence` imports
+  `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells` (through
+  `Recipes.lean`), so building it also builds those modules.

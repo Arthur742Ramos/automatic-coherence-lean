@@ -157,4 +157,42 @@ example (A : SSet.{0}) {a b c d e : (free A).toNKan.Obj}
 
 end Recipes
 
+/-! ### Closing gaps -/
+
+/-- No horn of dimension `≥ 2` has an ordinarily natural filler; `Λ[1, i]` does. -/
+example (n : ℕ) (i : Fin (n + 2)) :
+    (∃ ω : OrdNatOp (Λ[n + 1, i] : SSet.{u}) Δ[n + 1], ∀ K x, Λ[n + 1, i].ι ≫ ω.op K x = x) ↔
+      n = 0 :=
+  exists_ordinaryHornFiller_iff_eq_zero n i
+
+/-- `π₁` of the free circle is `ℤ` at every vertex; `circleCoc` is a weak equivalence. -/
+example (x : (free circle.{u}).X _⦋0⦌) :
+    Function.Bijective (Cover.windClass circleCoc.{u} (x := x)) ∧
+      Function.Bijective (Cover.mapπ₁ circleCoc.{u} (x := x)) :=
+  ⟨windClass_bijective_circle x, circleCoc_weakEquiv.2.1 x⟩
+
+section Shapes
+
+open HigherLambdaModel.Lambda
+
+/-- The mixed tetrahedron on arbitrary data of any `K`, with exact faces, strictly natural. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b c d : K.toNKan.Obj}
+    (α : K.toNKan.PathSpace a b) {β γ : K.toNKan.PathSpace b c} (η : K.toNKan.Path2 β γ)
+    (δ : K.toNKan.PathSpace c d) :
+    K.toNKan.face 2 1 (MixedData.filler α η δ).simplex =
+        (K.toNKan.symmPath2 (K.toNKan.associatorPath2 α γ δ)).simplex ∧
+      g.hom.app _ (MixedData.filler α η δ).simplex =
+        (MixedData.filler ((ChosenKan.Hom.toN g).path α) ((ChosenKan.Hom.toN g).path2 η)
+          ((ChosenKan.Hom.toN g).path δ)).simplex :=
+  ⟨(MixedData.filler α η δ).face1, MixedData.filler_strict g α η δ⟩
+
+/-- The pentagon 3-cell on arbitrary paths of any `K`. -/
+example (K : ChosenKan.{0}) {a b c d e : K.toNKan.Obj} (p : K.toNKan.PathSpace a b)
+    (q : K.toNKan.PathSpace b c) (r : K.toNKan.PathSpace c d) (s : K.toNKan.PathSpace d e) :
+    K.toNKan.face 2 2 (PathData.filler p q r s).simplex =
+      (K.toNKan.pentagonInnerRightFrontPath2 p q r s).simplex :=
+  (PathData.filler p q r s).face2
+
+end Shapes
+
 end NaturalCoherence.Tests
