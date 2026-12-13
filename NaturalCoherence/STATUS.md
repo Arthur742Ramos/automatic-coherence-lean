@@ -528,6 +528,81 @@ Remaining gaps for section 14:
   `g * h²` and trivial for `b = 0`.
 - Normalization of `b` (`b 1 g = b g 1 = 0`) is not assumed. The unitors' labels are not computed.
 
+### 15. Semantic λ-model tranche: full retracts collapse, Church–Rosser, restricted models (`LambdaChurchRosser.lean`, `LambdaFullRetract.lean`, `LambdaRestricted.lean`)
+
+Namespace `NaturalCoherence.Lambda`. Everything is about the repository's own syntax
+(`HigherLambdaModel.Lambda.Term`, `subst`, `shift`) and reduction relations (`BetaStep`,
+`EtaStep`, `BetaEtaStep`, `BetaEtaClosure`, `BetaEtaConv` of `Reduction.lean`). None of them is
+changed or replaced by a hypothesis.
+
+Full-object-function retracts (`LambdaFullRetract.lean`):
+- `FullRetract X`: `ev : X → X → X`, `ab : (X → X) → X`, `ev (ab f) = f` for **every** `f`.
+  `FullRetract.subsingleton` (diagonal), `FullRetract.nonempty` (`ab id`), so
+  **`FullRetract.unique`: the carrier is a singleton**. `nonempty_fullRetract_iff`,
+  `nonempty_fullExtRetract_iff`: such a retract (also with `ab (ev x) = x`) exists iff the carrier
+  is a singleton (`FullExtRetract.ofUnique` is the converse).
+- The repository's `ReflexiveKanComplex` is such a retract on objects (`reflexiveFullRetract`,
+  `reflexiveObjUnique`: one object, strengthening the existing `obj_subsingleton`).
+  **`exists_reflexive_iff`, `exists_extensional_iff`**: a native Kan complex underlies a
+  reflexive (extensional) Kan complex iff it has exactly one object. `pointKan`,
+  `pointExtensional`: the interface is inhabited.
+- `full_interpret_eq`, `full_theoryEq`: the repository's `interpret` gives every two terms the
+  same value. `conv_sound` (through the repository's `betaEtaStep_sound`) holds, but
+  **`full_not_separating`** (`tru`, `fls` identified though not βη-convertible) and
+  `full_not_complete`.
+
+Church–Rosser (`LambdaChurchRosser.lean`):
+- A σ-calculus (`rename`, `inst`, `up`, `cons`, with `rename_rename`, `inst_rename`,
+  `rename_inst`, `inst_inst`, `inst_beta`, ...) and the bridge to the repository's operations:
+  `shift_one_eq_rename`, `subst_eq_inst`, **`subst0_eq_inst`** (`M[N] = inst (cons N var) M`),
+  `rename_shift_neg`/`shift_neg_rename` (the η side condition and contractum).
+- `Beta`, `Eta` (η-redex `λ. (↑P) 0 ⟶ P`) and **`betaStep_iff`, `etaStep_iff`,
+  `betaEtaStep_iff`**: the repository's steps are exactly these.
+- β: parallel reduction `Par`, complete development `cd`, triangle `par_cd`, `beta_confluent`.
+  η: `Eta.inst_step`, `etaStar_inst`, `Eta.reflect_rename`, `Beta.reflect_rename`, local diamond
+  `eta_diamond`, `eta_confluent`. β/η square `beta_eta_square`; abstract `commute_star`,
+  `hindley_rosen`; `betaEta_confluent`.
+- **`betaEtaClosure_confluent`**, **`church_rosser`** (`M =βη N → ∃ P, M →*βη P ∧ N →*βη P`) and
+  `conv_iff_common_reduct`, for the repository's relations.
+- **`eq_of_conv_of_normal`**: convertible βη-normal forms are equal. `appFree_normal`;
+  `tru_not_conv_fls`, `I_not_conv_K`, `zero_not_conv_one` (Church `1` η-reduces to `I`).
+
+Restricted (admissible-function) semantics (`LambdaFullRetract.lean`, `LambdaRestricted.lean`):
+- `AdmRetract X`: `ab` only on an admissibility predicate. `AdmRetract.lawvere`: an admissible
+  diagonal `x ↦ g (ev x x)` forces a fixed point of `g`; `subsingleton_of_diagonal_adm`,
+  `subsingleton_of_forall_adm` (the full case). `constRetract` (constants on `Bool`) is a
+  nontrivial restricted retract.
+- **Conditional order obstruction** (`OrderedAdmRetract`): admissible ⊇ `le`-monotone maps and
+  `ev` monotone in both arguments give `fixed_of_monotone`; if `le` is reflexive, symmetric and
+  transitive, `subsingleton_of_symmetric`. For the path relation of a native Kan complex
+  (`pathRel`, refl/symm/trans from `reflPath`, `invPath`, `compPath`): **`kan_pathRel_collapse`**.
+- `AdmLambdaModel` (restricted retract + a class `Def` of definable valuation functionals closed
+  under the term formers, with admissible sections), `ExtAdmLambdaModel` (+ `ab (ev a) = a`).
+  `den`, `den_rename`, `den_inst` (substitution lemma), **`betaStep_sound`** (every model),
+  **`etaStep_sound`, `betaEtaStep_sound`, `conv_sound`** (extensional models), for the
+  repository's relations. `fullModel K`, `den_fullModel`: a reflexive Kan complex is the
+  instance admitting everything, and `den` is then exactly the repository's `interpret`.
+- The βη term model `termModel` (terms modulo `=βη`; admissible = represented by a term) is an
+  extensional restricted model, using Church–Rosser and the syntactic extensionality lemma
+  `conv_lam_of_forall` (fresh variable and renaming). `termModel_den`, `termModel_den_generic`,
+  **`termModel_complete`** (`den M = den N` at the generic valuation iff `M =βη N`),
+  `termModel_separates`, `termModel_not_forall_adm`.
+- Tests: section `SemanticLambda` of `Tests.lean`. Audit: 175 new lines in `Audit.lean`.
+
+Scope of section 15:
+- The restricted model `AdmLambdaModel` is the minimal structure that makes the interpretation
+  definable; it is not claimed to be the manuscript's definition (the manuscript is private).
+- The order obstruction is conditional: it needs admissible ⊇ monotone, monotone evaluation and
+  a symmetric order (e.g. the path relation). Nothing is claimed for an antisymmetric CHPO order
+  with Scott-continuous admissibility (where Lawvere gives only fixed points, which such orders
+  have), and nothing is claimed about a geometric `K∞` or its existence.
+- The term model is a set-level model. No Kan/simplicial structure on it is constructed, and no
+  higher (2-cell) soundness for restricted models is stated.
+- Separation is proved through βη-normal forms; terms without normal forms (e.g. `Ω`) are not
+  separated by this route.
+- Not done (independent item from the brief, attempted only if blocked): unitor/gauge laws of the
+  chosen product for `b ↦ b + δc` and a canonical identification of the pentagon `Path3`.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model

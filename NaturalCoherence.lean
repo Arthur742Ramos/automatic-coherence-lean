@@ -23,3 +23,6 @@ import NaturalCoherence.KZ2
 import NaturalCoherence.KZ2Negative
 import NaturalCoherence.KA2
 import NaturalCoherence.GNerveProduct
+import NaturalCoherence.LambdaChurchRosser
+import NaturalCoherence.LambdaFullRetract
+import NaturalCoherence.LambdaRestricted

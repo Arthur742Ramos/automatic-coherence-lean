@@ -494,4 +494,78 @@ example : lab Example.b ((Example.K).associatorPath2 (Example.edge 1) (Example.e
 
 end GNerveProduct
 
+section SemanticLambda
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.ExtensionalKan NaturalCoherence.Lambda
+open HigherLambdaModel.Lambda.Term
+
+/-- A full retract on `ℕ` is impossible (it would make `ℕ` a singleton). -/
+example (R : FullRetract ℕ) : False := by
+  haveI := R.subsingleton
+  exact absurd (Subsingleton.elim (0 : ℕ) 1) (by decide)
+
+/-- Converse: `Unit` carries a full extensional retract; `Bool` carries none. -/
+example : Nonempty (FullExtRetract Unit) := (nonempty_fullExtRetract_iff Unit).2 ⟨inferInstance⟩
+example : ¬ Nonempty (FullRetract Bool) := fun h => by
+  obtain ⟨u⟩ := (nonempty_fullRetract_iff Bool).1 h
+  exact absurd (u.uniq true ▸ u.uniq false ▸ rfl : true = false) (by decide)
+
+/-- Every reflexive Kan complex has exactly one object; the point is extensional. -/
+example (K : ReflexiveKanComplex) : Nonempty (Unique K.Obj) := ⟨reflexiveObjUnique K⟩
+example : ∃ E : ExtensionalKanComplex, E.toKanComplex = pointKan :=
+  (exists_extensional_iff pointKan).2 ⟨inferInstance⟩
+
+/-- The repository's `M[N]` is the clean β-instantiation. -/
+example (M N : Term) : M[N] = inst (cons N var) M := subst0_eq_inst N M
+
+/-- Church–Rosser and separation, for the repository's relations. -/
+example (M N : Term) (h : BetaEtaConv M N) : ∃ P, BetaEtaClosure M P ∧ BetaEtaClosure N P :=
+  church_rosser h
+example : ¬ BetaEtaConv Term.tru Term.fls := tru_not_conv_fls
+example : ¬ BetaEtaConv Term.I Term.K := I_not_conv_K
+example : ¬ BetaEtaConv Term.zero Term.one := zero_not_conv_one
+
+/-- A concrete common reduct: `I K` and `K` meet at `K`. -/
+example : ∃ P, BetaEtaClosure (Term.app Term.I Term.K) P ∧ BetaEtaClosure Term.K P := by
+  have h : BetaEtaConv (Term.app Term.I Term.K) Term.K :=
+    BetaEtaConv.step (BetaEtaStep.beta (BetaStep.beta (var 0) Term.K)) (BetaEtaConv.refl _)
+  exact church_rosser h
+
+/-- The full semantics identifies `tru` and `fls` (here in the point), which are not
+convertible; completeness fails. -/
+example : TheoryEq pointExtensional Term.tru Term.fls ∧ ¬ BetaEtaConv Term.tru Term.fls :=
+  full_not_separating _
+example : ¬ ∀ M N : Term, TheoryEq pointExtensional M N → BetaEtaConv M N :=
+  full_not_complete _
+
+/-- Lawvere, and the conditional order obstruction for the path order of a Kan complex. -/
+example {X : Type} (R : AdmRetract X) (g : X → X) (hg : R.Adm fun x => g (R.ev x x)) :
+    ∃ x, g x = x := R.lawvere g hg
+example (K : KanComplex) (R : OrderedAdmRetract K.Obj) (h : R.le = pathRel K) :
+    Subsingleton K.Obj := kan_pathRel_collapse K R h
+example : ¬ ∀ f, constRetract.Adm f := constRetract_not_forall_adm
+
+/-- Restricted models: β-soundness for the repository's `BetaStep` in any model, βη-soundness
+in extensional ones, and the full instance is the repository's `interpret`. -/
+example {X : Type} (𝓜 : AdmLambdaModel X) (M N : Term) (ρ : ℕ → X) :
+    𝓜.den (Term.app (Term.lam M) N) ρ = 𝓜.den (M[N]) ρ :=
+  𝓜.betaStep_sound (BetaStep.beta M N) ρ
+example {X : Type} (𝓜 : ExtAdmLambdaModel X) (M N : Term) (h : BetaEtaConv M N)
+    (ρ : ℕ → X) : 𝓜.den M ρ = 𝓜.den N ρ := 𝓜.conv_sound h ρ
+example (K : ReflexiveKanComplex) (M : Term) (ρ : ℕ → K.Obj) :
+    (fullModel K).den M ρ = interpret K ρ M := den_fullModel K M ρ
+
+/-- The βη term model is complete and separating, and its admissible class is proper. -/
+example (M N : Term) :
+    termModel.den M generic = termModel.den N generic ↔ BetaEtaConv M N :=
+  termModel_complete M N
+example : termModel.den Term.tru generic ≠ termModel.den Term.fls generic :=
+  termModel_separates generic
+example : termModel.den (Term.app Term.I Term.K) generic = termModel.den Term.K generic :=
+  (termModel_complete _ _).2
+    (BetaEtaConv.step (BetaEtaStep.beta (BetaStep.beta (var 0) Term.K)) (BetaEtaConv.refl _))
+example : ¬ ∀ f, termModel.Adm f := termModel_not_forall_adm
+
+end SemanticLambda
+
 end NaturalCoherence.Tests
