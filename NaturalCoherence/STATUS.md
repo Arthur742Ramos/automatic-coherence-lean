@@ -7,6 +7,8 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # section 17, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsTests.lean  # section 17 regression tests
 ```
 
 There is no `sorry`, `admit`, custom axiom or `native_decide` in the tranche.
@@ -686,6 +688,83 @@ Scope of section 16:
   with a constant, but `classicalChoice A` itself is not computed.
 - Not done (fallback item of the brief): unitor/gauge laws of the product `N(G) × K(A, 2)` under
   `b ↦ b + δc` and a canonical pentagon `Path3`.
+
+### 17. Compatible fixed shells (Appendix B) and the native fixed pentagon (`FixedShells.lean`, `FixedPentagon.lean`)
+
+Everything is stated over the repository's native interface (`NKan`, `Nat`-indexed faces,
+chosen fillers of all horns) and its choice-preserving maps `NKan.Hom` (maps commuting with
+in-range faces, degeneracies and the chosen fillers).
+
+**Appendix B, arbitrary compatible fixed shells** (`FixedShells.lean`):
+- `NKan.Shell S m`: faces `D₀, …, D_{m+2} : S.Simplex (m + 1)` (a total family; indices
+  `> m + 2` are unused) with the exact incidence constraints
+  `S.face m i (D j) = S.face m (j - 1) (D i)` for `i < j ≤ m + 2`.
+- `Shell.ofSimplex`, `Shell.isFiller_iff`: a simplex gives a shell, and fills a shell iff the two
+  agree in range. `Shell.horn D k`: its faces are the prescribed ones by `rfl` (`horn_facet`).
+- `Shell.facet_parallel`, `Shell.output_parallel`: the output face `Shell.output K D k` (the
+  `k`-th face of the chosen filler of `D.horn k`) has exactly the boundary of `D_k`;
+  `Shell.hornFiller_facet`: the filler has exactly the prescribed faces away from `k`.
+- `IsTrack S src tgt T`: last face `src`, penultimate face `tgt`, other faces the last degeneracies
+  of the boundary of `src`. `isTrack_zero_iff`, `Path2.isTrack`: in the lowest dimension this is
+  the boundary of a native `Path2`.
+- **Both directions**, `Shell.fillable_iff`: for every `k ≤ m + 1`, a compatible shell in a native
+  Kan complex has a filler iff there is a track from `D_k` to `Shell.output K D k`. Forward:
+  `exists_track_of_isFiller` (comparison of two fillers of the same horn). Backward: the explicit
+  `Shell.fillerOfTrack`, the last face of the chosen filler of one further generic horn
+  (`trackHorn`, whose faces are degeneracies of the prescribed faces, the track, and the first horn
+  filler); `fillerOfTrack_isFiller` proves it has exactly the prescribed faces.
+  `Shell.nonempty_track_iff`: the criterion is independent of `k`.
+- **Strict naturality** under `F : NKan.Hom K L`: `Shell.map`, `map_ofSimplex`, `IsFiller.map`,
+  `horn_map`, `output_map`, `IsTrack.map`, `isTrack_map`, `trackHorn_map` and
+  `fillerOfTrack_map` (`F.map (fillerOfTrack D k T) = fillerOfTrack (D.map F) k (F.map T)`, an
+  equation of simplices).
+
+**The native fixed pentagon** (`FixedPentagon.lean`). `KanComplex.pentagonWitness_native` uses
+`Classical.choice (K.pentagonReflexiveBackTetrahedron p q r s)` for its reflexive back
+tetrahedron. This is the only explicit `Classical.choice` in `NativePentagonShells.lean` (and
+`NativeMixedShells.lean` has none); the downstream recipe definitions were not audited for data-level
+choice.
+- `NKan.lastPrism`, `NKan.missingComparison` with `*_face_*`: the horn-filler comparison of
+  `NativeHornFillerComparison.lean` as definitions. The horn's out-of-range facets are set to an
+  in-range value so that the horn is transported exactly by `NKan.Hom`
+  (`Hom.lastPrism_map`, `Hom.missingComparison_map`).
+- `pentagonBackExplicit`: a tetrahedron with exactly the boundary of
+  `pentagonReflexiveBackTetrahedron` (a plain computable `def`). `pentagonBackContractExplicit`,
+  `pentagonWitnessExplicit`, `frontSeedFS2Explicit`, `fixedRecipe_explicitWitnesses`: the native
+  pentagon witness, front-refl seed and source obligations with that input instead of a chosen one.
+  `pentagonWitness_native_eq`: the repository's witness is the same construction applied to the
+  chosen back tetrahedron.
+- Strict naturality (equations of simplices at arbitrary target data whose simplices are the
+  images): `Hom.symmTetrahedron_map`, `reflTriangleTetrahedron_map`,
+  `triangleComparisonTetrahedron_map`, `triangleComparisonInverseExact_map`,
+  `duplicatedMiddle_map`, `assocTriangleFillerTetrahedron_map`,
+  `whiskerRightTriangleFillerTetrahedron_map`, `whiskerLeftCompTriangleExact_map`,
+  `whiskerLeftCompTriangleFillerTetrahedronExact_map`, `pentagonRightBackFillerTetrahedronExact_map`,
+  `pentagonInnerBackFillerTetrahedronExact_map`, `pentagonTransportFirst_map`,
+  `pentagonTransportSecond_map`, `pentagonBackExplicit_map`,
+  `pentagonInnerBackComparisonTetrahedron_map`, `tetrahedronPath3_map`,
+  `pentagonBackContractExplicit_map`.
+- Appendix B view: `fillFour_eq_fill_horn` (the native `fillFour` adapter is the chosen filler of
+  the horn of a compatible shell, by `rfl`), `Shell.output_congr`,
+  `pentagonTransportFirst_eq_output` (the first transport is `Shell.output` of every compatible
+  shell with its four prescribed faces), `pentagonFirstShell` with `pentagonFirstShell_facet`
+  (such a shell exists: the shell of an actual `4`-simplex), `pentagonTransportFirst_eq_face`,
+  `pentagonFirst_fillable_iff`.
+
+Not done in this section:
+- `fillerOfTrack` uses a missing index `k ≤ m + 1`; the last index is not treated (not needed for
+  `fillable_iff`). Shells of `1`-simplices (`m + 2 = 1`) are not covered by `Shell`.
+- Strict naturality of the downstream route `pentagonPath3OfBackComparisonReflPath3` (the
+  step-1/2/3 boundary cores and the comparisons built from them) is not proved, so neither
+  `pentagonWitnessExplicit` nor `frontSeedFS2Explicit` is shown strictly natural; only their
+  back-contraction input is. `pentagonTransportSecond_eq_output` is not stated.
+- Appendix A (transport of split durations and the defect cocycle, comparison of both back tracks
+  with faithful left whiskering) is not addressed. The manuscript is not in the repository and
+  the duration/cocycle material lives in the geometric-realization modules
+  (`EqualDuration*`, `NativeGeometricFillerTrees.lean`); no statement of it is formalized here.
+- The axiom lists in `FixedShellsAudit.lean` include `Classical.choice` for most declarations;
+  it comes from proof automation, so the audit does not certify the absence of data-level choice.
+  That `pentagonBackExplicit` contains none is checked only by its being a computable `def`.
 
 ## What remains
 
