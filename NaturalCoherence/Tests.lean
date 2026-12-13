@@ -783,4 +783,25 @@ example {B : Type*} [Bicategory B] {a b c : B} (f : a ⟶ b) (g : b ⟶ a) (e : 
 
 end FaithfulWhisker
 
+section BareOrdinary
+
+open CategoryTheory Simplicial SSet
+
+/-- Over bare Kan complexes, the inner `2`-horn still has no ordinarily natural filler, and
+`Λ[1, 0]` has one. -/
+example : ¬ ∃ ω : BareOrdNatOp (Λ[2, 1] : SSet.{0}) Δ[2],
+    ∀ (X : SSet.{0}) [KanComplex X] (x : (Λ[2, 1] : SSet.{0}) ⟶ X), Λ[2, 1].ι ≫ ω.op X x = x :=
+  fun h => absurd ((BareOrdNatOp.exists_hornFiller_iff_eq_zero 1 1).1 h) (by decide)
+
+example : ∃ ω : BareOrdNatOp (Λ[1, 0] : SSet.{0}) Δ[1],
+    ∀ (X : SSet.{0}) [KanComplex X] (x : (Λ[1, 0] : SSet.{0}) ⟶ X), Λ[1, 0].ι ≫ ω.op X x = x :=
+  (BareOrdNatOp.exists_hornFiller_iff_eq_zero 0 0).2 rfl
+
+/-- The identity of the input is the operation corresponding to `𝟙 A`. -/
+example (A : SSet.{0}) (X : SSet.{0}) [KanComplex X] (x : A ⟶ X) :
+    ((BareOrdNatOp.equiv A A).symm (𝟙 A)).op X x = x := by
+  rw [BareOrdNatOp.equiv_symm_apply, CategoryTheory.Category.id_comp]
+
+end BareOrdinary
+
 end NaturalCoherence.Tests
