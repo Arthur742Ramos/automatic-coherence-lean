@@ -228,6 +228,132 @@ lemma hopfS_liftC (x : D2) : hopfS bS (liftC x) = q 1 x := by
   · rw [hrep]; simp only [hopfR, liftS, mk3'_2, mk4_0, mk4_1, mk4_2, mk4_3]
     simp; ring
 
+/-! ### The boundary circle loop of the explicit lift -/
+
+lemma isFib_liftC : IsFib bS liftC := fun x hx => by
+  rw [hopfS_liftC, q_of_mem_boundary hx, base_bS]
+
+/-- The unnormalised circle coordinate on the boundary. -/
+def Zc (x : D2) : ℂ := ⟨2 * x.weights 0 - x.weights 1 - x.weights 2, -s3 * (x.weights 1 - x.weights 2)⟩
+
+lemma inner_bS_vec (i : Fin 3) (x : D2) :
+    inner ℝ (bS i) (vec x) = ![-(1 / s3) * (x.weights 0 + x.weights 1 + x.weights 2 - 3 * (cc 1)⁻¹),
+      (2 * x.weights 0 - x.weights 1 - x.weights 2) / (s2 * s3),
+      (x.weights 1 - x.weights 2) / s2] i := by
+  rw [bS_apply, inner3]
+  fin_cases i <;> simp [wS, vec] <;> ring
+
+lemma coe_circAt_liftC (x : D2) (hx : x ∈ boundarySet 2) :
+    (circAt bS isFib_liftC x hx : ℂ) = ((1 / (s2 * s3 * ‖vec x‖) : ℝ) : ℂ) * Zc x := by
+  have hg : SphereQuotient.gauge x = 1 := (gauge_eq_one_iff x).2 hx
+  have hN : ‖vec x‖ ≠ 0 := norm_ne_zero_iff.2 fun h =>
+    absurd ((vec_eq_zero_iff x).1 h) (by rw [hg]; norm_num)
+  have p2 := s2_pos.ne'
+  have p3 := s3_pos.ne'
+  have hm : ∀ i, mu i x = inner ℝ (bS i) (vec x) / ‖vec x‖ := fun i => by
+    rw [mu, mvec, real_inner_smul_right, hg, show Real.pi * 1 / 2 = Real.pi / 2 by ring,
+      Real.sin_pi_div_two]
+    ring
+  rw [coe_circAt]
+  apply Complex.ext
+  · simp only [Complex.re_ofReal_mul, Zc]
+    change mu 1 x = _
+    rw [hm, inner_bS_vec]
+    simp
+    field_simp
+  · simp only [Complex.im_ofReal_mul, Zc]
+    change -mu 2 x = _
+    rw [hm, inner_bS_vec]
+    simp
+    field_simp
+
+lemma arg_one_add (c : ℝ) (hc : c = s3 ∨ c = -s3) :
+    Complex.arg ⟨1, c⟩ = if c = s3 then Real.pi / 3 else -(Real.pi / 3) := by
+  have h3 := s3_pos
+  rcases hc with rfl | rfl
+  · rw [ite_eq_left rfl]
+    have : (⟨1, s3⟩ : ℂ) = ((2 : ℝ) : ℂ) *
+        (Complex.cos ((Real.pi / 3 : ℝ) : ℂ) + Complex.sin ((Real.pi / 3 : ℝ) : ℂ) * Complex.I) := by
+      rw [← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_pi_div_three, Real.sin_pi_div_three]
+      apply Complex.ext
+      · simp
+      · simp; ring
+    rw [this, Complex.arg_mul_cos_add_sin_mul_I two_pos]
+    constructor <;> linarith [Real.pi_pos]
+  · rw [ite_eq_right (by linarith)]
+    have : (⟨1, -s3⟩ : ℂ) = ((2 : ℝ) : ℂ) *
+        (Complex.cos ((-(Real.pi / 3) : ℝ) : ℂ) + Complex.sin ((-(Real.pi / 3) : ℝ) : ℂ) * Complex.I) := by
+      rw [← Complex.ofReal_cos, ← Complex.ofReal_sin, Real.cos_neg, Real.sin_neg, Real.cos_pi_div_three,
+        Real.sin_pi_div_three]
+      apply Complex.ext
+      · simp
+      · simp; ring
+    rw [this, Complex.arg_mul_cos_add_sin_mul_I two_pos]
+    constructor <;> linarith [Real.pi_pos]
+
+/-- **Each edge contributes `-2π/3`.** -/
+lemma angle_edge (e : C(I, D2)) (he : ∀ s, e s ∈ boundarySet 2) (w : Circle)
+    (hw : ∀ s : I, (w : ℂ) * Zc (e s) = ⟨1, s3 * (1 - 2 * s)⟩) :
+    angle (edgeC bS isFib_liftC e he) = -(2 * Real.pi / 3) := by
+  have key : ∀ s, ((w * edgeC bS isFib_liftC e he s : Circle) : ℂ) =
+      ((1 / (s2 * s3 * ‖vec (e s)‖) : ℝ) : ℂ) * ⟨1, s3 * (1 - 2 * s)⟩ := fun s => by
+    rw [Circle.coe_mul, edgeC_apply, coe_circAt_liftC, mul_left_comm, hw]
+  have hr : ∀ s, 0 < 1 / (s2 * s3 * ‖vec (e s)‖) := fun s => by
+    have hg : SphereQuotient.gauge (e s) = 1 := (gauge_eq_one_iff _).2 (he s)
+    have hN : 0 < ‖vec (e s)‖ := norm_pos_iff.2 fun h =>
+      absurd ((vec_eq_zero_iff _).1 h) (by rw [hg]; norm_num)
+    have := s2_pos
+    have := s3_pos
+    positivity
+  rw [angle_eq_of_re_pos _ w fun s => by rw [key, Complex.re_ofReal_mul]; simpa using hr s,
+    key, key, Complex.arg_real_mul _ (hr 1), Complex.arg_real_mul _ (hr 0)]
+  simp only [Set.Icc.coe_one, Set.Icc.coe_zero, mul_one, mul_zero, sub_zero]
+  rw [show s3 * (1 - 2) = -s3 by ring, arg_one_add _ (Or.inr rfl), arg_one_add _ (Or.inl rfl),
+    ite_eq_left rfl, ite_eq_right (by linarith [s3_pos])]
+  ring
+
+lemma coe_exp_pi_div_three : (Circle.exp (Real.pi / 3) : ℂ) = ⟨1 / 2, s3 / 2⟩ := by
+  rw [Circle.coe_exp]
+  apply Complex.ext
+  · rw [Complex.exp_ofReal_mul_I_re, Real.cos_pi_div_three]
+  · rw [Complex.exp_ofReal_mul_I_im, Real.sin_pi_div_three]
+
+lemma coe_exp_neg_pi_div_three : (Circle.exp (-(Real.pi / 3)) : ℂ) = ⟨1 / 2, -s3 / 2⟩ := by
+  rw [Circle.coe_exp]
+  apply Complex.ext
+  · rw [Complex.exp_ofReal_mul_I_re, Real.cos_neg, Real.cos_pi_div_three]
+  · rw [Complex.exp_ofReal_mul_I_im, Real.sin_neg, Real.sin_pi_div_three]; ring
+
+lemma coe_exp_pi : (Circle.exp Real.pi : ℂ) = ⟨-1, 0⟩ := by
+  rw [Circle.coe_exp]
+  apply Complex.ext
+  · rw [Complex.exp_ofReal_mul_I_re, Real.cos_pi]
+  · rw [Complex.exp_ofReal_mul_I_im, Real.sin_pi]
+
+/-- **The boundary loop of the explicit lift winds `-1` times.** -/
+theorem angle_loopC_liftC : angle (loopC bS isFib_liftC) = -1 * (2 * Real.pi) := by
+  have h3 := s3_sq
+  rw [angle_loopC,
+    angle_edge _ _ (Circle.exp (Real.pi / 3)) fun s => ?_,
+    angle_edge _ _ (Circle.exp Real.pi) fun s => ?_,
+    angle_edge _ _ (Circle.exp (-(Real.pi / 3))) fun s => ?_]
+  · ring
+  · obtain ⟨a, b, c⟩ := e20_weights s
+    rw [coe_exp_neg_pi_div_three]
+    apply Complex.ext
+    · simp [Zc, a, b, c]; linear_combination (-((s : ℝ) - 1) / 2) * h3
+    · simp [Zc, a, b, c]; ring
+  · obtain ⟨a, b, c⟩ := e12_weights s
+    rw [coe_exp_pi]
+    apply Complex.ext
+    · simp [Zc, a, b, c]
+    · simp [Zc, a, b, c]; ring
+  · obtain ⟨a, b, c⟩ := e01_weights s
+    rw [coe_exp_pi_div_three]
+    apply Complex.ext
+    · simp [Zc, a, b, c]; linear_combination ((s : ℝ) / 2) * h3
+    · simp [Zc, a, b, c]; ring
+
 end SphereTwoPi
 
 end NaturalCoherence
