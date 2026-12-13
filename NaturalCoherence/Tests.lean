@@ -717,4 +717,176 @@ example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) (c : GaugeCo
 
 end GNerveGauge
 
+/-! ### Homotopy diagonal theorem, based subcomplex, geometric examples -/
+
+namespace HomotopyDiagonalTests
+
+open MonoidalCategory MonoidalClosed HomotopyDiagonal Based Geometric
+
+/-- The diagonal theorem with no extra hypothesis beyond Kan and component surjectivity. -/
+example (X : SSet.{u}) [KanComplex X] (e : X ⟶ (ihom X).obj X)
+    (he : Function.Surjective (mapπ₀ e)) :
+    ∃ x : X _⦋0⦌, Nonempty (SSet.Homotopy (𝟙 X) (const x)) :=
+  diagonal_contractible e he
+
+/-- Nonemptiness and Cantor need no Kan hypothesis. -/
+example (X : SSet.{u}) (e : X ⟶ (ihom X).obj X) (he : Function.Surjective (mapπ₀ e)) :
+    Nonempty (X _⦋0⦌) ∧ Subsingleton (π₀ X) :=
+  ⟨nonempty_of_surjective e he, subsingleton_π₀_of_surjective e he⟩
+
+example (X : SSet.{u}) [KanComplex X] :
+    (∃ e : X ⟶ (ihom X).obj X, Function.Surjective (mapπ₀ e)) ↔ SimpliciallyContractible X :=
+  exists_surjective_iff_simpliciallyContractible
+
+example (X : SSet.{u}) [KanComplex X] :
+    Nonempty (HomotopyFullRetract X) ↔ SimpliciallyContractible X :=
+  nonempty_homotopyFullRetract_iff
+
+/-- Negative test: the two-point discrete Kan complex admits no component-surjective map to its
+mapping complex. -/
+example (e : disc (ULift.{u} Bool) ⟶ (ihom (disc (ULift.{u} Bool))).obj (disc (ULift.{u} Bool))) :
+    ¬ Function.Surjective (mapπ₀ e) := fun he => by
+  have := @Subsingleton.elim _ (subsingleton_π₀_of_surjective e he)
+    (π₀.mk (discPt (ULift.up true))) (π₀.mk (discPt (ULift.up false)))
+  have h := congrArg ULift.down (disc_eq_of_π₀_eq this)
+  exact Bool.noConfusion h
+
+/-- Positive test: the point. -/
+example : ∃ e : (Δ[0] : SSet.{u}) ⟶ (ihom Δ[0]).obj Δ[0], Function.Surjective (mapπ₀ e) :=
+  ⟨_, surjective_constMap ⟨yonedaEquiv (𝟙 _), ⟨mkHomotopy (CartesianMonoidalCategory.fst _ _)
+    (SSet.ι₀_fst _) (stdSimplex.isTerminalObj₀.hom_ext _ _)⟩⟩⟩
+
+/-- Based subcomplex of a Kan complex: Kan, one vertex, same `πₙ` for `n ≥ 1`. -/
+example (Y : SSet.{u}) [KanComplex Y] (y₀ : Y _⦋0⦌) :
+    KanComplex (basedSubcomplex y₀ : SSet.{u}) := inferInstance
+example (Y : SSet.{u}) (y₀ : Y _⦋0⦌) : Unique ((basedSubcomplex y₀ : SSet.{u}) _⦋0⦌) :=
+  inferInstance
+noncomputable example (Y : SSet.{u}) (y₀ : Y _⦋0⦌) (n : ℕ) :
+    HomotopyClasses (basedSubcomplex y₀ : SSet.{u}) (n + 1) (basePt y₀) ≃
+      HomotopyClasses Y (n + 1) y₀ :=
+  homotopyClassesEquiv y₀ n
+
+/-- Geometric: singular complexes are Kan; based singular subcomplexes are Kan. -/
+example (T : TopCat.{u}) : KanComplex (TopCat.toSSet.obj T) := inferInstance
+example (T : TopCat.{u}) (t₀ : T) : KanComplex (basedSingular T t₀) := inferInstance
+
+/-- Geometric: interval (positive), `S⁰` (negative), empty space (negative). -/
+example : ∃ e : TopCat.toSSet.obj (TopCat.of unitInterval) ⟶
+      (ihom (TopCat.toSSet.obj (TopCat.of unitInterval))).obj
+        (TopCat.toSSet.obj (TopCat.of unitInterval)),
+      Function.Surjective (mapπ₀ e) := interval_exists_surjective
+example (e : TopCat.toSSet.obj S0 ⟶ (ihom (TopCat.toSSet.obj S0)).obj (TopCat.toSSet.obj S0)) :
+    ¬ Function.Surjective (mapπ₀ e) := sphereZero_not_surjective e
+example (e : TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}) ⟶
+      (ihom (TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}))).obj
+        (TopCat.toSSet.obj (TopCat.of PEmpty))) :
+    ¬ Function.Surjective (mapπ₀ e) := not_surjective_empty e
+example : SimpliciallyContractible ((ihom (TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}))).obj
+    (TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}))) :=
+  simpliciallyContractible_ihom_of_isEmpty _
+
+end HomotopyDiagonalTests
+
+/-! ### Appendix A track calculation (`AppendixATracks.lean`) -/
+
+namespace AppendixATests
+
+open HigherLambdaModel.Lambda.ExtensionalKan GeometricTrackClasses AppendixA AppendixA.SplitDuration
+
+/-- `JF = id` at arbitrary paths of an arbitrary native Kan complex, and its two consequences. -/
+example (K : KanComplex) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    Nonempty (K.Path3 (K.pentagonInnerRightFrontPath2 p q r s)
+      (K.reflPath2 (K.compPath q (K.compPath r s)))) :=
+  innerRightFront_refl K p q r s
+
+example (K : KanComplex) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    classOf (K.realizedPath2 (K.pentagonInnerRightFrontPath2 p q r s)) = 𝟙 _ ∧
+      tri K (K.pentagonInnerBackTriangle p q r s) = tri K (K.pentagonRightBackTriangle p q r s) :=
+  ⟨realized_front_class_eq_id K p q r s, realized_innerBack_eq_rightBack K p q r s⟩
+
+/-- The repeated-path instance `p = q = r = s` (a loop) is covered with no extra hypothesis. -/
+example (K : KanComplex) {a : K.Obj} (l : K.PathSpace a a) :
+    Nonempty (K.Path3 (K.pentagonInnerRightFrontPath2 l l l l)
+      (K.reflPath2 (K.compPath l (K.compPath l l)))) ∧
+    Nonempty (K.Path3
+      (K.trianglePath2 (K.pentagonInnerBackTriangle l l l l) (K.pentagonRightBackTriangle l l l l))
+      (K.reflPath2 (K.compPath (K.compPath (K.compPath l l) l) l))) :=
+  ⟨innerRightFront_refl K l l l l, backComparison_refl K l l l l⟩
+
+/-- Faithful whiskering by a fixed path, in the real line. -/
+example (p : Path (0 : ℝ) 1) {q r : Path (1 : ℝ) 2} (f g : PObj q ⟶ PObj r)
+    (h : horizontal (𝟙 (PObj p)) f = horizontal (𝟙 (PObj p)) g) : f = g :=
+  horizontal_left_injective p h
+
+/-- The normalized defect vanishes and the transport composes, for a split-duration word in
+the plane `ℝ × ℝ`. -/
+example (γ : Path ((0 : ℝ), (0 : ℝ)) (1, 0)) (δ : Path ((1 : ℝ), (0 : ℝ)) (1, 1)) :
+    splitTransport γ δ (n := 1) (m := 3) (n' := 2) (m' := 2) (by norm_num) (by norm_num)
+        (by norm_num) (by norm_num) ≫
+      splitTransport γ δ (by norm_num) (by norm_num) (n'' := 5) (m'' := 1) (by norm_num)
+        (by norm_num) =
+      splitTransport γ δ (by norm_num) (by norm_num) (by norm_num) (by norm_num) ∧
+    defect (γ.trans δ) assocWarp idWarp transReflWarp = 𝟙 _ :=
+  ⟨splitTransport_trans _ _ _ _ _ _ _ _, defect_eq_id _ _ _ _⟩
+
+/-- Word compatibility: the Mathlib associator is the split-duration transport of its word. -/
+example {X : Type} [TopologicalSpace X] {x y z w : X} (p : Path x y) (q : Path y z)
+    (r : Path z w) :
+    classOf (Path.Homotopy.transAssoc p q r) =
+      eqToHom (congrArg PObj (Path.Homotopy.trans_assoc_reparam p q r)) ≫
+        transport (p.trans (q.trans r)) assocWarp idWarp ≫
+          eqToHom (congrArg PObj (along_idWarp _)) :=
+  transAssoc_eq_transport p q r
+
+/-! Independence from the explicit and chosen back tetrahedra. `usedConsts` is the closure of
+constants reachable from a declaration's type and value, as visible to this importing file. -/
+
+open Lean in
+/-- Closure of constants reachable from `n` (types and values). -/
+partial def usedConsts (env : Environment) (n : Name) : NameSet :=
+  go {} [n]
+where
+  go (seen : NameSet) : List Name → NameSet
+    | [] => seen
+    | m :: rest =>
+      if seen.contains m then go seen rest else
+        match env.find? m with
+        | some ci => go (seen.insert m) (ci.getUsedConstantsAsSet.toList ++ rest)
+        | none => go (seen.insert m) rest
+
+open Lean Elab Command in
+/-- `#uses d n` reports whether the closure of `d` contains `n`. -/
+elab "#uses " d:ident n:ident : command => do
+  let b := (usedConsts (← getEnv) d.getId).contains n.getId
+  logInfo m!"{b}"
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonWitness_native
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonReflexiveBackTetrahedron
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.pentagon_path3 NaturalCoherence.NKan.pentagonBackExplicit
+
+-- Positive controls: the closure does see the explicit witness and the chosen one where they
+-- are used.
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.NKan.pentagonWitnessExplicit NaturalCoherence.NKan.pentagonBackExplicit
+
+/-- info: true -/
+#guard_msgs in
+#uses HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonWitness_native
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonReflexiveBackTetrahedron
+
+end AppendixATests
+
 end NaturalCoherence.Tests

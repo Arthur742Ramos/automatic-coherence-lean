@@ -32,3 +32,7 @@ import NaturalCoherence.FixedPentagon
 import NaturalCoherence.FixedShellsLast
 import NaturalCoherence.FixedPentagonNaturality
 import NaturalCoherence.GNerveGauge
+import NaturalCoherence.HomotopyDiagonal
+import NaturalCoherence.BasedSubcomplex
+import NaturalCoherence.GeometricExamples
+import NaturalCoherence.AppendixATracks
