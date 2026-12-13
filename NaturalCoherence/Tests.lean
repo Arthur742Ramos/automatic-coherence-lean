@@ -717,4 +717,35 @@ example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) (c : GaugeCo
 
 end GNerveGauge
 
+section LambdaRouteWeights
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.HigherTerms NaturalCoherence.LambdaKan
+
+/-- The two routes of the balanced diamond: same endpoints, same length `2`, and their
+interpretations by redex positions in `⊔_{TM} N(F₂) × K(ℤ, 2)` are not joined by any `2`-cell. -/
+example :
+    Diamond.route₁.length = Diamond.route₂.length ∧
+      IsEmpty ((WKan (fun _ _ : FreeGroup Bool => (0 : ℤ))).Path2
+        (routePath _ redexWeight Diamond.route₁) (routePath _ redexWeight Diamond.route₂)) :=
+  ⟨rfl, Diamond.not_path2 _⟩
+
+/-- For any group, coefficients, labels and weights: the interpretation is multiplicative and
+`2`-cells exist exactly between lists of equal weight. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) (w : Term → Term → G)
+    {M N P : Term} (p : ReductionSeq M N) (q : ReductionSeq N P) (p' : ReductionSeq M N) :
+    fibrePath b w (ReductionSeq.concat p q) =
+        (GAKan b).compPath (fibrePath b w p) (fibrePath b w q) ∧
+      (Nonempty ((WKan b).Path2 (routePath b w p) (routePath b w p')) ↔
+        routeWeight w p = routeWeight w p') :=
+  ⟨fibrePath_concat b w p q, nonempty_path2_routePath_iff b w p p'⟩
+
+/-- The length weight is the archived length invariant. -/
+example : routeWeight lengthWeight Diamond.route₁ = Multiplicative.ofAdd 2 :=
+  routeWeight_lengthWeight Diamond.route₁
+
+/-- The classical composition constant is `0` for the trivial group. -/
+example : classicalChoice (ZMod 1) = 0 := classicalChoice_eq_zero_of_subsingleton _
+
+end LambdaRouteWeights
+
 end NaturalCoherence.Tests

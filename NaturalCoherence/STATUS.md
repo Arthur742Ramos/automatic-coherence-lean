@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-20, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-21, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -682,8 +682,16 @@ Scope of section 16:
   invariant of an actual list that survives in a `K(A, 2)` fibre is its length (times `c`). Two
   lists of equal length, such as the two routes of the balanced diamond, are never separated
   (`val_reductionSeq_in_eq`).
+  (Section 21 interprets lists as edges of `N(G) × K(A, 2)` fibres with step weights and
+  separates the two diamond routes.)
 - Only the inner `2`-horn filler is prescribed. `KA2Kan_eq_KA2c` identifies the classical choice
-  with a constant, but `classicalChoice A` itself is not computed.
+  with a constant, but `classicalChoice A` itself is not computed. It cannot be computed:
+  it is the label of the filler that `Classical.choice` returns from the set of all fillers of
+  the inner horn, and every label in `A` labels such a filler. Lean's axioms do not determine
+  which one it returns. For `A` with two or more elements, both `classicalChoice A = 0` and
+  `classicalChoice A ≠ 0` are consistent. That is a metatheorem; it is not provable inside
+  Lean. Only the trivial case is proved (`classicalChoice_eq_zero_of_subsingleton`, section 21).
+  Every result that matters is stated for an arbitrary constant `c` (`KA2c A c`).
 - (Done in section 20: unitor/gauge laws of the product `N(G) × K(A, 2)` under `b ↦ b + δc` and a
   canonical pentagon `Path3`.)
 
@@ -857,6 +865,41 @@ Not done in this section:
 - The gauge (with `c 1 = 0`) leaves `b 1 g` and `b g 1` unchanged. So it cannot normalize `b`,
   and the unitor labels are gauge invariant rather than removable.
 - `π₁`, `π₂` of the carrier of `GAKan b` are still not computed.
+
+### 21. Reduction lists as edges over the term model; the classical constant (`LambdaRouteWeights.lean`)
+
+For an arbitrary group `G`, coefficients `A`, composition labels `b` and **step weight**
+`w : Term → Term → G` (steps are propositions, so a weight can only depend on the endpoints):
+
+- `routeWeight w p`: the product of the step weights along an actual list, with inverse steps
+  inverted. `routeWeight_concat`: it is multiplicative.
+- `fibrePath b w p`: the edge of `GAKan b` (`N(G) × K(A, 2)`) carrying `routeWeight w p`.
+  `fibrePath_refl` (the reflexive path), **`fibrePath_concat`** (concatenation is the chosen
+  composite `compPath`).
+- `WKan b = ⊔_{d ∈ TM} GAKan b` (`sigmaKan`), `wVertexEquiv : (WKan b).Obj ≃ TM` (vertices are
+  the βη classes). `routePath b w p`: the fibre path included over `[M]`, with `wVertex_eq`
+  (`[N] = [M]`).
+- **`nonempty_path2_routePath_iff`**: two interpreted lists with the same endpoints are joined by
+  a `2`-cell of the total space iff their weights are equal.
+- `lengthWeight` (every step `1 ∈ ℤ`), `routeWeight_lengthWeight`: the signed length. This is the
+  archived length invariant, and with it the two diamond routes are joined
+  (`Diamond.path2_lengthWeight`).
+- `redexWeight`: the word, in the free group on `Bool`, of the outermost position where the
+  endpoints differ (`diffPos`). **`Diamond.routeWeight_ne`**: the two routes of the balanced
+  diamond (same endpoints, same length `2`) have weights `L·R ≠ R·L`. **`Diamond.not_path2`**:
+  their interpretations are parallel paths with no `2`-cell between them.
+- `classicalChoice_eq_zero_of_subsingleton`, `KA2c_compSimplex_val` (each constant `c` is the
+  composition label of `KA2c A c`).
+- Tests: section `LambdaRouteWeights` of `Tests.lean`. Audit: appended to
+  `FixedShellsAudit.lean` (31 declarations).
+
+Scope: this interprets reduction lists, not terms, and `WKan b` is not a λ-model. The
+interpretation does not respect the archived `Homotopy2` cells: `Diamond.not_path2` says the image
+of `Diamond.cell` would be a `2`-cell that does not exist. A weight that is constant on diamonds
+(e.g. `lengthWeight`) is compatible with the diamond cell, but it cannot separate the two routes.
+So "same-length routes differ" and "diamond cells are interpreted" exclude each other in this
+construction. As explained in section 16, `classicalChoice A` cannot be computed for nontrivial
+`A`.
 
 ## What remains
 

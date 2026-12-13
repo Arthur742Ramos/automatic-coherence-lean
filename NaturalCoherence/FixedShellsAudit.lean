@@ -1,4 +1,4 @@
-import NaturalCoherence.GNerveGauge
+import NaturalCoherence.LambdaRouteWeights
 
 /-!
 # Axiom audit for STATUS sections 17-20 (fixed shells, native pentagon, gauge)
@@ -780,3 +780,129 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.GAKan.gauge_canonicalPentagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.GAKan.gauge_canonicalPentagon
+
+/-- info: 'NaturalCoherence.LambdaKan.classicalChoice_eq_zero_of_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.classicalChoice_eq_zero_of_subsingleton
+
+/-- info: 'NaturalCoherence.LambdaKan.KA2c_compSimplex_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.KA2c_compSimplex_val
+
+/-- info: 'NaturalCoherence.LambdaKan.routeWeight' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routeWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.routeWeight_concat' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routeWeight_concat
+
+/-- info: 'NaturalCoherence.LambdaKan.lengthWeight' depends on axioms: [Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.lengthWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.signedLength' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.signedLength
+
+/-- info: 'NaturalCoherence.LambdaKan.routeWeight_lengthWeight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routeWeight_lengthWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.gaVtx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.gaVtx
+
+/-- info: 'NaturalCoherence.LambdaKan.gaEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.gaEdge
+
+/-- info: 'NaturalCoherence.LambdaKan.gv_gaEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.gv_gaEdge
+
+/-- info: 'NaturalCoherence.LambdaKan.WKan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.WKan
+
+/-- info: 'NaturalCoherence.LambdaKan.wVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.wVertex
+
+/-- info: 'NaturalCoherence.LambdaKan.wVertexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.wVertexEquiv
+
+/-- info: 'NaturalCoherence.LambdaKan.wVertex_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.wVertex_eq
+
+/-- info: 'NaturalCoherence.LambdaKan.fibrePath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.fibrePath
+
+/-- info: 'NaturalCoherence.LambdaKan.fibrePath_refl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.fibrePath_refl
+
+/-- info: 'NaturalCoherence.LambdaKan.fibrePath_concat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.fibrePath_concat
+
+/-- info: 'NaturalCoherence.LambdaKan.routePath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routePath
+
+/-- info: 'NaturalCoherence.LambdaKan.nonempty_path2_routePath_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.nonempty_path2_routePath_iff
+
+/-- info: 'NaturalCoherence.LambdaKan.diffPos' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.diffPos
+
+/-- info: 'NaturalCoherence.LambdaKan.posWord' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.posWord
+
+/-- info: 'NaturalCoherence.LambdaKan.redexWeight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.redexWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_s₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_s₁
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_t₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_t₁
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_s₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_s₂
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_t₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_t₂
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.routeWeight_route₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.routeWeight_route₁
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.routeWeight_route₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.routeWeight_route₂
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.routeWeight_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.routeWeight_ne
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.not_path2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.not_path2
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.path2_lengthWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.path2_lengthWeight
