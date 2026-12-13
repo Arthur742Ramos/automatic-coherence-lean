@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-24, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-25, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -961,6 +961,30 @@ data `p'` with `p'.simplex = F.map 1 p.simplex` and matching endpoints:
 - Tests: section `BareOrdinary` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
   (9 declarations).
 
+### 25. Composition of loops; the winding number as a group isomorphism (`CircleGroup.lean`)
+
+- Composition of loops uses Mathlib's `PtSimplex.MulStruct f g fg 0` (a `2`-simplex with
+  `d₂ = f`, `d₀ = g`, `d₁ = fg`); `MulStruct.nonempty` gives one in any Kan complex.
+- `Cover.wind_mul`: for any cocycle `φ : B ⟶ BZ`, `wind fg = wind f + wind g` along such a
+  `2`-simplex. `wind_const`, `windClass_one`: the constant loop has winding number `0`.
+- For `B` Kan with `windClass φ` injective at `x`: `Cover.mulClass` (class of a composite of
+  representatives), **`mulClass_mk`** (any `MulStruct` composite gives that class, so the
+  composite is well defined), **`windClass_mulClass`** (`windClass (a * b) = windClass a +
+  windClass b`).
+- For `windClass φ` bijective at `x`: `Cover.π₁Group` (transported from `Multiplicative ℤ`),
+  with `π₁Group_mul` (its multiplication is `mulClass`) and `π₁Group_one` (its unit is the
+  constant loop). **`Cover.windMulEquiv`**: the winding number as a `MulEquiv` onto
+  `Multiplicative ℤ`.
+- **`windMulEquiv_circle`**, **`windMulEquiv_BZ`**: `π₁(U F circle, x) ≅ ℤ` and `π₁(BZ, *) ≅ ℤ`
+  as groups, at every vertex. `windClass_circle_mulStruct`.
+- Tests: section `CircleGroup` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
+  (16 declarations).
+
+Scope: well-definedness of `mulClass` uses injectivity of the winding number, so it is proved
+for these spaces, not for an arbitrary Kan complex. The group is defined by transport along the
+winding number, and `π₁Group_mul` / `π₁Group_one` are the statements that its operations are the
+loop operations.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -972,11 +996,11 @@ data `p'` with `p'.simplex = F.map 1 p.simplex` and matching endpoints:
   with topological homotopy groups. That needs the comparison between the combinatorial
   homotopy groups of a Kan complex and those of its geometric realization (Milnor's theorem). It
   is not in Mathlib at this pin, and it is theorem-sized well beyond this tranche.
-- **Group structure.** `HomotopyClasses` is only a set (sections 12–13 use Mathlib's topological
-  `π_ 2`, which is a group, not `HomotopyClasses`; section 13 computes it as a group for `KZ2`). The winding number identifies `π₁` of the
-  circle and of `BZ` with `ℤ` as sets. Composition of loops is not formalized, so this is not a
-  group isomorphism. Mathlib at this pin has `PtSimplex.MulStruct` but no group law. Abelianness
-  for `n ≥ 2` and the action of `π₁` are also absent.
+- **Group structure.** For the free circle and `BZ`, `π₁` is now a group under composition of
+  loops and the winding number is a group isomorphism with `ℤ` (section 25). Not done: a group
+  structure on `HomotopyClasses X n x` for a general Kan complex (Mathlib at this pin has
+  `PtSimplex.MulStruct` and associativity data but no group law), abelianness for `n ≥ 2`, and
+  the action of `π₁`. Sections 12–13 use Mathlib's topological `π_ 2`, which is a group.
 - **Fixed-recipe boundaries.** Two boundaries are treated: the mixed-whiskering normalized
   boundary and the inner-right pentagon front 3-cell. Preservation is proved for the recipes
   listed in sections 7–8, (section 19) for the full explicit pentagon witness, and (section 23)

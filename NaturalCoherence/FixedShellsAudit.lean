@@ -2,9 +2,10 @@ import NaturalCoherence.LambdaRouteWeights
 import NaturalCoherence.FaithfulWhisker
 import NaturalCoherence.CoinverseNaturality
 import NaturalCoherence.BareOrdinary
+import NaturalCoherence.CircleGroup
 
 /-!
-# Axiom audit for STATUS sections 17-24 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality)
+# Axiom audit for STATUS sections 17-25 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -1025,3 +1026,67 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.BareOrdNatOp.exists_hornFiller_iff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.BareOrdNatOp.exists_hornFiller_iff_eq_zero
+
+/-- info: 'NaturalCoherence.Cover.wind_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.wind_mul
+
+/-- info: 'NaturalCoherence.Cover.wind_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.wind_const
+
+/-- info: 'NaturalCoherence.Cover.windClass_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windClass_one
+
+/-- info: 'NaturalCoherence.Cover.comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.comp
+
+/-- info: 'NaturalCoherence.Cover.wind_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.wind_comp
+
+/-- info: 'NaturalCoherence.Cover.mulClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.mulClass
+
+/-- info: 'NaturalCoherence.Cover.mulClass_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.mulClass_mk
+
+/-- info: 'NaturalCoherence.Cover.windClass_mulClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windClass_mulClass
+
+/-- info: 'NaturalCoherence.Cover.windEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windEquiv
+
+/-- info: 'NaturalCoherence.Cover.π₁Group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.π₁Group
+
+/-- info: 'NaturalCoherence.Cover.π₁Group_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.π₁Group_mul
+
+/-- info: 'NaturalCoherence.Cover.π₁Group_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.π₁Group_one
+
+/-- info: 'NaturalCoherence.Cover.windMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windMulEquiv
+
+/-- info: 'NaturalCoherence.windMulEquiv_circle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.windMulEquiv_circle
+
+/-- info: 'NaturalCoherence.windMulEquiv_BZ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.windMulEquiv_BZ
+
+/-- info: 'NaturalCoherence.windClass_circle_mulStruct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.windClass_circle_mulStruct
