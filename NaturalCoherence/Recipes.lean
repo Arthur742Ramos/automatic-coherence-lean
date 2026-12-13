@@ -484,6 +484,96 @@ lemma whiskerLeftWhiskerRightMidPath2_map (α : K.PathSpace a b) {β γ : K.Path
   · exact F.compTriangle_map _ _ _ _ hα (F.compPath_map _ _ _ _ hγ hδ)
   · exact F.assocTriangle_map _ _ _ _ _ _ hα hβ hδ
 
+lemma transPath2_map {p q r : K.PathSpace a b} (α : K.Path2 p q) (β : K.Path2 q r)
+    {p' q' r' : L.PathSpace a' b'} (α' : L.Path2 p' q') (β' : L.Path2 q' r')
+    (hb : b' = F.map 0 b) (hα : α'.simplex = F.map 2 α.simplex)
+    (hβ : β'.simplex = F.map 2 β.simplex) :
+    (L.transPath2 α' β').simplex = F.map 2 (K.transPath2 α β).simplex := by
+  dsimp only [KanComplex.transPath2]
+  rw [F.map_face 2 2 _ (by omega), F.map_fill]
+  congr 2
+  apply horn_ext
+  intro i hi
+  simp only [hornMap]
+  split_ifs
+  · exact F.reflPath2_map _ _ (F.reflPath_map b b' hb)
+  · exact hβ
+  · exact hα
+
+lemma invSimplex_map (p : K.PathSpace a b) (p' : L.PathSpace a' b')
+    (ha : a' = F.map 0 a) (hp : p'.simplex = F.map 1 p.simplex) :
+    L.invSimplex p' = F.map 2 (K.invSimplex p) := by
+  unfold KanComplex.invSimplex
+  rw [F.map_fill]
+  congr 1
+  apply horn_ext
+  intro i hi
+  simp only [hornMap, KanComplex.invHorn]
+  split_ifs
+  · exact F.reflPath_map a a' ha
+  · exact hp
+
+lemma invPath_map (p : K.PathSpace a b) (p' : L.PathSpace a' b')
+    (ha : a' = F.map 0 a) (hp : p'.simplex = F.map 1 p.simplex) :
+    (L.invPath p').simplex = F.map 1 (K.invPath p).simplex := by
+  change L.face 1 0 (L.invSimplex p') = F.map 1 (K.face 1 0 (K.invSimplex p))
+  rw [F.map_face 1 0 _ (by omega), F.invSimplex_map p p' ha hp]
+
+lemma rightInverseTriangle_map (p : K.PathSpace a b) (p' : L.PathSpace a' b')
+    (ha : a' = F.map 0 a) (hp : p'.simplex = F.map 1 p.simplex) :
+    (L.rightInverseTriangle p').simplex = F.map 2 (K.rightInverseTriangle p).simplex :=
+  F.invSimplex_map p p' ha hp
+
+lemma rightInversePath2_map (p : K.PathSpace a b) (p' : L.PathSpace a' b')
+    (ha : a' = F.map 0 a) (hp : p'.simplex = F.map 1 p.simplex) :
+    (L.rightInversePath2 p').simplex = F.map 2 (K.rightInversePath2 p).simplex :=
+  F.symmPath2_map _ _ ha (F.reflPath_map a a' ha)
+    (F.trianglePath2_map _ _ _ _ (F.invPath_map p p' ha hp)
+      (F.rightInverseTriangle_map p p' ha hp)
+      (F.compTriangle_map _ _ _ _ hp (F.invPath_map p p' ha hp)))
+
+lemma reflPath3_map {p q : K.PathSpace a b} (α : K.Path2 p q)
+    {p' q' : L.PathSpace a' b'} (α' : L.Path2 p' q') (hα : α'.simplex = F.map 2 α.simplex) :
+    (L.reflPath3 α').simplex = F.map 3 (K.reflPath3 α).simplex := by
+  change L.degen 2 1 α'.simplex = F.map 3 (K.degen 2 1 α.simplex)
+  rw [hα, F.map_degen 2 1 _ (by omega)]
+
+lemma transPath3_map {p q : K.PathSpace a b} {α β γ : K.Path2 p q}
+    (η : K.Path3 α β) (θ : K.Path3 β γ)
+    {p' q' : L.PathSpace a' b'} {α' β' γ' : L.Path2 p' q'}
+    (η' : L.Path3 α' β') (θ' : L.Path3 β' γ')
+    (hb : b' = F.map 0 b) (hp : p'.simplex = F.map 1 p.simplex)
+    (hη : η'.simplex = F.map 3 η.simplex) (hθ : θ'.simplex = F.map 3 θ.simplex) :
+    (L.transPath3 η' θ').simplex = F.map 3 (K.transPath3 η θ).simplex := by
+  dsimp only [KanComplex.transPath3]
+  rw [F.map_face 3 2 _ (by omega), F.map_fill]
+  congr 2
+  apply horn_ext
+  intro i hi
+  simp only [hornMap]
+  split_ifs
+  · exact F.reflPath3_map _ _ (F.reflPath2_map _ _ (F.reflPath_map b b' hb))
+  · exact hθ
+  · exact hη
+  · exact F.reflPath3_map _ _ (F.reflPath2_map _ _ hp)
+
+lemma symmPath3_map {p q : K.PathSpace a b} {α β : K.Path2 p q} (η : K.Path3 α β)
+    {p' q' : L.PathSpace a' b'} {α' β' : L.Path2 p' q'} (η' : L.Path3 α' β')
+    (hb : b' = F.map 0 b) (hp : p'.simplex = F.map 1 p.simplex)
+    (hα : α'.simplex = F.map 2 α.simplex) (hη : η'.simplex = F.map 3 η.simplex) :
+    (L.symmPath3 η').simplex = F.map 3 (K.symmPath3 η).simplex := by
+  dsimp only [KanComplex.symmPath3]
+  rw [F.map_face 3 1 _ (by omega), F.map_fill]
+  congr 2
+  apply horn_ext
+  intro i hi
+  simp only [hornMap]
+  split_ifs
+  · exact F.reflPath3_map _ _ (F.reflPath2_map _ _ (F.reflPath_map b b' hb))
+  · exact F.reflPath3_map _ _ hα
+  · exact hη
+  · exact F.reflPath3_map _ _ (F.reflPath2_map _ _ hp)
+
 section Pentagon
 
 variable (p : K.PathSpace a b) (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e)

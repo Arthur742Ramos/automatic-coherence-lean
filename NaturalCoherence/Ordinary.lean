@@ -16,6 +16,10 @@ import Mathlib.CategoryTheory.Adhesive.Basic
 * `horn_two_one_not_retract`: the inner horn inclusion `Λ[2, 1] ⟶ Δ[2]` has no retraction; hence
   (`not_exists_ordinaryFiller_horn_two_one`) the inner `2`-horn has a strictly natural filler but no
   ordinarily natural one (`strict_not_ordinary_horn_two_one`).
+* `horn_not_retract`, `horn_one_retract`, `exists_horn_retract_iff`: in general `Λ[n + 1, i]` is a
+  retract of `Δ[n + 1]` iff `n = 0`; so (`exists_ordinaryHornFiller_iff_eq_zero`) a horn has an
+  ordinarily natural filler iff it has dimension `1`, and `strict_not_ordinary_horn` separates
+  strict from ordinary naturality for every horn of dimension `≥ 2`.
 -/
 
 open CategoryTheory Limits Simplicial SSet
@@ -145,5 +149,90 @@ theorem strict_not_ordinary_horn_two_one :
   refine ⟨strictHornFiller_spec 1 1, fun ω hω ⟨ω', hω'⟩ => ?_⟩
   subst hω'
   exact not_exists_ordinaryFiller_horn_two_one ⟨ω', hω⟩
+
+/-- **No horn of dimension `≥ 2` is a retract.** `Λ[n + 2, i] ⟶ Δ[n + 2]` has no retraction:
+the retraction would fix every face `δ j` with `j ≠ i`, and two such faces already force the top
+simplex to be fixed. -/
+theorem horn_not_retract (n : ℕ) (i : Fin (n + 3)) :
+    ¬ ∃ r : Δ[n + 2] ⟶ (Λ[n + 2, i] : SSet.{u}), Λ[n + 2, i].ι ≫ r = 𝟙 _ := by
+  rintro ⟨r, hr⟩
+  let g : Δ[n + 2] ⟶ Δ[n + 2] := r ≫ Λ[n + 2, i].ι
+  have hfix : ∀ {m : SimplexCategoryᵒᵖ} (v : (Δ[n + 2] : SSet.{u}).obj m),
+      v ∈ (horn.{u} (n + 2) i).obj m → g.app _ v = v := by
+    intro m v hv
+    change (Λ[n + 2, i].ι ≫ r ≫ Λ[n + 2, i].ι).app _ ⟨v, hv⟩ = v
+    rw [← Category.assoc, hr, Category.id_comp]
+    rfl
+  let top : (Δ[n + 2] : SSet.{u}) _⦋n + 2⦌ := stdSimplex.objEquiv.symm (𝟙 _)
+  have htop : g.app _ top = top := by
+    apply SSet.stdSimplex.ext
+    intro k
+    obtain ⟨j, hji, hjk⟩ : ∃ j : Fin (n + 3), j ≠ i ∧ j ≠ k := by
+      by_cases h0 : (⟨0, by omega⟩ : Fin (n + 3)) ≠ i ∧ (⟨0, by omega⟩ : Fin (n + 3)) ≠ k
+      · exact ⟨_, h0⟩
+      by_cases h1 : (⟨1, by omega⟩ : Fin (n + 3)) ≠ i ∧ (⟨1, by omega⟩ : Fin (n + 3)) ≠ k
+      · exact ⟨_, h1⟩
+      refine ⟨⟨2, by omega⟩, ?_, ?_⟩ <;> simp only [ne_eq, Fin.ext_iff, not_and_or, not_not] at h0 h1 ⊢ <;> omega
+    obtain ⟨z, rfl⟩ := Fin.exists_succAbove_eq hjk.symm
+    let e : (Δ[n + 2] : SSet.{u}) _⦋n + 1⦌ :=
+      (stdSimplex.objEquiv (m := Opposite.op ⦋n + 1⦌)).symm (SimplexCategory.δ j)
+    have he : e = (Δ[n + 2] : SSet.{u}).map (SimplexCategory.δ j).op top := rfl
+    have hfe := hfix e ((objEquiv_symm_δ_mem_horn_iff.{u} (n := n + 1) j i).2 hji)
+    rw [he, NatTrans.naturality_apply] at hfe
+    have := congrArg (fun x : (Δ[n + 2] : SSet.{u}) _⦋n + 1⦌ => x z) hfe
+    exact this
+  have hmem : g.app _ top ∈ (horn.{u} (n + 2) i).obj (Opposite.op ⦋n + 2⦌) := (r.app _ top).2
+  rw [htop] at hmem
+  exact objEquiv_symm_notMem_horn_of_isIso.{u} i (𝟙 _) hmem
+
+/-- `Λ[1, i]` is the vertex `i`, a retract of `Δ[1]`. -/
+theorem horn_one_retract (i : Fin 2) :
+    ∃ r : Δ[1] ⟶ (Λ[1, i] : SSet.{u}), Λ[1, i].ι ≫ r = 𝟙 _ := by
+  have hmem : ∀ m, stdSimplex.const 1 i m ∈ (horn.{u} 1 i).obj m := by
+    rintro ⟨⟨d⟩⟩
+    rw [mem_horn_iff_notMem_range]
+    refine ⟨⟨1 - i.val, by omega⟩, fun h => by simp [Fin.ext_iff] at h; omega, ?_⟩
+    rintro ⟨k, hk⟩
+    have := congrArg Fin.val hk
+    change i.val = 1 - i.val at this
+    omega
+  refine ⟨{ app := fun m => ↾fun _ => ⟨stdSimplex.const 1 i m, hmem m⟩,
+            naturality := fun _ _ _ => rfl }, ?_⟩
+  ext ⟨⟨d⟩⟩ ⟨s, hs⟩
+  apply Subtype.ext
+  apply SSet.stdSimplex.ext
+  intro k
+  rw [mem_horn_iff_notMem_range] at hs
+  obtain ⟨j, hj, hjs⟩ := hs
+  have h1 : s k ≠ j := fun h => hjs ⟨k, h⟩
+  change i = s k
+  simp only [ne_eq, Fin.ext_iff] at hj h1 ⊢
+  omega
+
+/-- **Retractions of horns, decided.** `Λ[n + 1, i] ⟶ Δ[n + 1]` has a retraction iff `n = 0`. -/
+theorem exists_horn_retract_iff (n : ℕ) (i : Fin (n + 2)) :
+    (∃ r : Δ[n + 1] ⟶ (Λ[n + 1, i] : SSet.{u}), Λ[n + 1, i].ι ≫ r = 𝟙 _) ↔ n = 0 := by
+  cases n with
+  | zero => exact ⟨fun _ => rfl, fun _ => horn_one_retract i⟩
+  | succ n => exact ⟨fun h => (horn_not_retract n i h).elim, fun h => by omega⟩
+
+/-- **Ordinarily natural horn fillers, decided.** The horn `Λ[n + 1, i]` has an ordinarily natural
+filler iff `n = 0`. -/
+theorem exists_ordinaryHornFiller_iff_eq_zero (n : ℕ) (i : Fin (n + 2)) :
+    (∃ ω : OrdNatOp (Λ[n + 1, i] : SSet.{u}) Δ[n + 1],
+        ∀ K x, Λ[n + 1, i].ι ≫ ω.op K x = x) ↔ n = 0 :=
+  (exists_ordinaryHornFiller_iff n i).trans (exists_horn_retract_iff n i)
+
+/-- **Strict versus ordinary naturality, every horn of dimension `≥ 2`.** The chosen filler is a
+strictly natural filler of `Λ[n + 2, i]`, and no strictly natural filler of it is ordinarily
+natural. -/
+theorem strict_not_ordinary_horn (n : ℕ) (i : Fin (n + 3)) :
+    (∀ (K : ChosenKan.{u}) (x : (Λ[n + 2, i] : SSet.{u}) ⟶ K.X),
+        Λ[n + 2, i].ι ≫ (strictHornFiller (n + 1) i).op K x = x) ∧
+      ∀ ω : NatOp (Λ[n + 2, i] : SSet.{u}) Δ[n + 2], (∀ K x, Λ[n + 2, i].ι ≫ ω.op K x = x) →
+        ¬ ∃ ω' : OrdNatOp (Λ[n + 2, i] : SSet.{u}) Δ[n + 2], ω'.toNatOp = ω := by
+  refine ⟨strictHornFiller_spec (n + 1) i, fun ω hω ⟨ω', hω'⟩ => ?_⟩
+  subst hω'
+  exact horn_not_retract n i ((exists_ordinaryHornFiller_iff (n + 1) i).1 ⟨ω', hω⟩)
 
 end NaturalCoherence
