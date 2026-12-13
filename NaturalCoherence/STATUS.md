@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30 and 32, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32 and 33, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1344,6 +1344,8 @@ Blocked, with the exact missing prerequisite:
   the same boundary is easy, but it is not the obstruction asked for and is not recorded as such.
 - **`K(S³)` (distinct same-boundary tetrahedra, relative homotopy obstruction).** Same gap, with
   `π₃(S³) ≠ 0`.
+- (Section 34 reduces both items exactly to `¬ ContractibleSpace S²`, `¬ ContractibleSpace S³`
+  and proves the `S¹` case unconditionally; the two non-contractibility statements remain open.)
 - Lifting along coverings only kills `πₙ`, `n ≥ 2`, of spaces with contractible covers. It says
   nothing about simply connected spheres.
 - Converse of `homotopic_of_relStruct₀` for a general space: building a singular triangle from a
@@ -1426,22 +1428,211 @@ Scope and limits.
 - The construction is noncomputable. It uses `Classical.choice`: Mathlib's iteration chooses
   its colimits, and the least stage and its factorization are chosen. The audit lists
   `Classical.choice` for every declaration.
-- The strict universal property is stated for ordinary simplicial sets with decorated fillers
-  (`DecoratedStrict`). It is not proved in the native interface: for an arbitrary native Kan
-  complex `T`, native maps out of `nativeFree A` that preserve native fillers are not related to
-  maps `A ⟶ T.ordinary`. That would need a correspondence between native simplicial maps out
-  of `ordinaryNative X` and ordinary maps, which is not in the repository. `strict_iff`
-  (section 27) covers maps whose ordinary part is given.
-- Not done: functorial natural filling and the universal pointed-origin statements for native
-  choices, which would be built on this object. Functoriality of `obj` in `A` follows from
-  `homEquiv` but is not stated.
+- The strict universal property here is stated for ordinary simplicial sets with decorated
+  fillers (`DecoratedStrict`). Its native form, for arbitrary native Kan complexes, is section 33.
+- Natural filling and the pointed comparison statements for native choices: section 33.
+  Functoriality of `obj` in `A` follows from `homEquiv` but is not stated.
 - `cellEquiv` counts cells by their decorated horns. A separate statement that distinct cells
   are distinct nondegenerate simplices of `obj A` is not proved. `free_fill_depends_on_extra`
   gives one instance of distinctness.
 - Tests: section `DecoratedFreeTests` of `Tests.lean`. Axioms: section 32 of
   `FixedShellsAudit.lean` (24 declarations, `#guard_msgs`).
 
+### 33. The native universal property of the free decorated object; native natural filling (`NativeDecoratedFree.lean`)
+
+Section 32 proves the strict universal property of `obj A` against ordinary simplicial sets with
+decorated fillers. This section transfers it to the native interface
+`HigherLambdaModel.Lambda.ExtensionalKan` and builds natural filling and pointed comparison on
+top. Namespace `NaturalCoherence.NativeFree`.
+
+Native maps versus ordinary maps (any native simplicial sets `S T`; nothing is assumed):
+
+- `ofOrdinary : (S.ordinary ⟶ T.ordinary) → NativeSimplicialMap S T`, defined degreewise through
+  `ordinaryDegree`; its face and degeneracy laws come from `ordinary_face`, `ordinary_degen` and
+  naturality.
+- Round trips **`ordinary_ofOrdinary`** and **`ofOrdinary_ordinary`**, hence `mapEquiv`; also
+  `ofOrdinary_id`, `ofOrdinary_comp` (with the existing `ordinary_id`, `ordinary_comp`).
+- Reflection of filler preservation: **`nativeStrict_ofOrdinary_iff`** and `strictMapEquiv`
+  (strict native maps ≃ strict decorated maps, through section 27's `strict_iff` and
+  `fillEquiv`); `nativeStrict_id`, `nativeStrict_comp`; `decoratedStrict_comp` and
+  `decoratedStrict_transport_iff` (strictness out of transported fillers).
+- Native views: `fromOrdinaryNative X T : NativeSimplicialMap (ordinaryNative X) T ≃ (X ⟶
+  T.ordinary)` and `ordinaryNativeMapEquiv X Y : (X ⟶ Y) ≃ NativeSimplicialMap (ordinaryNative
+  X) (ordinaryNative Y)`, whose forward map is the existing `ordinaryNativeMap`; naturality
+  `fromOrdinaryNative_comp_ordinaryNativeMap`, `fromOrdinaryNative_comp`.
+
+Native strict free extension (for **every** native Kan complex `T`):
+
+- `freeNativeFill A` and `univKan A` are the native fillers and the native Kan complex of section
+  32's `nativeFree A`, definitionally (`nativeFree_nativeFill`, `univKan_eq_nativeFree`, `rfl`).
+- `nativeStrict_iff`: a native map out of the free object is strict iff its ordinary map
+  `obj A ⟶ T.ordinary` is decorated-strict.
+- `nativeLift A T x`, **`nativeLift_strict`**, **`nativeLift_unit`** (unit law),
+  **`nativeLift_unique`**, `nativeHom_ext`, **`nativeHomEquiv`** and `nativeFreeHomEquiv` (the
+  same equivalence stated literally with `nativeFree A` and `nativeFreeUnit A`),
+  `nativeLift_comp_strict` (naturality in strict native maps), `nativeLift_self`.
+
+Native uniform natural filling:
+
+- `NativeNatOp A S`: for every native Kan complex `T` and native input
+  `x : ordinaryNative A ⟶ T`, a native map `ordinaryNative S ⟶ T`, commuting with all strict
+  native maps. **`NativeNatOp.equiv : NativeNatOp A S ≃ (S ⟶ obj A)`** (Yoneda at the universal
+  native input).
+- `NativeUniformBoundary A n := ∂Δ[n] ⟶ obj A`, `boundaryEval`, `IsNativeNaturalFiller`.
+  **`nativeNaturalFillerEquiv`**: native natural fillers of `b` are in bijection with extensions
+  of `b` along `∂Δ[n] ⟶ Δ[n]` in `obj A`. So the universal instance is the only obstruction
+  (`exists_nativeNaturalFiller_iff`), natural fillers are unique exactly when that extension is,
+  and `exists_nativeNaturalFiller_iff_forall_eval`: a filler exists iff every evaluated boundary
+  extends in every `T.ordinary`.
+- `isContractibleKan_obj` (from `anodyne_unit` and `isContractibleKan_of_anodyne`),
+  **`nativeUniformNaturalFilling`**: if `A` is weakly contractible, every uniform boundary of
+  every dimension has a native natural filler. **`forall_exists_nativeNaturalFiller_iff`**: this
+  characterizes weak contractibility of `A`.
+
+Pointed comparison class and generated vertices:
+
+- `obj A` has generated vertices (a filled decorated `Λ[1, i]`-horn adds an edge with a new
+  endpoint). `decoratedStrict_toDisc` (every map into a discrete simplicial set is strict),
+  `mapπ₀_unit_injective`, `mapπ₀_unit_surjective`, `mapπ₀_unit_bijective`,
+  **`exists_unit_vertex_component`**: every vertex of `obj A`, generated or not, lies in the
+  component of the unit image of an input vertex.
+- **`nativeNaturalFiller_iff_pointed`**: for any vertex `y` and any pointed sphere `f` at `y`
+  that is freely homotopic to `b` (the compatibility hypothesis), `b` has a native natural filler
+  iff `HomotopyClasses.mk f = HomotopyClasses.one`. The criterion does not depend on the choice
+  of `y` and `f`; `HomotopyClasses.mk_eq_one_iff` is the bridge to `RelStruct₀`.
+- **`nativePointedComparison`**: a choice exists with base point `unit a` for an input vertex
+  `a`.
+- `ptPush`, `relStructPush`, `HomotopyClasses.mapOf` (pushforward with an explicit base-point
+  equation), `mapOf_one`, `mapOf_comp`, `mapOf_congr`. `evalMap A T x : obj A ⟶ T.ordinary` (with
+  `evalMap_eq`, `evalMap_universal`, `evalMap_comp_strict`, `evalMap_app_unit`: the base point
+  `unit a` goes to the image of `a` under the input), `evalClass`. **`evalClass_natural`**: for a
+  strict native map `g : T ⟶ T'`, pushing the evaluated class along `g` gives the class evaluated
+  at `g ∘ x`. `evalClass_eq_one`: a trivial class evaluates to the trivial class everywhere.
+
+Scope and limits.
+
+- `SSet.{0}`, extras indexed by `ℕ`, as in sections 27 and 32. No new axioms; the audit lists
+  `Classical.choice` for most declarations (through `DecoratedFree.lean` and the proofs).
+- The comparison class itself is not unique: two pointed spheres freely homotopic to `b` at the
+  same vertex can differ by the change-of-base-point action. Only triviality is proved to be
+  choice-independent, and that is all that is claimed.
+- Existence of a generated vertex outside the image of the unit, for a specific `A`, is not
+  proved as a separate statement; the results above hold for all vertices, generated or not.
+- No group structure on `HomotopyClasses` is used or defined (see "What remains").
+- Tests: section `NativeDecoratedFreeTests` of `Tests.lean`. Axioms: section 33 of
+  `FixedShellsAudit.lean` (53 declarations, `#guard_msgs`).
+
+### 34. Actual spheres: quotient maps, relative homotopy comparison, exact `S²`/`S³` obstructions (`SingularRelHomotopy.lean`, `SphereQuotient.lean`, `ActualSpheres.lean`)
+
+Built on the integration head `9b0fde9` (sections 28-31). Sections 32 (`DecoratedFree.lean`) and
+33 (`NativeDecoratedFree.lean`) come from the other branches; this section does not use them. All spaces are actual topological
+spaces: `Sⁿ⁺¹ = Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1`, with Mathlib's singular
+complex `TopCat.toSSet.obj Sⁿ⁺¹`. No `K(A, n)` or other algebraic model stands in for a sphere.
+
+**Based relative homotopy comparison** (`SingularRelHomotopy.lean`, any `T : TopCat.{0}`, any
+pointed `f : (Sing T).PtSimplex (n + 1) (pt t₀)`, `∂Δⁿ⁺¹ = boundarySet (n + 1)`, the points with a
+zero barycentric coordinate):
+- `homotopyRelOfRelStruct₀`: a `RelStruct₀ f const` gives Mathlib's
+  `(cont f.map).HomotopyRel (const t₀) ∂Δⁿ⁺¹`, along the straight-line prism
+  `prismPt t z = (1 - t) δ₀ z + t v₀`.
+- `relStruct₀OfHomotopyRel`: conversely. `prismMap : I × Δⁿ⁺¹ → Δⁿ⁺²` is a continuous
+  surjection from a compact space to a Hausdorff space (`prismPt_surjective`,
+  `isQuotientMap_prismMap`), and its fibres are points except over `v₀`
+  (`prismPt_injective`). The homotopy, which is constant at `t = 1`, descends to an
+  `(n + 2)`-simplex with faces `(f, const, …, const)`.
+- **`relStruct₀_const_iff_homotopyRel`** and **`homotopyClasses_mk_eq_one_iff`**: the class of
+  `f` in `HomotopyClasses (Sing T) (n + 1) (pt t₀)` is the base point iff `f` is null-homotopic
+  relative to `∂Δⁿ⁺¹`. For `n = 0` this is the null-homotopic case of the converse left open in
+  section 31 (a general space, a loop against the constant loop). The case of two arbitrary
+  loops `f ≃ g` is still not done.
+- Helpers: `exists_map_succAbove_of_weights_eq_zero` (a point with `x_j = 0` lies on face `j`),
+  `cont_ptSimplex_of_mem_boundary`, `simplexOfCont`, `face_simplexOfCont`, a `T2Space` instance
+  for `StdSimplex ℝ (Fin k)`.
+
+**The quotient map `Δⁿ⁺¹ → Sⁿ⁺¹`** (`SphereQuotient.lean`). Write `c = n + 2`, `b` for the
+barycenter, `u = (1/√c, …)` for the north pole, and `ρ x = 1 - c · minᵢ xᵢ` for the gauge
+(`0` exactly at `b`: `vec_eq_zero_iff`; `1` exactly on `∂Δ`: `gauge_eq_one_iff`; positively
+homogeneous: `gauge_eq_of_vec_eq_smul`). The map is
+`q x = cos (π ρ x) • u + (sin (π ρ x) / ‖x - b‖) • (x - b)`.
+- `norm_qFun`, `continuous_qFun` (squeeze at the barycenter), `q n : C(Δⁿ⁺¹, Sⁿ⁺¹)`.
+- `q_of_mem_boundary` (`∂Δ ↦ south = -u`), `q_bary` (`b ↦ north`), `north_ne_south`.
+- **`q_eq_iff`**: `q x = q y ↔ x = y ∨ (x ∈ ∂Δ ∧ y ∈ ∂Δ)`. Proof: the `u`-component gives
+  `ρ x = ρ y` (`cos` is injective on `[0, π]`), the radial parts give `x - b = λ (y - b)` with
+  `λ > 0`, and homogeneity forces `λ = 1`.
+- **`q_surjective`**: the poles, and otherwise `θ = arccos ⟨u, y⟩ ∈ (0, π)` along the direction of
+  the hyperplane component, rescaled by the gauge.
+- `isQuotientMap_q`. **`quotientHomeomorph n : Quotient (boundarySetoid n) ≃ₜ Sⁿ⁺¹`**: the
+  quotient `Δⁿ⁺¹/∂Δⁿ⁺¹` is homeomorphic to the standard sphere.
+
+**Exact obstructions** (`ActualSpheres.lean`). `sigma n : (Sing Sⁿ⁺¹).PtSimplex (n + 1) (pt south)`
+is the singular simplex `q n` (`cont_sigma`).
+- `sigma_ne_const` (unconditional): it differs from the constant simplex, which has the same
+  boundary.
+- `contractible_of_homotopyRel`: a null-homotopy of `q` relative to `∂Δ` descends along the
+  quotient map `I × Δⁿ⁺¹ → I × Sⁿ⁺¹` (`prodQ`) to a null-homotopy of `id Sⁿ⁺¹`.
+- `subsingleton_of_contractible`: if `Sⁿ⁺¹` is contractible, every `HomotopyClasses` of
+  `Sing Sⁿ⁺¹` (every degree, every vertex) is trivial (section 28's `simpliciallyContractible_toSSet`).
+- **`sigma_class_eq_one_iff`**: `HomotopyClasses.mk (sigma n) = one ↔ ContractibleSpace Sⁿ⁺¹`.
+  The same holds in the forms `relStruct₀_sigma_iff`, `homotopyRel_q_iff`, `subsingleton_iff` and
+  `sphere_sigma_extends_iff` (the pointed boundary `∂Δ[n + 2] ⟶ Sing Sⁿ⁺¹` with faces
+  `(sigma n, const, …)` has a filler).
+- `SphereNotContractible n := ¬ ContractibleSpace Sⁿ⁺¹` is the non-nullhomotopy criterion:
+  through Mathlib's `contractible_iff_id_nullhomotopic`, it says the identity of the sphere is
+  not null-homotopic.
+
+Proved unconditionally:
+- **`S¹`**: `not_contractibleSpace_circle` (a contractible space is simply connected, but
+  Mathlib's `fundamentalGroupEquiv` for the quotient covering `exp : ℝ → Circle` identifies
+  `π₁` with `ℤ ∙ 2π`), `sphOneHomeomorphCircle` (`ℝ² ≅ ℂ` through
+  `Complex.orthonormalBasisOneI`), `sphereNotContractible_zero`. Hence `S1.sigma_class_ne_one`,
+  `S1.not_relStruct₀`, `S1.not_homotopyRel`, `S1.not_extends`, `S1.not_subsingleton`. The whole
+  route (quotient map, comparison, descent, criterion) is verified in dimension one.
+- `S²` and `S³`: the quotient maps and homeomorphisms (`n = 1, 2`), the distinctness of the
+  degree-one simplex from the constant one (`S2.degreeOne_ne_degreeZero`, `S3.tetrahedra_ne`,
+  `S3.same_boundary`), and the exact equivalences `S2.class_ne_iff`, `S3.class_ne_iff` and
+  `S3.homotopyRel_iff`.
+
+**Open, with the exact missing input.** `SphereNotContractible 1` (`S²`) and
+`SphereNotContractible 2` (`S³`). The pinned Mathlib has no Brouwer fixed point theorem, no
+no-retraction theorem for balls, no degree theory, no Mayer–Vietoris/excision for singular
+homology (only homotopy invariance and `H₀`), and no computation of `π_n Sⁿ`. The repository has
+none of these either. Lifting along coverings does not apply (the spheres are simply connected).
+The negative statements are therefore stated as implications from that hypothesis alone:
+- `S2.not_relStruct₀`: no singular tetrahedron of `S²` relates the degree-one triangle to the
+  constant one.
+- `S2.not_extends`: the boundary `(sigma 1, const, const, const)` of `Δ[3]` has no filler.
+- `S3.not_homotopyRel`: the two tetrahedra with the same boundary are not homotopic relative
+  to `∂Δ³`.
+- `S3.not_relStruct₀`.
+
+The hypothesis is never assumed elsewhere, and no axiom is added. Each implication is also an
+equivalence (`*_iff`), so these statements are exactly as strong as the criterion and no stronger.
+The pentagon/unitor consumers of earlier sections are not instantiated here. "Exact unitor
+obstruction" is matched to the degree-one versus degree-zero class from the task description,
+not to a manuscript statement.
+
+Not done:
+- `S² ≇ S³ ≇ pt` and the group structure on these classes. The classes are pointed sets, as in
+  section 5.
+- Free homotopy versus based. Not needed: the criterion is free (contractibility), and the
+  converse direction goes through simplicial contractibility.
+- A general maximal Kan core for simplicial categories with empty or contractible mapping spaces.
+  Section 31 covers preorders only. It was not attempted, because the sphere route gave exact
+  reductions plus a verified `S¹` case.
+
+Verification: `lake build NaturalCoherence`, default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `ActualSphereTests`, including
+`#guard_msgs` axiom checks for `S2.not_relStruct₀` and `S1.sigma_class_ne_one`), and
+`lake env lean NaturalCoherence/Audit.lean`. The audit now has 962 entries, each depending on at
+most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain and
+the Mathlib pin are unchanged.
+
 ## What remains
+
+- **Non-contractibility of `S²` and `S³`.** Section 34 reduces the `K(S²)` and `K(S³)`
+  obstructions exactly to `SphereNotContractible 1` and `SphereNotContractible 2`. Proving them
+  needs Brouwer/no-retraction, degree theory or a homology computation of spheres, none of which
+  is in the pinned Mathlib.
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
@@ -1481,9 +1672,11 @@ Scope and limits.
   spheres as `π₁`-orbits.
 - **Free decorated chosen Kan complex.** Built in section 32: the `ω₁`-transfinite free
   construction attaching exactly one cell per new decorated horn, its strict universal property
-  for decorated fillers (`homEquiv`) and the anodyne, monic unit. Still open: the native form of
-  the universal property for arbitrary native Kan complexes, and the natural-filling and fixed
-  pointed-origin statements for native choices built on top of it.
+  for decorated fillers (`homEquiv`) and the anodyne, monic unit. Section 33 proves the native
+  form of the universal property for arbitrary native Kan complexes, native uniform natural
+  filling and the pointed comparison criterion. Still open there: uniqueness of the comparison
+  class itself (only its triviality is choice-independent), a group structure on it, and an
+  explicit example of a generated vertex outside the image of the unit.
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
   are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
