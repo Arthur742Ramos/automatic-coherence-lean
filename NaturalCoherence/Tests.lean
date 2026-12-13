@@ -438,4 +438,60 @@ example : IsEmpty (KZ2Kan.Path3
 
 end KZ2
 
+section KA2
+
+open HigherLambdaModel.Lambda.ExtensionalKan
+open scoped Topology
+
+/-- `K(A, 2)` for `A = ZMod 2` (with `2`-torsion) is a Kan complex. -/
+example : KanComplex (KA2.{0} (ZMod 2)) := inferInstance
+
+/-- `Path3` existence is equality of labels, for any `A`. -/
+example (A : Type) [AddCommGroup A] (p q : (KA2Kan A).PathSpace (KA2Kan.vertex A) (KA2Kan.vertex A))
+    (m n : A) :
+    Nonempty ((KA2Kan A).Path3 (KA2Kan.mkPath2 p q m) (KA2Kan.mkPath2 p q n)) ↔ m = n := by
+  rw [KA2Kan.nonempty_path3_iff, KA2Kan.val_mkPath2, KA2Kan.val_mkPath2]
+
+/-- `π₂` of the carrier of `K(ZMod 2, 2)` is `ZMod 2`, as a group. -/
+noncomputable example : π_ 2 _ ((KA2Kan (ZMod 2)).toSimplicialSet.realizedVertex
+    (KA2Kan.vertex (ZMod 2))) ≃* Multiplicative (ZMod 2) :=
+  KA2Kan.pi2MulEquiv _
+
+/-- An unequal pair with a `2`-torsion label. -/
+example : IsEmpty ((KA2Kan (ZMod 2)).Path3
+    ((KA2Kan (ZMod 2)).reflPath2 ((KA2Kan (ZMod 2)).reflPath (KA2Kan.vertex _)))
+    (KA2Kan.mkPath2 _ _ (1 : ZMod 2))) :=
+  KA2Kan.isEmpty_path3_reflPath2 _ one_ne_zero
+
+/-- The specialization to `ℤ` is `KZ2`, and its `π₂` isomorphism is the `KZ2Kan` one. -/
+example : KA2Kan ℤ = KZ2Kan := KA2Kan.int_eq
+example (a : KZ2Kan.Obj) : KA2Kan.pi2MulEquiv (A := ℤ) a = KZ2Kan.pi2MulEquivInt a :=
+  KA2Kan.pi2MulEquiv_int a
+
+end KA2
+
+section GNerveProduct
+
+open HigherLambdaModel.Lambda.ExtensionalKan GAKan
+
+/-- The product is a Kan complex for a nonabelian group. -/
+example : KanComplex (GA (Equiv.Perm (Fin 3)) ℤ) := inferInstance
+
+/-- For an arbitrary `b`, the chosen comparison triangle of `g, h` carries `b g h`, and the
+associator carries `δb`. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) {u v w x : (GAKan b).Obj}
+    (p : (GAKan b).PathSpace u v) (q : (GAKan b).PathSpace v w) (r : (GAKan b).PathSpace w x) :
+    lab b ((GAKan b).associatorPath2 p q r).simplex =
+      b (gv b q.simplex) (gv b r.simplex) - b (gv b p.simplex * gv b q.simplex) (gv b r.simplex) +
+        b (gv b p.simplex) (gv b q.simplex * gv b r.simplex) -
+          b (gv b p.simplex) (gv b q.simplex) :=
+  lab_associatorPath2 p q r
+
+/-- The integer example: the associator at `(1, 1, 1)` carries `2`. -/
+example : lab Example.b ((Example.K).associatorPath2 (Example.edge 1) (Example.edge 1)
+    (Example.edge 1)).simplex = 2 :=
+  Example.lab_associator_one
+
+end GNerveProduct
+
 end NaturalCoherence.Tests

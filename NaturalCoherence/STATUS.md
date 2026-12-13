@@ -466,6 +466,68 @@ Scope: this is a model of `K(ℤ, 2)` in the sense that its native track classes
 its realization are computed. Its higher homotopy groups (`π_n`, `n ≥ 3`) and `π₁` of the
 realization are not computed.
 
+### 14. `K(A, 2)` for any additive commutative `A`, and `N(G) × K(A, 2)` with chosen composition labels (`KA2.lean`, `GNerveProduct.lean`)
+
+Generalization of section 13 (`KA2.lean`), for any `A` with `[AddCommGroup A]`. No
+torsion-freeness is assumed: `Cocycle2A.ofCochain` takes an alternating cochain (antisymmetric and
+zero on the diagonal), since antisymmetry alone does not force `b p p = 0` when `A` has
+`2`-torsion.
+- `Cocycle2A.C A k`, `Cocycle2A.glue`, `KA2 A`, `kanComplex_KA2`, `KA2Kan A`.
+- `KA2Kan.nonempty_path3_iff` (exact `Path3` labels), `trackValEquiv : VerticalClasses.Hom p q ≃ A`,
+  `val_transPath2`, `trackVal_compose` (vertical composition adds), `isEmpty_path3_reflPath2`
+  (any nonzero label), `pi2Equiv`, `trackVal_smul`, **`pi2MulEquiv : π_ 2 |KA2Kan A| a ≃*
+  Multiplicative A`**, `pi2Equiv_trackDiffPi2`, `nontrivial_pi2` (for nontrivial `A`).
+- Verified specialization: `KA2.int_eq : KA2 ℤ = KZ2` and `KA2Kan.int_eq : KA2Kan ℤ = KZ2Kan`
+  (both `rfl`), `val_int`, `trackValEquiv_int`, `pi2MulEquiv_int` (the generic equivalences are
+  the `KZ2Kan` ones). `KZ2.lean` and its interface are unchanged.
+- Tests: `A = ZMod 2` (Kan, `π₂ ≃* Multiplicative (ZMod 2)`, an unequal pair with label `1`).
+
+The product example (`GNerveProduct.lean`), for any group `G` and any `A`:
+- `Cocycle1G.C G k` (nonabelian `1`-cocycles: the nerve of `G`), `Cocycle1G.glue` (horns of
+  dimension `≥ 2`). `GA G A`: simplices are pairs (`G`-cocycle, normalized `A`-cocycle), i.e.
+  `N(G) × K(A, 2)`. `kanComplex_GA`.
+- `NKan.withInnerFill`: replaces the chosen filler of the inner `2`-horns `Λ[2, 1]` (those used by
+  `compPath`) and keeps all other chosen fillers. `GAKan b`, for **an arbitrary
+  `b : G → G → A`**: the chosen filler over edges `g, h` is the triangle with edges `g, g * h, h`
+  and label `b g h` (`GAKan0.innerFill`, `innerFill_spec`). Every other horn uses the classical
+  filler of `GAKan0`, and nothing about those fillers is used except the horn equations.
+- Read off the native simplices: `gv` (group element of an edge), `lab` (label of a triangle).
+  `gv_compPath` (`g * h`), **`lab_compTriangle`** (`b g h`), `gv_triangle`, `gv_path2` (a
+  `2`-cell joins only paths with the same element).
+- `lab_fill_face1`, `lab_fill_face2`: the missing face of *any* chosen `3`-horn filler carries the
+  label forced by the cocycle identity. Hence `lab_trianglePath2` (difference), `lab_symmPath2`
+  (negation), `lab_transPath2` (sum), `lab_whiskerRightTriangle`, **`lab_whiskerRightPath2`,
+  `lab_whiskerLeftPath2`** (whiskering preserves labels), `lab_assocTriangle`,
+  **`lab_associatorPath2`**: the native associator carries
+  `coboundary b g h k = b h k - b (g * h) k + b g (h * k) - b g h`.
+- `nonempty_path3_iff`, `path3OfLab`: exact `Path3` labels in the product (explicit `3`-simplex).
+  `mkPath2`, `lab_mkPath2`, `lab_eqPath2`.
+- `coboundary_coboundary` (`δ(δb) = 0`), `lab_pentagon` (the two pentagon composites,
+  `pentagonLong` = whiskered associator, associator, whiskered associator, and `pentagonShort` =
+  two associators, differ in label by `δ(δb)`), **`pentagon`**: a native `Path3` joins them for
+  every `b`.
+- `GAKan.Example`: `G = Multiplicative ℤ`, `A = ℤ`, `b g h = g * h²`. There are face checks of the
+  chosen triangle over `(1, 2)`: its faces are `2, 3, 1` in order `d₀, d₁, d₂` and its label is
+  `4`, while over `(2, 1)` the label is `2`. `lab_associator_one`: the associator at `(1, 1, 1)`
+  carries `1 - 2 + 4 - 1 = 2`. `lab_symm_associator_one`: `-2`. `lab_associator_123`: `12`.
+  `associator_not_trivial`: there is no `Path3` to the reflexive `2`-cell transported along the
+  equality of the composite paths. `associator_trivial_zero`: with `b = 0` the same associator is
+  trivial. The pentagon holds in the example.
+- Audit: 164 new lines in `Audit.lean` (at most `propext`, `Classical.choice`, `Quot.sound`).
+  Tests: sections `KA2` and `GNerveProduct` of `Tests.lean`.
+
+Remaining gaps for section 14:
+- Only `Λ[2, 1]` fillers are prescribed. The labels of all recipes above are forced, whatever the
+  `3`-dimensional fillers are. Nothing is said about a `Path3` that is *built* by the native
+  pentagon recipes (`pentagonInnerRightFrontPath2` etc.). `pentagon` is the existence of a `Path3`
+  between the label-equal composites, obtained from the `Path3` criterion.
+- `π₂` of the carrier of `GAKan b` is not computed, and neither is `π₁` (that would be `G`). Only
+  `KA2Kan A` has its `π₂` computed.
+- Changing `b` by a coboundary (`b' = b + δc`) should give equivalent models. This is not
+  formalized. The example only shows variation: the associator class is nontrivial for
+  `g * h²` and trivial for `b = 0`.
+- Normalization of `b` (`b 1 g = b g 1 = 0`) is not assumed. The unitors' labels are not computed.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
