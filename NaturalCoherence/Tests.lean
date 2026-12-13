@@ -1041,4 +1041,148 @@ example {B : Type*} [Bicategory B] {a b c : B} (f : a ⟶ b) (g : b ⟶ a) (e₀
 
 end AppendixATests
 
+/-! ### Appendix A: left unitor word compatibility and the derived pentagon
+(`AppendixAWordPentagon.lean`) -/
+
+namespace AppendixAWordPentagonTests
+
+open HigherLambdaModel.Lambda.ExtensionalKan GeometricTrack GeometricTrackClasses AppendixA
+  AppendixA.SplitDuration AppendixA.WordPentagon AppendixATests
+
+/-- Left unitor word compatibility, at arbitrary paths. -/
+example {X : Type} [TopologicalSpace X] {x y : X} (p : Path x y) :
+    classOf (Path.Homotopy.reflTrans p) =
+      eqToHom (congrArg PObj (along_reflTransWarp p).symm) ≫
+        transport p reflTransWarp idWarp ≫ eqToHom (congrArg PObj (along_idWarp _)) :=
+  reflTrans_eq_transport p
+
+/-- The pentagon loop of transports of any five warps is trivial. -/
+example {X : Type} [TopologicalSpace X] {x y : X} (Γ : Path x y) (w₁ w₂ w₃ w₄ w₅ : Path (0 : unitInterval) 1) :
+    transport Γ w₁ w₂ ≫ transport Γ w₂ w₃ ≫ transport Γ w₃ w₄ ≫ transport Γ w₄ w₅ ≫
+      transport Γ w₅ w₁ = 𝟙 _ :=
+  pentagonLoop_eq_id Γ w₁ w₂ w₃ w₄ w₅
+
+/-- The derived pentagon has exactly the statement of `ambientPentagon_classes`. -/
+example {X : Type} [TopologicalSpace X] {a b c d e : X} (p : Path a b) (q : Path b c)
+    (r : Path c d) (s : Path d e) :
+    horizontal (classOf (Path.Homotopy.transAssoc p q r)) (𝟙 (PObj s)) ≫
+      classOf (Path.Homotopy.transAssoc p (q.trans r) s) ≫
+        horizontal (𝟙 (PObj p)) (classOf (Path.Homotopy.transAssoc q r s)) =
+    classOf (Path.Homotopy.transAssoc (p.trans q) r s) ≫
+      classOf (Path.Homotopy.transAssoc p q (r.trans s)) :=
+  pentagon_classes_of_wordTransport p q r s
+
+/-- Repeated paths in the plane. -/
+example (p : Path (0 : ℝ × ℝ) 0) :
+    horizontal (classOf (Path.Homotopy.transAssoc p p p)) (𝟙 (PObj p)) ≫
+      classOf (Path.Homotopy.transAssoc p (p.trans p) p) ≫
+        horizontal (𝟙 (PObj p)) (classOf (Path.Homotopy.transAssoc p p p)) =
+    classOf (Path.Homotopy.transAssoc (p.trans p) p p) ≫
+      classOf (Path.Homotopy.transAssoc p p (p.trans p)) :=
+  pentagon_classes_of_wordTransport p p p p
+
+/-- `JF = id` and its consequences through the derived pentagon, at arbitrary paths. -/
+example (K : KanComplex) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    Nonempty (K.Path3 (K.pentagonInnerRightFrontPath2 p q r s)
+      (K.reflPath2 (K.compPath q (K.compPath r s)))) :=
+  innerRightFront_refl_word K p q r s
+
+example (K : KanComplex) {a : K.Obj} (p : K.PathSpace a a) :
+    Nonempty (K.Path3
+      (K.transPath2 (K.associatorPath2 (K.compPath p p) p p)
+        (K.associatorPath2 p p (K.compPath p p)))
+      (K.transPath2
+        (K.transPath2 (K.whiskerRightPath2 (K.associatorPath2 p p p) p)
+          (K.associatorPath2 p (K.compPath p p) p))
+        (K.whiskerLeftPath2 p (K.associatorPath2 p p p)))) :=
+  pentagon_path3_word K p p p p
+
+/-! Dependency guards. Negative: the derived pentagon, the bicategory built on it and the
+re-derived Appendix A conclusions never reach `ambientPentagon_classes`, `ambientPentagon` or
+`pathBicategory`, nor the explicit/chosen back tetrahedra. -/
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.wordPathBicategory
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl_word
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl_word
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrackClasses.pathBicategory
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.pentagon_path3_word
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.backComparison_refl_word
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl_word
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonWitness_native
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.pentagon_path3_word NaturalCoherence.NKan.pentagonBackExplicit
+
+-- Positive controls: the same closure does reach `ambientPentagon_classes` from the original
+-- route and from `pathBicategory`, and reaches the derivation's own ingredients.
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: true -/
+#guard_msgs in
+#uses HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrackClasses.pathBicategory
+  HigherLambdaModel.Lambda.ExtensionalKan.GeometricTrack.ambientPentagon_classes
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport
+  NaturalCoherence.AppendixA.SplitDuration.defect_cocycle
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport
+  NaturalCoherence.AppendixA.SplitDuration.warpTrack_eq_transport'
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl_word
+  NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl_word
+  NaturalCoherence.AppendixA.backTracks_agree
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.AppendixA.innerRightFront_refl_word
+  NaturalCoherence.AppendixA.realized_innerBack_eq_whisker_front
+
+end AppendixAWordPentagonTests
+
 end NaturalCoherence.Tests

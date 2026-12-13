@@ -5,9 +5,10 @@ import NaturalCoherence.BareOrdinary
 import NaturalCoherence.CircleGroup
 import NaturalCoherence.SpineMono
 import NaturalCoherence.AppendixATracks
+import NaturalCoherence.AppendixAWordPentagon
 
 /-!
-# Axiom audit for STATUS sections 17-26 and 28 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, Appendix A)
+# Axiom audit for STATUS sections 17-26, 28 and 29 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, Appendix A, Appendix A word pentagon)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -1298,3 +1299,121 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.AppendixA.pentagon_path3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.AppendixA.pentagon_path3
+
+/-! ### Section 29: Appendix A word pentagon (`AppendixAWordPentagon.lean`) -/
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.along_reflTransWarp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.along_reflTransWarp
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.reflTrans_warp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.reflTrans_warp
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.reflTrans_eq_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.reflTrans_eq_transport
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.transport_cancel_assoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.transport_cancel_assoc
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.transport_cancel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.transport_cancel
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.pentagonLoop_eq_defects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.pentagonLoop_eq_defects
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.pentagonLoop_eq_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.pentagonLoop_eq_id
+
+/-- info: 'NaturalCoherence.AppendixA.SplitDuration.pentagon_of_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.SplitDuration.pentagon_of_faces
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.along₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.along₁
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.along₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.along₂
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.along₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.along₃
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.along₄' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.along₄
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.along₅' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.along₅
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.face₁₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.face₁₂
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.face₂₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.face₂₃
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.face₃₄' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.face₃₄
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.face₁₅' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.face₁₅
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.face₅₄' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.face₅₄
+
+/-- info: 'NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.WordPentagon.pentagon_classes_of_wordTransport
+
+/-- info: 'NaturalCoherence.AppendixA.wordPathBicategory' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.wordPathBicategory
+
+/-- info: 'NaturalCoherence.AppendixA.horizontal_left_injective_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.horizontal_left_injective_word
+
+/-- info: 'NaturalCoherence.AppendixA.realized_innerBack_eq_rightBack_word' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.realized_innerBack_eq_rightBack_word
+
+/-- info: 'NaturalCoherence.AppendixA.realized_front_class_eq_id_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.realized_front_class_eq_id_word
+
+/-- info: 'NaturalCoherence.AppendixA.innerRightFront_refl_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.innerRightFront_refl_word
+
+/-- info: 'NaturalCoherence.AppendixA.backComparison_refl_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.backComparison_refl_word
+
+/-- info: 'NaturalCoherence.AppendixA.pentagon_path3_word' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.AppendixA.pentagon_path3_word

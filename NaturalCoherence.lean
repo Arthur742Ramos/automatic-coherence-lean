@@ -42,3 +42,4 @@ import NaturalCoherence.HomotopyDiagonal
 import NaturalCoherence.BasedSubcomplex
 import NaturalCoherence.GeometricExamples
 import NaturalCoherence.AppendixATracks
+import NaturalCoherence.AppendixAWordPentagon

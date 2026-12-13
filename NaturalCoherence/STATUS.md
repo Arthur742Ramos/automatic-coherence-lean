@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-26 and 28, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-26, 28 and 29, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1122,8 +1122,8 @@ Honest gaps:
   for this route (unlike section 19).
 - The split-duration defect vanishes for the topological reason that warps form a convex space;
   the ambient pentagon used in step 4 is the repository's `ambientPentagon_classes` (proved by
-  the same interval-comparison idea), not re-derived from `defect_cocycle`. The left unitor's word
-  compatibility (`reflTrans`, defined in Mathlib through `symm₂`) is not stated.
+  the same interval-comparison idea). Section 29 re-derives it from word transport and
+  `defect_cocycle`, proves the left unitor's word compatibility, and re-runs steps 4-5 with it.
 - The manuscript is private and not in the repository. Names such as "split-duration transport",
   "normalized defect" and "four word-compatible faces" are matched to the task description, not
   to numbered manuscript statements; no claim of complete Appendix A or manuscript coverage is
@@ -1132,6 +1132,67 @@ Honest gaps:
   plane `ℝ × ℝ`, and the `#uses` closure checks, including a positive control through a theorem
   proof). Axioms: appended to `FixedShellsAudit.lean` with `#guard_msgs` (37 declarations, each
   at most `propext`, `Classical.choice`, `Quot.sound`).
+
+### 29. Appendix A: left unitor word compatibility and the ambient pentagon from word transport (`AppendixAWordPentagon.lean`)
+
+Closes the two gaps of section 28 without changing section 28.
+
+1. **Left unitor word compatibility** (`SplitDuration.reflTrans_eq_transport`). Mathlib's
+   `Path.Homotopy.reflTrans p` is the split-duration transport of `p` from the warp
+   `reflTransWarp = refl · id` to the identity warp, up to the casts `along_reflTransWarp` and
+   `along_idWarp`. The pointwise fact `reflTrans p z = p (reflTrans id z)` is `rfl`
+   (`reflTrans_warp`).
+2. **The ambient pentagon from the normalized defect cocycle**
+   (`WordPentagon.pentagon_classes_of_wordTransport`, the exact statement of
+   `ambientPentagon_classes`).
+   - Generic part, for any path `Γ` and any five warps:
+     - `pentagonLoop_eq_defects`: the pentagon loop of transports is `ξ(1,2,3) ξ(1,3,4) ξ(1,4,5)`.
+     - `pentagonLoop_eq_id`: rewrite with the four-face cocycle law `defect_cocycle` on
+       `(1,3,4,5)`, then `defect_eq_id`.
+     - `pentagon_of_faces`: any five faces that are compatible with the transports of `Γ`
+       satisfy the pentagon.
+   - Geometric part: `face₁₂, face₂₃, face₃₄, face₁₅, face₅₄` show that each pentagon face (the
+     whiskered `α(p,q,r) ▷ s`, `α(p,q·r,s)`, `p ◁ α(q,r,s)`, `α(p·q,r,s)`, `α(p,q,r·s)`) is the
+     transport of the single balanced path `W = (p·q)·(r·s)` between the warps of its two
+     bracketings of the quarter-interval paths.
+3. **Connection to the back-track cancellation.** `wordPathBicategory X` repeats the fields of
+   `pathBicategory X`, except that `pentagon` is the derived one. Re-running `backTracks_agree`
+   in it, followed by the existing cancellation `realized_innerBack_eq_whisker_front`, gives:
+   - `realized_innerBack_eq_rightBack_word`
+   - `realized_front_class_eq_id_word` (`[J] = 𝟙`)
+   - `innerRightFront_refl_word` (`JF = id` as a native `Nonempty Path3`)
+   - `backComparison_refl_word`
+   - `pentagon_path3_word`
+
+Dependency guards in `Tests.lean` (`#uses` with `#guard_msgs`), section
+`AppendixAWordPentagonTests`:
+- The constant closures of `pentagon_classes_of_wordTransport`, `wordPathBicategory`,
+  `innerRightFront_refl_word`, `backComparison_refl_word` and `pentagon_path3_word` do not contain
+  `ambientPentagon_classes`. The pentagon closure also excludes `ambientPentagon`, and the
+  `innerRightFront_refl_word` closure excludes `pathBicategory`, `pentagonWitness_native` and
+  (for `pentagon_path3_word`) `pentagonBackExplicit`.
+- Positive controls: the same check finds `ambientPentagon_classes` from section 28's
+  `innerRightFront_refl` and from `pathBicategory`. It also finds `defect_cocycle` and
+  `warpTrack_eq_transport'` in the derived pentagon, and `pentagon_classes_of_wordTransport`,
+  `backTracks_agree` and `realized_innerBack_eq_whisker_front` in `innerRightFront_refl_word`.
+
+Honest scope:
+- The derivation proves the pentagon without `ambientPentagon` or `ambientPentagon_classes`. It
+  still uses the same topological input, convexity of the space of warps (`warpClass_unique`
+  through `compareInterval`). It also uses the universal quarter-interval paths and the pointwise
+  evaluation lemmas (`associator_eval`, `hcomp_eval`, `path_trans_eval`) that
+  `ambientPentagon` uses.
+- In a transport groupoid, `defect_eq_id` and the cocycle law follow from `transport_trans`.
+  The cocycle step organizes the proof; the geometric content is the word compatibility of the
+  five faces.
+- The rest of the route is unchanged: the faces of the native filler tetrahedra, the
+  realization and the singular-unit track reflection. The result is still `Nonempty`.
+- The triangle and the naturality fields of `wordPathBicategory` are those of `pathBicategory`
+  (`ambientTriangle`, `ambient_*_natural`). Only the pentagon is re-derived.
+- The manuscript is private and not in the repository. The names are this file's own, and no
+  claim of complete Appendix A coverage is made.
+- Tests: section `AppendixAWordPentagonTests` of `Tests.lean`. Axioms: section 29 of
+  `FixedShellsAudit.lean` (26 declarations, each `propext`, `Classical.choice`, `Quot.sound`).
 
 ## What remains
 
@@ -1171,8 +1232,9 @@ Honest gaps:
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
-- **Appendix A, remaining gap** (section 28): the left unitor's word compatibility and a
-  derivation of the ambient pentagon from the defect cocycle; the route yields `Nonempty` only.
+- **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
+  are done (section 29). Still open: an explicit `3`-simplex for this route (it yields
+  `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)
