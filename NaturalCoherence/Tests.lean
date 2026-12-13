@@ -652,4 +652,75 @@ noncomputable example : IK.A (cls Term.I) ≃+* ℤ := IK.eI
 
 end LambdaKanBridge
 
+
+/-! ### Homotopy diagonal theorem, based subcomplex, geometric examples -/
+
+namespace HomotopyDiagonalTests
+
+open MonoidalCategory MonoidalClosed HomotopyDiagonal Based Geometric
+
+/-- The diagonal theorem with no extra hypothesis beyond Kan and component surjectivity. -/
+example (X : SSet.{u}) [KanComplex X] (e : X ⟶ (ihom X).obj X)
+    (he : Function.Surjective (mapπ₀ e)) :
+    ∃ x : X _⦋0⦌, Nonempty (SSet.Homotopy (𝟙 X) (const x)) :=
+  diagonal_contractible e he
+
+/-- Nonemptiness and Cantor need no Kan hypothesis. -/
+example (X : SSet.{u}) (e : X ⟶ (ihom X).obj X) (he : Function.Surjective (mapπ₀ e)) :
+    Nonempty (X _⦋0⦌) ∧ Subsingleton (π₀ X) :=
+  ⟨nonempty_of_surjective e he, subsingleton_π₀_of_surjective e he⟩
+
+example (X : SSet.{u}) [KanComplex X] :
+    (∃ e : X ⟶ (ihom X).obj X, Function.Surjective (mapπ₀ e)) ↔ SimpliciallyContractible X :=
+  exists_surjective_iff_simpliciallyContractible
+
+example (X : SSet.{u}) [KanComplex X] :
+    Nonempty (HomotopyFullRetract X) ↔ SimpliciallyContractible X :=
+  nonempty_homotopyFullRetract_iff
+
+/-- Negative test: the two-point discrete Kan complex admits no component-surjective map to its
+mapping complex. -/
+example (e : disc (ULift.{u} Bool) ⟶ (ihom (disc (ULift.{u} Bool))).obj (disc (ULift.{u} Bool))) :
+    ¬ Function.Surjective (mapπ₀ e) := fun he => by
+  have := @Subsingleton.elim _ (subsingleton_π₀_of_surjective e he)
+    (π₀.mk (discPt (ULift.up true))) (π₀.mk (discPt (ULift.up false)))
+  have h := congrArg ULift.down (disc_eq_of_π₀_eq this)
+  exact Bool.noConfusion h
+
+/-- Positive test: the point. -/
+example : ∃ e : (Δ[0] : SSet.{u}) ⟶ (ihom Δ[0]).obj Δ[0], Function.Surjective (mapπ₀ e) :=
+  ⟨_, surjective_constMap ⟨yonedaEquiv (𝟙 _), ⟨mkHomotopy (CartesianMonoidalCategory.fst _ _)
+    (SSet.ι₀_fst _) (stdSimplex.isTerminalObj₀.hom_ext _ _)⟩⟩⟩
+
+/-- Based subcomplex of a Kan complex: Kan, one vertex, same `πₙ` for `n ≥ 1`. -/
+example (Y : SSet.{u}) [KanComplex Y] (y₀ : Y _⦋0⦌) :
+    KanComplex (basedSubcomplex y₀ : SSet.{u}) := inferInstance
+example (Y : SSet.{u}) (y₀ : Y _⦋0⦌) : Unique ((basedSubcomplex y₀ : SSet.{u}) _⦋0⦌) :=
+  inferInstance
+noncomputable example (Y : SSet.{u}) (y₀ : Y _⦋0⦌) (n : ℕ) :
+    HomotopyClasses (basedSubcomplex y₀ : SSet.{u}) (n + 1) (basePt y₀) ≃
+      HomotopyClasses Y (n + 1) y₀ :=
+  homotopyClassesEquiv y₀ n
+
+/-- Geometric: singular complexes are Kan; based singular subcomplexes are Kan. -/
+example (T : TopCat.{u}) : KanComplex (TopCat.toSSet.obj T) := inferInstance
+example (T : TopCat.{u}) (t₀ : T) : KanComplex (basedSingular T t₀) := inferInstance
+
+/-- Geometric: interval (positive), `S⁰` (negative), empty space (negative). -/
+example : ∃ e : TopCat.toSSet.obj (TopCat.of unitInterval) ⟶
+      (ihom (TopCat.toSSet.obj (TopCat.of unitInterval))).obj
+        (TopCat.toSSet.obj (TopCat.of unitInterval)),
+      Function.Surjective (mapπ₀ e) := interval_exists_surjective
+example (e : TopCat.toSSet.obj S0 ⟶ (ihom (TopCat.toSSet.obj S0)).obj (TopCat.toSSet.obj S0)) :
+    ¬ Function.Surjective (mapπ₀ e) := sphereZero_not_surjective e
+example (e : TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}) ⟶
+      (ihom (TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}))).obj
+        (TopCat.toSSet.obj (TopCat.of PEmpty))) :
+    ¬ Function.Surjective (mapπ₀ e) := not_surjective_empty e
+example : SimpliciallyContractible ((ihom (TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}))).obj
+    (TopCat.toSSet.obj (TopCat.of PEmpty.{u + 1}))) :=
+  simpliciallyContractible_ihom_of_isEmpty _
+
+end HomotopyDiagonalTests
+
 end NaturalCoherence.Tests

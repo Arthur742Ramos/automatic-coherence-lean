@@ -687,6 +687,78 @@ Scope of section 16:
 - Not done (fallback item of the brief): unitor/gauge laws of the product `N(G) × K(A, 2)` under
   `b ↦ b + δc` and a canonical pentagon `Path3`.
 
+### 17. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
+
+Homotopy analogue of `FullRetract.unique` (section 15), stated with Mathlib's mapping complex
+`X^X = (ihom X).obj X` (cartesian closed `SSet`), not with object-level functions.
+
+**Exact statement** (`HomotopyDiagonal.diagonal_contractible`): for a Kan complex `X` and a
+simplicial map `e : X ⟶ X^X` with `Function.Surjective (mapπ₀ e)`, there are a vertex `x` and
+a Mathlib `SSet.Homotopy (𝟙 X) (const x)` (a map `X ⊗ Δ[1] ⟶ X`). `diagonal_consequences` adds:
+`X` is a homotopy retract of `Δ[0]`, `X.IsConnected`, `WeaklyContractible X` and
+`IsContractibleKan X` (`X ⟶ *` lifts against all monomorphisms).
+
+Proof steps, each a separate declaration:
+1. `nonempty_of_surjective`: the component of `vtx (𝟙 X)` is hit, so `X` has a vertex.
+2. `subsetMap xa xb S`: for vertices `xa`, `xb` and `S ⊆ π₀ X`, the self-map
+   `X ⟶ disc (π₀ X) ⟶ X` through the discrete component object (`toDiscπ₀`, `discTo`);
+   `mapπ₀_subsetMap` computes it on components.
+3. `evalAt`, `evalAt_vtx`, `mapπ₀_eq_of_edge`, `actπ₀`: an edge of `X^X` evaluates to an edge of
+   `X` at every vertex, so components of `X^X` act on `π₀ X`. With two distinct components the
+   composite `π₀ X → Set (π₀ X)` would be surjective, contradicting
+   `Function.cantor_surjective` (`subsingleton_π₀_of_surjective`). Steps 1–3 need no Kan
+   hypothesis.
+4. Hence `π₀ (X^X)` is a subsingleton, `vtx (𝟙 X)` and `vtx (const x)` share a component
+   (`π₀_id_eq_const_of_surjective`), the Kan complex `X^X` (Mathlib instance) joins them by one
+   edge (`nonempty_edge_of_π₀_eq`), and an edge of `X^X` is a homotopy (`homotopyOfEdge`).
+
+Converse and retract forms:
+- `surjective_constMap`: if `X` is simplicially contractible (no Kan hypothesis), the
+  constant-map map `constMap X : X ⟶ X^X` (curry of `snd`) is surjective on components. So
+  `exists_surjective_iff_simpliciallyContractible` for Kan `X`.
+- `simpliciallyContractible_iff_isHomotopyRetractOfPoint` (Kan): a contraction is exactly a
+  homotopy retraction onto `Δ[0]`.
+- `HomotopyFullRetract X`: `ev : X ⟶ X^X`, `ab : X^X ⟶ X`, `SSet.Homotopy (ab ≫ ev) (𝟙 _)`.
+  `HomotopyFullRetract.contractible`; conversely `HomotopyFullRetract.ofContractible` contracts
+  `X^X` by postcomposition (`ihomMapHomotopy`, `ihom_map_const`). So
+  `nonempty_homotopyFullRetract_iff`: a Kan complex carries a homotopy full retract iff it is
+  simplicially contractible.
+
+Based-vertex subcomplex (`BasedSubcomplex.lean`, namespace `NaturalCoherence.Based`):
+- `basedSubcomplex y₀`: simplices of `Y` all of whose vertices are `y₀`.
+- `basedSubcomplex_kanComplex`: Kan when `Y` is. Horns `Λ[n + 2, i]` are filled in `Y`; every
+  vertex lies on a face `≠ i` (`exists_ne_ne`, `allAt_of_faces`). Horns `Λ[1, i]` are filled by
+  the degenerate edge inside the subcomplex (the filler in `Y` could have a new endpoint).
+- Vertex formula: `basedSubcomplex_vertex_unique` (exactly one vertex), hence connected.
+- Positive `π` bridge: `homotopyClassesEquiv y₀ n : HomotopyClasses (basedSubcomplex y₀) (n + 1)
+  (basePt y₀) ≃ HomotopyClasses Y (n + 1) y₀`, no Kan hypothesis (pointed simplices and the
+  `RelStruct₀` simplices relating them have all vertices at `y₀`).
+
+Geometric models (`GeometricExamples.lean`, all Mathlib singular sets `TopCat.toSSet.obj T`):
+- `kanComplex_toSSet`: every `Sing T` is Kan, from the repository's `TopCat.singular_kan` and
+  `TopCat.nnToSSetIso`. `basedSingular T t₀`, `basedSingular_kanComplex`,
+  `basedSingular_homotopyClassesEquiv`.
+- Empty: `not_surjective_empty` for `Sing ∅`; `simpliciallyContractible_ihom_of_isEmpty`
+  (mapping complexes out of a vertex-free simplicial set are contractible, so `(Sing ∅)^(Sing ∅)`
+  is, while `Sing ∅` is empty); `isEmpty_ihom_empty` (`Fun(A, Sing ∅)` has no vertex if `A` has
+  one).
+- Contractible spaces: `simpliciallyContractible_toSSet` for `ContractibleSpace T` (Mathlib's
+  `TopCat.Homotopy.toSSet`), `exists_surjective_of_contractibleSpace`, instances
+  `interval_exists_surjective` (`[0, 1]`) and `real_exists_surjective`.
+- `S⁰ = sphere (0 : ℝ) 1`: `sphereZero_components_ne` (intermediate value theorem plus Mathlib's
+  `TopCat.zerothHomotopyEquiv`), `sphereZero_not_surjective`, `sphereZero_not_contractible`.
+
+Not done here, and why:
+- `Sing Sⁿ` for `n ≥ 1` is connected, so the Cantor step says nothing; excluding a
+  component-surjective map needs `Sing Sⁿ` not contractible, i.e. a nonzero homotopy class.
+  The pinned Mathlib has neither `π₁ S¹ ≅ ℤ` in a form comparable with simplicial classes nor
+  the comparison of simplicial `πₙ (Sing T)` with topological homotopy groups.
+- The `πₙ` bridge is a bijection of underlying pointed sets; there is no group law on
+  `HomotopyClasses` in the repository.
+- Maximal Kan subcomplex / core constructions were not started.
+- The geometric fixed pentagon shells and Appendix A/B belong to another session and are not
+  touched here.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
