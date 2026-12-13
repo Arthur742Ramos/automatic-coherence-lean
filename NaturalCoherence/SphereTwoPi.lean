@@ -714,6 +714,47 @@ theorem degClass_injective : Function.Injective (degClass b) := by
   induction y using Quot.ind
   exact mk_eq_of_deg_eq h
 
+/-! ### `π₂ (Sing S²) ≃ ℤ` -/
+
+lemma deg_const : deg (RelativeMorphism.const : Pt2 b) = 0 := by
+  have hL : ∀ x, hopfS b ((ContinuousMap.const D2 e4S) x) =
+      cont (RelativeMorphism.const : Pt2 b).map x :=
+    fun x => (hopfS_e4S b).trans (by exact (cont_const (T := SphT 1) (base b) x).symm)
+  rw [deg_eq_of_lift _ hL]
+  apply wind_eq_of_angle_eq
+  have := angle_congr (γ := loopC b (isFib_of_lift _ hL))
+    (γ' := ContinuousMap.const I (loopC b (isFib_of_lift _ hL) 0)) fun s => rfl
+  rw [this, angle_const]
+  simp
+
+variable (b) in
+theorem degClass_one : degClass b HomotopyClasses.one = 0 := deg_const
+
+variable (b) in
+/-- **`π₂ (Sing S², b 0) ≃ ℤ`**, the Hopf degree, as a bijection of pointed sets (the class of the
+constant simplex goes to `0`, `degClass_one`). `HomotopyClasses` carries no group structure in this
+development, so this is not a group isomorphism. -/
+def pi2Equiv : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt (base b)) ≃ ℤ :=
+  Equiv.ofBijective (degClass b) ⟨degClass_injective (b := b), degClass_surjective (b := b)⟩
+
+@[simp] lemma pi2Equiv_apply (x : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt (base b))) :
+    pi2Equiv b x = degClass b x := rfl
+
+/-- Every point of `S²` is the base point of a frame. -/
+lemma exists_frame (y : Sph 1) : ∃ b : OrthonormalBasis (Fin 3) ℝ (E 1), base b = y := by
+  have hv : Orthonormal ℝ (({0} : Set (Fin 3)).domRestrict fun _ => (y : E 1)) :=
+    ⟨fun _ => mem_sphere_zero_iff_norm.1 y.2,
+      fun i j hij => absurd (Subtype.ext (i.2.trans j.2.symm)) hij⟩
+  obtain ⟨b, hb⟩ := Orthonormal.exists_orthonormalBasis_extension_of_card_eq (𝕜 := ℝ) (ι := Fin 3)
+    (by simp) hv
+  exact ⟨b, Subtype.ext (hb 0 rfl)⟩
+
+/-- **`π₂ (Sing S², y) ≃ ℤ` at every vertex `y`**, as pointed sets. -/
+theorem exists_pi2Equiv (y : Sph 1) :
+    ∃ e : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt y) ≃ ℤ, e HomotopyClasses.one = 0 := by
+  obtain ⟨b, rfl⟩ := exists_frame y
+  exact ⟨pi2Equiv b, degClass_one b⟩
+
 end SphereTwoPi
 
 end NaturalCoherence
