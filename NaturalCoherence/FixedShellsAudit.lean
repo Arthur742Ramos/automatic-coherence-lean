@@ -1,4 +1,4 @@
-import NaturalCoherence.FixedPentagon
+import NaturalCoherence.FixedShellsLast
 
 /-!
 # Axiom audit for the fixed-shell and fixed-pentagon tranche
@@ -284,3 +284,71 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.NKan.Hom.pentagonBackContractExplicit_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.NKan.Hom.pentagonBackContractExplicit_map
+
+/-- info: 'NaturalCoherence.NKan.Shell.fillerOfFirstTrack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.fillerOfFirstTrack
+
+/-- info: 'NaturalCoherence.NKan.Shell.fillerOfFirstTrack_isFiller' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.fillerOfFirstTrack_isFiller
+
+/-- info: 'NaturalCoherence.NKan.Shell.firstTrackOfFiller' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.firstTrackOfFiller
+
+/-- info: 'NaturalCoherence.NKan.Shell.firstTrackOfFiller_isFirstTrack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.firstTrackOfFiller_isFirstTrack
+
+/-- info: 'NaturalCoherence.NKan.Shell.fillable_iff_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.fillable_iff_last
+
+/-- info: 'NaturalCoherence.NKan.Shell.fillable_iff_any' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.fillable_iff_any
+
+/-- info: 'NaturalCoherence.NKan.Shell.IsFirstTrack.map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.IsFirstTrack.map
+
+/-- info: 'NaturalCoherence.NKan.Shell.isFirstTrack_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.isFirstTrack_map
+
+/-- info: 'NaturalCoherence.NKan.Shell.fillerOfFirstTrack_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.fillerOfFirstTrack_map
+
+/-- info: 'NaturalCoherence.NKan.Shell.firstTrackOfFiller_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Shell.firstTrackOfFiller_map
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.fillerOfTrack' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.fillerOfTrack
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.fillerOfTrack_isFiller' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.fillerOfTrack_isFiller
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.exists_track_of_isFiller' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.exists_track_of_isFiller
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.fillable_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.fillable_iff
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.fillable_iff_last' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.fillable_iff_last
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.output_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.output_map
+
+/-- info: 'NaturalCoherence.NKan.EdgeShell.fillerOfTrack_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.EdgeShell.fillerOfTrack_map
