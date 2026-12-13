@@ -1,0 +1,147 @@
+import NaturalCoherence.FixedPentagon
+import NaturalCoherence.Circle
+
+/-!
+# Regression tests for the fixed-shell and fixed-pentagon tranche
+
+Each `example` restates an exported result with its exact hypotheses, or instantiates it at
+concrete data, so that weakening a statement (adding a hypothesis, changing a face index, or
+replacing an equation of simplices by an existence statement) breaks this file. Run with
+`lake env lean NaturalCoherence/FixedShellsTests.lean`.
+-/
+
+namespace NaturalCoherence.FixedShellsTests
+
+open HigherLambdaModel.Lambda ExtensionalKan NKan
+
+/-! ### Appendix B: arbitrary compatible fixed shells -/
+
+/-- Incidence constraints are exactly `d_i D_j = d_{j-1} D_i` for `i < j ≤ m + 2`. -/
+example (S : SimplicialSet) (m : ℕ) (D : Shell S m) {i j : ℕ} (h : i < j) (hj : j ≤ m + 2) :
+    S.face m i (D.facet j) = S.face m (j - 1) (D.facet i) :=
+  D.incidence h hj
+
+/-- The horn of a shell carries the prescribed faces definitionally. -/
+example (S : SimplicialSet) (m : ℕ) (D : Shell S m) (k : ℕ) (hk : k ≤ m + 2) (i : ℕ)
+    (h : i ≠ k) : (D.horn k hk).facet i h = D.facet i := rfl
+
+/-- Simplex to shell and back. -/
+example (S : SimplicialSet) (m : ℕ) (w : S.Simplex (m + 2)) : (Shell.ofSimplex w).IsFiller w :=
+  Shell.isFiller_ofSimplex w
+
+/-- Both directions, for every compatible shell in every native Kan complex, at every `k ≤ m + 1`. -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) (k : ℕ) (hk : k ≤ m + 1) :
+    (∃ v, D.IsFiller v) ↔
+      ∃ T, IsTrack K.toSimplicialSet (D.facet k) (Shell.output K D k (by omega)) T :=
+  Shell.fillable_iff D hk
+
+/-- The constructed filler has exactly the prescribed faces (not merely some filler exists). -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) (k : ℕ) (hk : k ≤ m + 1)
+    (T : K.Simplex (m + 2))
+    (hT : IsTrack K.toSimplicialSet (D.facet k) (Shell.output K D k (by omega)) T) (i : ℕ)
+    (hi : i ≤ m + 2) :
+    K.face (m + 1) i (Shell.fillerOfTrack D k hk T hT) = D.facet i :=
+  Shell.fillerOfTrack_isFiller D k hk T hT i hi
+
+/-- The output boundary is the prescribed boundary. -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) (k : ℕ) (hk : k ≤ m + 2) (i : ℕ)
+    (hi : i ≤ m + 1) :
+    K.face m i (Shell.output K D k hk) = K.face m i (D.facet k) :=
+  Shell.output_parallel D hk i hi
+
+/-- Order independence of the missing index. -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) :
+    (∃ T, IsTrack K.toSimplicialSet (D.facet 0) (Shell.output K D 0 (by omega)) T) ↔
+      ∃ T, IsTrack K.toSimplicialSet (D.facet (m + 1)) (Shell.output K D (m + 1) (by omega)) T :=
+  Shell.nonempty_track_iff D (by omega) (by omega)
+
+/-- Strict naturality of the constructed filler, as an equation of simplices. -/
+example (K L : NKan) (F : NKan.Hom K L) (m : ℕ) (D : Shell K.toSimplicialSet m) (k : ℕ)
+    (hk : k ≤ m + 1) (T : K.Simplex (m + 2))
+    (hT : IsTrack K.toSimplicialSet (D.facet k) (Shell.output K D k (by omega)) T) :
+    F.map (m + 2) (Shell.fillerOfTrack D k hk T hT) =
+      Shell.fillerOfTrack (D.map F) k hk (F.map (m + 2) T) (Shell.isTrack_map F D hk hT) :=
+  Shell.fillerOfTrack_map F D hk hT
+
+/-- Strict naturality of the output face. -/
+example (K L : NKan) (F : NKan.Hom K L) (m : ℕ) (D : Shell K.toSimplicialSet m) (k : ℕ)
+    (hk : k ≤ m + 2) :
+    F.map (m + 1) (Shell.output K D k hk) = Shell.output L (D.map F) k hk :=
+  Shell.output_map F D hk
+
+/-- In dimension two, a track is a `Path2`. -/
+example (K : NKan) {a b : K.Obj} {p q : K.PathSpace a b} (α : K.Path2 p q) :
+    IsTrack K.toSimplicialSet p.simplex q.simplex α.simplex :=
+  Path2.isTrack K α
+
+/-! #### Concrete instances -/
+
+/-- A concrete chosen Kan complex (the free one on the circle) as a native Kan complex. -/
+noncomputable abbrev C : NKan := (free circle.{0}).toNKan
+
+/-- Every `3`-simplex of the free chosen Kan complex on the circle gives a shell that the
+construction refills: the filler built from the comparison track has the same faces. -/
+example (w : C.Simplex 3) :
+    ∃ v, (Shell.ofSimplex w).IsFiller v ∧ ∀ i, i ≤ 3 → C.face 2 i v = C.face 2 i w := by
+  obtain ⟨T, hT⟩ := Shell.exists_track_ofSimplex (K := C) w (k := 1) (by omega)
+  exact ⟨_, Shell.fillerOfTrack_isFiller _ 1 (by omega) T hT,
+    Shell.fillerOfTrack_isFiller _ 1 (by omega) T hT⟩
+
+/-- Naturality along the strict map induced by an actual morphism of chosen Kan complexes. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) (D : Shell K.toNKan.toSimplicialSet 1) :
+    (ChosenKan.Hom.toN g).map 2 (Shell.output K.toNKan D 0 (by omega)) =
+      Shell.output L.toNKan (D.map (ChosenKan.Hom.toN g)) 0 (by omega) :=
+  Shell.output_map _ D _
+
+/-! ### The native fixed pentagon -/
+
+/-- The explicit reflexive back tetrahedron has exactly the boundary of the repository's
+`pentagonReflexiveBackTetrahedron`. -/
+example (K : NKan) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    K.Tetrahedron
+      (K.reflPath2 (K.compPath q (K.compPath r s))).toTriangle
+      (K.reflPath2 (K.compPath (K.compPath (K.compPath p q) r) s)).toTriangle
+      (K.pentagonRightBackTriangle p q r s)
+      (K.pentagonInnerBackTriangle p q r s) :=
+  pentagonBackExplicit K p q r s
+
+/-- Strict naturality of the explicit back contraction, at arbitrary target data whose simplices
+are the images. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (pentagonBackContractExplicit L (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+      F.map 3 (pentagonBackContractExplicit K p q r s).simplex :=
+  F.pentagonBackContractExplicit_map p q r s _ _ _ _ rfl rfl rfl rfl rfl
+
+/-- Strict naturality of both pentagon transports. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (L.pentagonTransportFirst (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+        F.map 3 (K.pentagonTransportFirst p q r s).simplex ∧
+      (L.pentagonTransportSecond (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+        F.map 3 (K.pentagonTransportSecond p q r s).simplex :=
+  ⟨F.pentagonTransportFirst_map p q r s _ _ _ _ rfl rfl rfl rfl,
+    F.pentagonTransportSecond_map p q r s _ _ _ _ rfl rfl rfl rfl rfl⟩
+
+/-- The first pentagon transport is the output of an actual compatible shell, and it is a face of
+an actual `4`-simplex. -/
+example (K : NKan) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (K.pentagonTransportFirst p q r s).simplex = Shell.output K (pentagonFirstShell p q r s) 2
+      (by omega) ∧
+    (K.pentagonTransportFirst p q r s).simplex = (pentagonFirstShell p q r s).facet 2 :=
+  ⟨pentagonTransportFirst_eq_output p q r s _ (pentagonFirstShell_facet p q r s),
+    pentagonTransportFirst_eq_face p q r s⟩
+
+/-- The explicit native witnesses discharge the source obligations at every native Kan complex. -/
+example (K : NKan) : FixedRecipe.ReflectsFrontSeedRoutes K := fixedRecipe_explicitWitnesses K
+
+/-- The repository's witness differs from the explicit one only in the chosen back input. -/
+example (K : NKan) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b c)
+    (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    pentagonWitnessExplicit K p q r s =
+      K.pentagonPath3OfBackComparisonReflPath3 p q r s (pentagonBackContractExplicit K p q r s) :=
+  rfl
+
+end NaturalCoherence.FixedShellsTests

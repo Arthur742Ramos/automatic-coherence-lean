@@ -27,3 +27,5 @@ import NaturalCoherence.LambdaChurchRosser
 import NaturalCoherence.LambdaFullRetract
 import NaturalCoherence.LambdaRestricted
 import NaturalCoherence.LambdaKanBridge
+import NaturalCoherence.FixedShells
+import NaturalCoherence.FixedPentagon
