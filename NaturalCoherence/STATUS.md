@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29 and 30, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33 and 35, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1056,7 +1056,8 @@ Mathlib's iteration attaches a cell for every decorated horn at each step. The f
 with one cell per *new* decorated horn (as in `Free.lean`, but transfinite to `ω₁`, with
 "new at a limit stage" meaning "not factoring through any earlier stage") is not built, so the
 strict universal extension, the anodyne unit of the *free* object, functorial natural filling
-and the universal pointed-origin claim for native choices are not proved here.
+and the universal pointed-origin claim for native choices are not proved here. (The free
+object, its strict universal property and its anodyne unit are now built in section 32.)
 - Tests: section `Decorated` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`.
 
 ### 28. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
@@ -1343,8 +1344,8 @@ Blocked, with the exact missing prerequisite:
   the same boundary is easy, but it is not the obstruction asked for and is not recorded as such.
 - **`K(S³)` (distinct same-boundary tetrahedra, relative homotopy obstruction).** Same gap, with
   `π₃(S³) ≠ 0`.
-- (Section 33 reduces both items exactly to `¬ ContractibleSpace S²`, `¬ ContractibleSpace S³`
-  and proves the `S¹` case unconditionally. Section 34 proves both non-contractibility
+- (Section 34 reduces both items exactly to `¬ ContractibleSpace S²`, `¬ ContractibleSpace S³`
+  and proves the `S¹` case unconditionally. Section 36 proves both non-contractibility
   statements, so both items are now done unconditionally.)
 - Lifting along coverings only kills `πₙ`, `n ≥ 2`, of spaces with contractible covers. It says
   nothing about simply connected spheres.
@@ -1370,10 +1371,162 @@ Verification for this section: `lake build NaturalCoherence`, default `lake buil
 on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain
 (`leanprover/lean4:v4.35.0`) and the Mathlib pin are unchanged.
 
-### 33. Actual spheres: quotient maps, relative homotopy comparison, exact `S²`/`S³` obstructions (`SingularRelHomotopy.lean`, `SphereQuotient.lean`, `ActualSpheres.lean`)
+### 32. The free decorated chosen Kan complex, transfinite of length `ω₁` (`DecoratedFree.lean`)
 
-Built on the integration head `9b0fde9` (sections 28-31). Numbered 33 because the later merge of
-#29 into that branch uses 32 for `DecoratedFree.lean`; this branch does not contain #29. All spaces are actual topological
+Section 27 has the local decorated theory and an algebraic fibrant replacement. That
+replacement attaches a cell for every decorated horn at every stage, so it has no strict
+universal property. This section builds the **free** object: one cell for each decorated horn,
+and no filler equation imposed on a horn that already has a filler.
+
+Why limit stages need care. A countably decorated horn `dom n i ℕ ⟶ X_λ` at a limit stage `λ`
+may have each of its countably many simplices in some earlier stage without factoring through
+any single earlier stage. Such a horn is new at `λ`, but this cannot be read off from `X_λ`
+together with the image of one earlier stage. So the construction is iterated in the comma
+category `C = Comma (𝟭 Type) DHornF`. An object is a simplicial set `X` with a type `D` and a map
+`D → DHorn X`, where `DHorn X` is the type of decorated horns `⟨n, i, dom n i ℕ ⟶ X⟩` and `D`
+lists the horns that already have a filler. The successor (`Step.succ`) attaches one
+`(n+1)`-simplex along the ordinary horn part of each decorated horn of `X` that is not in the
+image of `D` (`Step.New`, a single pushout of a coproduct of horn inclusions), then records every
+decorated horn of `X` as filled. Mathlib's `SuccStruct.iterationFunctor` is applied with
+`J = (ℵ₁).ord.ToType` (instance `NoMaxOrder J`). Colimits in `C` are computed componentwise,
+so at limit stages the filled horns form the colimit of the earlier ones.
+
+- **Filled = from an earlier stage.** `mem_range_of_lt` and `exists_lt_of_mem_range` (by
+  `SuccOrder.limitRecOn`; the limit case uses `Types.jointly_surjective_of_isColimit` on the
+  first component): a decorated horn of stage `j` is filled iff it is the image of a decorated
+  horn of some stage `i < j`.
+- **Monomorphisms and anodyne unit.** `transfinite` presents `unit A` as a transfinite
+  composition of shape `J` of the step maps. Mathlib's `TransfiniteCompositionOfShape.mem_map`
+  and `mem_incl_app` then give `mono_Xs_map`, `mono_ιs` and `mono_unit`. **`anodyne_unit`**:
+  each step is a pushout of a coproduct of horn inclusions (`Step.anodyne_toNext`), and anodyne
+  extensions (a left lifting class) are closed under transfinite composition.
+- **Least stage.** `exists_stage` (from `exists_factor_dom_aleph_one`, i.e. `ℵ₁`-presentability
+  of the decorated domains), `least`, `least_le`, `atLeast`, and **`atLeast_new`**: the
+  factorization at the least stage is a new (unfilled) horn there.
+- **Chosen fillers.** `fillDom` / **`freeFill : DecoratedFill (obj A)`**: the chosen filler of a
+  decorated horn is the cell attached for it at the successor of its least stage
+  (`horn_fillDom`).
+- **Exactly one cell per decorated horn.** **`cellEquiv : (Σ j, NewAt A j) ≃ DHorn (obj A)`**
+  (a stage and a new horn there map to the image horn). Injectivity is `cell_unique`: two cells
+  for the same horn of `obj A` have the same stage and the same horn, using the monomorphisms
+  `ιs`. Also `fill_cell`: the chosen filler of the horn of a cell is that cell.
+- **Strict universal property.** For any `K : SSet.{0}` with `DK : DecoratedFill K` and
+  `x : A ⟶ K`: `lift` (built with `Functor.WellOrderInductionData` on `j ↦ (X_j ⟶ K)`, sending
+  each new cell to `DK.fill` of the image horn), `unit_lift`, **`lift_strict`**
+  (`DecoratedStrict`), **`hom_ext_of_strict`** / **`lift_unique`** (by `SuccOrder.limitRecOn`: a
+  strict map is forced on every cell by `cellObj_strict`), and
+  **`homEquiv : {f : obj A ⟶ K // DecoratedStrict f (freeFill A) DK} ≃ (A ⟶ K)`**.
+- Consequences: `kanComplex_obj`; `toReplacement` (the unique strict map to section 27's
+  replacement under `A`, `unit_toReplacement`, `toReplacement_strict`); the native reading
+  `nativeFree` / `nativeFreeUnit` (via `fillEquiv`, as for `nativeReplacement`).
+- **Test.** `free_fill_depends_on_extra`: there are `A`, an ordinary horn `Λ[1,0] ⟶ obj A` and
+  two families of extras with different chosen free fillers. The proof maps to
+  `indiscTwisted` (section 27's test) by the strict extension of the identity.
+
+Scope and limits.
+
+- Everything is in `SSet.{0}` with extras indexed by `ℕ`, as in section 27.
+- The construction is noncomputable. It uses `Classical.choice`: Mathlib's iteration chooses
+  its colimits, and the least stage and its factorization are chosen. The audit lists
+  `Classical.choice` for every declaration.
+- The strict universal property here is stated for ordinary simplicial sets with decorated
+  fillers (`DecoratedStrict`). Its native form, for arbitrary native Kan complexes, is section 33.
+- Natural filling and the pointed comparison statements for native choices: section 33.
+  Functoriality of `obj` in `A` follows from `homEquiv` but is not stated.
+- `cellEquiv` counts cells by their decorated horns. A separate statement that distinct cells
+  are distinct nondegenerate simplices of `obj A` is not proved. `free_fill_depends_on_extra`
+  gives one instance of distinctness.
+- Tests: section `DecoratedFreeTests` of `Tests.lean`. Axioms: section 32 of
+  `FixedShellsAudit.lean` (24 declarations, `#guard_msgs`).
+
+### 33. The native universal property of the free decorated object; native natural filling (`NativeDecoratedFree.lean`)
+
+Section 32 proves the strict universal property of `obj A` against ordinary simplicial sets with
+decorated fillers. This section transfers it to the native interface
+`HigherLambdaModel.Lambda.ExtensionalKan` and builds natural filling and pointed comparison on
+top. Namespace `NaturalCoherence.NativeFree`.
+
+Native maps versus ordinary maps (any native simplicial sets `S T`; nothing is assumed):
+
+- `ofOrdinary : (S.ordinary ⟶ T.ordinary) → NativeSimplicialMap S T`, defined degreewise through
+  `ordinaryDegree`; its face and degeneracy laws come from `ordinary_face`, `ordinary_degen` and
+  naturality.
+- Round trips **`ordinary_ofOrdinary`** and **`ofOrdinary_ordinary`**, hence `mapEquiv`; also
+  `ofOrdinary_id`, `ofOrdinary_comp` (with the existing `ordinary_id`, `ordinary_comp`).
+- Reflection of filler preservation: **`nativeStrict_ofOrdinary_iff`** and `strictMapEquiv`
+  (strict native maps ≃ strict decorated maps, through section 27's `strict_iff` and
+  `fillEquiv`); `nativeStrict_id`, `nativeStrict_comp`; `decoratedStrict_comp` and
+  `decoratedStrict_transport_iff` (strictness out of transported fillers).
+- Native views: `fromOrdinaryNative X T : NativeSimplicialMap (ordinaryNative X) T ≃ (X ⟶
+  T.ordinary)` and `ordinaryNativeMapEquiv X Y : (X ⟶ Y) ≃ NativeSimplicialMap (ordinaryNative
+  X) (ordinaryNative Y)`, whose forward map is the existing `ordinaryNativeMap`; naturality
+  `fromOrdinaryNative_comp_ordinaryNativeMap`, `fromOrdinaryNative_comp`.
+
+Native strict free extension (for **every** native Kan complex `T`):
+
+- `freeNativeFill A` and `univKan A` are the native fillers and the native Kan complex of section
+  32's `nativeFree A`, definitionally (`nativeFree_nativeFill`, `univKan_eq_nativeFree`, `rfl`).
+- `nativeStrict_iff`: a native map out of the free object is strict iff its ordinary map
+  `obj A ⟶ T.ordinary` is decorated-strict.
+- `nativeLift A T x`, **`nativeLift_strict`**, **`nativeLift_unit`** (unit law),
+  **`nativeLift_unique`**, `nativeHom_ext`, **`nativeHomEquiv`** and `nativeFreeHomEquiv` (the
+  same equivalence stated literally with `nativeFree A` and `nativeFreeUnit A`),
+  `nativeLift_comp_strict` (naturality in strict native maps), `nativeLift_self`.
+
+Native uniform natural filling:
+
+- `NativeNatOp A S`: for every native Kan complex `T` and native input
+  `x : ordinaryNative A ⟶ T`, a native map `ordinaryNative S ⟶ T`, commuting with all strict
+  native maps. **`NativeNatOp.equiv : NativeNatOp A S ≃ (S ⟶ obj A)`** (Yoneda at the universal
+  native input).
+- `NativeUniformBoundary A n := ∂Δ[n] ⟶ obj A`, `boundaryEval`, `IsNativeNaturalFiller`.
+  **`nativeNaturalFillerEquiv`**: native natural fillers of `b` are in bijection with extensions
+  of `b` along `∂Δ[n] ⟶ Δ[n]` in `obj A`. So the universal instance is the only obstruction
+  (`exists_nativeNaturalFiller_iff`), natural fillers are unique exactly when that extension is,
+  and `exists_nativeNaturalFiller_iff_forall_eval`: a filler exists iff every evaluated boundary
+  extends in every `T.ordinary`.
+- `isContractibleKan_obj` (from `anodyne_unit` and `isContractibleKan_of_anodyne`),
+  **`nativeUniformNaturalFilling`**: if `A` is weakly contractible, every uniform boundary of
+  every dimension has a native natural filler. **`forall_exists_nativeNaturalFiller_iff`**: this
+  characterizes weak contractibility of `A`.
+
+Pointed comparison class and generated vertices:
+
+- `obj A` has generated vertices (a filled decorated `Λ[1, i]`-horn adds an edge with a new
+  endpoint). `decoratedStrict_toDisc` (every map into a discrete simplicial set is strict),
+  `mapπ₀_unit_injective`, `mapπ₀_unit_surjective`, `mapπ₀_unit_bijective`,
+  **`exists_unit_vertex_component`**: every vertex of `obj A`, generated or not, lies in the
+  component of the unit image of an input vertex.
+- **`nativeNaturalFiller_iff_pointed`**: for any vertex `y` and any pointed sphere `f` at `y`
+  that is freely homotopic to `b` (the compatibility hypothesis), `b` has a native natural filler
+  iff `HomotopyClasses.mk f = HomotopyClasses.one`. The criterion does not depend on the choice
+  of `y` and `f`; `HomotopyClasses.mk_eq_one_iff` is the bridge to `RelStruct₀`.
+- **`nativePointedComparison`**: a choice exists with base point `unit a` for an input vertex
+  `a`.
+- `ptPush`, `relStructPush`, `HomotopyClasses.mapOf` (pushforward with an explicit base-point
+  equation), `mapOf_one`, `mapOf_comp`, `mapOf_congr`. `evalMap A T x : obj A ⟶ T.ordinary` (with
+  `evalMap_eq`, `evalMap_universal`, `evalMap_comp_strict`, `evalMap_app_unit`: the base point
+  `unit a` goes to the image of `a` under the input), `evalClass`. **`evalClass_natural`**: for a
+  strict native map `g : T ⟶ T'`, pushing the evaluated class along `g` gives the class evaluated
+  at `g ∘ x`. `evalClass_eq_one`: a trivial class evaluates to the trivial class everywhere.
+
+Scope and limits.
+
+- `SSet.{0}`, extras indexed by `ℕ`, as in sections 27 and 32. No new axioms; the audit lists
+  `Classical.choice` for most declarations (through `DecoratedFree.lean` and the proofs).
+- The comparison class itself is not unique: two pointed spheres freely homotopic to `b` at the
+  same vertex can differ by the change-of-base-point action. Only triviality is proved to be
+  choice-independent, and that is all that is claimed.
+- Existence of a generated vertex outside the image of the unit, for a specific `A`, is not
+  proved as a separate statement; the results above hold for all vertices, generated or not.
+- No group structure on `HomotopyClasses` is used or defined (see "What remains").
+- Tests: section `NativeDecoratedFreeTests` of `Tests.lean`. Axioms: section 33 of
+  `FixedShellsAudit.lean` (53 declarations, `#guard_msgs`).
+
+### 34. Actual spheres: quotient maps, relative homotopy comparison, exact `S²`/`S³` obstructions (`SingularRelHomotopy.lean`, `SphereQuotient.lean`, `ActualSpheres.lean`)
+
+Built on the integration head `9b0fde9` (sections 28-31). Sections 32 (`DecoratedFree.lean`) and
+33 (`NativeDecoratedFree.lean`) come from the other branches; this section does not use them. All spaces are actual topological
 spaces: `Sⁿ⁺¹ = Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1`, with Mathlib's singular
 complex `TopCat.toSSet.obj Sⁿ⁺¹`. No `K(A, n)` or other algebraic model stands in for a sphere.
 
@@ -1440,7 +1593,7 @@ Proved unconditionally:
   `S3.same_boundary`), and the exact equivalences `S2.class_ne_iff`, `S3.class_ne_iff` and
   `S3.homotopyRel_iff`.
 
-**Open at the time of this section (closed by section 34).** `SphereNotContractible 1` (`S²`) and
+**Open at the time of this section (closed by section 36).** `SphereNotContractible 1` (`S²`) and
 `SphereNotContractible 2` (`S³`). The pinned Mathlib has no Brouwer fixed point theorem, no
 no-retraction theorem for balls, no degree theory, no Mayer–Vietoris/excision for singular
 homology (only homotopy invariance and `H₀`), and no computation of `π_n Sⁿ`. The repository has
@@ -1475,9 +1628,77 @@ Verification: `lake build NaturalCoherence`, default `lake build`,
 most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain and
 the Mathlib pin are unchanged.
 
-### 34. No-retraction, Brouwer, and non-contractibility of every sphere (`BallNoRetraction.lean`, `SphereNonContractible.lean`)
+### 35. The universal comparison class of two uniform loops on the free chosen Kan complex on `Δ[0]` (`FreePointComparison.lean`)
 
-Built on `6861114` (section 33). This closes the criterion section 33 left open:
+Built on sections 32 and 33. The object is `K0 = univKan Δ[0]` (definitionally
+`nativeFree Δ[0]`, `K0_eq_nativeFree`), and the generator `gen` is the unit image of the input
+vertex. Comparison classes are the exact-track classes `VerticalClasses.Hom K p q`: `2`-cells
+modulo **one** exact `Path3`, not a zigzag.
+
+**Prescribed boundaries (any weakly contractible input `A`).** `obj A` is a contractible Kan
+complex by the anodyne unit (`isContractibleKan`, through `isContractibleKan_obj`), so:
+- `exists_native_simplex`: compatible native faces bound a native simplex.
+- `exists_native_edge`: any two vertices are joined.
+- `nonempty_path2`: parallel native paths have a comparison witness.
+- `nonempty_path3`: any two witnesses are joined by one exact `Path3`.
+- `uniqueHom`, `hom_subsingleton`: the comparison set is a singleton.
+
+All of this holds at every vertex, including generated ones.
+
+**The track torsor collapses.** `NativeGeometricPi2Torsor.lean` makes every comparison set a free,
+transitive `π₂`-set. Freeness together with the singleton comparison set gives
+`carrierPi2_subsingleton` and `pi2_subsingleton` (Mathlib's `π_ 2` of the realization), and
+`trackDiffPi2_eq_one`.
+
+**Uniform loops at the generator.** A uniform loop is `p : K0.PathSpace gen gen`.
+- **`universalClass p q`** with `universalClass_unique`.
+- `universalClass_eq_ofPath2`: it is the class of every witness.
+- `exists_witness`.
+- **Classes versus witnesses:** `witnesses_joined` gives one exact `Path3` between any two
+  witnesses. Neither the witnesses nor the `Path3` are claimed to be unique.
+- `exists_path_gen`: every vertex, generated or not, is joined to `gen`. Generated vertices are
+  never assumed equal to `gen`.
+- `pi2_gen_subsingleton`.
+
+**Natural transport.**
+- Native maps act on paths, `2`-cells, exact `3`-cells and classes: `mapPath`, `mapPath2`,
+  `mapPath3`, `mapHom`, with `mapHom_comp`, `mapHom_id` and `mapHom_heq`. Strictness is not used
+  here.
+- A pointing of `T` is a native map `x` from the native point, and `basept x` is its vertex.
+- `ev T x = nativeLift Δ[0] T x`, with `ev_strict`, `ev_gen` (`gen ↦ basept x`), `ev_unique`,
+  `ev_natural`, `basept_natural` and `ev_self`.
+- `evClass T x p q := mapHom (ev T x) (universalClass p q)`.
+- `evClass_eq_mapHom_ofPath2`: it is the image of every universal witness.
+- `evWitnesses_joined`.
+- **`evClass_natural`**: for strict `g` with `g ∘ x = x'`, `mapHom g (evClass T x p q)` is
+  `HEq` to `evClass T' x' p q`. The evaluated loops agree only propositionally, hence `HEq`.
+- `evClass_unique_strict`.
+
+**Scope.**
+- This is the special case of loops at the generator of the free object on `Δ[0]`, or more
+  generally of parallel paths in the free object of a weakly contractible input. At an arbitrary
+  base point of an arbitrary native Kan complex the comparison set is a `π₂`-torsor, and a
+  comparison class there depends on the choice of a reference (`trackRefEquiv`). Section 33's
+  comparison class is likewise determined only up to change of base point. Neither statement
+  changes here.
+- `evClass T x p q` is one class in `T`. `T`'s comparison set is in general not a singleton. Its
+  distinguished status comes from naturality and independence of the universal witness, not from
+  uniqueness in `T`.
+- Not proved: that some `K0.Path2 p q` has two distinct elements. This is expected, but
+  distinctness of attached cells as simplices is still open from section 32. Also not proved: a
+  uniqueness statement for `Path3` witnesses (only their existence).
+- `SSet.{0}`, extras indexed by `ℕ`.
+- Tests: section `FreePointComparisonTests` of `Tests.lean`. It includes `#uses` dependency
+  guards: `universalClass_unique` reaches `DecoratedFree.anodyne_unit` and
+  `isContractibleKan_iff_forall_extends` but not `trackSmul_free`; `pi2_gen_subsingleton` reaches
+  `trackSmul_free`; `evClass_natural` reaches `nativeLift_comp_strict`.
+- Axioms: section 35 of `FixedShellsAudit.lean` (49 declarations, `#guard_msgs`). Each uses at
+  most `propext`, `Classical.choice` and `Quot.sound`. The map constructions use only `propext`
+  and `Quot.sound`.
+
+### 36. No-retraction, Brouwer, and non-contractibility of every sphere (`BallNoRetraction.lean`, `SphereNonContractible.lean`)
+
+Built on `6861114` (section 34). This closes the criterion section 34 left open:
 `SphereNotContractible 1` and `SphereNotContractible 2` are now theorems, and so are the
 `S²`/`S³` obstructions. There is no hypothesis and no axiom, and `K(A, 2)` plays no part. The
 spheres are still `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1`.
@@ -1510,13 +1731,13 @@ no-retraction theorem, for `E = ℝᴺ`, any `N`:
 - `no_retraction`: no continuous retraction `B̄ → S` (apply Brouwer to `-r ∘ radial`).
 - **`not_contractibleSpace_sphere`**: the unit sphere of `ℝᴺ` is not contractible, for every
   `N`. A contraction `H` factors through the cone quotient `I × S → B̄`, `(s, y) ↦ (1 - s) y`
-  (compact to Hausdorff, as in section 33). This gives a retraction `R`, and `-R ∘ radial`
+  (compact to Hausdorff, as in section 34). This gives a retraction `R`, and `-R ∘ radial`
   has no fixed point.
 
 **Consequences** (`SphereNonContractible.lean`, namespace `ActualSpheres`):
 - `sphereNotContractible n` for all `n`, including `sphereNotContractible_one` (`S²`) and
   `sphereNotContractible_two` (`S³`). For `n = 0` this is a second proof, independent of the
-  `π₁` proof in section 33.
+  `π₁` proof in section 34.
 - For every `n`: `sigma_class_ne_one'`, `isEmpty_relStruct₀`, `isEmpty_homotopyRel`, `no_filler`,
   `not_subsingleton`.
 - `S2.class_ne_one`, `S2.isEmpty_relStruct₀`, `S2.no_filler` (the boundary
@@ -1525,7 +1746,7 @@ no-retraction theorem, for `E = ℝᴺ`, any `N`:
 - `S3.isEmpty_homotopyRel` (the two tetrahedra with the same boundary are not homotopic relative
   to `∂Δ³`), `S3.class_ne_one`, `S3.isEmpty_relStruct₀` and `S3.no_filler`.
 
-The conditional statements of section 33 are unchanged; the new ones instantiate them.
+The conditional statements of section 34 are unchanged; the new ones instantiate them.
 
 Not done: Sperner's lemma, simplicial or singular homology of spheres, and degree theory. None of
 them is needed now. The general-dimension `π_n Sⁿ ≠ 0` (as non-triviality of the class of
@@ -1541,7 +1762,7 @@ axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
 
 ## What remains
 
-- (Non-contractibility of `S²` and `S³`: done in section 34.)
+- (Non-contractibility of `S²` and `S³`: done in section 36.)
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
@@ -1579,13 +1800,17 @@ axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
-- **Free decorated chosen Kan complex.** Section 27 proves the local decorated theory, the
-  native strict data bridge, `ω₁` smallness and the `ℵ₁` small object argument. Not done: the
-  `ω₁`-transfinite free construction attaching exactly one cell per new decorated horn, its
-  strict universal property (unique extension preserving decorated choices), the anodyne unit of
-  that free object, and the natural-filling / fixed pointed-origin statements for native choices
-  that would follow from it. The existing `free`, `lift_unique`, `unit_anodyne` concern ordinary
-  horns only.
+- **Free decorated chosen Kan complex.** Built in section 32: the `ω₁`-transfinite free
+  construction attaching exactly one cell per new decorated horn, its strict universal property
+  for decorated fillers (`homEquiv`) and the anodyne, monic unit. Section 33 proves the native
+  form of the universal property for arbitrary native Kan complexes, native uniform natural
+  filling and the pointed comparison criterion. Still open there: uniqueness of the comparison
+  class itself (only its triviality is choice-independent), a group structure on it, and an
+  explicit example of a generated vertex outside the image of the unit. Section 35 settles the
+  special case of loops at the generator of the free object on `Δ[0]`: there, the exact-track
+  comparison class of two uniform loops is unique and is transported naturally along strict
+  pointed maps. Witnesses are not claimed unique (only joined by an exact `Path3`), and the general
+  arbitrary-base-point case is unchanged.
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
   are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.

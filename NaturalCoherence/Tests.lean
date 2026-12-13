@@ -1285,6 +1285,130 @@ example : KanComplex (disc Bool) := inferInstance
 
 end GeometricSphereTests
 
+/-! ### The free decorated chosen Kan complex (`DecoratedFree.lean`) -/
+
+section DecoratedFreeTests
+
+open CategoryTheory Limits Simplicial SSet NaturalCoherence.Decorated
+  NaturalCoherence.NativeDecorated NaturalCoherence.DecoratedFree
+
+/-- The unit of the free object is an anodyne monomorphism and the free object is Kan. -/
+example (A : SSet.{0}) :
+    anodyneExtensions (DecoratedFree.unit A) ∧ Mono (DecoratedFree.unit A) ∧
+      SSet.KanComplex (DecoratedFree.obj A) :=
+  ⟨anodyne_unit A, inferInstance, kanComplex_obj A⟩
+
+/-- Exactly one cell per decorated horn: cells and decorated horns of `obj A` are in bijection,
+and the chosen filler of each new horn is its cell. -/
+example (A : SSet.{0}) : Function.Bijective (cellEquiv A) := (cellEquiv A).bijective
+
+example (A : SSet.{0}) {j : DecoratedFree.J} (g : NewAt A j) :
+    fillDom A (g.1.map ≫ ιs A j) = cellObj A ⟨j, g⟩ := fill_cell A g
+
+/-- The chosen filler of a decorated horn of `obj A` is attached at the least stage through
+which the horn factors, and that horn is new there (no filler equation on old horns). -/
+example (A : SSet.{0}) {n : ℕ} {i : Fin (n + 2)} (g : dom n i ℕ ⟶ DecoratedFree.obj A) :
+    ¬ Step.Filled ((St A).obj (least A g)) ⟨n, i, atLeast A g⟩ := atLeast_new A g
+
+/-- Strict universal property: existence, preservation of chosen fillers, uniqueness. -/
+example (A K : SSet.{0}) (DK : DecoratedFill K) (x : A ⟶ K) :
+    DecoratedFree.unit A ≫ DecoratedFree.lift A DK x = x ∧
+      DecoratedStrict (DecoratedFree.lift A DK x) (freeFill A) DK ∧
+      ∀ f : DecoratedFree.obj A ⟶ K, DecoratedStrict f (freeFill A) DK →
+        DecoratedFree.unit A ≫ f = x → f = DecoratedFree.lift A DK x :=
+  ⟨DecoratedFree.unit_lift A DK x, lift_strict A DK x,
+    fun f hf hu => DecoratedFree.lift_unique A DK x f hf hu⟩
+
+noncomputable example (A K : SSet.{0}) (DK : DecoratedFill K) :
+    { f : DecoratedFree.obj A ⟶ K // DecoratedStrict f (freeFill A) DK } ≃ (A ⟶ K) :=
+  DecoratedFree.homEquiv A DK
+
+/-- Comparison with the algebraic replacement of `DecoratedSmallObject.lean`. -/
+example (A : SSet.{0}) :
+    DecoratedFree.unit A ≫ toReplacement A = replacementι A ∧
+      DecoratedStrict (toReplacement A) (freeFill A) (replacementFill A) :=
+  ⟨unit_toReplacement A, toReplacement_strict A⟩
+
+/-- The free fillers genuinely depend on the extras. -/
+example : ∃ (A : SSet.{0}) (h : (Λ[1, 0] : SSet.{0}) ⟶ DecoratedFree.obj A)
+    (e e' : ℕ → DecoratedFree.obj A _⦋0⦌), (freeFill A).fill h e ≠ (freeFill A).fill h e' :=
+  free_fill_depends_on_extra
+
+end DecoratedFreeTests
+
+section NativeDecoratedFreeTests
+
+open CategoryTheory Limits Simplicial SSet NaturalCoherence.NativeDecorated
+  NaturalCoherence.NativeFree HigherLambdaModel.Lambda.ExtensionalKan
+
+/-- Native maps and ordinary maps: both round trips are identities, and strictness is reflected. -/
+example (S T : SimplicialSet) (f : S.ordinary ⟶ T.ordinary) (p : NativeSimplicialMap S T)
+    (F : NativeFill S) (G : NativeFill T) :
+    (ofOrdinary f).ordinary = f ∧ ofOrdinary p.ordinary = p ∧
+      (NativeStrict (ofOrdinary f) F G ↔ DecoratedStrict f (fillEquiv S F) (fillEquiv T G)) :=
+  ⟨ordinary_ofOrdinary f, ofOrdinary_ordinary p, nativeStrict_ofOrdinary_iff f F G⟩
+
+/-- `ordinaryNativeMap` is a bijection onto native maps between native views. -/
+example (X Y : SSet.{0}) : Function.Bijective (ordinaryNativeMap (X := X) (Y := Y)) :=
+  (ordinaryNativeMapEquiv X Y).bijective
+
+/-- The native strict universal property, for an arbitrary native Kan complex. -/
+example (A : SSet.{0}) (T : KanComplex)
+    (x : NativeSimplicialMap (ordinaryNative A) T.toSimplicialSet) :
+    NativeStrict (nativeLift A T x) (DecoratedFree.nativeFree A).nativeFill T.nativeFill ∧
+      (nativeLift A T x).comp (DecoratedFree.nativeFreeUnit A) = x ∧
+      ∀ p : NativeSimplicialMap (DecoratedFree.nativeFree A).toSimplicialSet T.toSimplicialSet,
+        NativeStrict p (DecoratedFree.nativeFree A).nativeFill T.nativeFill →
+          p.comp (DecoratedFree.nativeFreeUnit A) = x → p = nativeLift A T x :=
+  ⟨nativeLift_strict T x, nativeLift_unit T x, fun p hp hu => nativeLift_unique T x p hp hu⟩
+
+noncomputable example (A : SSet.{0}) (T : KanComplex) :
+    { p : NativeSimplicialMap (DecoratedFree.nativeFree A).toSimplicialSet T.toSimplicialSet //
+        NativeStrict p (DecoratedFree.nativeFree A).nativeFill T.nativeFill } ≃
+      NativeSimplicialMap (ordinaryNative A) T.toSimplicialSet :=
+  nativeFreeHomEquiv A T
+
+/-- Native natural operations are maps into the free object. -/
+noncomputable example (A S : SSet.{0}) : NativeNatOp A S ≃ (S ⟶ DecoratedFree.obj A) :=
+  NativeNatOp.equiv A S
+
+/-- Weak contractibility alone gives native natural fillers, in every dimension. -/
+example (A : SSet.{0}) (hA : WeaklyContractible A) (n : ℕ) (b : NativeUniformBoundary A n) :
+    ∃ ω, IsNativeNaturalFiller b ω :=
+  nativeUniformNaturalFilling hA b
+
+example (A : SSet.{0}) :
+    (∀ (n : ℕ) (b : NativeUniformBoundary A n), ∃ ω, IsNativeNaturalFiller b ω) ↔
+      WeaklyContractible A :=
+  forall_exists_nativeNaturalFiller_iff A
+
+/-- Over `Δ[2]` (weakly contractible), a concrete native natural filler of a `1`-boundary. -/
+example (b : NativeUniformBoundary (Δ[2] : SSet.{0}) 1) : ∃ ω, IsNativeNaturalFiller b ω :=
+  nativeUniformNaturalFilling (weaklyContractible_stdSimplex 2) b
+
+/-- Generated vertices lie in components of input vertices. -/
+example (A : SSet.{0}) : Function.Bijective (mapπ₀ (DecoratedFree.unit A)) :=
+  NativeFree.mapπ₀_unit_bijective A
+
+/-- The pointed comparison class, based at an input vertex. -/
+example (A : SSet.{0}) (n : ℕ) (b : NativeUniformBoundary A (n + 1)) :
+    ∃ (a : A _⦋0⦌) (f : (DecoratedFree.obj A).PtSimplex n ((DecoratedFree.unit A).app _ a)),
+      π₀.mk (vtx (sphere f)) = π₀.mk (vtx b) ∧
+        ((∃ ω, IsNativeNaturalFiller b ω) ↔ HomotopyClasses.mk f = HomotopyClasses.one) :=
+  nativePointedComparison b
+
+/-- Naturality of the evaluated comparison class in strict native maps. -/
+example (A : SSet.{0}) (n : ℕ) {T T' : KanComplex}
+    (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill)
+    (x : NativeSimplicialMap (ordinaryNative A) T.toSimplicialSet) {y : (DecoratedFree.obj A) _⦋0⦌}
+    (c : HomotopyClasses (DecoratedFree.obj A) n y) :
+    HomotopyClasses.mapOf g.ordinary rfl (evalClass T x c) =
+      HomotopyClasses.mapOf (evalMap A T' (g.comp x)) (evalMap_app_comp_strict g hg x y) c :=
+  evalClass_natural g hg x c _
+
+end NativeDecoratedFreeTests
+
 namespace ActualSphereTests
 
 open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops
@@ -1344,6 +1468,71 @@ info: 'NaturalCoherence.ActualSpheres.S1.sigma_class_ne_one' depends on axioms: 
 #print axioms S1.sigma_class_ne_one
 
 end ActualSphereTests
+
+
+section FreePointComparisonTests
+
+open CategoryTheory Simplicial HigherLambdaModel.Lambda.ExtensionalKan
+  NaturalCoherence.NativeDecorated NaturalCoherence.FreePoint
+
+/-- Unique universal comparison class of two uniform loops at the generator of the free chosen
+Kan complex on `Δ[0]`, and it is the class of every witness. -/
+example (p q : UniformLoop) :
+    (∀ c : VerticalClasses.Hom K0 p q, c = universalClass p q) ∧
+      ∀ α : K0.Path2 p q, universalClass p q = VerticalClasses.ofPath2 K0 α :=
+  ⟨universalClass_unique p q, fun α => universalClass_eq_ofPath2 α⟩
+
+/-- Classes are unique; witnesses are only joined by one exact `Path3`. -/
+example {p q : UniformLoop} (α β : K0.Path2 p q) : Nonempty (K0.Path3 α β) :=
+  witnesses_joined α β
+
+/-- Generated vertices are not identified with the generator, only joined to it. -/
+example (v : K0.Obj) : Nonempty (K0.PathSpace gen v) := exists_path_gen v
+
+/-- The same statements at arbitrary vertices of the free object of any weakly contractible
+input. -/
+example (A : SSet.{0}) (hA : WeaklyContractible A) {a b : (NativeFree.univKan A).Obj}
+    (p q : (NativeFree.univKan A).PathSpace a b) :
+    Subsingleton (VerticalClasses.Hom (NativeFree.univKan A) p q) ∧
+      Nonempty ((NativeFree.univKan A).Path2 p q) :=
+  ⟨hom_subsingleton hA p q, nonempty_path2 hA p q⟩
+
+/-- The track torsor collapses: `π₂` of the carrier is trivial at the generator. -/
+example : Subsingleton (K0.carrierPi2 gen) := carrierPi2_subsingleton weaklyContractible_pt gen
+
+/-- Natural transport along strict pointed maps. -/
+example {T T' : KanComplex} (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (x : Pointing T) (p q : UniformLoop) :
+    HEq (mapHom g (evClass T x p q)) (evClass T' (g.comp x) p q) ∧
+      g.simplex 0 (basept x) = basept (g.comp x) ∧ (FreePoint.ev T x).simplex 0 gen = basept x :=
+  ⟨evClass_natural g hg x _ rfl p q, basept_natural g x _ rfl, ev_gen T x⟩
+
+/-! Dependency audit: uniqueness of classes goes through the anodyne unit and contractibility,
+not through the geometric torsor; the `π₂` collapse goes through the torsor's freeness. -/
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.universalClass_unique NaturalCoherence.DecoratedFree.anodyne_unit
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.universalClass_unique NaturalCoherence.isContractibleKan_iff_forall_extends
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.universalClass_unique
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.trackSmul_free
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.pi2_gen_subsingleton
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.trackSmul_free
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.evClass_natural NaturalCoherence.NativeFree.nativeLift_comp_strict
+
+end FreePointComparisonTests
 
 namespace SphereNonContractibleTests
 
