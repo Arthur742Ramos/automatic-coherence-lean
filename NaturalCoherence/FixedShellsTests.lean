@@ -1,4 +1,5 @@
 import NaturalCoherence.FixedPentagonNaturality
+import NaturalCoherence.CoinverseNaturality
 import NaturalCoherence.Circle
 
 /-!
@@ -299,5 +300,25 @@ example (x : C.Obj) :
       (C.reflPath x)).simplex =
       (pentagonWitnessExplicit C (C.reflPath x) (C.reflPath x) (C.reflPath x)
         (C.reflPath x)).simplex := rfl
+
+/-! ### Coinverse recipes (`CoinverseNaturality.lean`) -/
+
+/-- The left contraction of the chosen inverse is strictly natural. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b : K.Obj} (p : K.PathSpace a b) :
+    (L.leftInversePath2 (F.path p)).simplex = F.map 2 (K.leftInversePath2 p).simplex :=
+  F.leftInversePath2_mapPath p
+
+/-- So is the comparison of the two outer-horn inverses, with arbitrary matching image data. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b : K.Obj} {a' b' : L.Obj} (p : K.PathSpace a b)
+    (p' : L.PathSpace a' b') (ha : a' = F.map 0 a) (hb : b' = F.map 0 b)
+    (hp : p'.simplex = F.map 1 p.simplex) :
+    (L.coinvToInvPath2 p').simplex = F.map 2 (K.coinvToInvPath2 p).simplex :=
+  F.coinvToInvPath2_map p p' ha hb hp
+
+/-- Instantiated along the strict map induced by an actual morphism of chosen Kan complexes. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b : K.toNKan.Obj} (p : K.toNKan.PathSpace a b) :
+    (L.toNKan.coinvPath ((ChosenKan.Hom.toN g).path p)).simplex =
+      (ChosenKan.Hom.toN g).map 1 (K.toNKan.coinvPath p).simplex :=
+  (ChosenKan.Hom.toN g).coinvPath_mapPath p
 
 end NaturalCoherence.FixedShellsTests
