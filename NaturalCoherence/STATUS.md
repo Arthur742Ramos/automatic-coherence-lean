@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-26, 28 and 29, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29 and 30, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -764,7 +764,7 @@ Not done in this section:
   `frontSeedFS2Explicit`.) `pentagonTransportSecond_eq_output` is not stated.
 - Appendix A: faithful left (and right) whiskering is proved natively in section 22. The
   split-duration transport, the normalized defect cocycle and the two back tracks are treated
-  geometrically in section 28; the gaps listed there remain.
+  geometrically in section 29; the gaps listed there remain.
 - The axiom lists in `FixedShellsAudit.lean` include `Classical.choice` for most declarations;
   it comes from proof automation, so the audit does not certify the absence of data-level choice.
   That `pentagonBackExplicit` contains none is checked only by its being a computable `def`.
@@ -996,7 +996,70 @@ loop operations.
 - Tests: section `SpineMono` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
   (10 declarations). The finite checks use the kernel `decide`, not `native_decide`.
 
-### 27. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
+### 27. Native choices depending on extra face arguments: countably decorated horns (`DecoratedHorn.lean`, `NativeDecorated.lean`, `NativeDecoratedExample.lean`, `DecoratedSmallObject.lean`)
+
+The native horn `ExtensionalKan.Horn S n missing` has a facet field defined on every natural
+number `i ≠ missing`. Only the facets with `i ≤ n + 1` are constrained and checked by
+`fill_spec`; the facets at `n + 2 + j` are unconstrained extra arguments that a native chosen
+filler may read. So the right horn shape for native choices is the ordinary horn coproduct
+countably many extra `n`-simplices.
+
+Local theory (any index type `E`, in particular `E = ℕ`; `DecoratedHorn.lean`):
+
+- `Decorated.hornι n i E : Λ[n+1,i] ⨿ ∐_E Δ[n] ⟶ Δ[n+1] ⨿ ∐_E Δ[n]` is `Λ[n+1,i].ι ⨿ 𝟙`.
+  `isPushout_hornι`: it is the cobase change of the ordinary horn inclusion along `coprod.inl`.
+  `mono_hornι`, **`anodyne_hornι`**, `anodyne_of_isPushout_hornι` (every cell attachment along it
+  is anodyne).
+- `domEquiv`: decorated horns are pairs (ordinary horn, `E`-family of simplices).
+  **`extensionEquiv`**: extensions along `hornι` are exactly fillers of the ordinary horn part,
+  with the extras unchanged (`extensionEquiv_symm_inr`).
+- **Smallness.** `exists_factor_dom`: for `κ` regular, `ℵ₀ < κ`, `J` `κ`-filtered and `E` of size
+  `< κ`, every decorated horn into a `J`-indexed colimit factors through one stage.
+  `exists_factor_dom_aleph_one`: countable `E` and chains of length `ω₁`
+  (`(ℵ₁).ord.ToType`). Nothing assumes the extras are finitely supported.
+
+Native interface (`NativeDecorated.lean`, for every native simplicial set `S` and its exact
+ordinary simplicial set `S.ordinary`):
+
+- **`nativeHornEquiv`**: `Horn S n k ≃ (Λ[n+1,k] ⟶ S.ordinary) × (ℕ → S.Simplex n)` (facet
+  `n + 2 + j` is the `j`-th extra). `nativeHornDomEquiv`: native horns are decorated horns
+  `dom n k ℕ ⟶ S.ordinary`.
+- `isNativeFiller_iff`, **`nativeFillerEquiv`**: native fillers of `H` are in bijection with
+  extensions of the decorated horn of `H` along `hornι n k ℕ`.
+- **`fillEquiv`** (strict data bridge): `NativeFill S ≃ DecoratedFill S.ordinary`, where
+  `NativeFill` is exactly the filler data of `ExtensionalKan.KanComplex`
+  (`KanComplex.nativeFill`, `NativeFill.kan`, inverse by `rfl`) and `DecoratedFill X` chooses a
+  filler `(Λ[n+1,i] ⟶ X) → (ℕ → X _⦋n⦌) → (Δ[n+1] ⟶ X)`.
+- **`strict_iff`**: a native simplicial map preserves native chosen fillers (`NativeStrict`,
+  via `hornMap`) iff its ordinary map preserves the decorated ones (`DecoratedStrict`).
+
+Test (`NativeDecoratedExample.lean`): `twist F E` refills the `1`-horns of any native filler
+data by the edge whose missing vertex is the extra facet `2` (`twist_face_missing`);
+`twist_fill_ne`. Concretely, on the native singular Kan complex of an indiscrete two-point space,
+**`indisc_fill_depends_on_extra`** gives two native horns with equal in-range facets and different
+chosen fillers, and **`indisc_decorated_fill_depends_on_extra`** gives the same ordinary horn with
+two extra families and different decorated fillers.
+
+Global stage (`DecoratedSmallObject.lean`): `decoratedHorns` (all `hornι n i ℕ`),
+`isCardinalPresentable_dom` (domains are `ℵ₁`-presentable),
+**`instIsCardinalForSmallObjectArgument`** at `ℵ₁`, `instHasSmallObjectArgument`. Hence, for every
+`X : SSet.{0}`: `replacementι X : X ⟶ replacement X` with **`anodyne_replacementι`**,
+`transfiniteCompositions_replacementι` (shape `ω₁`, pushouts of coproducts of decorated
+inclusions), `replacementFill` (chosen fillers for every decorated horn, from `replacement_rlp`),
+`kanComplex_replacement`, functoriality `replacementMap` / `replacementι_naturality`, and the
+native reading `nativeReplacement` (a native Kan complex on `ordinaryNative (replacement X)`,
+via `fillEquiv` and `DecoratedFill.transport`) with `nativeReplacementUnit`.
+
+Scope. The replacement is an algebraic fibrant replacement, not the free decorated chosen Kan
+complex: its fillers come from the lifting property, and no strict universal property is claimed.
+Mathlib's iteration attaches a cell for every decorated horn at each step. The free construction
+with one cell per *new* decorated horn (as in `Free.lean`, but transfinite to `ω₁`, with
+"new at a limit stage" meaning "not factoring through any earlier stage") is not built, so the
+strict universal extension, the anodyne unit of the *free* object, functorial natural filling
+and the universal pointed-origin claim for native choices are not proved here.
+- Tests: section `Decorated` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`.
+
+### 28. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
 
 Homotopy analogue of `FullRetract.unique` (section 15), stated with Mathlib's mapping complex
 `X^X = (ihom X).obj X` (cartesian closed `SSet`), not with object-level functions.
@@ -1068,14 +1131,15 @@ Not done here, and why:
 - The geometric fixed pentagon shells (sections 17–20, merged from another branch) are not used
   here.
 
-### 28. Appendix A track calculation: the inner-right front face is the identity (`AppendixATracks.lean`)
+### 29. Appendix A track calculation: the inner-right front face is the identity (`AppendixATracks.lean`)
 
 Integration note: this branch merges the topological branch `claude/semantic-lambda-tranche`
-(`15bd95a`, section 27 above, originally numbered 17 there) into `main` (`851c40f`, sections
+(`15bd95a`, section 28 above, originally numbered 17 there) into `main` (`851c40f`, sections
 17-20). Both sides of the conflicting imports and tests were kept. A second merge brought in
 `main` at `769d71b` (sections 21-26: route weights, faithful whiskering, coinverse recipes, bare
 ordinary naturality, loop composition, spine embedding); this branch's own sections were
-renumbered from 21-22 to 27-28, and both suites were again kept. The generic bicategory lemma
+renumbered from 21-22 to 27-28, and both suites were again kept. A third merge brought in
+`main` at `3887313` (section 27: decorated horns); this branch's sections became 28-29. The generic bicategory lemma
 `whiskerLeft_injective_of_reversal` below has the same statement as section 22's
 `Bicategory.whiskerLeft_injective_of_iso`; it keeps its own proof so that
 `AppendixATracks.lean` still does not import `FixedPentagon.lean` (which `FaithfulWhisker.lean`
@@ -1122,7 +1186,7 @@ Honest gaps:
   for this route (unlike section 19).
 - The split-duration defect vanishes for the topological reason that warps form a convex space;
   the ambient pentagon used in step 4 is the repository's `ambientPentagon_classes` (proved by
-  the same interval-comparison idea). Section 29 re-derives it from word transport and
+  the same interval-comparison idea). Section 30 re-derives it from word transport and
   `defect_cocycle`, proves the left unitor's word compatibility, and re-runs steps 4-5 with it.
 - The manuscript is private and not in the repository. Names such as "split-duration transport",
   "normalized defect" and "four word-compatible faces" are matched to the task description, not
@@ -1133,9 +1197,9 @@ Honest gaps:
   proof). Axioms: appended to `FixedShellsAudit.lean` with `#guard_msgs` (37 declarations, each
   at most `propext`, `Classical.choice`, `Quot.sound`).
 
-### 29. Appendix A: left unitor word compatibility and the ambient pentagon from word transport (`AppendixAWordPentagon.lean`)
+### 30. Appendix A: left unitor word compatibility and the ambient pentagon from word transport (`AppendixAWordPentagon.lean`)
 
-Closes the two gaps of section 28 without changing section 28.
+Closes the two gaps of section 29 without changing section 29.
 
 1. **Left unitor word compatibility** (`SplitDuration.reflTrans_eq_transport`). Mathlib's
    `Path.Homotopy.reflTrans p` is the split-duration transport of `p` from the warp
@@ -1171,7 +1235,7 @@ Dependency guards in `Tests.lean` (`#uses` with `#guard_msgs`), section
   `ambientPentagon_classes`. The pentagon closure also excludes `ambientPentagon`, and the
   `innerRightFront_refl_word` closure excludes `pathBicategory`, `pentagonWitness_native` and
   (for `pentagon_path3_word`) `pentagonBackExplicit`.
-- Positive controls: the same check finds `ambientPentagon_classes` from section 28's
+- Positive controls: the same check finds `ambientPentagon_classes` from section 29's
   `innerRightFront_refl` and from `pathBicategory`. It also finds `defect_cocycle` and
   `warpTrack_eq_transport'` in the derived pentagon, and `pentagon_classes_of_wordTransport`,
   `backTracks_agree` and `realized_innerBack_eq_whisker_front` in `innerRightFront_refl_word`.
@@ -1191,7 +1255,7 @@ Honest scope:
   (`ambientTriangle`, `ambient_*_natural`). Only the pentagon is re-derived.
 - The manuscript is private and not in the repository. The names are this file's own, and no
   claim of complete Appendix A coverage is made.
-- Tests: section `AppendixAWordPentagonTests` of `Tests.lean`. Axioms: section 29 of
+- Tests: section `AppendixAWordPentagonTests` of `Tests.lean`. Axioms: section 30 of
   `FixedShellsAudit.lean` (26 declarations, each `propext`, `Classical.choice`, `Quot.sound`).
 
 ## What remains
@@ -1232,8 +1296,16 @@ Honest scope:
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
+- **Free decorated chosen Kan complex.** Section 27 proves the local decorated theory, the
+  native strict data bridge, `ω₁` smallness and the `ℵ₁` small object argument. Not done: the
+  `ω₁`-transfinite free construction attaching exactly one cell per new decorated horn, its
+  strict universal property (unique extension preserving decorated choices), the anodyne unit of
+  that free object, and the natural-filling / fixed pointed-origin statements for native choices
+  that would follow from it. The existing `free`, `lift_unique`, `unit_anodyne` concern ordinary
+  horns only.
+
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
-  are done (section 29). Still open: an explicit `3`-simplex for this route (it yields
+  are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
