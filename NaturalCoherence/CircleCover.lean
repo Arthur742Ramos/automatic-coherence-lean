@@ -27,8 +27,8 @@ equivalence. It uses the universal cover instead.
 * For `B = U F circle` and `φ = circleCoc` (the strict extension of `circle.toBZ`):
   `isContractibleKan_circleCover`, `circle_extends`, `exists_naturalFiller_circle`.
 
-Not proved here: that `circleCoc` induces a bijection on `π₁` (so that it is a weak equivalence in
-the combinatorial sense), and any comparison with topological realization.
+The `π₀`/`π₁` comparison (`circleCoc` is a weak equivalence in the combinatorial sense) is in
+`CircleWeq.lean`. No comparison with topological realization is made.
 -/
 
 open CategoryTheory Limits Simplicial SSet MonoidalCategory MonoidalClosed
