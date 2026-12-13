@@ -848,4 +848,56 @@ example : SSet.yonedaEquiv.symm (stdSimplex.edge 4 3 4 (by decide)) ≫ Spine.re
 
 end SpineMono
 
+section Decorated
+
+open CategoryTheory Limits Simplicial SSet NaturalCoherence.Decorated
+  NaturalCoherence.NativeDecorated HigherLambdaModel.Lambda.ExtensionalKan
+
+/-- Countably decorated horn inclusions are anodyne monomorphisms, for every dimension. -/
+example (n : ℕ) (i : Fin (n + 2)) : anodyneExtensions (hornι n i ℕ) ∧ Mono (hornι n i ℕ) :=
+  ⟨anodyne_hornι n i ℕ, inferInstance⟩
+
+/-- Exact extension: extensions along a decorated inclusion are fillers of the horn part. -/
+noncomputable example {X : SSet.{0}} (g : dom 2 1 ℕ ⟶ X) :
+    { f : cod 2 ℕ ⟶ X // hornι 2 1 ℕ ≫ f = g } ≃
+      { σ : (Δ[3] : SSet.{0}) ⟶ X // (SSet.horn.{0} 3 1).ι ≫ σ = coprod.inl ≫ g } :=
+  extensionEquiv g
+
+/-- `ω₁` smallness: a decorated horn into an `ω₁`-indexed colimit factors through a stage. -/
+example {D : (Cardinal.aleph 1 : Cardinal.{0}).ord.ToType ⥤ SSet.{0}} {c : Cocone D}
+    (hc : IsColimit c) (g : dom 1 0 ℕ ⟶ c.pt) :
+    ∃ j, ∃ g' : dom 1 0 ℕ ⟶ D.obj j, g' ≫ c.ι.app j = g :=
+  exists_factor_dom_aleph_one hc g
+
+/-- A native horn is an ordinary horn plus countably many extras. -/
+noncomputable example (S : SimplicialSet) : Horn S 1 2 ≃
+    ((Λ[2, 2] : SSet.{0}) ⟶ S.ordinary) × (ℕ → S.Simplex 1) :=
+  nativeHornEquiv S 1 2
+
+/-- Native fillers are exactly extensions along the decorated horn inclusion. -/
+noncomputable example (S : SimplicialSet) (H : Horn S 1 (0 : Fin 3).val) :
+    { σ : S.Simplex 2 // IsNativeFiller H σ } ≃
+      { f : cod 1 ℕ ⟶ S.ordinary // hornι 1 0 ℕ ≫ f = nativeHornDomEquiv S 1 0 H } :=
+  nativeFillerEquiv H
+
+/-- The strict data bridge, and strictness of a native map. -/
+example (S T : SimplicialSet) (p : NativeSimplicialMap S T) (F : NativeFill S)
+    (G : NativeFill T) :
+    NativeStrict p F G ↔ DecoratedStrict p.ordinary (fillEquiv S F) (fillEquiv T G) :=
+  strict_iff p F G
+
+/-- A native Kan complex whose chosen `1`-horn filler reads an extra facet. -/
+example : ∃ H H' : Horn indiscTwisted.toSimplicialSet 0 0,
+    (∀ (i : ℕ) (_ : i ≤ 1) (hi : i ≠ 0), H.facet i hi = H'.facet i hi) ∧
+      indiscTwisted.fill H ≠ indiscTwisted.fill H' :=
+  indisc_fill_depends_on_extra
+
+/-- The `ℵ₁` small object argument: an anodyne unit into a simplicial set with chosen fillers
+for every countably decorated horn. -/
+example (X : SSet.{0}) : anodyneExtensions (replacementι X) ∧
+    Nonempty (DecoratedFill (replacement X)) ∧ SSet.KanComplex (replacement X) :=
+  ⟨anodyne_replacementι X, ⟨replacementFill X⟩, kanComplex_replacement X⟩
+
+end Decorated
+
 end NaturalCoherence.Tests
