@@ -37,3 +37,4 @@ import NaturalCoherence.FaithfulWhisker
 import NaturalCoherence.CoinverseNaturality
 import NaturalCoherence.BareOrdinary
 import NaturalCoherence.CircleGroup
+import NaturalCoherence.SpineMono

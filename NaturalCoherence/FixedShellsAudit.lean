@@ -3,9 +3,10 @@ import NaturalCoherence.FaithfulWhisker
 import NaturalCoherence.CoinverseNaturality
 import NaturalCoherence.BareOrdinary
 import NaturalCoherence.CircleGroup
+import NaturalCoherence.SpineMono
 
 /-!
-# Axiom audit for STATUS sections 17-25 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition)
+# Axiom audit for STATUS sections 17-26 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -1090,3 +1091,43 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.windClass_circle_mulStruct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.windClass_circle_mulStruct
+
+/-- info: 'NaturalCoherence.Shape.glueEdge.desc_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.glueEdge.desc_mono
+
+/-- info: 'NaturalCoherence.Shape.glueEdge.desc_comp_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.glueEdge.desc_comp_eq
+
+/-- info: 'NaturalCoherence.Shape.Spine.retr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.retr
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₀
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₁
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₂
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₃
+
+/-- info: 'NaturalCoherence.Shape.Spine.toStdSimplex_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.toStdSimplex_mono
+
+/-- info: 'NaturalCoherence.Shape.Spine.isoRange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.isoRange
+
+/-- info: 'NaturalCoherence.Shape.Spine.isoRange_hom_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.isoRange_hom_ι
