@@ -54,3 +54,6 @@ import NaturalCoherence.SingularCircle
 import NaturalCoherence.PosetCore
 import NaturalCoherence.DecoratedFree
 import NaturalCoherence.NativeDecoratedFree
+import NaturalCoherence.SingularRelHomotopy
+import NaturalCoherence.SphereQuotient
+import NaturalCoherence.ActualSpheres
