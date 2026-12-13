@@ -10,9 +10,10 @@ import NaturalCoherence.AppendixATracks
 import NaturalCoherence.AppendixAWordPentagon
 import NaturalCoherence.DecoratedFree
 import NaturalCoherence.NativeDecoratedFree
+import NaturalCoherence.NativeUniversalComparison
 
 /-!
-# Axiom audit for STATUS sections 17-27, 29, 30, 32 and 33 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns, Appendix A, Appendix A word pentagon, free decorated chosen Kan complex, its native universal property)
+# Axiom audit for STATUS sections 17-27, 29, 30, 32, 33 and 34 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns, Appendix A, Appendix A word pentagon, free decorated chosen Kan complex, its native universal property, the universal comparison class at the generator)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -1946,3 +1947,195 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.NativeFree.evalMap_app_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.NativeFree.evalMap_app_unit
+
+/-! ### Section 34: the universal comparison class at the generator of the free decorated Kan complex on `Δ[0]` (`NativeUniversalComparison.lean`) -/
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapPath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapPath
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapPath2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapPath2
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapPath3' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapPath3
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapClass
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapClass_ofPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapClass_ofPath2
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapClass_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapClass_id
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapClass_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapClass_comp
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapClass_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapClass_identity
+
+/-- info: 'NaturalCoherence.UniversalComparison.Path2.recast' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.Path2.recast
+
+/-- info: 'NaturalCoherence.UniversalComparison.Path3.recast' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.Path3.recast
+
+/-- info: 'NaturalCoherence.UniversalComparison.Hom.recast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.Hom.recast
+
+/-- info: 'NaturalCoherence.UniversalComparison.Hom.recast_rfl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.Hom.recast_rfl
+
+/-- info: 'NaturalCoherence.UniversalComparison.Hom.recast_recast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.Hom.recast_recast
+
+/-- info: 'NaturalCoherence.UniversalComparison.Hom.recast_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.Hom.recast_identity
+
+/-- info: 'NaturalCoherence.UniversalComparison.mapClass_recast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.mapClass_recast
+
+/-- info: 'NaturalCoherence.UniversalComparison.exists_simplex_of_faces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.exists_simplex_of_faces
+
+/-- info: 'NaturalCoherence.UniversalComparison.exists_native_simplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.exists_native_simplex
+
+/-- info: 'NaturalCoherence.UniversalComparison.nonempty_path2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.nonempty_path2
+
+/-- info: 'NaturalCoherence.UniversalComparison.nonempty_path3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.nonempty_path3
+
+/-- info: 'NaturalCoherence.UniversalComparison.uniqueHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.uniqueHom
+
+/-- info: 'NaturalCoherence.UniversalComparison.subsingleton_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.subsingleton_hom
+
+/-- info: 'NaturalCoherence.UniversalComparison.existsUnique_hom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.existsUnique_hom
+
+/-- info: 'NaturalCoherence.UniversalComparison.carrierPi2_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.carrierPi2_eq_one
+
+/-- info: 'NaturalCoherence.UniversalComparison.subsingleton_pi2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.subsingleton_pi2
+
+/-- info: 'NaturalCoherence.UniversalComparison.trackDiff_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.trackDiff_eq_one
+
+/-- info: 'NaturalCoherence.UniversalComparison.existsUnique_trackSmul_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.existsUnique_trackSmul_one
+
+/-- info: 'NaturalCoherence.UniversalComparison.eq_pt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.eq_pt
+
+/-- info: 'NaturalCoherence.UniversalComparison.gen_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.gen_eq
+
+/-- info: 'NaturalCoherence.UniversalComparison.weaklyContractible_pt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.weaklyContractible_pt
+
+/-- info: 'NaturalCoherence.UniversalComparison.univComparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.univComparison
+
+/-- info: 'NaturalCoherence.UniversalComparison.carrierPi2_gen_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.carrierPi2_gen_eq_one
+
+/-- info: 'NaturalCoherence.UniversalComparison.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.pointEquiv
+
+/-- info: 'NaturalCoherence.UniversalComparison.pointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.pointEquiv_apply
+
+/-- info: 'NaturalCoherence.UniversalComparison.pointInput_pt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.pointInput_pt
+
+/-- info: 'NaturalCoherence.UniversalComparison.comp_pointInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.comp_pointInput
+
+/-- info: 'NaturalCoherence.UniversalComparison.UniformLoop.ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.UniformLoop.ext
+
+/-- info: 'NaturalCoherence.UniversalComparison.nativeLift_gen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.nativeLift_gen
+
+/-- info: 'NaturalCoherence.UniversalComparison.evalLoop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.evalLoop
+
+/-- info: 'NaturalCoherence.UniversalComparison.UniformLoop.loop_simplex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.UniformLoop.loop_simplex
+
+/-- info: 'NaturalCoherence.UniversalComparison.UniformLoop.equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.UniformLoop.equiv
+
+/-- info: 'NaturalCoherence.UniversalComparison.classAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.classAt
+
+/-- info: 'NaturalCoherence.UniversalComparison.classAt_universal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.classAt_universal
+
+/-- info: 'NaturalCoherence.UniversalComparison.classAt_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.classAt_self
+
+/-- info: 'NaturalCoherence.UniversalComparison.pushAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.pushAt
+
+/-- info: 'NaturalCoherence.UniversalComparison.classAt_natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.classAt_natural
+
+/-- info: 'NaturalCoherence.UniversalComparison.natural_family_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.UniversalComparison.natural_family_unique

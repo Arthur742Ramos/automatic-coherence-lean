@@ -1409,4 +1409,88 @@ example (A : SSet.{0}) (n : ℕ) {T T' : KanComplex}
 
 end NativeDecoratedFreeTests
 
+section NativeUniversalComparisonTests
+
+open CategoryTheory Limits Simplicial SSet NaturalCoherence.NativeDecorated
+  NaturalCoherence.NativeFree NaturalCoherence.UniversalComparison
+  HigherLambdaModel.Lambda.ExtensionalKan
+open scoped Topology
+
+/-- Existence and uniqueness at the free object: any two loops at the generator of the free
+decorated Kan complex on `Δ[0]` have exactly one comparison class. -/
+noncomputable example (ℓ ℓ' : K₀.PathSpace gen gen) : Unique (VerticalClasses.Hom K₀ ℓ ℓ') :=
+  univComparison ℓ ℓ'
+
+/-- The generator is the unit image of the vertex of `Δ[0]`. -/
+example : gen = (DecoratedFree.unit (Δ[0] : SSet.{0})).app _ pt := gen_eq
+
+/-- Native `2`-cells exist and are unique up to native `3`-cells, for any parallel paths between
+any vertices (generated or not) of the native free object on a weakly contractible input. -/
+example (A : SSet.{0}) (hA : WeaklyContractible A) {a b : (univKan A).Obj}
+    (p q : (univKan A).PathSpace a b) :
+    Nonempty ((univKan A).Path2 p q) ∧
+      ∀ α β : (univKan A).Path2 p q, Nonempty ((univKan A).Path3 α β) :=
+  ⟨nonempty_path2 hA p q, fun α β => nonempty_path3 hA α β⟩
+
+/-- Over `Δ[2]`, a concrete weakly contractible input: the comparison set is a singleton. -/
+example {a b : (univKan (Δ[2] : SSet.{0})).Obj} (p q : (univKan (Δ[2] : SSet.{0})).PathSpace a b) :
+    Subsingleton (VerticalClasses.Hom (univKan (Δ[2] : SSet.{0})) p q) :=
+  subsingleton_hom (weaklyContractible_stdSimplex 2) p q
+
+/-- Through the torsor theorem: `π₂` of the realization of `K₀` at the generator is trivial, and
+so is every difference class. -/
+example (γ : K₀.carrierPi2 gen) : γ = 1 := carrierPi2_gen_eq_one γ
+
+example (A : SSet.{0}) (hA : WeaklyContractible A) (a : (univKan A).Obj) :
+    Subsingleton (π_ 2 _ ((univKan A).toSimplicialSet.realizedVertex a)) :=
+  subsingleton_pi2 hA a
+
+example {ℓ ℓ' : K₀.PathSpace gen gen} (y x : VerticalClasses.Hom K₀ ℓ ℓ') : K₀.trackDiff y x = 1 :=
+  trackDiff_eq_one weaklyContractible_pt y x
+
+/-- Contractible Kan complexes fill compatible boundaries. -/
+example {X : SSet.{0}} (hX : IsContractibleKan X) (y : Fin 4 → X _⦋2⦌)
+    (hy : ∀ (j k : Fin 4) (hjk : j < k),
+      X.δ (k.pred (Fin.ne_zero_of_lt hjk)) (y j) = X.δ (j.castPred (Fin.ne_last_of_lt hjk)) (y k)) :
+    ∃ σ : X _⦋3⦌, ∀ j, X.δ j σ = y j :=
+  exists_simplex_of_faces (n := 1) hX y hy
+
+/-- Native inputs from `Δ[0]` are base points. -/
+example (T : KanComplex) (t : T.Obj) : (pointInput T t).simplex 0 pt = t := pointInput_pt T t
+
+/-- Uniform loops are the loops at the generator. -/
+noncomputable example : UniformLoop ≃ K₀.PathSpace gen gen := UniformLoop.equiv
+
+/-- The constant uniform loop has the identity comparison class with itself at every pointed
+target. -/
+example (T : KanComplex) (t : T.Obj) :
+    classAt (UniformLoop.equiv.symm (K₀.reflPath gen)) (UniformLoop.equiv.symm (K₀.reflPath gen))
+        T (pointInput T t) =
+      VerticalClasses.identity T ((UniformLoop.equiv.symm (K₀.reflPath gen)).loop T (pointInput T t)) :=
+  classAt_self _ T _
+
+/-- Naturality of the pushed class in strict native maps, at pointed targets. -/
+example (ℓ ℓ' : UniformLoop) {T T' : KanComplex}
+    (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (t : T.Obj) :
+    pushAt ℓ ℓ' g hg (pointInput T t) (classAt ℓ ℓ' T (pointInput T t)) =
+      classAt ℓ ℓ' T' (g.comp (pointInput T t)) :=
+  classAt_natural ℓ ℓ' g hg _
+
+example {T T' : KanComplex} (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (t : T.Obj) : g.comp (pointInput T t) = pointInput T' (g.simplex 0 t) :=
+  comp_pointInput g t
+
+/-- Uniqueness of natural families of comparison classes. -/
+example (ℓ ℓ' : UniformLoop)
+    (c : ∀ (T : KanComplex) (x : NativeSimplicialMap (ordinaryNative (Δ[0] : SSet.{0})) T.toSimplicialSet),
+      VerticalClasses.Hom T (ℓ.loop T x) (ℓ'.loop T x))
+    (hc : ∀ {T T' : KanComplex} (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+      (hg : NativeStrict g T.nativeFill T'.nativeFill) x,
+      pushAt ℓ ℓ' g hg x (c T x) = c T' (g.comp x)) :
+    c = classAt ℓ ℓ' :=
+  funext fun T => funext fun x => natural_family_unique ℓ ℓ' c hc T x
+
+end NativeUniversalComparisonTests
+
 end NaturalCoherence.Tests

@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32 and 33, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33 and 34, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1520,6 +1520,68 @@ Scope and limits.
 - Tests: section `NativeDecoratedFreeTests` of `Tests.lean`. Axioms: section 33 of
   `FixedShellsAudit.lean` (53 declarations, `#guard_msgs`).
 
+### 34. The universal comparison class at the generator of the free decorated Kan complex on `Δ[0]` (`NativeUniversalComparison.lean`)
+
+Namespace `NaturalCoherence.UniversalComparison`. `K₀ := univKan Δ[0]` (section 33), `pt` the
+vertex of `Δ[0]`, `gen := unitN.simplex 0 pt` the generator (`gen_eq`: the unit image of `pt`).
+`K₀` has generated vertices; no statement assumes that its vertices are equal.
+
+Pushing native cells along native maps (any native simplicial map, no strictness):
+
+- `mapPath`, `mapPath2`, `mapPath3`, `mapClass : VerticalClasses.Hom K p q → VerticalClasses.Hom
+  L (mapPath f p) (mapPath f q)`, `mapClass_id`, `mapClass_comp`, `mapClass_identity`.
+- `Path2.recast`, `Path3.recast`, `Hom.recast`: read a cell or class with other names for its
+  boundary edges, given equalities of the underlying edge simplices (no casts of types);
+  `Hom.recast_rfl`, `Hom.recast_recast`, `Hom.recast_identity`, `mapClass_recast`.
+
+Filling in the free object:
+
+- `exists_simplex_of_faces`: in an `IsContractibleKan` simplicial set, every compatible family of
+  `n + 3` faces bounds an `(n + 2)`-simplex (through `boundary.IsCompatible.desc`).
+- `exists_native_simplex`: the same in native face indices for `univKan A`, `A` weakly
+  contractible (through `isContractibleKan_obj`, i.e. the anodyne unit).
+- **`nonempty_path2`**, **`nonempty_path3`**: for any parallel native paths `p q` between any
+  vertices of `univKan A`, a native `Path2 p q` exists, and any two are joined by a native `Path3`.
+
+Existence and uniqueness at the free object:
+
+- **`uniqueHom`** (`Unique (VerticalClasses.Hom (univKan A) p q)`), `subsingleton_hom`,
+  `existsUnique_hom`; **`univComparison ℓ ℓ'`** for two loops at `gen` in `K₀`.
+- Through the comparison-class torsor theorem (`NativeGeometricPi2Torsor.lean`):
+  **`carrierPi2_eq_one`** (`π₂` of the realization of `univKan A` acts freely on the one-point
+  set `refl ⇒ refl`, so it is trivial at every vertex), `subsingleton_pi2` (Mathlib's `π_ 2`),
+  `carrierPi2_gen_eq_one`, `trackDiff_eq_one`, `existsUnique_trackSmul_one`.
+
+Uniform loops and the natural push to pointed targets:
+
+- `pointEquiv T : NativeSimplicialMap (ordinaryNative Δ[0]) T ≃ T.Obj`, `pointEquiv_apply`
+  (`x ↦ x.simplex 0 pt`), `pointInput`, `pointInput_pt`, `comp_pointInput`.
+- `UniformLoop`: a loop at the base point of every pointed native Kan complex `(T, x)`, commuting
+  with every strict native map. **`UniformLoop.equiv : UniformLoop ≃ K₀.PathSpace gen gen`**
+  (Yoneda, from `nativeLift_strict`, `nativeLift_unit`, `nativeLift_self`,
+  `nativeLift_comp_strict`).
+- `classAt ℓ ℓ' T x`: the push of the universal class along `nativeLift Δ[0] T x`, as a class
+  `ℓ.loop T x ⇒ ℓ'.loop T x`. **`classAt_natural`** (`pushAt` along a strict native map `g`
+  sends the class at `(T, x)` to the class at `(T', g ∘ x)`), `classAt_universal`,
+  `classAt_self` (identity class for `ℓ = ℓ'`), **`natural_family_unique`** (any natural family
+  of comparison classes is `classAt`).
+
+Scope and limits.
+
+- Uniqueness is proved at the free object and for natural families only. In an arbitrary target
+  `T`, `VerticalClasses.Hom T p q` is a torsor for `π₂` of the realization of `T`
+  (`existsUnique_trackSmul`) and is not claimed to be a singleton; `classAt` is the image of the
+  universal class in it.
+- The uniqueness proof is combinatorial (filling `∂Δ[2]` and `∂Δ[3]` in `univKan A`); no
+  comparison with the realization is needed for it. The torsor theorem is used only for the
+  consequences about `π₂`.
+- Not done: compatibility of `classAt` with vertical composition and inverses in the target
+  (this needs that strict native maps preserve the chosen `transPath2` and `symmPath2`
+  fillers, which is not proved here).
+- Tests: section `NativeUniversalComparisonTests` of `Tests.lean`. Axioms: section 34 of
+  `FixedShellsAudit.lean` (46 declarations, `#guard_msgs`; no `sorryAx`, only `propext`,
+  `Classical.choice`, `Quot.sound`).
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -1562,9 +1624,14 @@ Scope and limits.
   construction attaching exactly one cell per new decorated horn, its strict universal property
   for decorated fillers (`homEquiv`) and the anodyne, monic unit. Section 33 proves the native
   form of the universal property for arbitrary native Kan complexes, native uniform natural
-  filling and the pointed comparison criterion. Still open there: uniqueness of the comparison
-  class itself (only its triviality is choice-independent), a group structure on it, and an
-  explicit example of a generated vertex outside the image of the unit.
+  filling and the pointed comparison criterion. Section 34 proves existence and uniqueness of
+  the native comparison class (`VerticalClasses.Hom`) between any two parallel paths of the free
+  object on a weakly contractible input, in particular between two loops at the generator for
+  `Δ[0]`, and its natural push to pointed targets. Still open: uniqueness of the pointed
+  `HomotopyClasses` sphere class of section 33 (only its triviality is choice-independent), a
+  group structure on it, compatibility of the pushed comparison classes with vertical
+  composition in the target, and an explicit example of a generated vertex outside the image of
+  the unit.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)
