@@ -1285,4 +1285,55 @@ example : KanComplex (disc Bool) := inferInstance
 
 end GeometricSphereTests
 
+/-! ### The free decorated chosen Kan complex (`DecoratedFree.lean`) -/
+
+section DecoratedFreeTests
+
+open CategoryTheory Limits Simplicial SSet NaturalCoherence.Decorated
+  NaturalCoherence.NativeDecorated NaturalCoherence.DecoratedFree
+
+/-- The unit of the free object is an anodyne monomorphism and the free object is Kan. -/
+example (A : SSet.{0}) :
+    anodyneExtensions (DecoratedFree.unit A) ∧ Mono (DecoratedFree.unit A) ∧
+      SSet.KanComplex (DecoratedFree.obj A) :=
+  ⟨anodyne_unit A, inferInstance, kanComplex_obj A⟩
+
+/-- Exactly one cell per decorated horn: cells and decorated horns of `obj A` are in bijection,
+and the chosen filler of each new horn is its cell. -/
+example (A : SSet.{0}) : Function.Bijective (cellEquiv A) := (cellEquiv A).bijective
+
+example (A : SSet.{0}) {j : DecoratedFree.J} (g : NewAt A j) :
+    fillDom A (g.1.map ≫ ιs A j) = cellObj A ⟨j, g⟩ := fill_cell A g
+
+/-- The chosen filler of a decorated horn of `obj A` is attached at the least stage through
+which the horn factors, and that horn is new there (no filler equation on old horns). -/
+example (A : SSet.{0}) {n : ℕ} {i : Fin (n + 2)} (g : dom n i ℕ ⟶ DecoratedFree.obj A) :
+    ¬ Step.Filled ((St A).obj (least A g)) ⟨n, i, atLeast A g⟩ := atLeast_new A g
+
+/-- Strict universal property: existence, preservation of chosen fillers, uniqueness. -/
+example (A K : SSet.{0}) (DK : DecoratedFill K) (x : A ⟶ K) :
+    DecoratedFree.unit A ≫ DecoratedFree.lift A DK x = x ∧
+      DecoratedStrict (DecoratedFree.lift A DK x) (freeFill A) DK ∧
+      ∀ f : DecoratedFree.obj A ⟶ K, DecoratedStrict f (freeFill A) DK →
+        DecoratedFree.unit A ≫ f = x → f = DecoratedFree.lift A DK x :=
+  ⟨DecoratedFree.unit_lift A DK x, lift_strict A DK x,
+    fun f hf hu => DecoratedFree.lift_unique A DK x f hf hu⟩
+
+noncomputable example (A K : SSet.{0}) (DK : DecoratedFill K) :
+    { f : DecoratedFree.obj A ⟶ K // DecoratedStrict f (freeFill A) DK } ≃ (A ⟶ K) :=
+  DecoratedFree.homEquiv A DK
+
+/-- Comparison with the algebraic replacement of `DecoratedSmallObject.lean`. -/
+example (A : SSet.{0}) :
+    DecoratedFree.unit A ≫ toReplacement A = replacementι A ∧
+      DecoratedStrict (toReplacement A) (freeFill A) (replacementFill A) :=
+  ⟨unit_toReplacement A, toReplacement_strict A⟩
+
+/-- The free fillers genuinely depend on the extras. -/
+example : ∃ (A : SSet.{0}) (h : (Λ[1, 0] : SSet.{0}) ⟶ DecoratedFree.obj A)
+    (e e' : ℕ → DecoratedFree.obj A _⦋0⦌), (freeFill A).fill h e ≠ (freeFill A).fill h e' :=
+  free_fill_depends_on_extra
+
+end DecoratedFreeTests
+
 end NaturalCoherence.Tests
