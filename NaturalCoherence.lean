@@ -2,3 +2,7 @@ import NaturalCoherence.ChosenKan
 import NaturalCoherence.Free
 import NaturalCoherence.Universal
 import NaturalCoherence.NaturalFillers
+import NaturalCoherence.WeakContractible
+import NaturalCoherence.Obstruction
+import NaturalCoherence.Ordinary
+import NaturalCoherence.Examples
