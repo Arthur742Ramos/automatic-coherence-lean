@@ -1468,4 +1468,69 @@ info: 'NaturalCoherence.ActualSpheres.S1.sigma_class_ne_one' depends on axioms: 
 
 end ActualSphereTests
 
+
+section FreePointComparisonTests
+
+open CategoryTheory Simplicial HigherLambdaModel.Lambda.ExtensionalKan
+  NaturalCoherence.NativeDecorated NaturalCoherence.FreePoint
+
+/-- Unique universal comparison class of two uniform loops at the generator of the free chosen
+Kan complex on `Δ[0]`, and it is the class of every witness. -/
+example (p q : UniformLoop) :
+    (∀ c : VerticalClasses.Hom K0 p q, c = universalClass p q) ∧
+      ∀ α : K0.Path2 p q, universalClass p q = VerticalClasses.ofPath2 K0 α :=
+  ⟨universalClass_unique p q, fun α => universalClass_eq_ofPath2 α⟩
+
+/-- Classes are unique; witnesses are only joined by one exact `Path3`. -/
+example {p q : UniformLoop} (α β : K0.Path2 p q) : Nonempty (K0.Path3 α β) :=
+  witnesses_joined α β
+
+/-- Generated vertices are not identified with the generator, only joined to it. -/
+example (v : K0.Obj) : Nonempty (K0.PathSpace gen v) := exists_path_gen v
+
+/-- The same statements at arbitrary vertices of the free object of any weakly contractible
+input. -/
+example (A : SSet.{0}) (hA : WeaklyContractible A) {a b : (NativeFree.univKan A).Obj}
+    (p q : (NativeFree.univKan A).PathSpace a b) :
+    Subsingleton (VerticalClasses.Hom (NativeFree.univKan A) p q) ∧
+      Nonempty ((NativeFree.univKan A).Path2 p q) :=
+  ⟨hom_subsingleton hA p q, nonempty_path2 hA p q⟩
+
+/-- The track torsor collapses: `π₂` of the carrier is trivial at the generator. -/
+example : Subsingleton (K0.carrierPi2 gen) := carrierPi2_subsingleton weaklyContractible_pt gen
+
+/-- Natural transport along strict pointed maps. -/
+example {T T' : KanComplex} (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (x : Pointing T) (p q : UniformLoop) :
+    HEq (mapHom g (evClass T x p q)) (evClass T' (g.comp x) p q) ∧
+      g.simplex 0 (basept x) = basept (g.comp x) ∧ (FreePoint.ev T x).simplex 0 gen = basept x :=
+  ⟨evClass_natural g hg x _ rfl p q, basept_natural g x _ rfl, ev_gen T x⟩
+
+/-! Dependency audit: uniqueness of classes goes through the anodyne unit and contractibility,
+not through the geometric torsor; the `π₂` collapse goes through the torsor's freeness. -/
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.universalClass_unique NaturalCoherence.DecoratedFree.anodyne_unit
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.universalClass_unique NaturalCoherence.isContractibleKan_iff_forall_extends
+
+/-- info: false -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.universalClass_unique
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.trackSmul_free
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.pi2_gen_subsingleton
+  HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.trackSmul_free
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.evClass_natural NaturalCoherence.NativeFree.nativeLift_comp_strict
+
+end FreePointComparisonTests
+
 end NaturalCoherence.Tests
