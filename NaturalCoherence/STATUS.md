@@ -1632,6 +1632,9 @@ Scope and limits.
   group structure on it, compatibility of the pushed comparison classes with vertical
   composition in the target, and an explicit example of a generated vertex outside the image of
   the unit.
+- **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
+  are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
+  `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)
