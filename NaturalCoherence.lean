@@ -27,3 +27,6 @@ import NaturalCoherence.LambdaChurchRosser
 import NaturalCoherence.LambdaFullRetract
 import NaturalCoherence.LambdaRestricted
 import NaturalCoherence.LambdaKanBridge
+import NaturalCoherence.HomotopyDiagonal
+import NaturalCoherence.BasedSubcomplex
+import NaturalCoherence.GeometricExamples
