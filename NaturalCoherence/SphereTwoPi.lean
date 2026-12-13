@@ -413,6 +413,201 @@ theorem degClass_surjective : Function.Surjective (degClass b) := fun n => by
   obtain ⟨f, hf⟩ := exists_deg_eq (b := b) n
   exact ⟨HomotopyClasses.mk f, hf⟩
 
+/-! ### Injectivity of the degree -/
+
+lemma isClosed_boundarySet : IsClosed (boundarySet 2) := by
+  have : boundarySet 2 = ⋃ (i : Fin 3), ({x | x.weights i = 0} : Set D2) := by
+    ext x; simp [boundarySet]
+  rw [this]
+  exact isClosed_iUnion_of_finite fun i => isClosed_eq (continuous_w i) continuous_const
+
+lemma e01_weights (s : I) :
+    (e01 s).weights 0 = 1 - s ∧ (e01 s).weights 1 = s ∧ (e01 s).weights 2 = 0 := by
+  refine ⟨?_, ?_, map_weights_self (2 : Fin 3) (seg s)⟩
+  · have := map_weights_succAbove (2 : Fin 3) (seg s) 0
+    rw [seg_weights_zero] at this; exact this
+  · have := map_weights_succAbove (2 : Fin 3) (seg s) 1
+    rw [seg_weights_one] at this; exact this
+
+lemma e12_weights (s : I) :
+    (e12 s).weights 0 = 0 ∧ (e12 s).weights 1 = 1 - s ∧ (e12 s).weights 2 = s := by
+  refine ⟨map_weights_self (0 : Fin 3) (seg s), ?_, ?_⟩
+  · have := map_weights_succAbove (0 : Fin 3) (seg s) 0
+    rw [seg_weights_zero] at this; exact this
+  · have := map_weights_succAbove (0 : Fin 3) (seg s) 1
+    rw [seg_weights_one] at this; exact this
+
+lemma e20_weights (s : I) :
+    (e20 s).weights 0 = s ∧ (e20 s).weights 1 = 0 ∧ (e20 s).weights 2 = 1 - s := by
+  refine ⟨?_, map_weights_self (1 : Fin 3) (seg (σ s)), ?_⟩
+  · have := map_weights_succAbove (1 : Fin 3) (seg (σ s)) 0
+    rw [seg_weights_zero, unitInterval.coe_symm_eq] at this
+    exact this.trans (by ring)
+  · have := map_weights_succAbove (1 : Fin 3) (seg (σ s)) 1
+    rw [seg_weights_one, unitInterval.coe_symm_eq] at this; exact this
+
+lemma weights_sum3 (x : D2) : x.weights 0 + x.weights 1 + x.weights 2 = 1 := by
+  have := sum_weights x
+  rwa [Fin.sum_univ_three] at this
+
+/-- The clamp `ℝ → I`. -/
+abbrev P (t : ℝ) : I := Set.projIcc 0 1 zero_le_one t
+
+lemma coe_P_of_weights (x : D2) (i : Fin 3) : (P (x.weights i) : ℝ) = x.weights i := by
+  have h0 := weights_nonneg' x 0
+  have h1 := weights_nonneg' x 1
+  have h2 := weights_nonneg' x 2
+  have := weights_sum3 x
+  have hle : x.weights i ≤ 1 := by fin_cases i <;> simp
+  rw [Set.coe_projIcc, min_eq_right hle, max_eq_right (weights_nonneg' x i)]
+
+lemma eq_e01 {x : D2} (h : x.weights 2 = 0) : x = e01 (P (x.weights 1)) := by
+  obtain ⟨a, c, d⟩ := e01_weights (P (x.weights 1))
+  have := weights_sum3 x
+  have hP := coe_P_of_weights x 1
+  ext i; fin_cases i
+  · show x.weights 0 = (e01 (P (x.weights 1))).weights 0; rw [a, hP]; linarith
+  · show x.weights 1 = (e01 (P (x.weights 1))).weights 1; rw [c, hP]
+  · show x.weights 2 = (e01 (P (x.weights 1))).weights 2; rw [d, h]
+
+lemma eq_e12 {x : D2} (h : x.weights 0 = 0) : x = e12 (P (x.weights 2)) := by
+  obtain ⟨a, c, d⟩ := e12_weights (P (x.weights 2))
+  have := weights_sum3 x
+  have hP := coe_P_of_weights x 2
+  ext i; fin_cases i
+  · show x.weights 0 = (e12 (P (x.weights 2))).weights 0; rw [a, h]
+  · show x.weights 1 = (e12 (P (x.weights 2))).weights 1; rw [c, hP]; linarith
+  · show x.weights 2 = (e12 (P (x.weights 2))).weights 2; rw [d, hP]
+
+lemma eq_e20 {x : D2} (h : x.weights 1 = 0) : x = e20 (P (x.weights 0)) := by
+  obtain ⟨a, c, d⟩ := e20_weights (P (x.weights 0))
+  have := weights_sum3 x
+  have hP := coe_P_of_weights x 0
+  ext i; fin_cases i
+  · show x.weights 0 = (e20 (P (x.weights 0))).weights 0; rw [a, hP]
+  · show x.weights 1 = (e20 (P (x.weights 0))).weights 1; rw [c, h]
+  · show x.weights 2 = (e20 (P (x.weights 0))).weights 2; rw [d, hP]; linarith
+
+lemma exists_lift_from (γ : C(I, Circle)) (a : ℝ) (ha : Circle.exp a = γ 0) :
+    ∃ θ : C(I, ℝ), IsLift γ θ ∧ θ 0 = a := by
+  obtain ⟨Γ, hΓ, h0⟩ := Circle.isCoveringMap_exp.exists_path_lifts γ a ha.symm
+  exact ⟨Γ, fun s => congrFun hΓ s, h0⟩
+
+lemma circAt_congr {L : C(D2, Sph 2)} (hL : IsFib b L) {x y : D2} (h : x = y)
+    (hx : x ∈ boundarySet 2) (hy : y ∈ boundarySet 2) : circAt b hL x hx = circAt b hL y hy := by
+  subst h; rfl
+
+variable (b) in
+/-- **Relative phase extension.** Two lifts whose boundary loops have the same angle differ on
+`∂Δ²` by a circle valued function which extends over `Δ²` (as `exp ∘ Ψ`). The extension is built
+from real lifts along the three edges (glued at the vertices because the total angle is `0`) and
+the Tietze extension theorem. -/
+theorem exists_phase {L L' : C(D2, Sph 2)} (hL : IsFib b L) (hL' : IsFib b L')
+    (h : angle (loopC b hL) = angle (loopC b hL')) :
+    ∃ Ψ : C(D2, ℝ), ∀ x (hx : x ∈ boundarySet 2),
+      Circle.exp (Ψ x) * circAt b hL' x hx = circAt b hL x hx := by
+  let γ := fun (e : C(I, D2)) (he : ∀ s, e s ∈ boundarySet 2) =>
+    pmul (edgeC b hL e he) (pinv (edgeC b hL' e he))
+  have hγ : ∀ e he s, γ e he s = circAt b hL (e s) (he s) * (circAt b hL' (e s) (he s))⁻¹ :=
+    fun _ _ _ => rfl
+  let γ1 := γ e01.toContinuousMap e01_mem
+  let γ2 := γ e12.toContinuousMap e12_mem
+  let γ3 := γ e20.toContinuousMap e20_mem
+  obtain ⟨θ1, h1, h10⟩ := exists_lift_from γ1 (Complex.arg (γ1 0)) (Circle.exp_arg _)
+  obtain ⟨θ2, h2, h20⟩ := exists_lift_from γ2 (θ1 1) (by
+    rw [h1 1, hγ, hγ]
+    congr 1
+    · exact circAt_congr _ (by simp) _ _
+    · congr 1; exact circAt_congr _ (by simp) _ _)
+  obtain ⟨θ3, h3, h30⟩ := exists_lift_from γ3 (θ2 1) (by
+    rw [h2 1, hγ, hγ]
+    congr 1
+    · exact circAt_congr _ (by simp) _ _
+    · congr 1; exact circAt_congr _ (by simp) _ _)
+  have hsum : angle γ1 + angle γ2 + angle γ3 = 0 := by
+    simp only [γ1, γ2, γ3, γ, angle_pmul, angle_pinv]
+    have := angle_loopC b hL
+    have := angle_loopC b hL'
+    linarith
+  have h31 : θ3 1 = θ1 0 := by
+    rw [angle_eq h1, angle_eq h2, angle_eq h3, h20, h30] at hsum
+    linarith
+  -- the boundary function
+  let F1 : D2 → ℝ := fun x => θ1 (P (x.weights 1))
+  let F2 : D2 → ℝ := fun x => θ2 (P (x.weights 2))
+  let F3 : D2 → ℝ := fun x => θ3 (P (x.weights 0))
+  have cP : ∀ i : Fin 3, Continuous fun x : D2 => P (x.weights i) := fun i =>
+    continuous_projIcc.comp (continuous_w i)
+  have cF1 : Continuous F1 := θ1.continuous.comp (cP 1)
+  have cF2 : Continuous F2 := θ2.continuous.comp (cP 2)
+  have cF3 : Continuous F3 := θ3.continuous.comp (cP 0)
+  let φ : D2 → ℝ := fun x =>
+    if x.weights 2 = 0 then F1 x else if x.weights 0 = 0 then F2 x else F3 x
+  have P0 : P 0 = 0 := by simp [P]
+  have P1 : P 1 = 1 := by simp [P]
+  have hA2 : ContinuousOn φ {x | x.weights 2 = 0} :=
+    cF1.continuousOn.congr fun x hx => ite_eq_left hx
+  have hA0 : ContinuousOn φ {x | x.weights 0 = 0} := by
+    refine cF2.continuousOn.congr fun x hx => ?_
+    simp only [Set.mem_ofPred_eq] at hx
+    by_cases h2 : x.weights 2 = 0
+    · have : x.weights 1 = 1 := by linarith [weights_sum3 x]
+      simp only [φ, F1, F2, ite_eq_left h2, this, h2, P0, P1, ← h20]
+    · simp only [φ, ite_eq_right h2, ite_eq_left hx]
+  have hA1 : ContinuousOn φ {x | x.weights 1 = 0} := by
+    refine cF3.continuousOn.congr fun x hx => ?_
+    simp only [Set.mem_ofPred_eq] at hx
+    by_cases h2 : x.weights 2 = 0
+    · have : x.weights 0 = 1 := by linarith [weights_sum3 x]
+      simp only [φ, F1, F3, ite_eq_left h2, this, hx, P0, P1, h31, h10]
+    · by_cases h0 : x.weights 0 = 0
+      · have : x.weights 2 = 1 := by linarith [weights_sum3 x]
+        show φ x = F3 x
+        simp only [φ]
+        rw [ite_eq_right h2, ite_eq_left h0]
+        simp only [F2, F3, this, h0, P0, P1, h30]
+      · simp only [φ, ite_eq_right h2, ite_eq_right h0]
+  have hB : boundarySet 2 = ({x | x.weights 2 = 0} ∪ {x | x.weights 0 = 0}) ∪ {x | x.weights 1 = 0} := by
+    ext x
+    simp only [boundarySet, Set.mem_ofPred_eq, Set.mem_union]
+    constructor
+    · rintro ⟨i, hi⟩; fin_cases i
+      · exact Or.inl (Or.inr hi)
+      · exact Or.inr hi
+      · exact Or.inl (Or.inl hi)
+    · rintro ((hi | hi) | hi) <;> exact ⟨_, hi⟩
+  have hcl : ∀ i : Fin 3, IsClosed ({x | x.weights i = 0} : Set D2) := fun i =>
+    isClosed_eq (continuous_w i) continuous_const
+  have hφ : ContinuousOn φ (boundarySet 2) := by
+    rw [hB]
+    exact ((hA2.union_of_isClosed hA0 (hcl 2) (hcl 0)).union_of_isClosed hA1
+      ((hcl 2).union (hcl 0)) (hcl 1))
+  obtain ⟨Ψ, hΨ⟩ := ContinuousMap.exists_restrict_eq isClosed_boundarySet
+    ⟨fun x : boundarySet 2 => φ x, hφ.domRestrict⟩
+  refine ⟨Ψ, fun x hx => ?_⟩
+  have hΨx : Ψ x = φ x := DFunLike.congr_fun hΨ ⟨x, hx⟩
+  rw [hΨx]
+  by_cases hw2 : x.weights 2 = 0
+  · have hx' := eq_e01 hw2
+    simp only [φ, F1, ite_eq_left hw2]
+    rw [h1, hγ, circAt_congr hL hx' hx (e01_mem _), circAt_congr hL' hx' hx (e01_mem _)]
+    exact inv_mul_cancel_right _ _
+  · by_cases hw0 : x.weights 0 = 0
+    · have hx' := eq_e12 hw0
+      simp only [φ, F2, ite_eq_right hw2, ite_eq_left hw0]
+      rw [h2, hγ, circAt_congr hL hx' hx (e12_mem _), circAt_congr hL' hx' hx (e12_mem _)]
+      exact inv_mul_cancel_right _ _
+    · have h1' : x.weights 1 = 0 := by
+        obtain ⟨i, hi⟩ := hx
+        fin_cases i
+        · exact absurd hi hw0
+        · exact hi
+        · exact absurd hi hw2
+      have hx' := eq_e20 h1'
+      simp only [φ, F3, ite_eq_right hw2, ite_eq_right hw0]
+      rw [h3, hγ, circAt_congr hL hx' hx (e20_mem _), circAt_congr hL' hx' hx (e20_mem _)]
+      exact inv_mul_cancel_right _ _
+
 end SphereTwoPi
 
 end NaturalCoherence
