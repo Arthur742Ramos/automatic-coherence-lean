@@ -748,4 +748,39 @@ example : classicalChoice (ZMod 1) = 0 := classicalChoice_eq_zero_of_subsingleto
 
 end LambdaRouteWeights
 
+section FaithfulWhisker
+
+open HigherLambdaModel.Lambda ExtensionalKan CategoryTheory Bicategory
+
+/-- Faithful left and right whiskering for an arbitrary Kan complex with native recipes. -/
+example (K : KanComplex) {a b c : K.Obj} (r : K.PathSpace a b) {p q : K.PathSpace b c}
+    (α β : K.Path2 p q) :
+    Nonempty (K.Path3 (K.whiskerLeftPath2 r α) (K.whiskerLeftPath2 r β)) ↔
+      Nonempty (K.Path3 α β) :=
+  nonempty_path3_whiskerLeft_iff K r α β
+
+/-- In `N(G) × K(A, 2)` with a nontrivial labelling, whiskering still reflects `3`-cells. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A)
+    {x y z : (GAKan b).Obj} (r : (GAKan b).PathSpace y z) {p q : (GAKan b).PathSpace x y}
+    (α β : (GAKan b).Path2 p q)
+    (h : Nonempty ((GAKan b).Path3 ((GAKan b).whiskerRightPath2 α r)
+      ((GAKan b).whiskerRightPath2 β r))) :
+    Nonempty ((GAKan b).Path3 α β) :=
+  (nonempty_path3_whiskerRight_iff (GAKan b) r α β).1 h
+
+/-- Track comparison: a common left whiskering and a common continuation cancel. -/
+example (K : KanComplex) {a b c : K.Obj} (r : K.PathSpace a b) {p q : K.PathSpace b c}
+    (α β : K.Path2 p q) :
+    Nonempty (K.Path3 (K.transPath2 (K.whiskerLeftPath2 r α) (K.reflPath2 _))
+      (K.transPath2 (K.whiskerLeftPath2 r β) (K.reflPath2 _))) →
+      Nonempty (K.Path3 α β) :=
+  nonempty_path3_of_whiskerLeft_trans K r α β _
+
+/-- The generic bicategory statement: any bicategory and any left-invertible `1`-morphism. -/
+example {B : Type*} [Bicategory B] {a b c : B} (f : a ⟶ b) (g : b ⟶ a) (e : g ≫ f ≅ 𝟙 b)
+    {p q : b ⟶ c} (θ θ' : p ⟶ q) (h : f ◁ θ = f ◁ θ') : θ = θ' :=
+  Bicategory.whiskerLeft_injective_of_iso f g e h
+
+end FaithfulWhisker
+
 end NaturalCoherence.Tests

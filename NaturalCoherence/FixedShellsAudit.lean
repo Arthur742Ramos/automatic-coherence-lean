@@ -1,7 +1,8 @@
 import NaturalCoherence.LambdaRouteWeights
+import NaturalCoherence.FaithfulWhisker
 
 /-!
-# Axiom audit for STATUS sections 17-20 (fixed shells, native pentagon, gauge)
+# Axiom audit for STATUS sections 17-22 (fixed shells, native pentagon, gauge, route weights, faithful whiskering)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -906,3 +907,35 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.LambdaKan.Diamond.path2_lengthWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.LambdaKan.Diamond.path2_lengthWeight
+
+/-- info: 'CategoryTheory.Bicategory.whiskerLeft_injective_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CategoryTheory.Bicategory.whiskerLeft_injective_of_iso
+
+/-- info: 'CategoryTheory.Bicategory.whiskerRight_injective_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CategoryTheory.Bicategory.whiskerRight_injective_of_iso
+
+/-- info: 'HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerLeft_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerLeft_injective
+
+/-- info: 'HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerRight_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerRight_injective
+
+/-- info: 'NaturalCoherence.nonempty_path3_whiskerLeft_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.nonempty_path3_whiskerLeft_iff
+
+/-- info: 'NaturalCoherence.nonempty_path3_whiskerRight_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.nonempty_path3_whiskerRight_iff
+
+/-- info: 'NaturalCoherence.nonempty_path3_of_whiskerLeft_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.nonempty_path3_of_whiskerLeft_trans

@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-21, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-22, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -762,8 +762,9 @@ Not done in this section:
 - (Done in section 19: strict naturality of the downstream route
   `pentagonPath3OfBackComparisonReflPath3`, hence of `pentagonWitnessExplicit` and
   `frontSeedFS2Explicit`.) `pentagonTransportSecond_eq_output` is not stated.
-- Appendix A (transport of split durations and the defect cocycle, comparison of both back tracks
-  with faithful left whiskering) is not addressed. The manuscript is not in the repository and
+- Appendix A: faithful left (and right) whiskering is proved natively in section 22. Not
+  addressed: the transport of split durations and of the defect cocycle, and the comparison of
+  the manuscript's two specific back tracks. The manuscript is not in the repository and
   the duration/cocycle material lives in the geometric-realization modules
   (`EqualDuration*`, `NativeGeometricFillerTrees.lean`); no statement of it is formalized here.
 - The axiom lists in `FixedShellsAudit.lean` include `Classical.choice` for most declarations;
@@ -900,6 +901,34 @@ of `Diamond.cell` would be a `2`-cell that does not exist. A weight that is cons
 So "same-length routes differ" and "diamond cells are interpreted" exclude each other in this
 construction. As explained in section 16, `classicalChoice A` cannot be computed for nontrivial
 `A`.
+
+### 22. Faithful whiskering in the native bigroupoid (`FaithfulWhisker.lean`)
+
+Part of Appendix A. The repository's `K.nativeBicategory` (`AutomaticCoherence/NativeBigroupoid.lean`)
+has the native paths as `1`-morphisms and `Path3` classes of native `Path2`s as `2`-morphisms.
+
+- `Bicategory.whiskerLeft_injective_of_iso`: in any Mathlib bicategory, if `g ≫ f ≅ 𝟙 b`, then
+  `f ◁ -` is injective on `2`-morphisms `p ⟶ q`. `Bicategory.whiskerRight_injective_of_iso`: if
+  `h ≫ h' ≅ 𝟙 b`, then `- ▷ h` is injective. Only `comp_whiskerLeft` / `whiskerRight_comp`,
+  `whisker_exchange` and the unitors are used.
+- `VerticalClasses.whiskerLeft_injective`, `VerticalClasses.whiskerRight_injective`: native
+  whiskering by any path `r` is injective on classes (the left inverse is `invPath r` with
+  `leftInversePath2 r`, the right inverse `invPath r` with `rightInversePath2 r`).
+- **`nonempty_path3_whiskerLeft_iff`**, `nonempty_path3_whiskerRight_iff`:
+  `Nonempty (Path3 (r ◁ α) (r ◁ β)) ↔ Nonempty (Path3 α β)`, for every Kan complex and its native
+  recipes.
+- `nonempty_path3_of_whiskerLeft_trans`: if `(r ◁ α) · γ` and `(r ◁ β) · γ` are joined by a
+  `3`-cell, so are `α` and `β` (cancel `γ` in the local groupoid, then the whiskering).
+- Tests: section `FaithfulWhisker` of `Tests.lean` (including `GAKan b` with arbitrary labels).
+  Audit: appended to `FixedShellsAudit.lean` (7 declarations).
+
+Not done: the rest of Appendix A. The manuscript is not in the repository, so the two back
+tracks it compares, the split-duration transport and the defect cocycle cannot be stated
+faithfully here. The repository's existing duration and cocycle results
+(`EqualDurationContextSplit.lean`: `splitWarp`, `split_dyadic_clock`, `node_reference_class`;
+`NativeGeometricFillerTrees.lean`: `kappa`, `kappa_transport`, `kappa_cocycle`) are about the
+geometric realization; they were not checked against the manuscript's Appendix A and are not
+restated natively.
 
 ## What remains
 
