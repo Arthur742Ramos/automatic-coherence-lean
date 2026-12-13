@@ -1,4 +1,4 @@
-import NaturalCoherence.FixedShellsLast
+import NaturalCoherence.FixedPentagonNaturality
 import NaturalCoherence.Circle
 
 /-!
@@ -144,6 +144,60 @@ example (K : NKan) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b 
       K.pentagonPath3OfBackComparisonReflPath3 p q r s (pentagonBackContractExplicit K p q r s) :=
   rfl
 
+/-! ### Strict naturality of the full explicit pentagon witness -/
+
+/-- The explicit pentagon witness, as an equation of `3`-simplices. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (pentagonWitnessExplicit L (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+      F.map 3 (pentagonWitnessExplicit K p q r s).simplex :=
+  F.pentagonWitnessExplicit_map p q r s
+
+/-- The explicit front-refl seed. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (frontSeedFS2Explicit L (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+      F.map 3 (frontSeedFS2Explicit K p q r s).simplex :=
+  F.frontSeedFS2Explicit_map p q r s
+
+/-- The back-contraction-to-pentagon adapter is natural for every pair of corresponding inputs,
+not only for the explicit one. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e)
+    (β : NKan.Hom.BackContract K p q r s)
+    (β' : NKan.Hom.BackContract L (F.path p) (F.path q) (F.path r) (F.path s))
+    (hβ : β'.simplex = F.map 3 β.simplex) :
+    (L.pentagonPath3OfBackComparisonReflPath3 _ _ _ _ β').simplex =
+      F.map 3 (K.pentagonPath3OfBackComparisonReflPath3 p q r s β).simplex :=
+  F.pentagonPath3OfBackComparisonReflPath3_map β β' hβ
+
+/-- The pentagon-to-front adapter likewise. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e)
+    (π : NKan.Hom.PentagonCell K p q r s)
+    (π' : NKan.Hom.PentagonCell L (F.path p) (F.path q) (F.path r) (F.path s))
+    (hπ : π'.simplex = F.map 3 π.simplex) :
+    (L.pentagonInnerRightFrontReflPath3OfPentagonPath3 _ _ _ _ π').simplex =
+      F.map 3 (K.pentagonInnerRightFrontReflPath3OfPentagonPath3 p q r s π).simplex :=
+  F.pentagonInnerRightFrontReflPath3OfPentagonPath3_map π π' hπ
+
+/-- Instantiated along the strict map induced by an actual morphism of chosen Kan complexes. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b c d e : K.toNKan.Obj}
+    (p : K.toNKan.PathSpace a b) (q : K.toNKan.PathSpace b c) (r : K.toNKan.PathSpace c d)
+    (s : K.toNKan.PathSpace d e) :
+    (pentagonWitnessExplicit L.toNKan ((ChosenKan.Hom.toN g).path p)
+        ((ChosenKan.Hom.toN g).path q) ((ChosenKan.Hom.toN g).path r)
+        ((ChosenKan.Hom.toN g).path s)).simplex =
+      (ChosenKan.Hom.toN g).map 3 (pentagonWitnessExplicit K.toNKan p q r s).simplex :=
+  (ChosenKan.Hom.toN g).pentagonWitnessExplicit_map p q r s
+
+/-- The explicit witness at concrete data: the constant paths at a vertex of the circle. -/
+example (x : C.Obj) :
+    (pentagonWitnessExplicit C (C.reflPath x) (C.reflPath x) (C.reflPath x)
+      (C.reflPath x)).simplex =
+      (pentagonWitnessExplicit C (C.reflPath x) (C.reflPath x) (C.reflPath x)
+        (C.reflPath x)).simplex := rfl
+
 end NaturalCoherence.FixedShellsTests
 
 /-! ### Last missing index and edge shells (`FixedShellsLast.lean`) -/
@@ -191,5 +245,59 @@ circle are refilled by the explicit construction. -/
 example (e : C.Simplex 1) :
     ∃ v, (EdgeShell.mk fun i => C.face 0 i e).IsFiller v :=
   ⟨e, rfl, rfl⟩
+
+/-! ### Strict naturality of the full explicit pentagon witness -/
+
+/-- The explicit pentagon witness, as an equation of `3`-simplices. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (pentagonWitnessExplicit L (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+      F.map 3 (pentagonWitnessExplicit K p q r s).simplex :=
+  F.pentagonWitnessExplicit_map p q r s
+
+/-- The explicit front-refl seed. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e) :
+    (frontSeedFS2Explicit L (F.path p) (F.path q) (F.path r) (F.path s)).simplex =
+      F.map 3 (frontSeedFS2Explicit K p q r s).simplex :=
+  F.frontSeedFS2Explicit_map p q r s
+
+/-- The back-contraction-to-pentagon adapter is natural for every pair of corresponding inputs,
+not only for the explicit one. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e)
+    (β : NKan.Hom.BackContract K p q r s)
+    (β' : NKan.Hom.BackContract L (F.path p) (F.path q) (F.path r) (F.path s))
+    (hβ : β'.simplex = F.map 3 β.simplex) :
+    (L.pentagonPath3OfBackComparisonReflPath3 _ _ _ _ β').simplex =
+      F.map 3 (K.pentagonPath3OfBackComparisonReflPath3 p q r s β).simplex :=
+  F.pentagonPath3OfBackComparisonReflPath3_map β β' hβ
+
+/-- The pentagon-to-front adapter likewise. -/
+example (K L : NKan) (F : NKan.Hom K L) {a b c d e : K.Obj} (p : K.PathSpace a b)
+    (q : K.PathSpace b c) (r : K.PathSpace c d) (s : K.PathSpace d e)
+    (π : NKan.Hom.PentagonCell K p q r s)
+    (π' : NKan.Hom.PentagonCell L (F.path p) (F.path q) (F.path r) (F.path s))
+    (hπ : π'.simplex = F.map 3 π.simplex) :
+    (L.pentagonInnerRightFrontReflPath3OfPentagonPath3 _ _ _ _ π').simplex =
+      F.map 3 (K.pentagonInnerRightFrontReflPath3OfPentagonPath3 p q r s π).simplex :=
+  F.pentagonInnerRightFrontReflPath3OfPentagonPath3_map π π' hπ
+
+/-- Instantiated along the strict map induced by an actual morphism of chosen Kan complexes. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b c d e : K.toNKan.Obj}
+    (p : K.toNKan.PathSpace a b) (q : K.toNKan.PathSpace b c) (r : K.toNKan.PathSpace c d)
+    (s : K.toNKan.PathSpace d e) :
+    (pentagonWitnessExplicit L.toNKan ((ChosenKan.Hom.toN g).path p)
+        ((ChosenKan.Hom.toN g).path q) ((ChosenKan.Hom.toN g).path r)
+        ((ChosenKan.Hom.toN g).path s)).simplex =
+      (ChosenKan.Hom.toN g).map 3 (pentagonWitnessExplicit K.toNKan p q r s).simplex :=
+  (ChosenKan.Hom.toN g).pentagonWitnessExplicit_map p q r s
+
+/-- The explicit witness at concrete data: the constant paths at a vertex of the circle. -/
+example (x : C.Obj) :
+    (pentagonWitnessExplicit C (C.reflPath x) (C.reflPath x) (C.reflPath x)
+      (C.reflPath x)).simplex =
+      (pentagonWitnessExplicit C (C.reflPath x) (C.reflPath x) (C.reflPath x)
+        (C.reflPath x)).simplex := rfl
 
 end NaturalCoherence.FixedShellsTests

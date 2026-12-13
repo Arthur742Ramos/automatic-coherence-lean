@@ -1,4 +1,4 @@
-import NaturalCoherence.FixedShellsLast
+import NaturalCoherence.FixedPentagonNaturality
 
 /-!
 # Axiom audit for the fixed-shell and fixed-pentagon tranche
@@ -352,3 +352,207 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.NKan.EdgeShell.fillerOfTrack_map' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.NKan.EdgeShell.fillerOfTrack_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.path_simplex' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.path_simplex
+
+/-- info: 'NaturalCoherence.NKan.Hom.obj_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.obj_eq
+
+/-- info: 'NaturalCoherence.NKan.Hom.transFillerTetrahedron_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.transFillerTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.whiskerLeftTetrahedron_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.whiskerLeftTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.tetrahedronReplaceFace1_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.tetrahedronReplaceFace1_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.tetrahedronComparisonTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.tetrahedronComparisonTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.tetrahedronFace0Path3_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.tetrahedronFace0Path3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.tetrahedronFace2Path3_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.tetrahedronFace2Path3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.tetrahedronFace3Path3_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.tetrahedronFace3Path3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.associatorTetrahedron_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.associatorTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.whiskerRightTetrahedron_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.whiskerRightTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.whiskerLeftCompTriangleFillerTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.whiskerLeftCompTriangleFillerTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRightBackFillerTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRightBackFillerTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonInnerBackFillerTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonInnerBackFillerTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonBackComparisonTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonBackComparisonTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonFrontComparisonTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonFrontComparisonTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonFrontBridgeTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonFrontBridgeTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonStep1BoundaryCoreTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonStep1BoundaryCoreTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonStep12BoundaryCoreTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonStep12BoundaryCoreTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonStep123BoundaryCoreTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonStep123BoundaryCoreTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRightBoundaryCoreTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRightBoundaryCoreTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRHSRawSimplex_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRHSRawSimplex_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRHSRawPath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRHSRawPath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRHSRawTetrahedron_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRHSRawTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonInnerRightReflCandidateTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonInnerRightReflCandidateTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonInnerBackComparisonTetrahedron_mapPath' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonInnerBackComparisonTetrahedron_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRawBigComparisonTetrahedron_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRawBigComparisonTetrahedron_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRawLeftComparisonPath3_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRawLeftComparisonPath3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonRawAlternativePath3_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonRawAlternativePath3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.BackContract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.BackContract
+
+/-- info: 'NaturalCoherence.NKan.Hom.PentagonCell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.PentagonCell
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonBackNormalizationTetrahedronFromBackContract_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonBackNormalizationTetrahedronFromBackContract_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonBoundaryTetrahedronFromMiddleComparison_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonBoundaryTetrahedronFromMiddleComparison_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonPath3OfBackComparisonReflPath3_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonPath3OfBackComparisonReflPath3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonBackComparisonFromLoopContraction_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonBackComparisonFromLoopContraction_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonInnerRightFrontReflPath3OfBackPath3_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonInnerRightFrontReflPath3OfBackPath3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonBackComparisonReflPath3OfPentagonPath3_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonBackComparisonReflPath3OfPentagonPath3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonInnerRightFrontReflPath3OfPentagonPath3_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonInnerRightFrontReflPath3OfPentagonPath3_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.pentagonWitnessExplicit_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.pentagonWitnessExplicit_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.frontSeedFS2Explicit_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.frontSeedFS2Explicit_map
