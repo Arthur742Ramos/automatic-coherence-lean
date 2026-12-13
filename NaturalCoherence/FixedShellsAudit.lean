@@ -9,9 +9,10 @@ import NaturalCoherence.DecoratedSmallObject
 import NaturalCoherence.AppendixATracks
 import NaturalCoherence.AppendixAWordPentagon
 import NaturalCoherence.DecoratedFree
+import NaturalCoherence.NativeDecoratedFree
 
 /-!
-# Axiom audit for STATUS sections 17-27, 29, 30 and 32 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns, Appendix A, Appendix A word pentagon, free decorated chosen Kan complex)
+# Axiom audit for STATUS sections 17-27, 29, 30, 32 and 33 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns, Appendix A, Appendix A word pentagon, free decorated chosen Kan complex, its native universal property)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -1725,3 +1726,223 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.DecoratedFree.free_fill_depends_on_extra' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.DecoratedFree.free_fill_depends_on_extra
+
+/-! ### Section 33: the native universal property of the free decorated chosen Kan complex (`NativeDecoratedFree.lean`) -/
+
+/-- info: 'NaturalCoherence.NativeFree.nativeMap_ext' depends on axioms: [Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeMap_ext
+
+/-- info: 'NaturalCoherence.NativeFree.ofOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ofOrdinary
+
+/-- info: 'NaturalCoherence.NativeFree.ordinary_ofOrdinary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ordinary_ofOrdinary
+
+/-- info: 'NaturalCoherence.NativeFree.ofOrdinary_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ofOrdinary_ordinary
+
+/-- info: 'NaturalCoherence.NativeFree.mapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.mapEquiv
+
+/-- info: 'NaturalCoherence.NativeFree.ofOrdinary_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ofOrdinary_id
+
+/-- info: 'NaturalCoherence.NativeFree.ofOrdinary_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ofOrdinary_comp
+
+/-- info: 'NaturalCoherence.NativeFree.nativeStrict_ofOrdinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeStrict_ofOrdinary_iff
+
+/-- info: 'NaturalCoherence.NativeFree.strictMapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.strictMapEquiv
+
+/-- info: 'NaturalCoherence.NativeFree.nativeStrict_comp' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeStrict_comp
+
+/-- info: 'NaturalCoherence.NativeFree.decoratedStrict_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.decoratedStrict_comp
+
+/-- info: 'NaturalCoherence.NativeFree.decoratedStrict_transport_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.decoratedStrict_transport_iff
+
+/-- info: 'NaturalCoherence.NativeFree.fromOrdinaryNative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.fromOrdinaryNative
+
+/-- info: 'NaturalCoherence.NativeFree.fromOrdinaryNative_comp_ordinaryNativeMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.fromOrdinaryNative_comp_ordinaryNativeMap
+
+/-- info: 'NaturalCoherence.NativeFree.fromOrdinaryNative_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.fromOrdinaryNative_comp
+
+/-- info: 'NaturalCoherence.NativeFree.ordinaryNativeMapEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ordinaryNativeMapEquiv
+
+/-- info: 'NaturalCoherence.NativeFree.nativeStrict_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeStrict_iff
+
+/-- info: 'NaturalCoherence.NativeFree.nativeLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeLift
+
+/-- info: 'NaturalCoherence.NativeFree.nativeLift_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeLift_strict
+
+/-- info: 'NaturalCoherence.NativeFree.nativeLift_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeLift_unit
+
+/-- info: 'NaturalCoherence.NativeFree.nativeLift_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeLift_unique
+
+/-- info: 'NaturalCoherence.NativeFree.nativeHom_ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeHom_ext
+
+/-- info: 'NaturalCoherence.NativeFree.nativeHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeHomEquiv
+
+/-- info: 'NaturalCoherence.NativeFree.nativeFreeHomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeFreeHomEquiv
+
+/-- info: 'NaturalCoherence.NativeFree.nativeLift_comp_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeLift_comp_strict
+
+/-- info: 'NaturalCoherence.NativeFree.nativeLift_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeLift_self
+
+/-- info: 'NaturalCoherence.NativeFree.NativeNatOp.equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.NativeNatOp.equiv
+
+/-- info: 'NaturalCoherence.NativeFree.NativeNatOp.op_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.NativeNatOp.op_eq
+
+/-- info: 'NaturalCoherence.NativeFree.isNativeNaturalFiller_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.isNativeNaturalFiller_iff
+
+/-- info: 'NaturalCoherence.NativeFree.nativeNaturalFillerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeNaturalFillerEquiv
+
+/-- info: 'NaturalCoherence.NativeFree.exists_nativeNaturalFiller_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.exists_nativeNaturalFiller_iff
+
+/-- info: 'NaturalCoherence.NativeFree.exists_nativeNaturalFiller_iff_forall_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.exists_nativeNaturalFiller_iff_forall_eval
+
+/-- info: 'NaturalCoherence.NativeFree.isContractibleKan_obj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.isContractibleKan_obj
+
+/-- info: 'NaturalCoherence.NativeFree.nativeUniformNaturalFilling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeUniformNaturalFilling
+
+/-- info: 'NaturalCoherence.NativeFree.forall_exists_nativeNaturalFiller_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.forall_exists_nativeNaturalFiller_iff
+
+/-- info: 'NaturalCoherence.NativeFree.decoratedStrict_toDisc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.decoratedStrict_toDisc
+
+/-- info: 'NaturalCoherence.NativeFree.mapπ₀_unit_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.mapπ₀_unit_injective
+
+/-- info: 'NaturalCoherence.NativeFree.mapπ₀_unit_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.mapπ₀_unit_surjective
+
+/-- info: 'NaturalCoherence.NativeFree.mapπ₀_unit_bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.mapπ₀_unit_bijective
+
+/-- info: 'NaturalCoherence.NativeFree.exists_unit_vertex_component' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.exists_unit_vertex_component
+
+/-- info: 'NaturalCoherence.NativeFree.ptPush' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.ptPush
+
+/-- info: 'NaturalCoherence.NativeFree.relStructPush' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.relStructPush
+
+/-- info: 'NaturalCoherence.NativeFree.HomotopyClasses.mapOf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.HomotopyClasses.mapOf
+
+/-- info: 'NaturalCoherence.NativeFree.HomotopyClasses.mapOf_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.HomotopyClasses.mapOf_one
+
+/-- info: 'NaturalCoherence.NativeFree.HomotopyClasses.mapOf_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.HomotopyClasses.mapOf_comp
+
+/-- info: 'NaturalCoherence.NativeFree.HomotopyClasses.mk_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.HomotopyClasses.mk_eq_one_iff
+
+/-- info: 'NaturalCoherence.NativeFree.nativeNaturalFiller_iff_pointed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativeNaturalFiller_iff_pointed
+
+/-- info: 'NaturalCoherence.NativeFree.nativePointedComparison' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.nativePointedComparison
+
+/-- info: 'NaturalCoherence.NativeFree.evalClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.evalClass
+
+/-- info: 'NaturalCoherence.NativeFree.evalClass_natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.evalClass_natural
+
+/-- info: 'NaturalCoherence.NativeFree.evalMap_app_comp_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.evalMap_app_comp_strict
+
+/-- info: 'NaturalCoherence.NativeFree.evalClass_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.evalClass_eq_one
+
+/-- info: 'NaturalCoherence.NativeFree.evalMap_app_unit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeFree.evalMap_app_unit

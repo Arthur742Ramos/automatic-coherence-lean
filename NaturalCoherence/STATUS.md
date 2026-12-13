@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30 and 32, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32 and 33, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1426,20 +1426,99 @@ Scope and limits.
 - The construction is noncomputable. It uses `Classical.choice`: Mathlib's iteration chooses
   its colimits, and the least stage and its factorization are chosen. The audit lists
   `Classical.choice` for every declaration.
-- The strict universal property is stated for ordinary simplicial sets with decorated fillers
-  (`DecoratedStrict`). It is not proved in the native interface: for an arbitrary native Kan
-  complex `T`, native maps out of `nativeFree A` that preserve native fillers are not related to
-  maps `A ⟶ T.ordinary`. That would need a correspondence between native simplicial maps out
-  of `ordinaryNative X` and ordinary maps, which is not in the repository. `strict_iff`
-  (section 27) covers maps whose ordinary part is given.
-- Not done: functorial natural filling and the universal pointed-origin statements for native
-  choices, which would be built on this object. Functoriality of `obj` in `A` follows from
-  `homEquiv` but is not stated.
+- The strict universal property here is stated for ordinary simplicial sets with decorated
+  fillers (`DecoratedStrict`). Its native form, for arbitrary native Kan complexes, is section 33.
+- Natural filling and the pointed comparison statements for native choices: section 33.
+  Functoriality of `obj` in `A` follows from `homEquiv` but is not stated.
 - `cellEquiv` counts cells by their decorated horns. A separate statement that distinct cells
   are distinct nondegenerate simplices of `obj A` is not proved. `free_fill_depends_on_extra`
   gives one instance of distinctness.
 - Tests: section `DecoratedFreeTests` of `Tests.lean`. Axioms: section 32 of
   `FixedShellsAudit.lean` (24 declarations, `#guard_msgs`).
+
+### 33. The native universal property of the free decorated object; native natural filling (`NativeDecoratedFree.lean`)
+
+Section 32 proves the strict universal property of `obj A` against ordinary simplicial sets with
+decorated fillers. This section transfers it to the native interface
+`HigherLambdaModel.Lambda.ExtensionalKan` and builds natural filling and pointed comparison on
+top. Namespace `NaturalCoherence.NativeFree`.
+
+Native maps versus ordinary maps (any native simplicial sets `S T`; nothing is assumed):
+
+- `ofOrdinary : (S.ordinary ⟶ T.ordinary) → NativeSimplicialMap S T`, defined degreewise through
+  `ordinaryDegree`; its face and degeneracy laws come from `ordinary_face`, `ordinary_degen` and
+  naturality.
+- Round trips **`ordinary_ofOrdinary`** and **`ofOrdinary_ordinary`**, hence `mapEquiv`; also
+  `ofOrdinary_id`, `ofOrdinary_comp` (with the existing `ordinary_id`, `ordinary_comp`).
+- Reflection of filler preservation: **`nativeStrict_ofOrdinary_iff`** and `strictMapEquiv`
+  (strict native maps ≃ strict decorated maps, through section 27's `strict_iff` and
+  `fillEquiv`); `nativeStrict_id`, `nativeStrict_comp`; `decoratedStrict_comp` and
+  `decoratedStrict_transport_iff` (strictness out of transported fillers).
+- Native views: `fromOrdinaryNative X T : NativeSimplicialMap (ordinaryNative X) T ≃ (X ⟶
+  T.ordinary)` and `ordinaryNativeMapEquiv X Y : (X ⟶ Y) ≃ NativeSimplicialMap (ordinaryNative
+  X) (ordinaryNative Y)`, whose forward map is the existing `ordinaryNativeMap`; naturality
+  `fromOrdinaryNative_comp_ordinaryNativeMap`, `fromOrdinaryNative_comp`.
+
+Native strict free extension (for **every** native Kan complex `T`):
+
+- `freeNativeFill A` and `univKan A` are the native fillers and the native Kan complex of section
+  32's `nativeFree A`, definitionally (`nativeFree_nativeFill`, `univKan_eq_nativeFree`, `rfl`).
+- `nativeStrict_iff`: a native map out of the free object is strict iff its ordinary map
+  `obj A ⟶ T.ordinary` is decorated-strict.
+- `nativeLift A T x`, **`nativeLift_strict`**, **`nativeLift_unit`** (unit law),
+  **`nativeLift_unique`**, `nativeHom_ext`, **`nativeHomEquiv`** and `nativeFreeHomEquiv` (the
+  same equivalence stated literally with `nativeFree A` and `nativeFreeUnit A`),
+  `nativeLift_comp_strict` (naturality in strict native maps), `nativeLift_self`.
+
+Native uniform natural filling:
+
+- `NativeNatOp A S`: for every native Kan complex `T` and native input
+  `x : ordinaryNative A ⟶ T`, a native map `ordinaryNative S ⟶ T`, commuting with all strict
+  native maps. **`NativeNatOp.equiv : NativeNatOp A S ≃ (S ⟶ obj A)`** (Yoneda at the universal
+  native input).
+- `NativeUniformBoundary A n := ∂Δ[n] ⟶ obj A`, `boundaryEval`, `IsNativeNaturalFiller`.
+  **`nativeNaturalFillerEquiv`**: native natural fillers of `b` are in bijection with extensions
+  of `b` along `∂Δ[n] ⟶ Δ[n]` in `obj A`. So the universal instance is the only obstruction
+  (`exists_nativeNaturalFiller_iff`), natural fillers are unique exactly when that extension is,
+  and `exists_nativeNaturalFiller_iff_forall_eval`: a filler exists iff every evaluated boundary
+  extends in every `T.ordinary`.
+- `isContractibleKan_obj` (from `anodyne_unit` and `isContractibleKan_of_anodyne`),
+  **`nativeUniformNaturalFilling`**: if `A` is weakly contractible, every uniform boundary of
+  every dimension has a native natural filler. **`forall_exists_nativeNaturalFiller_iff`**: this
+  characterizes weak contractibility of `A`.
+
+Pointed comparison class and generated vertices:
+
+- `obj A` has generated vertices (a filled decorated `Λ[1, i]`-horn adds an edge with a new
+  endpoint). `decoratedStrict_toDisc` (every map into a discrete simplicial set is strict),
+  `mapπ₀_unit_injective`, `mapπ₀_unit_surjective`, `mapπ₀_unit_bijective`,
+  **`exists_unit_vertex_component`**: every vertex of `obj A`, generated or not, lies in the
+  component of the unit image of an input vertex.
+- **`nativeNaturalFiller_iff_pointed`**: for any vertex `y` and any pointed sphere `f` at `y`
+  that is freely homotopic to `b` (the compatibility hypothesis), `b` has a native natural filler
+  iff `HomotopyClasses.mk f = HomotopyClasses.one`. The criterion does not depend on the choice
+  of `y` and `f`; `HomotopyClasses.mk_eq_one_iff` is the bridge to `RelStruct₀`.
+- **`nativePointedComparison`**: a choice exists with base point `unit a` for an input vertex
+  `a`.
+- `ptPush`, `relStructPush`, `HomotopyClasses.mapOf` (pushforward with an explicit base-point
+  equation), `mapOf_one`, `mapOf_comp`, `mapOf_congr`. `evalMap A T x : obj A ⟶ T.ordinary` (with
+  `evalMap_eq`, `evalMap_universal`, `evalMap_comp_strict`, `evalMap_app_unit`: the base point
+  `unit a` goes to the image of `a` under the input), `evalClass`. **`evalClass_natural`**: for a
+  strict native map `g : T ⟶ T'`, pushing the evaluated class along `g` gives the class evaluated
+  at `g ∘ x`. `evalClass_eq_one`: a trivial class evaluates to the trivial class everywhere.
+
+Scope and limits.
+
+- `SSet.{0}`, extras indexed by `ℕ`, as in sections 27 and 32. No new axioms; the audit lists
+  `Classical.choice` for most declarations (through `DecoratedFree.lean` and the proofs).
+- The comparison class itself is not unique: two pointed spheres freely homotopic to `b` at the
+  same vertex can differ by the change-of-base-point action. Only triviality is proved to be
+  choice-independent, and that is all that is claimed.
+- Existence of a generated vertex outside the image of the unit, for a specific `A`, is not
+  proved as a separate statement; the results above hold for all vertices, generated or not.
+- No group structure on `HomotopyClasses` is used or defined (see "What remains").
+- Tests: section `NativeDecoratedFreeTests` of `Tests.lean`. Axioms: section 33 of
+  `FixedShellsAudit.lean` (53 declarations, `#guard_msgs`).
 
 ## What remains
 
@@ -1481,9 +1560,11 @@ Scope and limits.
   spheres as `π₁`-orbits.
 - **Free decorated chosen Kan complex.** Built in section 32: the `ω₁`-transfinite free
   construction attaching exactly one cell per new decorated horn, its strict universal property
-  for decorated fillers (`homEquiv`) and the anodyne, monic unit. Still open: the native form of
-  the universal property for arbitrary native Kan complexes, and the natural-filling and fixed
-  pointed-origin statements for native choices built on top of it.
+  for decorated fillers (`homEquiv`) and the anodyne, monic unit. Section 33 proves the native
+  form of the universal property for arbitrary native Kan complexes, native uniform natural
+  filling and the pointed comparison criterion. Still open there: uniqueness of the comparison
+  class itself (only its triviality is choice-independent), a group structure on it, and an
+  explicit example of a generated vertex outside the image of the unit.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)
