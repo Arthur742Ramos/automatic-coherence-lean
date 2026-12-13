@@ -103,3 +103,32 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.not_exists_naturalFiller_circleBoundary
 #print axioms NaturalCoherence.not_weaklyContractible_circle
 #print axioms NaturalCoherence.forall_exists_naturalFiller_circle_three_iff
+-- The circle: universal cover and natural fillers in dimension at least 3
+#print axioms NaturalCoherence.fibration_of_horn
+#print axioms NaturalCoherence.Cover.kanComplex_P
+#print axioms NaturalCoherence.Cover.isContractibleKan_P
+#print axioms NaturalCoherence.Cover.extends_of_isContractibleKan_P
+#print axioms NaturalCoherence.subsingleton_homotopyClasses_BZ
+#print axioms NaturalCoherence.isContractibleKan_circleCover
+#print axioms NaturalCoherence.circle_extends
+#print axioms NaturalCoherence.exists_naturalFiller_circle
+#print axioms NaturalCoherence.forall_exists_naturalFiller_circle_three
+#print axioms NaturalCoherence.subsingleton_homotopyClasses_circle
+#print axioms NaturalCoherence.subsingleton_homotopyClasses_two_circle
+-- Bridge to the native Kan interface and natural fixed-recipe tetrahedra
+#print axioms NaturalCoherence.ChosenKan.toNKan
+#print axioms NaturalCoherence.ChosenKan.Hom.toN
+#print axioms NaturalCoherence.NKan.Hom.symmPath2_map
+#print axioms NaturalCoherence.NKan.Hom.associatorPath2_map
+#print axioms NaturalCoherence.NKan.Hom.whiskerRightPath2_map
+#print axioms NaturalCoherence.NKan.Hom.whiskerLeftPath2_map
+#print axioms NaturalCoherence.NKan.Hom.whiskerLeftWhiskerRightMidPath2_map
+#print axioms NaturalCoherence.NKan.Hom.pentagonInnerRightFrontPath2_map
+#print axioms NaturalCoherence.NKan.Hom.mixedTet
+#print axioms NaturalCoherence.NKan.Hom.pentagonPath3
+#print axioms NaturalCoherence.ChosenKan.mixedFiller
+#print axioms NaturalCoherence.ChosenKan.mixedFiller_strict
+#print axioms NaturalCoherence.ChosenKan.mixedBoundary_naturalFiller
+#print axioms NaturalCoherence.ChosenKan.pentagonFiller
+#print axioms NaturalCoherence.ChosenKan.pentagonFiller_strict
+#print axioms NaturalCoherence.ChosenKan.pentagonBoundary_naturalFiller
