@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32 and 33, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33 and 35, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1627,6 +1627,74 @@ Verification: `lake build NaturalCoherence`, default `lake build`,
 most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain and
 the Mathlib pin are unchanged.
 
+### 35. The universal comparison class of two uniform loops on the free chosen Kan complex on `Δ[0]` (`FreePointComparison.lean`)
+
+Built on sections 32 and 33. The object is `K0 = univKan Δ[0]` (definitionally
+`nativeFree Δ[0]`, `K0_eq_nativeFree`), and the generator `gen` is the unit image of the input
+vertex. Comparison classes are the exact-track classes `VerticalClasses.Hom K p q`: `2`-cells
+modulo **one** exact `Path3`, not a zigzag.
+
+**Prescribed boundaries (any weakly contractible input `A`).** `obj A` is a contractible Kan
+complex by the anodyne unit (`isContractibleKan`, through `isContractibleKan_obj`), so:
+- `exists_native_simplex`: compatible native faces bound a native simplex.
+- `exists_native_edge`: any two vertices are joined.
+- `nonempty_path2`: parallel native paths have a comparison witness.
+- `nonempty_path3`: any two witnesses are joined by one exact `Path3`.
+- `uniqueHom`, `hom_subsingleton`: the comparison set is a singleton.
+
+All of this holds at every vertex, including generated ones.
+
+**The track torsor collapses.** `NativeGeometricPi2Torsor.lean` makes every comparison set a free,
+transitive `π₂`-set. Freeness together with the singleton comparison set gives
+`carrierPi2_subsingleton` and `pi2_subsingleton` (Mathlib's `π_ 2` of the realization), and
+`trackDiffPi2_eq_one`.
+
+**Uniform loops at the generator.** A uniform loop is `p : K0.PathSpace gen gen`.
+- **`universalClass p q`** with `universalClass_unique`.
+- `universalClass_eq_ofPath2`: it is the class of every witness.
+- `exists_witness`.
+- **Classes versus witnesses:** `witnesses_joined` gives one exact `Path3` between any two
+  witnesses. Neither the witnesses nor the `Path3` are claimed to be unique.
+- `exists_path_gen`: every vertex, generated or not, is joined to `gen`. Generated vertices are
+  never assumed equal to `gen`.
+- `pi2_gen_subsingleton`.
+
+**Natural transport.**
+- Native maps act on paths, `2`-cells, exact `3`-cells and classes: `mapPath`, `mapPath2`,
+  `mapPath3`, `mapHom`, with `mapHom_comp`, `mapHom_id` and `mapHom_heq`. Strictness is not used
+  here.
+- A pointing of `T` is a native map `x` from the native point, and `basept x` is its vertex.
+- `ev T x = nativeLift Δ[0] T x`, with `ev_strict`, `ev_gen` (`gen ↦ basept x`), `ev_unique`,
+  `ev_natural`, `basept_natural` and `ev_self`.
+- `evClass T x p q := mapHom (ev T x) (universalClass p q)`.
+- `evClass_eq_mapHom_ofPath2`: it is the image of every universal witness.
+- `evWitnesses_joined`.
+- **`evClass_natural`**: for strict `g` with `g ∘ x = x'`, `mapHom g (evClass T x p q)` is
+  `HEq` to `evClass T' x' p q`. The evaluated loops agree only propositionally, hence `HEq`.
+- `evClass_unique_strict`.
+
+**Scope.**
+- This is the special case of loops at the generator of the free object on `Δ[0]`, or more
+  generally of parallel paths in the free object of a weakly contractible input. At an arbitrary
+  base point of an arbitrary native Kan complex the comparison set is a `π₂`-torsor, and a
+  comparison class there depends on the choice of a reference (`trackRefEquiv`). Section 33's
+  comparison class is likewise determined only up to change of base point. Neither statement
+  changes here.
+- `evClass T x p q` is one class in `T`. `T`'s comparison set is in general not a singleton. Its
+  distinguished status comes from naturality and independence of the universal witness, not from
+  uniqueness in `T`.
+- Not proved: that some `K0.Path2 p q` has two distinct elements. This is expected, but
+  distinctness of attached cells as simplices is still open from section 32. Also not proved: a
+  uniqueness statement for `Path3` witnesses (only their existence).
+- `SSet.{0}`, extras indexed by `ℕ`.
+- Tests: section `FreePointComparisonTests` of `Tests.lean`. It includes `#uses` dependency
+  guards: `universalClass_unique` reaches `DecoratedFree.anodyne_unit` and
+  `isContractibleKan_iff_forall_extends` but not `trackSmul_free`; `pi2_gen_subsingleton` reaches
+  `trackSmul_free`; `evClass_natural` reaches `nativeLift_comp_strict`.
+- Axioms: section 35 of `FixedShellsAudit.lean` (49 declarations, `#guard_msgs`). Each uses at
+  most `propext`, `Classical.choice` and `Quot.sound`. The map constructions use only `propext`
+  and `Quot.sound`.
+
 ## What remains
 
 - **Non-contractibility of `S²` and `S³`.** Section 34 reduces the `K(S²)` and `K(S³)`
@@ -1676,7 +1744,11 @@ the Mathlib pin are unchanged.
   form of the universal property for arbitrary native Kan complexes, native uniform natural
   filling and the pointed comparison criterion. Still open there: uniqueness of the comparison
   class itself (only its triviality is choice-independent), a group structure on it, and an
-  explicit example of a generated vertex outside the image of the unit.
+  explicit example of a generated vertex outside the image of the unit. Section 35 settles the
+  special case of loops at the generator of the free object on `Δ[0]`: there, the exact-track
+  comparison class of two uniform loops is unique and is transported naturally along strict
+  pointed maps. Witnesses are not claimed unique (only joined by an exact `Path3`), and the general
+  arbitrary-base-point case is unchanged.
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
   are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.

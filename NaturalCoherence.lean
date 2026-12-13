@@ -57,3 +57,4 @@ import NaturalCoherence.NativeDecoratedFree
 import NaturalCoherence.SingularRelHomotopy
 import NaturalCoherence.SphereQuotient
 import NaturalCoherence.ActualSpheres
+import NaturalCoherence.FreePointComparison
