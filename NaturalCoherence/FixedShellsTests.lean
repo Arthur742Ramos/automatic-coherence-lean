@@ -1,4 +1,4 @@
-import NaturalCoherence.FixedPentagon
+import NaturalCoherence.FixedShellsLast
 import NaturalCoherence.Circle
 
 /-!
@@ -143,5 +143,53 @@ example (K : NKan) {a b c d e : K.Obj} (p : K.PathSpace a b) (q : K.PathSpace b 
     pentagonWitnessExplicit K p q r s =
       K.pentagonPath3OfBackComparisonReflPath3 p q r s (pentagonBackContractExplicit K p q r s) :=
   rfl
+
+end NaturalCoherence.FixedShellsTests
+
+/-! ### Last missing index and edge shells (`FixedShellsLast.lean`) -/
+
+namespace NaturalCoherence.FixedShellsTests
+
+open HigherLambdaModel.Lambda ExtensionalKan NKan
+
+/-- Both directions at the last index `k = m + 2`. -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) :
+    (∃ v, D.IsFiller v) ↔
+      ∃ T, IsFirstTrack K.toSimplicialSet (D.facet (m + 2)) (Shell.output K D (m + 2) le_rfl) T :=
+  Shell.fillable_iff_last D
+
+/-- The explicit last-index filler has exactly the prescribed faces. -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) (T : K.Simplex (m + 2))
+    (hT : IsFirstTrack K.toSimplicialSet (D.facet (m + 2)) (Shell.output K D (m + 2) le_rfl) T)
+    (i : ℕ) (hi : i ≤ m + 2) :
+    K.face (m + 1) i (Shell.fillerOfFirstTrack D T hT) = D.facet i :=
+  Shell.fillerOfFirstTrack_isFiller D T hT i hi
+
+/-- Strict naturality of both last-index constructions. -/
+example (K L : NKan) (F : NKan.Hom K L) (m : ℕ) (D : Shell K.toSimplicialSet m)
+    {v : K.Simplex (m + 2)} (hv : D.IsFiller v) :
+    F.map (m + 2) (Shell.firstTrackOfFiller D hv) = Shell.firstTrackOfFiller (D.map F) (hv.map F) :=
+  Shell.firstTrackOfFiller_map F D hv
+
+/-- Every index, in one statement. -/
+example (K : NKan) (m : ℕ) (D : Shell K.toSimplicialSet m) (k : ℕ) (hk : k ≤ m + 2) :
+    (∃ v, D.IsFiller v) ↔
+      if k ≤ m + 1 then ∃ T, IsTrack K.toSimplicialSet (D.facet k) (Shell.output K D k hk) T
+      else ∃ T, IsFirstTrack K.toSimplicialSet (D.facet k) (Shell.output K D k hk) T :=
+  Shell.fillable_iff_any D hk
+
+/-- Edge shells: both directions, at both missing indices. -/
+example (K : NKan) (D : EdgeShell K.toSimplicialSet) :
+    ((∃ v, D.IsFiller v) ↔
+      ∃ T, K.face 0 1 T = D.facet 0 ∧ K.face 0 0 T = EdgeShell.output D 0 (by omega)) ∧
+    ((∃ v, D.IsFiller v) ↔
+      ∃ T, K.face 0 0 T = D.facet 1 ∧ K.face 0 1 T = EdgeShell.output D 1 le_rfl) :=
+  ⟨EdgeShell.fillable_iff D, EdgeShell.fillable_iff_last D⟩
+
+/-- A concrete edge shell: the endpoints of an actual edge of the free chosen Kan complex on the
+circle are refilled by the explicit construction. -/
+example (e : C.Simplex 1) :
+    ∃ v, (EdgeShell.mk fun i => C.face 0 i e).IsFiller v :=
+  ⟨e, rfl, rfl⟩
 
 end NaturalCoherence.FixedShellsTests

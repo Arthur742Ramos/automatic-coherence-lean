@@ -752,8 +752,7 @@ choice.
   `pentagonFirst_fillable_iff`.
 
 Not done in this section:
-- `fillerOfTrack` uses a missing index `k ≤ m + 1`; the last index is not treated (not needed for
-  `fillable_iff`). Shells of `1`-simplices (`m + 2 = 1`) are not covered by `Shell`.
+- (Done in section 18: the last index and shells of `1`-simplices.)
 - Strict naturality of the downstream route `pentagonPath3OfBackComparisonReflPath3` (the
   step-1/2/3 boundary cores and the comparisons built from them) is not proved, so neither
   `pentagonWitnessExplicit` nor `frontSeedFS2Explicit` is shown strictly natural; only their
@@ -765,6 +764,24 @@ Not done in this section:
 - The axiom lists in `FixedShellsAudit.lean` include `Classical.choice` for most declarations;
   it comes from proof automation, so the audit does not certify the absence of data-level choice.
   That `pentagonBackExplicit` contains none is checked only by its being a computable `def`.
+
+### 18. The last missing index and boundaries of `1`-simplices (`FixedShellsLast.lean`)
+
+- `IsFirstTrack S src tgt T`: `d₀ T = src`, `d₁ T = tgt`, `d_i T = s₀ (d_{i-1} src)` for
+  `2 ≤ i ≤ m + 2` (the first-vertex mirror of `IsTrack`).
+- `Shell.fillerOfFirstTrack`: `d₀` of the chosen filler of an outer horn missing `0`, whose faces
+  are the first horn filler, `s₀ D_{i-1}` and the track; `fillerOfFirstTrack_isFiller`.
+  `Shell.firstTrackOfFiller`: an explicit track from a filler (one more generic horn, missing the
+  last index); `firstTrackOfFiller_isFirstTrack`.
+- `Shell.fillable_iff_last`: **both directions at `k = m + 2`**. `Shell.fillable_iff_any`: every
+  `k ≤ m + 2`, with the track shape that fits `k`.
+- Strict naturality: `Shell.IsFirstTrack.map`, `isFirstTrack_map`, `fillerOfFirstTrack_map`,
+  `firstTrackOfFiller_map` (equations of simplices).
+- `EdgeShell S`: boundaries of `1`-simplices (two vertices, no incidence constraint).
+  `EdgeShell.fillable_iff` (missing `0`, explicit `fillerOfTrack`, forward direction through
+  `NKan.lastPrism`), `EdgeShell.fillable_iff_last` (missing `1`), `EdgeShell.output_map`,
+  `EdgeShell.fillerOfTrack_map`.
+- Tests and audit: appended to `FixedShellsTests.lean` and `FixedShellsAudit.lean`.
 
 ## What remains
 
