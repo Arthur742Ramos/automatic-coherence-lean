@@ -1685,4 +1685,94 @@ info: 'NaturalCoherence.ActualSpheres.S3.class_ne_sigma_of_missed' depends on ax
 
 end SphereLowHomotopyTests
 
+section NaturalLoopComparisonTests
+
+open CategoryTheory Simplicial HigherLambdaModel.Lambda.ExtensionalKan
+  NaturalCoherence.NativeDecorated NaturalCoherence.FreePoint
+
+/-- Strict native maps preserve the chosen vertical composite and inverse, as `2`-cells. -/
+example {K L : KanComplex} (f : NativeSimplicialMap K.toSimplicialSet L.toSimplicialSet)
+    (hf : NativeStrict f K.nativeFill L.nativeFill) {a b : K.Obj} {p q r : K.PathSpace a b}
+    (α : K.Path2 p q) (β : K.Path2 q r) :
+    mapPath2 f (K.transPath2 α β) = L.transPath2 (mapPath2 f α) (mapPath2 f β) ∧
+      mapPath2 f (K.symmPath2 α) = L.symmPath2 (mapPath2 f α) :=
+  ⟨mapPath2_transPath2 f hf α β, mapPath2_symmPath2 f hf α⟩
+
+/-- ... and hence the class-level composite and inverse. -/
+example {K L : KanComplex} (f : NativeSimplicialMap K.toSimplicialSet L.toSimplicialSet)
+    (hf : NativeStrict f K.nativeFill L.nativeFill) {a b : K.Obj} {p q r : K.PathSpace a b}
+    (c : VerticalClasses.Hom K p q) (d : VerticalClasses.Hom K q r) :
+    mapHom f (VerticalClasses.compose K c d) =
+        VerticalClasses.compose L (mapHom f c) (mapHom f d) ∧
+      mapHom f (VerticalClasses.inverse K c) = VerticalClasses.inverse L (mapHom f c) :=
+  ⟨mapHom_compose f hf c d, mapHom_inverse f hf c⟩
+
+/-- Natural pointed loops are the uniform loops at the generator. -/
+noncomputable example : NaturalLoop ≃ UniformLoop := NaturalLoop.equiv
+
+/-- A pointing is a base point. -/
+example (T : KanComplex) (t : T.Obj) : basept (pointInput T t) = t := basept_pointInput T t
+
+/-- Naturality of the comparison class, as an equality after explicit transport. -/
+example (ℓ ℓ' : NaturalLoop) {T T' : KanComplex}
+    (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (t : T.Obj) :
+    pushAt ℓ ℓ' g hg (pointInput T t) (classAt ℓ ℓ' T (pointInput T t)) =
+      classAt ℓ ℓ' T' (g.comp (pointInput T t)) :=
+  classAt_natural ℓ ℓ' g hg _
+
+/-- Uniqueness of natural comparison families. -/
+example (ℓ ℓ' : NaturalLoop)
+    (c : ∀ (T : KanComplex) (x : Pointing T), VerticalClasses.Hom T (ℓ.loop T x) (ℓ'.loop T x))
+    (hc : ∀ {T T' : KanComplex} (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+      (hg : NativeStrict g T.nativeFill T'.nativeFill) x,
+      pushAt ℓ ℓ' g hg x (c T x) = c T' (g.comp x)) :
+    c = classAt ℓ ℓ' :=
+  funext fun T => funext fun x => natural_family_unique ℓ ℓ' c hc T x
+
+/-- The constant natural loop compared with itself gives the identity class. -/
+example (T : KanComplex) (t : T.Obj) :
+    classAt (NaturalLoop.equiv.symm (K0.reflPath gen)) (NaturalLoop.equiv.symm (K0.reflPath gen))
+        T (pointInput T t) =
+      VerticalClasses.identity T
+        ((NaturalLoop.equiv.symm (K0.reflPath gen)).loop T (pointInput T t)) :=
+  classAt_self _ T _
+
+/-- Coherence: the natural comparison classes compose and invert, at every pointed target. -/
+example (ℓ ℓ' ℓ'' : NaturalLoop) (T : KanComplex) (t : T.Obj) :
+    VerticalClasses.compose T (classAt ℓ ℓ' T (pointInput T t)) (classAt ℓ' ℓ'' T (pointInput T t)) =
+        classAt ℓ ℓ'' T (pointInput T t) ∧
+      VerticalClasses.inverse T (classAt ℓ ℓ' T (pointInput T t)) =
+        classAt ℓ' ℓ T (pointInput T t) :=
+  ⟨classAt_compose ℓ ℓ' ℓ'' T _, classAt_inverse ℓ ℓ' T _⟩
+
+/-- The naturality transport commutes with composition and inverses. -/
+example (ℓ ℓ' ℓ'' : NaturalLoop) {T T' : KanComplex}
+    (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (x : Pointing T)
+    (c : VerticalClasses.Hom T (ℓ.loop T x) (ℓ'.loop T x))
+    (d : VerticalClasses.Hom T (ℓ'.loop T x) (ℓ''.loop T x)) :
+    pushAt ℓ ℓ'' g hg x (VerticalClasses.compose T c d) =
+        VerticalClasses.compose T' (pushAt ℓ ℓ' g hg x c) (pushAt ℓ' ℓ'' g hg x d) ∧
+      pushAt ℓ' ℓ g hg x (VerticalClasses.inverse T c) =
+        VerticalClasses.inverse T' (pushAt ℓ ℓ' g hg x c) :=
+  ⟨pushAt_compose ℓ ℓ' ℓ'' g hg x c d, pushAt_inverse ℓ ℓ' g hg x c⟩
+
+/-! Dependency audit: composition coherence of the natural classes goes through strict
+preservation of `transPath2`; the inverse through strict preservation of `symmPath2`. -/
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.classAt_compose NaturalCoherence.FreePoint.mapPath2_transPath2
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.classAt_inverse NaturalCoherence.FreePoint.mapPath2_symmPath2
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.classAt_compose NaturalCoherence.NativeFree.nativeLift_strict
+
+end NaturalLoopComparisonTests
+
 end NaturalCoherence.Tests
