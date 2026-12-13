@@ -26,3 +26,4 @@ import NaturalCoherence.GNerveProduct
 import NaturalCoherence.LambdaChurchRosser
 import NaturalCoherence.LambdaFullRetract
 import NaturalCoherence.LambdaRestricted
+import NaturalCoherence.LambdaKanBridge

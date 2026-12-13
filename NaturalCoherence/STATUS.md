@@ -603,6 +603,90 @@ Scope of section 15:
 - Not done (independent item from the brief, attempted only if blocked): unitor/gauge laws of the
   chosen product for `b ↦ b + δc` and a canonical identification of the pentagon `Path3`.
 
+### 16. Actual reduction lists at single-object models; `K(A_d, 2)` over βη-classes (`LambdaKanBridge.lean`)
+
+Namespace `NaturalCoherence.LambdaKan`. The objects are the repository's archived reduction
+lists `HigherTerms.ReductionSeq` and their archived interpretation (`reductionSeq_in_Theory1`,
+`reductionSeq_in_eq_in_Theory2`, `homotopy2_in_Theory2`, `ExtensionalKanHigher.lean`). Nothing is
+redefined; the actual concrete lists are built from the repository's `BetaStep`/`BetaEtaStep`
+constructors.
+
+Single-object models (every `ExtensionalKanComplex`, which has one object `pt X` by section 15):
+- `betaEtaStep_simplex_source`, `betaEtaStep_simplex`, `betaEtaStepInv_simplex`,
+  `betaStep_root_simplex`, `etaStep_root_simplex`: a generating step (root β, root η, any
+  congruence position, forward or inverse) is interpreted by the degenerate edge
+  `e = reflPath (pt X)`.
+- `E X`: `E 0 = e`, `E (k + 1) = compPath e (E k)`. **`reductionSeq_simplex`**: an actual list of
+  `k` steps ending in the terminal `refl` is interpreted by `E X k` (step edge on the left,
+  terminal reflexivity innermost; `reductionSeq_refl_simplex`, `reductionSeq_step_simplex`).
+  `compPath_simplex_congr`: the chosen composite only depends on the simplices of its factors.
+- Concrete actual lists. `Diamond.route₁`, `Diamond.route₂`: `(I x)(I y) ⟶ x y`, left redex
+  first or right redex first (`route₁_ne_route₂`: they pass through different terms);
+  `Diamond.cell` is the repository's `Homotopy2.ofDiamond` of the four actual single steps.
+  `Unbalanced.route₁I/route₂I` (`(λ_. I)(I I) ⟶ I` in one or two steps) and
+  `Unbalanced.route₁K/route₂K` (the same with body `K`), with `Unbalanced.cellI/cellK`.
+
+Transported faces: `eqPath2 h := h ▸ reflPath2 m : Path2 m n` (the `d₁` face transported along
+`h : m = n`) is the fixed trivial comparison; "trivial" means `Nonempty (Path3 ω (eqPath2 h))`.
+`Hom.path2_eqPath2`: strict maps preserve it.
+
+`K(A, 2)` with a constant composition choice:
+- `KA2c A c`: `KA2Kan A` with the inner `2`-horn filler replaced by the triangle of label `c`.
+  `withInnerFill_eq_self`, **`KA2Kan_eq_KA2c`**: the classically chosen `KA2Kan A` is
+  `KA2c A (classicalChoice A)`, i.e. every filler choice for `Λ[2, 1]` in `K(A, 2)` is a constant
+  (edges are unique, so there is one inner horn). `c = 0` is the normalized choice.
+  `KA2E A c := extensionalOfUnique (KA2c A c)`.
+- Forced labels: `val_compTriangle` (`c`), `val_trianglePath2`, `val_symmPath2`,
+  `val_transPath2`, `val_whiskerLeftPath2`, `val_fill_face1/2`; `nonempty_path3_iff`,
+  `path3OfVal`, `mkPath2`, `trivial_iff`.
+- Archived interpretation: `val_ofEq` (`0`), `val_ofTheoryEqTrans` (`-c`),
+  **`val_reductionSeq_in_eq`** (`-(p.length • c)`), **`val_diamond`**
+  (`(concat p₂ q₂).length • c - (concat p₁ q₁).length • c`), `diamond_trivial_iff`,
+  `reductionSeq_in_eq_trivial_iff`. `Diamond.cell_trivial` (balanced: trivial for all `A`, `c`),
+  `Unbalanced.cellI_trivial_iff`, `Unbalanced.cellK_trivial_iff` (trivial iff `c = 0`).
+
+Disjoint unions (any family `K : D → NKan`):
+- `sigmaSSet`, **`sigmaKan`**: simplices are pairs; horns are filled in their component
+  (`hornComp_facet`: all facets of a horn share the component, by the horn compatibility for
+  `n ≥ 1` and trivially for the `1`-horns). `sigmaKan_fill_spec`, **`sigmaKan_oneHorn`**.
+- `ι d`: strict inclusion (preserves the chosen fillers). `path2_of_iota` (comparison cells
+  between included paths come from the fibre), **`nonempty_path3_iota_iff`** (`Path3` reflected).
+  `vertexEquiv` (one vertex per component: vertices are `D`).
+
+Over the βη term model `TM`, for any family `A : TM → Type` of additive commutative groups and
+any constant choices `c`:
+- `TKan A c := sigmaKan (fun d => KA2c (A d) (c d))`. `tVertexEquiv : (TKan A c).Obj ≃ TM`.
+- `termVertex M`: the vertex of `termModel.den M generic`. **`vertexEquiv_termVertex`** (it is
+  `[M]`), **`termVertex_eq_iff`** (`↔ M =βη N`), `vertexEquiv_den` (any valuation).
+- `listPath`, `listPath_source`, `listPath_target`, `listPath_simplex`: an actual list included
+  from the fibre over `[M]`, with endpoints the term vertices of `M` and `N`.
+- `diamond_trivial_iff_total`, `unbalancedI_total_iff`, `unbalancedK_total_iff`,
+  `diamond_total_trivial`; `termVertex_M_I`, `termVertex_M_K`, `termVertex_I_ne_K`.
+- `IK`: `A = ZMod 0 = ℤ` over `[I]` (`IK.eI : A [I] ≃+* ℤ`), `ZMod 1` (zero) elsewhere
+  (`IK.subsingleton_K`, using `I_not_conv_K`). With the constant choice `1`:
+  **`IK.not_trivial_I`** (the unbalanced diamond over `[I]` is not trivial in the total space),
+  **`IK.trivial_K`** (over `[K]` it is). With the normalized choice `0`:
+  `IK.trivial_I_normalized`. `IK.label_surj_I`, `IK.path3_I_iff` (labels in the `[I]` fibre are
+  the integers), `IK.path3_K`, `IK.path3_K_total` (all parallel `2`-cells joined in the `[K]`
+  fibre), `IK.not_path3_I_total`.
+- Tests: section `LambdaKanBridge` of `Tests.lean` (`ℤ`, `ZMod 2`, a concrete `1`-horn of
+  `TKan`). Audit: 147 new lines in `Audit.lean` (at most `propext`, `Classical.choice`,
+  `Quot.sound`).
+
+Scope of section 16:
+- The bridge to the term model is at the vertex level only: `TKan A c` is not a λ-model and no
+  higher simplex of it is claimed to interpret a term or a reduction. The archived interpreter
+  needs an `ExtensionalKanComplex`, which has one object; reduction lists are therefore
+  interpreted in a single fibre and included.
+- Because the archived interpreter sends every generating step to a degenerate edge, the only
+  invariant of an actual list that survives in a `K(A, 2)` fibre is its length (times `c`). Two
+  lists of equal length, such as the two routes of the balanced diamond, are never separated
+  (`val_reductionSeq_in_eq`).
+- Only the inner `2`-horn filler is prescribed. `KA2Kan_eq_KA2c` identifies the classical choice
+  with a constant, but `classicalChoice A` itself is not computed.
+- Not done (fallback item of the brief): unitor/gauge laws of the product `N(G) × K(A, 2)` under
+  `b ↦ b + δc` and a canonical pentagon `Path3`.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
