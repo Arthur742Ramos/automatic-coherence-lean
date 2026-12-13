@@ -717,6 +717,137 @@ example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) (c : GaugeCo
 
 end GNerveGauge
 
+section LambdaRouteWeights
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.HigherTerms NaturalCoherence.LambdaKan
+
+/-- The two routes of the balanced diamond: same endpoints, same length `2`, and their
+interpretations by redex positions in `⊔_{TM} N(F₂) × K(ℤ, 2)` are not joined by any `2`-cell. -/
+example :
+    Diamond.route₁.length = Diamond.route₂.length ∧
+      IsEmpty ((WKan (fun _ _ : FreeGroup Bool => (0 : ℤ))).Path2
+        (routePath _ redexWeight Diamond.route₁) (routePath _ redexWeight Diamond.route₂)) :=
+  ⟨rfl, Diamond.not_path2 _⟩
+
+/-- For any group, coefficients, labels and weights: the interpretation is multiplicative and
+`2`-cells exist exactly between lists of equal weight. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A) (w : Term → Term → G)
+    {M N P : Term} (p : ReductionSeq M N) (q : ReductionSeq N P) (p' : ReductionSeq M N) :
+    fibrePath b w (ReductionSeq.concat p q) =
+        (GAKan b).compPath (fibrePath b w p) (fibrePath b w q) ∧
+      (Nonempty ((WKan b).Path2 (routePath b w p) (routePath b w p')) ↔
+        routeWeight w p = routeWeight w p') :=
+  ⟨fibrePath_concat b w p q, nonempty_path2_routePath_iff b w p p'⟩
+
+/-- The length weight is the archived length invariant. -/
+example : routeWeight lengthWeight Diamond.route₁ = Multiplicative.ofAdd 2 :=
+  routeWeight_lengthWeight Diamond.route₁
+
+/-- The classical composition constant is `0` for the trivial group. -/
+example : classicalChoice (ZMod 1) = 0 := classicalChoice_eq_zero_of_subsingleton _
+
+end LambdaRouteWeights
+
+section FaithfulWhisker
+
+open HigherLambdaModel.Lambda ExtensionalKan CategoryTheory Bicategory
+
+/-- Faithful left and right whiskering for an arbitrary Kan complex with native recipes. -/
+example (K : KanComplex) {a b c : K.Obj} (r : K.PathSpace a b) {p q : K.PathSpace b c}
+    (α β : K.Path2 p q) :
+    Nonempty (K.Path3 (K.whiskerLeftPath2 r α) (K.whiskerLeftPath2 r β)) ↔
+      Nonempty (K.Path3 α β) :=
+  nonempty_path3_whiskerLeft_iff K r α β
+
+/-- In `N(G) × K(A, 2)` with a nontrivial labelling, whiskering still reflects `3`-cells. -/
+example (G A : Type) [Group G] [AddCommGroup A] (b : G → G → A)
+    {x y z : (GAKan b).Obj} (r : (GAKan b).PathSpace y z) {p q : (GAKan b).PathSpace x y}
+    (α β : (GAKan b).Path2 p q)
+    (h : Nonempty ((GAKan b).Path3 ((GAKan b).whiskerRightPath2 α r)
+      ((GAKan b).whiskerRightPath2 β r))) :
+    Nonempty ((GAKan b).Path3 α β) :=
+  (nonempty_path3_whiskerRight_iff (GAKan b) r α β).1 h
+
+/-- Track comparison: a common left whiskering and a common continuation cancel. -/
+example (K : KanComplex) {a b c : K.Obj} (r : K.PathSpace a b) {p q : K.PathSpace b c}
+    (α β : K.Path2 p q) :
+    Nonempty (K.Path3 (K.transPath2 (K.whiskerLeftPath2 r α) (K.reflPath2 _))
+      (K.transPath2 (K.whiskerLeftPath2 r β) (K.reflPath2 _))) →
+      Nonempty (K.Path3 α β) :=
+  nonempty_path3_of_whiskerLeft_trans K r α β _
+
+/-- The generic bicategory statement: any bicategory and any left-invertible `1`-morphism. -/
+example {B : Type*} [Bicategory B] {a b c : B} (f : a ⟶ b) (g : b ⟶ a) (e : g ≫ f ≅ 𝟙 b)
+    {p q : b ⟶ c} (θ θ' : p ⟶ q) (h : f ◁ θ = f ◁ θ') : θ = θ' :=
+  Bicategory.whiskerLeft_injective_of_iso f g e h
+
+end FaithfulWhisker
+
+section BareOrdinary
+
+open CategoryTheory Simplicial SSet
+
+/-- Over bare Kan complexes, the inner `2`-horn still has no ordinarily natural filler, and
+`Λ[1, 0]` has one. -/
+example : ¬ ∃ ω : BareOrdNatOp (Λ[2, 1] : SSet.{0}) Δ[2],
+    ∀ (X : SSet.{0}) [KanComplex X] (x : (Λ[2, 1] : SSet.{0}) ⟶ X), Λ[2, 1].ι ≫ ω.op X x = x :=
+  fun h => absurd ((BareOrdNatOp.exists_hornFiller_iff_eq_zero 1 1).1 h) (by decide)
+
+example : ∃ ω : BareOrdNatOp (Λ[1, 0] : SSet.{0}) Δ[1],
+    ∀ (X : SSet.{0}) [KanComplex X] (x : (Λ[1, 0] : SSet.{0}) ⟶ X), Λ[1, 0].ι ≫ ω.op X x = x :=
+  (BareOrdNatOp.exists_hornFiller_iff_eq_zero 0 0).2 rfl
+
+/-- The identity of the input is the operation corresponding to `𝟙 A`. -/
+example (A : SSet.{0}) (X : SSet.{0}) [KanComplex X] (x : A ⟶ X) :
+    ((BareOrdNatOp.equiv A A).symm (𝟙 A)).op X x = x := by
+  rw [BareOrdNatOp.equiv_symm_apply, CategoryTheory.Category.id_comp]
+
+end BareOrdinary
+
+section CircleGroup
+
+open CategoryTheory Simplicial SSet NaturalCoherence.Cover
+
+/-- In `BZ`, the winding number of a composite of loop classes is the sum. -/
+example (x : BZ.{0} _⦋0⦌) (a b : HomotopyClasses BZ.{0} 1 x) :
+    windClass (𝟙 BZ.{0}) (mulClass (𝟙 BZ.{0}) (windClass_bijective_BZ x).1 a b) =
+      windClass (𝟙 BZ.{0}) a + windClass (𝟙 BZ.{0}) b :=
+  windClass_mulClass _ _ a b
+
+/-- The group law on `π₁` of the free circle is the composition of loops, and the winding
+number is a group isomorphism onto `ℤ`. -/
+example (x : (free circle.{0}).X _⦋0⦌) (a b : HomotopyClasses (free circle.{0}).X 1 x) :
+    (π₁Group circleCoc.{0} (windClass_bijective_circle x)).mul a b =
+        mulClass circleCoc.{0} (windClass_bijective_circle x).1 a b ∧
+      windMulEquiv_circle x a = Multiplicative.ofAdd (windClass circleCoc.{0} a) :=
+  ⟨π₁Group_mul _ _ a b, rfl⟩
+
+/-- Any `2`-simplex composing two loops gives the same class. -/
+example (x : BZ.{0} _⦋0⦌) {f g fg : BZ.{0}.PtSimplex 1 x} (h : PtSimplex.MulStruct f g fg 0) :
+    mulClass (𝟙 BZ.{0}) (windClass_bijective_BZ x).1 (HomotopyClasses.mk f)
+      (HomotopyClasses.mk g) = HomotopyClasses.mk fg :=
+  mulClass_mk _ _ h
+
+end CircleGroup
+
+section SpineMono
+
+open CategoryTheory Simplicial SSet NaturalCoherence.Shape
+
+/-- The spine of `Δ[4]` embeds in `Δ[4]`. -/
+example : Mono Spine.toStdSimplex := Spine.toStdSimplex_mono
+
+/-- Two maps into the spine agreeing after the inclusion agree. -/
+example {W : SSet.{0}} (g h : W ⟶ Spine) (e : g ≫ Spine.toStdSimplex = h ≫ Spine.toStdSimplex) :
+    g = h :=
+  (cancel_mono _).1 e
+
+/-- The retraction used for the last edge. -/
+example : SSet.yonedaEquiv.symm (stdSimplex.edge 4 3 4 (by decide)) ≫ Spine.retr 3 = 𝟙 _ :=
+  Spine.edge_retr₃
+
+end SpineMono
+
 /-! ### Homotopy diagonal theorem, based subcomplex, geometric examples -/
 
 namespace HomotopyDiagonalTests
@@ -896,6 +1027,17 @@ elab "#uses " d:ident n:ident : command => do
 #guard_msgs in
 #uses HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.pentagonClass
   HigherLambdaModel.Lambda.ExtensionalKan.KanComplex.pentagonWitness_native
+
+-- The Appendix A faithfulness lemma and section 22's `whiskerLeft_injective_of_iso` are
+-- interderivable (same hypotheses, same conclusion).
+open CategoryTheory.Bicategory in
+example {B : Type*} [Bicategory B] {a b c : B} (f : a ⟶ b) (g : b ⟶ a) (e₀ : g ≫ f ≅ 𝟙 b)
+    {h k : b ⟶ c} {η θ : h ⟶ k} (e : f ◁ η = f ◁ θ) : η = θ :=
+  Bicategory.whiskerLeft_injective_of_iso f g e₀ e
+open CategoryTheory.Bicategory in
+example {B : Type*} [Bicategory B] {a b c : B} (f : a ⟶ b) (g : b ⟶ a) (e₀ : g ≫ f ≅ 𝟙 b)
+    {h k : b ⟶ c} : Function.Injective (fun θ : h ⟶ k => f ◁ θ) :=
+  fun _ _ e => NaturalCoherence.AppendixA.whiskerLeft_injective_of_reversal f g e₀ e
 
 end AppendixATests
 

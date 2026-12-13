@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-20 and 22, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-26 and 28, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -306,7 +306,7 @@ Representing shapes (`RepresentingShapes.lean`). Everything is at universe `0`, 
   `Mixed.weaklyContractible`.
 - **`Shape.Spine`**: the `4`-edge spine, as an iterated edge gluing. `Spine.equiv`: maps out of it
   are four composable edges. `Spine.weaklyContractible`. `Spine.toStdSimplex`: the map to `Δ[4]`
-  with the edges `{0,1}, {1,2}, {2,3}, {3,4}`.
+  with the edges `{0,1}, {1,2}, {2,3}, {3,4}` (a monomorphism: section 26).
 - `ChosenKan.MixedData K` (native `α, η : Path2 β γ, δ`) and `ChosenKan.PentagonData K` (native
   composable `p, q, r, s`), with `ext` from the simplices.
   **`mixedEquiv : (Mixed ⟶ U K) ≃ MixedData K`**, **`spineEquiv : (Spine ⟶ U K) ≃
@@ -682,8 +682,16 @@ Scope of section 16:
   invariant of an actual list that survives in a `K(A, 2)` fibre is its length (times `c`). Two
   lists of equal length, such as the two routes of the balanced diamond, are never separated
   (`val_reductionSeq_in_eq`).
+  (Section 21 interprets lists as edges of `N(G) × K(A, 2)` fibres with step weights and
+  separates the two diamond routes.)
 - Only the inner `2`-horn filler is prescribed. `KA2Kan_eq_KA2c` identifies the classical choice
-  with a constant, but `classicalChoice A` itself is not computed.
+  with a constant, but `classicalChoice A` itself is not computed. It cannot be computed:
+  it is the label of the filler that `Classical.choice` returns from the set of all fillers of
+  the inner horn, and every label in `A` labels such a filler. Lean's axioms do not determine
+  which one it returns. For `A` with two or more elements, both `classicalChoice A = 0` and
+  `classicalChoice A ≠ 0` are consistent. That is a metatheorem; it is not provable inside
+  Lean. Only the trivial case is proved (`classicalChoice_eq_zero_of_subsingleton`, section 21).
+  Every result that matters is stated for an arbitrary constant `c` (`KA2c A c`).
 - (Done in section 20: unitor/gauge laws of the product `N(G) × K(A, 2)` under `b ↦ b + δc` and a
   canonical pentagon `Path3`.)
 
@@ -754,10 +762,9 @@ Not done in this section:
 - (Done in section 19: strict naturality of the downstream route
   `pentagonPath3OfBackComparisonReflPath3`, hence of `pentagonWitnessExplicit` and
   `frontSeedFS2Explicit`.) `pentagonTransportSecond_eq_output` is not stated.
-- Appendix A (transport of split durations and the defect cocycle, comparison of both back tracks
-  with faithful left whiskering) is not addressed. The manuscript is not in the repository and
-  the duration/cocycle material lives in the geometric-realization modules
-  (`EqualDuration*`, `NativeGeometricFillerTrees.lean`); no statement of it is formalized here.
+- Appendix A: faithful left (and right) whiskering is proved natively in section 22. The
+  split-duration transport, the normalized defect cocycle and the two back tracks are treated
+  geometrically in section 28; the gaps listed there remain.
 - The axiom lists in `FixedShellsAudit.lean` include `Classical.choice` for most declarations;
   it comes from proof automation, so the audit does not certify the absence of data-level choice.
   That `pentagonBackExplicit` contains none is checked only by its being a computable `def`.
@@ -858,7 +865,138 @@ Not done in this section:
   and the unitor labels are gauge invariant rather than removable.
 - `π₁`, `π₂` of the carrier of `GAKan b` are still not computed.
 
-### 21. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
+### 21. Reduction lists as edges over the term model; the classical constant (`LambdaRouteWeights.lean`)
+
+For an arbitrary group `G`, coefficients `A`, composition labels `b` and **step weight**
+`w : Term → Term → G` (steps are propositions, so a weight can only depend on the endpoints):
+
+- `routeWeight w p`: the product of the step weights along an actual list, with inverse steps
+  inverted. `routeWeight_concat`: it is multiplicative.
+- `fibrePath b w p`: the edge of `GAKan b` (`N(G) × K(A, 2)`) carrying `routeWeight w p`.
+  `fibrePath_refl` (the reflexive path), **`fibrePath_concat`** (concatenation is the chosen
+  composite `compPath`).
+- `WKan b = ⊔_{d ∈ TM} GAKan b` (`sigmaKan`), `wVertexEquiv : (WKan b).Obj ≃ TM` (vertices are
+  the βη classes). `routePath b w p`: the fibre path included over `[M]`, with `wVertex_eq`
+  (`[N] = [M]`).
+- **`nonempty_path2_routePath_iff`**: two interpreted lists with the same endpoints are joined by
+  a `2`-cell of the total space iff their weights are equal.
+- `lengthWeight` (every step `1 ∈ ℤ`), `routeWeight_lengthWeight`: the signed length. This is the
+  archived length invariant, and with it the two diamond routes are joined
+  (`Diamond.path2_lengthWeight`).
+- `redexWeight`: the word, in the free group on `Bool`, of the outermost position where the
+  endpoints differ (`diffPos`). **`Diamond.routeWeight_ne`**: the two routes of the balanced
+  diamond (same endpoints, same length `2`) have weights `L·R ≠ R·L`. **`Diamond.not_path2`**:
+  their interpretations are parallel paths with no `2`-cell between them.
+- `classicalChoice_eq_zero_of_subsingleton`, `KA2c_compSimplex_val` (each constant `c` is the
+  composition label of `KA2c A c`).
+- Tests: section `LambdaRouteWeights` of `Tests.lean`. Audit: appended to
+  `FixedShellsAudit.lean` (31 declarations).
+
+Scope: this interprets reduction lists, not terms, and `WKan b` is not a λ-model. The
+interpretation does not respect the archived `Homotopy2` cells: `Diamond.not_path2` says the image
+of `Diamond.cell` would be a `2`-cell that does not exist. A weight that is constant on diamonds
+(e.g. `lengthWeight`) is compatible with the diamond cell, but it cannot separate the two routes.
+So "same-length routes differ" and "diamond cells are interpreted" exclude each other in this
+construction. As explained in section 16, `classicalChoice A` cannot be computed for nontrivial
+`A`.
+
+### 22. Faithful whiskering in the native bigroupoid (`FaithfulWhisker.lean`)
+
+Part of Appendix A. The repository's `K.nativeBicategory` (`AutomaticCoherence/NativeBigroupoid.lean`)
+has the native paths as `1`-morphisms and `Path3` classes of native `Path2`s as `2`-morphisms.
+
+- `Bicategory.whiskerLeft_injective_of_iso`: in any Mathlib bicategory, if `g ≫ f ≅ 𝟙 b`, then
+  `f ◁ -` is injective on `2`-morphisms `p ⟶ q`. `Bicategory.whiskerRight_injective_of_iso`: if
+  `h ≫ h' ≅ 𝟙 b`, then `- ▷ h` is injective. Only `comp_whiskerLeft` / `whiskerRight_comp`,
+  `whisker_exchange` and the unitors are used.
+- `VerticalClasses.whiskerLeft_injective`, `VerticalClasses.whiskerRight_injective`: native
+  whiskering by any path `r` is injective on classes (the left inverse is `invPath r` with
+  `leftInversePath2 r`, the right inverse `invPath r` with `rightInversePath2 r`).
+- **`nonempty_path3_whiskerLeft_iff`**, `nonempty_path3_whiskerRight_iff`:
+  `Nonempty (Path3 (r ◁ α) (r ◁ β)) ↔ Nonempty (Path3 α β)`, for every Kan complex and its native
+  recipes.
+- `nonempty_path3_of_whiskerLeft_trans`: if `(r ◁ α) · γ` and `(r ◁ β) · γ` are joined by a
+  `3`-cell, so are `α` and `β` (cancel `γ` in the local groupoid, then the whiskering).
+- Tests: section `FaithfulWhisker` of `Tests.lean` (including `GAKan b` with arbitrary labels).
+  Audit: appended to `FixedShellsAudit.lean` (7 declarations).
+
+Not done: the rest of Appendix A. The manuscript is not in the repository, so the two back
+tracks it compares, the split-duration transport and the defect cocycle cannot be stated
+faithfully here. The repository's existing duration and cocycle results
+(`EqualDurationContextSplit.lean`: `splitWarp`, `split_dyadic_clock`, `node_reference_class`;
+`NativeGeometricFillerTrees.lean`: `kappa`, `kappa_transport`, `kappa_cocycle`) are about the
+geometric realization; they were not checked against the manuscript's Appendix A and are not
+restated natively.
+
+### 23. Strict naturality of the coinverse and inverse recipes (`CoinverseNaturality.lean`)
+
+For every `F : NKan.Hom K L` (a simplicial map preserving the chosen fillers) and arbitrary image
+data `p'` with `p'.simplex = F.map 1 p.simplex` and matching endpoints:
+
+- `coinvSimplex_map`, `coinvPath_map` (the `Λ²₂` inverse), `leftInverseTriangleCandidate_map`,
+  `leftInverseCandidatePath2_map`.
+- **`coinvToInvPath2_map`**: the comparison `coinv p ⇒ inv p` (unitors, whiskerings, associator,
+  vertical composites). **`leftInversePath2_map`**: the left contraction `inv p · p ⇒ refl b`,
+  which is the counit used by `K.nativePathEquivalence` and by section 22.
+- `*_mapPath`: the same with image data `F.path p` (also for `invPath` and `rightInversePath2`,
+  whose map lemmas were already in `Recipes.lean`).
+- `map_tac` is extended with the unitor lemmas of `UnitalStructural.lean` and the inverse and
+  coinverse lemmas.
+- Tests: end of `FixedShellsTests.lean` (including the map induced by a morphism of chosen Kan
+  complexes). Audit: appended to `FixedShellsAudit.lean` (12 declarations).
+
+### 24. Ordinary naturality over bare Kan complexes (`BareOrdinary.lean`)
+
+- `BareOrdNatOp A S`: for every `X : SSet` with Mathlib's `[KanComplex X]` (no chosen fillers),
+  a map `(A ⟶ X) → (S ⟶ X)` natural for every simplicial map between Kan complexes.
+- `BareOrdNatOp.equivOrd : BareOrdNatOp A S ≃ OrdNatOp A S` (restriction along `K ↦ K.X`, and
+  extension through `ChosenKan.ofKanComplex`; an ordinarily natural operation does not see the
+  filler choice, by naturality along `𝟙`).
+- `BareOrdNatOp.exists_factor`, **`BareOrdNatOp.equiv : BareOrdNatOp A S ≃ (S ⟶ A)`**,
+  `equiv_symm_apply`.
+- **`BareOrdNatOp.exists_hornFiller_iff_eq_zero`**: `Λ[n + 1, i]` has a filler natural for all
+  maps of bare Kan complexes iff `n = 0`.
+- Tests: section `BareOrdinary` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
+  (9 declarations).
+
+### 25. Composition of loops; the winding number as a group isomorphism (`CircleGroup.lean`)
+
+- Composition of loops uses Mathlib's `PtSimplex.MulStruct f g fg 0` (a `2`-simplex with
+  `d₂ = f`, `d₀ = g`, `d₁ = fg`); `MulStruct.nonempty` gives one in any Kan complex.
+- `Cover.wind_mul`: for any cocycle `φ : B ⟶ BZ`, `wind fg = wind f + wind g` along such a
+  `2`-simplex. `wind_const`, `windClass_one`: the constant loop has winding number `0`.
+- For `B` Kan with `windClass φ` injective at `x`: `Cover.mulClass` (class of a composite of
+  representatives), **`mulClass_mk`** (any `MulStruct` composite gives that class, so the
+  composite is well defined), **`windClass_mulClass`** (`windClass (a * b) = windClass a +
+  windClass b`).
+- For `windClass φ` bijective at `x`: `Cover.π₁Group` (transported from `Multiplicative ℤ`),
+  with `π₁Group_mul` (its multiplication is `mulClass`) and `π₁Group_one` (its unit is the
+  constant loop). **`Cover.windMulEquiv`**: the winding number as a `MulEquiv` onto
+  `Multiplicative ℤ`.
+- **`windMulEquiv_circle`**, **`windMulEquiv_BZ`**: `π₁(U F circle, x) ≅ ℤ` and `π₁(BZ, *) ≅ ℤ`
+  as groups, at every vertex. `windClass_circle_mulStruct`.
+- Tests: section `CircleGroup` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
+  (16 declarations).
+
+Scope: well-definedness of `mulClass` uses injectivity of the winding number, so it is proved
+for these spaces, not for an arbitrary Kan complex. The group is defined by transport along the
+winding number, and `π₁Group_mul` / `π₁Group_one` are the statements that its operations are the
+loop operations.
+
+### 26. The spine embeds in `Δ[4]` (`SpineMono.lean`)
+
+- `glueEdge.desc_mono`: a map out of `glueEdge v 1` is a monomorphism if its restriction to the
+  old part is one and some `r : Z ⟶ Δ[1]` retracts the new edge and collapses the old part to the
+  vertex `0`. The gluing square is checked to be a pullback degreewise (`Types.isPullback_iff`),
+  and Mathlib's adhesive lemma `IsPushout.desc_mono_of_isPullback` concludes.
+  `glueEdge.desc_comp_eq`: the collapsing condition passes to a glued edge.
+- `Spine.retr k : Δ[4] ⟶ Δ[1]` (`{0, …, k} ↦ 0`, the rest `↦ 1`); `edge_retr₀ … edge_retr₃`.
+- **`Spine.toStdSimplex_mono`**: the spine embeds in `Δ[4]`. `Spine.isoRange`: `Spine` is
+  isomorphic to `Subcomplex.range Spine.toStdSimplex` (`isoRange_hom_ι`).
+- Tests: section `SpineMono` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
+  (10 declarations). The finite checks use the kernel `decide`, not `native_decide`.
+
+### 27. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
 
 Homotopy analogue of `FullRetract.unique` (section 15), stated with Mathlib's mapping complex
 `X^X = (ihom X).obj X` (cartesian closed `SSet`), not with object-level functions.
@@ -930,11 +1068,18 @@ Not done here, and why:
 - The geometric fixed pentagon shells (sections 17–20, merged from another branch) are not used
   here.
 
-### 22. Appendix A track calculation: the inner-right front face is the identity (`AppendixATracks.lean`)
+### 28. Appendix A track calculation: the inner-right front face is the identity (`AppendixATracks.lean`)
 
 Integration note: this branch merges the topological branch `claude/semantic-lambda-tranche`
-(`15bd95a`, section 21 above, originally numbered 17 there) into `main` (`851c40f`, sections
-17-20). Both sides of the conflicting imports and tests were kept.
+(`15bd95a`, section 27 above, originally numbered 17 there) into `main` (`851c40f`, sections
+17-20). Both sides of the conflicting imports and tests were kept. A second merge brought in
+`main` at `769d71b` (sections 21-26: route weights, faithful whiskering, coinverse recipes, bare
+ordinary naturality, loop composition, spine embedding); this branch's own sections were
+renumbered from 21-22 to 27-28, and both suites were again kept. The generic bicategory lemma
+`whiskerLeft_injective_of_reversal` below has the same statement as section 22's
+`Bicategory.whiskerLeft_injective_of_iso`; it keeps its own proof so that
+`AppendixATracks.lean` still does not import `FixedPentagon.lean` (which `FaithfulWhisker.lean`
+imports), and `Tests.lean` derives each from the other.
 
 The target is `J := KanComplex.pentagonInnerRightFrontPath2 p q r s`, the front face of the
 `Horn[2,0]` filler `pentagonInnerRightReflCandidateTetrahedron` whose other faces are
@@ -999,18 +1144,20 @@ Honest gaps:
   with topological homotopy groups. That needs the comparison between the combinatorial
   homotopy groups of a Kan complex and those of its geometric realization (Milnor's theorem). It
   is not in Mathlib at this pin, and it is theorem-sized well beyond this tranche.
-- **Group structure.** `HomotopyClasses` is only a set (sections 12–13 use Mathlib's topological
-  `π_ 2`, which is a group, not `HomotopyClasses`; section 13 computes it as a group for `KZ2`). The winding number identifies `π₁` of the
-  circle and of `BZ` with `ℤ` as sets. Composition of loops is not formalized, so this is not a
-  group isomorphism. Mathlib at this pin has `PtSimplex.MulStruct` but no group law. Abelianness
-  for `n ≥ 2` and the action of `π₁` are also absent.
+- **Group structure.** For the free circle and `BZ`, `π₁` is now a group under composition of
+  loops and the winding number is a group isomorphism with `ℤ` (section 25). Not done: a group
+  structure on `HomotopyClasses X n x` for a general Kan complex (Mathlib at this pin has
+  `PtSimplex.MulStruct` and associativity data but no group law), abelianness for `n ≥ 2`, and
+  the action of `π₁`. Sections 12–13 use Mathlib's topological `π_ 2`, which is a group.
 - **Fixed-recipe boundaries.** Two boundaries are treated: the mixed-whiskering normalized
   boundary and the inner-right pentagon front 3-cell. Preservation is proved for the recipes
-  listed in sections 7–8, and (section 19) for the full explicit pentagon witness. Other recipes
-  of the native interface (e.g. the coinverse recipes) follow the same pattern but are not done.
-- **Spine versus Mathlib's spine.** `Shape.Spine` is an iterated pushout. `Spine.toStdSimplex`
-  maps it to `Δ[4]` with the right edges, but it is not shown to be a monomorphism or to be
-  isomorphic to a spine subcomplex of `Δ[4]`. Nothing above depends on this.
+  listed in sections 7–8, (section 19) for the full explicit pentagon witness, and (section 23)
+  for the coinverse and inverse recipes. Recipes of the native interface that are not used by
+  these constructions (e.g. the interchange cells `interchangePrime*`) are not done.
+- **Spine versus Mathlib's spine.** `Spine.toStdSimplex` is a monomorphism and `Spine` is
+  isomorphic to its image (section 26). Not done: identifying that image with a named spine-type
+  subcomplex of `Δ[4]` (e.g. the union of the faces `stdSimplex.face {i, i+1}`). Nothing above
+  depends on this.
 - **Track criterion, general form.** The criterion is proved when the faces `d₀` and `d₁` are
   `2`-cells (`γ.toTriangle`, `β.toTriangle`), either against a reference tetrahedron
   (`nonempty_tetrahedron_iff_track`) or against the track read off from `d₀, d₂, d₃`
@@ -1024,12 +1171,11 @@ Honest gaps:
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
+- **Appendix A, remaining gap** (section 28): the left unitor's word compatibility and a
+  derivation of the ambient pentagon from the defect cocycle; the route yields `Nonempty` only.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
-- **Ordinary naturality over unstructured Kan complexes.** `OrdNatOp` ranges over chosen Kan
-  complexes with all simplicial maps. Since every Kan complex admits a filler choice
-  (`ChosenKan.ofKanComplex`), this is the natural reading, but no separate statement for bare
-  Kan complexes is given.
+- (Ordinary naturality over unstructured Kan complexes: done in section 24.)
 - The default targets and the Comparator selection are unchanged. `lake build NaturalCoherence`,
   the default `lake build`, the audit and the tests were rerun for this branch. `NaturalCoherence`
   imports `AutomaticCoherence.NativeMixedShells` and `AutomaticCoherence.NativePentagonShells`

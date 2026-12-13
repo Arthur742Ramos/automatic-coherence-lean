@@ -1,8 +1,13 @@
-import NaturalCoherence.GNerveGauge
+import NaturalCoherence.LambdaRouteWeights
+import NaturalCoherence.FaithfulWhisker
+import NaturalCoherence.CoinverseNaturality
+import NaturalCoherence.BareOrdinary
+import NaturalCoherence.CircleGroup
+import NaturalCoherence.SpineMono
 import NaturalCoherence.AppendixATracks
 
 /-!
-# Axiom audit for STATUS sections 17-20 and 22 (fixed shells, native pentagon, gauge, Appendix A)
+# Axiom audit for STATUS sections 17-26 and 28 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, Appendix A)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -782,7 +787,353 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 #guard_msgs in
 #print axioms NaturalCoherence.GAKan.gauge_canonicalPentagon
 
-/-! ### Section 22: Appendix A track calculation (`AppendixATracks.lean`) -/
+/-- info: 'NaturalCoherence.LambdaKan.classicalChoice_eq_zero_of_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.classicalChoice_eq_zero_of_subsingleton
+
+/-- info: 'NaturalCoherence.LambdaKan.KA2c_compSimplex_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.KA2c_compSimplex_val
+
+/-- info: 'NaturalCoherence.LambdaKan.routeWeight' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routeWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.routeWeight_concat' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routeWeight_concat
+
+/-- info: 'NaturalCoherence.LambdaKan.lengthWeight' depends on axioms: [Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.lengthWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.signedLength' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.signedLength
+
+/-- info: 'NaturalCoherence.LambdaKan.routeWeight_lengthWeight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routeWeight_lengthWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.gaVtx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.gaVtx
+
+/-- info: 'NaturalCoherence.LambdaKan.gaEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.gaEdge
+
+/-- info: 'NaturalCoherence.LambdaKan.gv_gaEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.gv_gaEdge
+
+/-- info: 'NaturalCoherence.LambdaKan.WKan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.WKan
+
+/-- info: 'NaturalCoherence.LambdaKan.wVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.wVertex
+
+/-- info: 'NaturalCoherence.LambdaKan.wVertexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.wVertexEquiv
+
+/-- info: 'NaturalCoherence.LambdaKan.wVertex_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.wVertex_eq
+
+/-- info: 'NaturalCoherence.LambdaKan.fibrePath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.fibrePath
+
+/-- info: 'NaturalCoherence.LambdaKan.fibrePath_refl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.fibrePath_refl
+
+/-- info: 'NaturalCoherence.LambdaKan.fibrePath_concat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.fibrePath_concat
+
+/-- info: 'NaturalCoherence.LambdaKan.routePath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.routePath
+
+/-- info: 'NaturalCoherence.LambdaKan.nonempty_path2_routePath_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.nonempty_path2_routePath_iff
+
+/-- info: 'NaturalCoherence.LambdaKan.diffPos' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.diffPos
+
+/-- info: 'NaturalCoherence.LambdaKan.posWord' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.posWord
+
+/-- info: 'NaturalCoherence.LambdaKan.redexWeight' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.redexWeight
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_s₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_s₁
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_t₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_t₁
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_s₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_s₂
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.redexWeight_t₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.redexWeight_t₂
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.routeWeight_route₁' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.routeWeight_route₁
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.routeWeight_route₂' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.routeWeight_route₂
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.routeWeight_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.routeWeight_ne
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.not_path2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.not_path2
+
+/-- info: 'NaturalCoherence.LambdaKan.Diamond.path2_lengthWeight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.LambdaKan.Diamond.path2_lengthWeight
+
+/-- info: 'CategoryTheory.Bicategory.whiskerLeft_injective_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CategoryTheory.Bicategory.whiskerLeft_injective_of_iso
+
+/-- info: 'CategoryTheory.Bicategory.whiskerRight_injective_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms CategoryTheory.Bicategory.whiskerRight_injective_of_iso
+
+/-- info: 'HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerLeft_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerLeft_injective
+
+/-- info: 'HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerRight_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms HigherLambdaModel.Lambda.ExtensionalKan.VerticalClasses.whiskerRight_injective
+
+/-- info: 'NaturalCoherence.nonempty_path3_whiskerLeft_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.nonempty_path3_whiskerLeft_iff
+
+/-- info: 'NaturalCoherence.nonempty_path3_whiskerRight_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.nonempty_path3_whiskerRight_iff
+
+/-- info: 'NaturalCoherence.nonempty_path3_of_whiskerLeft_trans' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.nonempty_path3_of_whiskerLeft_trans
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvSimplex_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvSimplex_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvPath_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvPath_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInverseTriangleCandidate_map' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInverseTriangleCandidate_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvToInvPath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvToInvPath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInversePath2_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInversePath2_map
+
+/-- info: 'NaturalCoherence.NKan.Hom.invPath_mapPath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.invPath_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvPath_mapPath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvPath_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.rightInversePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.rightInversePath2_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInverseCandidatePath2_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.coinvToInvPath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.coinvToInvPath2_mapPath
+
+/-- info: 'NaturalCoherence.NKan.Hom.leftInversePath2_mapPath' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NKan.Hom.leftInversePath2_mapPath
+
+/-- info: 'NaturalCoherence.BareOrdNatOp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.toOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.toOrd
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.ofOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.ofOrd
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.equivOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.equivOrd
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.ofHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.ofHom
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.exists_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.exists_factor
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.equiv
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.equiv_symm_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.equiv_symm_apply
+
+/-- info: 'NaturalCoherence.BareOrdNatOp.exists_hornFiller_iff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.BareOrdNatOp.exists_hornFiller_iff_eq_zero
+
+/-- info: 'NaturalCoherence.Cover.wind_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.wind_mul
+
+/-- info: 'NaturalCoherence.Cover.wind_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.wind_const
+
+/-- info: 'NaturalCoherence.Cover.windClass_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windClass_one
+
+/-- info: 'NaturalCoherence.Cover.comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.comp
+
+/-- info: 'NaturalCoherence.Cover.wind_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.wind_comp
+
+/-- info: 'NaturalCoherence.Cover.mulClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.mulClass
+
+/-- info: 'NaturalCoherence.Cover.mulClass_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.mulClass_mk
+
+/-- info: 'NaturalCoherence.Cover.windClass_mulClass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windClass_mulClass
+
+/-- info: 'NaturalCoherence.Cover.windEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windEquiv
+
+/-- info: 'NaturalCoherence.Cover.π₁Group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.π₁Group
+
+/-- info: 'NaturalCoherence.Cover.π₁Group_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.π₁Group_mul
+
+/-- info: 'NaturalCoherence.Cover.π₁Group_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.π₁Group_one
+
+/-- info: 'NaturalCoherence.Cover.windMulEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Cover.windMulEquiv
+
+/-- info: 'NaturalCoherence.windMulEquiv_circle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.windMulEquiv_circle
+
+/-- info: 'NaturalCoherence.windMulEquiv_BZ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.windMulEquiv_BZ
+
+/-- info: 'NaturalCoherence.windClass_circle_mulStruct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.windClass_circle_mulStruct
+
+/-- info: 'NaturalCoherence.Shape.glueEdge.desc_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.glueEdge.desc_mono
+
+/-- info: 'NaturalCoherence.Shape.glueEdge.desc_comp_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.glueEdge.desc_comp_eq
+
+/-- info: 'NaturalCoherence.Shape.Spine.retr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.retr
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₀
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₁
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₂
+
+/-- info: 'NaturalCoherence.Shape.Spine.edge_retr₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.edge_retr₃
+
+/-- info: 'NaturalCoherence.Shape.Spine.toStdSimplex_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.toStdSimplex_mono
+
+/-- info: 'NaturalCoherence.Shape.Spine.isoRange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.isoRange
+
+/-- info: 'NaturalCoherence.Shape.Spine.isoRange_hom_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Shape.Spine.isoRange_hom_ι
+
+/-! ### Section 28: Appendix A track calculation (`AppendixATracks.lean`) -/
 
 /-- info: 'NaturalCoherence.AppendixA.whiskerLeft_injective_of_reversal' depends on axioms: [propext,
  Classical.choice,

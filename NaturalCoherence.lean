@@ -32,6 +32,12 @@ import NaturalCoherence.FixedPentagon
 import NaturalCoherence.FixedShellsLast
 import NaturalCoherence.FixedPentagonNaturality
 import NaturalCoherence.GNerveGauge
+import NaturalCoherence.LambdaRouteWeights
+import NaturalCoherence.FaithfulWhisker
+import NaturalCoherence.CoinverseNaturality
+import NaturalCoherence.BareOrdinary
+import NaturalCoherence.CircleGroup
+import NaturalCoherence.SpineMono
 import NaturalCoherence.HomotopyDiagonal
 import NaturalCoherence.BasedSubcomplex
 import NaturalCoherence.GeometricExamples
