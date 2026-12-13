@@ -608,6 +608,112 @@ theorem exists_phase {L L' : C(D2, Sph 2)} (hL : IsFib b L) (hL' : IsFib b L')
       rw [h3, hγ, circAt_congr hL hx' hx (e20_mem _), circAt_congr hL' hx' hx (e20_mem _)]
       exact inv_mul_cancel_right _ _
 
+lemma mem_sph_phase (l : Circle) (v : Sph 2) : phase l (v : E 2) ∈ Sph 2 := by
+  rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_N4, N4_phase, Circle.normSq_coe, one_mul,
+    ← norm_eq_one_iff_N4]
+  exact mem_sphere_zero_iff_norm.1 v.2
+
+lemma mem_sph_suMul (v w : Sph 2) : suMul (v : E 2) w ∈ Sph 2 := by
+  rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_N4, N4_suMul,
+    N4_eq_one (mem_sphere_zero_iff_norm.1 v.2), N4_eq_one (mem_sphere_zero_iff_norm.1 w.2), one_mul]
+
+lemma mem_sph_suMulStar (v w : Sph 2) : suMulStar (v : E 2) w ∈ Sph 2 := by
+  rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_N4, N4_suMulStar,
+    N4_eq_one (mem_sphere_zero_iff_norm.1 v.2), N4_eq_one (mem_sphere_zero_iff_norm.1 w.2), one_mul]
+
+lemma hopfS_phase (l : Circle) (v : Sph 2) :
+    hopfS b ⟨phase l (v : E 2), mem_sph_phase l v⟩ = hopfS b v := by
+  apply Subtype.ext
+  simp only [coe_hopfS, hopf, hopfR_phase, Circle.normSq_coe, one_smul]
+
+lemma suMul_e4 (v : E 2) : suMul v e4 = v := by
+  rw [e4, suMul_fiber, show (⟨1, 0⟩ : ℂ) = 1 from rfl, phase_one]
+
+/-- **Injectivity, topological form.** Two pointed `2`-simplices of `Sing S²` of the same degree
+are homotopic relative to `∂Δ²`. Proof: correct the lift of `g` by the extended relative phase
+(`exists_phase`) so that it agrees with the lift `L_f` of `f` on `∂Δ²`; then
+`k = L_f⁻¹ · L_g' : Δ² → S³ = SU(2)` is `1` on `∂Δ²`, hence null-homotopic rel `∂Δ²`
+(`SphereApprox.nullHomotopyRel_of_finrank_lt`, as `dim Δ² = 2 < 3`); finally
+`H t = hopf (L_f · K t)` runs from `g` to `f` and is constant on `∂Δ²`. -/
+theorem homotopyRel_of_deg_eq {f g : Pt2 b} (h : deg f = deg g) :
+    Nonempty ((cont g.map).HomotopyRel (cont f.map) (boundarySet 2)) := by
+  have hLf := isFib_of_lift f (liftOf_spec f)
+  have hLg := isFib_of_lift g (liftOf_spec g)
+  have hang : angle (loopC b hLf) = angle (loopC b hLg) := by
+    rw [angle_eq_deg f (liftOf_spec f), angle_eq_deg g (liftOf_spec g), h]
+  obtain ⟨Ψ, hΨ⟩ := exists_phase b hLf hLg hang
+  set Lf := liftOf f
+  set Lg := liftOf g
+  have cu : Continuous fun x => ((Circle.exp (Ψ x) : Circle) : ℂ) := by fun_prop
+  let Lg' : C(D2, Sph 2) := ⟨fun x => ⟨phase (Circle.exp (Ψ x)) (Lg x : E 2), mem_sph_phase _ _⟩,
+    (continuous_phase.comp (cu.prodMk (continuous_subtype_val.comp Lg.continuous))).subtype_mk _⟩
+  have hbd : ∀ x ∈ boundarySet 2, Lg' x = Lf x := fun x hx => by
+    have e := congrArg (fun c : Circle => (c : ℂ)) (hΨ x hx)
+    simp only [Circle.coe_mul, coe_circAt] at e
+    have e0 := congrArg Complex.re e
+    have e1 := congrArg Complex.im e
+    simp only [Complex.mul_re, Complex.mul_im] at e0 e1
+    obtain ⟨g2, g3⟩ := (mem_fiber_iff b _).1 (hLg x hx)
+    obtain ⟨f2, f3⟩ := (mem_fiber_iff b _).1 (hLf x hx)
+    apply Subtype.ext
+    apply ext4 <;> simp only [Lg', ContinuousMap.coe_mk, phase, mk4_0, mk4_1, mk4_2, mk4_3, g2, g3,
+      f2, f3, mul_zero, sub_zero, add_zero]
+    · exact e0
+    · rw [← e1]
+  let k : C(D2, Sph 2) := ⟨fun x => ⟨suMulStar (Lf x : E 2) (Lg' x), mem_sph_suMulStar _ _⟩,
+    (continuous_suMulStar.comp ((continuous_subtype_val.comp Lf.continuous).prodMk
+      (continuous_subtype_val.comp Lg'.continuous))).subtype_mk _⟩
+  have hk : ∀ x ∈ boundarySet 2, k x = e4S := fun x hx => by
+    apply Subtype.ext
+    change suMulStar (Lf x : E 2) (Lg' x : E 2) = e4
+    rw [hbd x hx, suMulStar_self, N4_eq_one (mem_sphere_zero_iff_norm.1 (Lf x).2)]
+    rfl
+  obtain ⟨K⟩ := SphereApprox.nullHomotopyRel_of_finrank_lt (coords 1) (continuous_coords 1)
+    (coords_injective 1) (finrank_coords_lt (k := 1) (n := 2) (by norm_num)) k e4S _ hk
+  let M : C(I × D2, Sph 2) := ⟨fun p => ⟨suMul (Lf p.2 : E 2) (K p : E 2), mem_sph_suMul _ _⟩,
+    (continuous_suMul.comp ((continuous_subtype_val.comp (Lf.continuous.comp continuous_snd)).prodMk
+      (continuous_subtype_val.comp K.continuous))).subtype_mk _⟩
+  have hM0 : ∀ x, M (0, x) = Lg' x := fun x => by
+    apply Subtype.ext
+    change suMul (Lf x : E 2) (K (0, x) : E 2) = _
+    rw [K.apply_zero]
+    change suMul (Lf x : E 2) (suMulStar (Lf x : E 2) (Lg' x : E 2)) = _
+    rw [suMul_suMulStar, N4_eq_one (mem_sphere_zero_iff_norm.1 (Lf x).2), one_smul]
+  have hMbd : ∀ t, ∀ x ∈ boundarySet 2, M (t, x) = Lf x := fun t x hx => by
+    apply Subtype.ext
+    change suMul (Lf x : E 2) (K (t, x) : E 2) = _
+    rw [K.eq_fst t hx, hk x hx]
+    exact suMul_e4 _
+  have hM1 : ∀ x, M (1, x) = Lf x := fun x => by
+    apply Subtype.ext
+    change suMul (Lf x : E 2) (K (1, x) : E 2) = _
+    rw [K.apply_one]
+    exact suMul_e4 _
+  refine ⟨{ toFun := fun p => hopfS b (M p)
+            continuous_toFun := (hopfS b).continuous.comp M.continuous
+            map_zero_left := fun x => ?_
+            map_one_left := fun x => ?_
+            prop' := fun t x hx => ?_ }⟩
+  · change hopfS b (M (0, x)) = cont g.map x
+    rw [hM0]
+    exact (hopfS_phase _ _).trans (liftOf_spec g x)
+  · change hopfS b (M (1, x)) = cont f.map x
+    rw [hM1]
+    exact liftOf_spec f x
+  · change hopfS b (M (t, x)) = cont g.map x
+    rw [hMbd t x hx, liftOf_spec f x, cont_bd f hx, cont_bd g hx]
+
+theorem mk_eq_of_deg_eq {f g : Pt2 b} (h : deg f = deg g) :
+    HomotopyClasses.mk f = HomotopyClasses.mk g := by
+  obtain ⟨F⟩ := homotopyRel_of_deg_eq h
+  exact homotopyClasses_mk_eq_mk_iff.2 ⟨F.symm⟩
+
+theorem degClass_injective : Function.Injective (degClass b) := by
+  intro x y h
+  induction x using Quot.ind
+  induction y using Quot.ind
+  exact mk_eq_of_deg_eq h
+
 end SphereTwoPi
 
 end NaturalCoherence
