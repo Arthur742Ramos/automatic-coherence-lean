@@ -1408,6 +1408,7 @@ example (A : SSet.{0}) (n : ℕ) {T T' : KanComplex}
   evalClass_natural g hg x c _
 
 end NativeDecoratedFreeTests
+
 namespace ActualSphereTests
 
 open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops

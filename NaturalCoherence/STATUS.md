@@ -1521,10 +1521,11 @@ Scope and limits.
 - No group structure on `HomotopyClasses` is used or defined (see "What remains").
 - Tests: section `NativeDecoratedFreeTests` of `Tests.lean`. Axioms: section 33 of
   `FixedShellsAudit.lean` (53 declarations, `#guard_msgs`).
+
 ### 34. Actual spheres: quotient maps, relative homotopy comparison, exact `S²`/`S³` obstructions (`SingularRelHomotopy.lean`, `SphereQuotient.lean`, `ActualSpheres.lean`)
 
-Built on the integration head `9b0fde9` (sections 28-31) and merged here after #29 (section 32)
-and #30 (section 33), so it is numbered 34; it does not depend on either of them. All spaces are actual topological
+Built on the integration head `9b0fde9` (sections 28-31). Sections 32 (`DecoratedFree.lean`) and
+33 (`NativeDecoratedFree.lean`) come from the other branches; this section does not use them. All spaces are actual topological
 spaces: `Sⁿ⁺¹ = Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1`, with Mathlib's singular
 complex `TopCat.toSSet.obj Sⁿ⁺¹`. No `K(A, n)` or other algebraic model stands in for a sphere.
 
