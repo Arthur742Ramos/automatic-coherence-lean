@@ -245,7 +245,7 @@ lemma desc_comp (D : MixedData X) (f : X ⟶ Y) : desc D ≫ f = desc (D.map f) 
 noncomputable def equiv (X : SSet.{0}) : (shape ⟶ X) ≃ MixedData X where
   toFun f := univ.map f
   invFun := desc
-  left_inv f := hom_ext (univ_map_desc _)
+  left_inv _ := hom_ext (univ_map_desc _)
   right_inv := univ_map_desc
 
 /-! #### Native mixed data -/
@@ -544,7 +544,7 @@ lemma desc_comp (D : PathData X) (f : X ⟶ Y) : desc D ≫ f = desc (D.map f) :
 noncomputable def equiv (X : SSet.{0}) : (shape ⟶ X) ≃ PathData X where
   toFun f := univ.map f
   invFun := desc
-  left_inv f := hom_ext (univ_map_desc _)
+  left_inv _ := hom_ext (univ_map_desc _)
   right_inv := univ_map_desc
 
 /-! #### Native paths and the natural pentagon 3-cell -/
