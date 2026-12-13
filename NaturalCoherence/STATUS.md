@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29 and 30, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30 and 32, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1056,7 +1056,8 @@ Mathlib's iteration attaches a cell for every decorated horn at each step. The f
 with one cell per *new* decorated horn (as in `Free.lean`, but transfinite to `ω₁`, with
 "new at a limit stage" meaning "not factoring through any earlier stage") is not built, so the
 strict universal extension, the anodyne unit of the *free* object, functorial natural filling
-and the universal pointed-origin claim for native choices are not proved here.
+and the universal pointed-origin claim for native choices are not proved here. (The free
+object, its strict universal property and its anodyne unit are now built in section 32.)
 - Tests: section `Decorated` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`.
 
 ### 28. The homotopy diagonal theorem; based-vertex singular subcomplex; geometric singular examples (`HomotopyDiagonal.lean`, `BasedSubcomplex.lean`, `GeometricExamples.lean`)
@@ -1367,6 +1368,79 @@ Verification for this section: `lake build NaturalCoherence`, default `lake buil
 on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain
 (`leanprover/lean4:v4.35.0`) and the Mathlib pin are unchanged.
 
+### 32. The free decorated chosen Kan complex, transfinite of length `ω₁` (`DecoratedFree.lean`)
+
+Section 27 has the local decorated theory and an algebraic fibrant replacement. That
+replacement attaches a cell for every decorated horn at every stage, so it has no strict
+universal property. This section builds the **free** object: one cell for each decorated horn,
+and no filler equation imposed on a horn that already has a filler.
+
+Why limit stages need care. A countably decorated horn `dom n i ℕ ⟶ X_λ` at a limit stage `λ`
+may have each of its countably many simplices in some earlier stage without factoring through
+any single earlier stage. Such a horn is new at `λ`, but this cannot be read off from `X_λ`
+together with the image of one earlier stage. So the construction is iterated in the comma
+category `C = Comma (𝟭 Type) DHornF`. An object is a simplicial set `X` with a type `D` and a map
+`D → DHorn X`, where `DHorn X` is the type of decorated horns `⟨n, i, dom n i ℕ ⟶ X⟩` and `D`
+lists the horns that already have a filler. The successor (`Step.succ`) attaches one
+`(n+1)`-simplex along the ordinary horn part of each decorated horn of `X` that is not in the
+image of `D` (`Step.New`, a single pushout of a coproduct of horn inclusions), then records every
+decorated horn of `X` as filled. Mathlib's `SuccStruct.iterationFunctor` is applied with
+`J = (ℵ₁).ord.ToType` (instance `NoMaxOrder J`). Colimits in `C` are computed componentwise,
+so at limit stages the filled horns form the colimit of the earlier ones.
+
+- **Filled = from an earlier stage.** `mem_range_of_lt` and `exists_lt_of_mem_range` (by
+  `SuccOrder.limitRecOn`; the limit case uses `Types.jointly_surjective_of_isColimit` on the
+  first component): a decorated horn of stage `j` is filled iff it is the image of a decorated
+  horn of some stage `i < j`.
+- **Monomorphisms and anodyne unit.** `transfinite` presents `unit A` as a transfinite
+  composition of shape `J` of the step maps. Mathlib's `TransfiniteCompositionOfShape.mem_map`
+  and `mem_incl_app` then give `mono_Xs_map`, `mono_ιs` and `mono_unit`. **`anodyne_unit`**:
+  each step is a pushout of a coproduct of horn inclusions (`Step.anodyne_toNext`), and anodyne
+  extensions (a left lifting class) are closed under transfinite composition.
+- **Least stage.** `exists_stage` (from `exists_factor_dom_aleph_one`, i.e. `ℵ₁`-presentability
+  of the decorated domains), `least`, `least_le`, `atLeast`, and **`atLeast_new`**: the
+  factorization at the least stage is a new (unfilled) horn there.
+- **Chosen fillers.** `fillDom` / **`freeFill : DecoratedFill (obj A)`**: the chosen filler of a
+  decorated horn is the cell attached for it at the successor of its least stage
+  (`horn_fillDom`).
+- **Exactly one cell per decorated horn.** **`cellEquiv : (Σ j, NewAt A j) ≃ DHorn (obj A)`**
+  (a stage and a new horn there map to the image horn). Injectivity is `cell_unique`: two cells
+  for the same horn of `obj A` have the same stage and the same horn, using the monomorphisms
+  `ιs`. Also `fill_cell`: the chosen filler of the horn of a cell is that cell.
+- **Strict universal property.** For any `K : SSet.{0}` with `DK : DecoratedFill K` and
+  `x : A ⟶ K`: `lift` (built with `Functor.WellOrderInductionData` on `j ↦ (X_j ⟶ K)`, sending
+  each new cell to `DK.fill` of the image horn), `unit_lift`, **`lift_strict`**
+  (`DecoratedStrict`), **`hom_ext_of_strict`** / **`lift_unique`** (by `SuccOrder.limitRecOn`: a
+  strict map is forced on every cell by `cellObj_strict`), and
+  **`homEquiv : {f : obj A ⟶ K // DecoratedStrict f (freeFill A) DK} ≃ (A ⟶ K)`**.
+- Consequences: `kanComplex_obj`; `toReplacement` (the unique strict map to section 27's
+  replacement under `A`, `unit_toReplacement`, `toReplacement_strict`); the native reading
+  `nativeFree` / `nativeFreeUnit` (via `fillEquiv`, as for `nativeReplacement`).
+- **Test.** `free_fill_depends_on_extra`: there are `A`, an ordinary horn `Λ[1,0] ⟶ obj A` and
+  two families of extras with different chosen free fillers. The proof maps to
+  `indiscTwisted` (section 27's test) by the strict extension of the identity.
+
+Scope and limits.
+
+- Everything is in `SSet.{0}` with extras indexed by `ℕ`, as in section 27.
+- The construction is noncomputable. It uses `Classical.choice`: Mathlib's iteration chooses
+  its colimits, and the least stage and its factorization are chosen. The audit lists
+  `Classical.choice` for every declaration.
+- The strict universal property is stated for ordinary simplicial sets with decorated fillers
+  (`DecoratedStrict`). It is not proved in the native interface: for an arbitrary native Kan
+  complex `T`, native maps out of `nativeFree A` that preserve native fillers are not related to
+  maps `A ⟶ T.ordinary`. That would need a correspondence between native simplicial maps out
+  of `ordinaryNative X` and ordinary maps, which is not in the repository. `strict_iff`
+  (section 27) covers maps whose ordinary part is given.
+- Not done: functorial natural filling and the universal pointed-origin statements for native
+  choices, which would be built on this object. Functoriality of `obj` in `A` follows from
+  `homEquiv` but is not stated.
+- `cellEquiv` counts cells by their decorated horns. A separate statement that distinct cells
+  are distinct nondegenerate simplices of `obj A` is not proved. `free_fill_depends_on_extra`
+  gives one instance of distinctness.
+- Tests: section `DecoratedFreeTests` of `Tests.lean`. Axioms: section 32 of
+  `FixedShellsAudit.lean` (24 declarations, `#guard_msgs`).
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -1405,13 +1479,11 @@ on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. Th
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
-- **Free decorated chosen Kan complex.** Section 27 proves the local decorated theory, the
-  native strict data bridge, `ω₁` smallness and the `ℵ₁` small object argument. Not done: the
-  `ω₁`-transfinite free construction attaching exactly one cell per new decorated horn, its
-  strict universal property (unique extension preserving decorated choices), the anodyne unit of
-  that free object, and the natural-filling / fixed pointed-origin statements for native choices
-  that would follow from it. The existing `free`, `lift_unique`, `unit_anodyne` concern ordinary
-  horns only.
+- **Free decorated chosen Kan complex.** Built in section 32: the `ω₁`-transfinite free
+  construction attaching exactly one cell per new decorated horn, its strict universal property
+  for decorated fillers (`homEquiv`) and the anodyne, monic unit. Still open: the native form of
+  the universal property for arbitrary native Kan complexes, and the natural-filling and fixed
+  pointed-origin statements for native choices built on top of it.
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
   are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.
