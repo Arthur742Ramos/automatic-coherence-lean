@@ -388,4 +388,54 @@ example : @NKan.Hom.rightInverseTriangle_simplex_map = @NKan.Hom.rightInverseTri
 
 end Bridges
 
+/-! ### `K(ℤ, 2)`: unequal tracks and `π₂` of the carrier -/
+
+section KZ2
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.ExtensionalKan
+open scoped Topology
+
+/-- `KZ2` is a Kan complex (Mathlib sense). -/
+example : KanComplex KZ2.{0} := inferInstance
+
+/-- An explicit unequal pair of parallel `2`-tracks at the vertex of `KZ2Kan`. -/
+example : IsEmpty (KZ2Kan.Path3 (KZ2Kan.reflPath2 (KZ2Kan.reflPath KZ2Kan.vertex))
+    (KZ2Kan.mkPath2 _ _ 1)) :=
+  KZ2Kan.isEmpty_path3_reflPath2_one _
+
+/-- `Path3` existence is equality of the carried integers. -/
+example (p q : KZ2Kan.PathSpace KZ2Kan.vertex KZ2Kan.vertex) (m n : ℤ) :
+    Nonempty (KZ2Kan.Path3 (KZ2Kan.mkPath2 p q m) (KZ2Kan.mkPath2 p q n)) ↔ m = n := by
+  rw [KZ2Kan.nonempty_path3_iff, KZ2Kan.val_mkPath2, KZ2Kan.val_mkPath2]
+
+/-- Mathlib's `π_ 2` of the carrier is `ℤ`, as a group, and is nontrivial. -/
+noncomputable example : π_ 2 _ (KZ2Kan.toSimplicialSet.realizedVertex KZ2Kan.vertex) ≃*
+    Multiplicative ℤ :=
+  KZ2Kan.pi2MulEquivInt _
+
+example : Nontrivial (π_ 2 _ (KZ2Kan.toSimplicialSet.realizedVertex KZ2Kan.vertex)) :=
+  KZ2Kan.nontrivial_pi2 _
+
+/-- The `π₂`-difference of the unequal pair is `1 ∈ ℤ`, in particular not the identity. -/
+example : KZ2Kan.pi2EquivInt KZ2Kan.vertex
+    (KZ2Kan.trackDiffPi2
+      (VerticalClasses.ofPath2 KZ2Kan (KZ2Kan.mkPath2 (KZ2Kan.reflPath KZ2Kan.vertex) _ 1))
+      (VerticalClasses.ofPath2 KZ2Kan (KZ2Kan.reflPath2 (KZ2Kan.reflPath KZ2Kan.vertex)))) =
+    1 := by
+  rw [KZ2Kan.pi2EquivInt_trackDiffPi2, KZ2Kan.trackVal_ofPath2, KZ2Kan.trackVal_ofPath2,
+    KZ2Kan.val_mkPath2, KZ2Kan.val_reflPath2]
+  rfl
+
+/-- The negative decorated-route test of `EqualDurationUnitalDecoratedTests` holds
+unconditionally in `KZ2Kan`. -/
+example : IsEmpty (KZ2Kan.Path3
+    (EqualDuration.Unital.selectedDecorated
+      (EqualDuration.Unital.Tests.withLoop
+        (KZ2Kan.mkPath2 (KZ2Kan.reflPath KZ2Kan.vertex) (KZ2Kan.reflPath KZ2Kan.vertex) 1)))
+    (EqualDuration.Unital.selectedDecorated
+      (EqualDuration.Unital.Tests.withoutLoop (KZ2Kan.reflPath KZ2Kan.vertex)))) :=
+  EqualDuration.Unital.Tests.loop_no_path3 _ (KZ2Kan.classOf_realizedPath2_ne _ one_ne_zero)
+
+end KZ2
+
 end NaturalCoherence.Tests

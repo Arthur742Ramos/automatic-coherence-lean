@@ -283,8 +283,8 @@ Not done in section 9:
 - The `Path3`s given by `decorated_classification` are obtained by choice. Their strict naturality
   would need representing shapes and natural fillers (as for the mixed and pentagon boundaries in
   `Shapes.lean`) for every decorated boundary. This is not formalized.
-- The negative test is conditional on a loop with nontrivial track class. No concrete Kan complex
-  with a nontrivial realized `π₂` class is formalized here.
+- The negative test was conditional on a loop with nontrivial track class. It is now discharged
+  unconditionally in the explicit `K(ℤ, 2)` of section 13 (`KZ2Kan.loop_no_path3`).
 - The torsor/zero-detection bridge is now done in section 12.
 ### 10. Representing shapes, natural tetrahedra at arbitrary data, tracks (integrated from `claude/representing-shapes-tracks`)
 
@@ -430,9 +430,41 @@ Native part (`KanComplex`, carrier = the realization of `K`, base point = realiz
 - Tests: `NativeGeometricPi2TorsorTests.lean`. Axioms: `AuditNativeGeometricPi2Torsor.lean`
   (76 declarations, at most `propext`, `Classical.choice`, `Quot.sound`).
 
-Scope: the torsor is over `π₂` of the geometric realization. No concrete Kan complex with a
-nontrivial realized `π₂` class (and hence an explicit pair of unequal tracks) is formalized; the
-statement does not need one, but the negative direction of section 9 is still conditional.
+Scope: the torsor is over `π₂` of the geometric realization. Section 13 instantiates it at an
+explicit Kan complex with `π₂ ≅ ℤ`.
+
+### 13. An explicit `K(ℤ, 2)`: unequal tracks and `π₂` of the carrier (`KZ2.lean`, `KZ2Negative.lean`)
+
+- `Cocycle2.C k`: normalized integer `2`-cocycles on `Fin k` (vanishing whenever two arguments
+  coincide; cocycle identity on all quadruples). `KZ2`: the simplicial set
+  of these, functorial by precomposition. Vertices and edges are unique.
+- `kanComplex_KZ2` (Mathlib's `KanComplex`): horns in dimension `≤ 2` fill trivially; in dimension
+  `≥ 3`, `Cocycle2.glue` builds the filler as the coboundary of the cone cochain at the missing
+  vertex, read off from any face missing the relevant vertices (`indep`).
+- `KZ2Kan = (ChosenKan.ofKanComplex KZ2).toNKan`, a native Kan complex. Its filler function is
+  chosen by `Classical.choice`; no property of the chosen fillers is used except the horn
+  equations.
+- `nonempty_path3_iff`: `Path3 α β` exists iff `α` and `β` carry the same integer.
+  `trackValEquiv : VerticalClasses.Hom KZ2Kan p q ≃ ℤ`. `val_transPath2`: vertical composition
+  adds integers (cocycle identity on the chosen filler, whatever it is).
+- **Explicit unequal pair**: `isEmpty_path3_reflPath2_one` (`reflPath2 p` against the cell
+  carrying `1`), `ofPath2_reflPath2_ne_one`, `trackDiffPi2_ne_one` (nontrivial in Mathlib's
+  `π_ 2`).
+- **`pi2MulEquivInt a : π_ 2 |KZ2Kan| a ≃* Multiplicative ℤ`**, a group isomorphism. It is the
+  torsor of section 12 read through `trackValEquiv`: `trackSmul_compose` gives
+  `g • x = x ∘ (g • id)`, so the action is translation (`trackVal_smul`).
+  `pi2EquivInt_trackDiffPi2`: the `π₂`-difference is the difference of integers.
+  `nontrivial_pi2`.
+- `KZ2Negative.lean`: `classOf_realizedPath2_ne` discharges the hypothesis of
+  `EqualDuration.Unital.Tests.loop_no_path3` for the loop carrying `n ≠ 0`, so `loop_no_path3`
+  (section 9's negative decorated-route test) holds unconditionally; `decorated_loop_path3_iff`:
+  the decorated routes with the loop carrying `n` are joined iff `n = 0`.
+- Tests: section `KZ2` of `Tests.lean`. Axioms: the 70 new lines of `Audit.lean` (at most
+  `propext`, `Classical.choice`, `Quot.sound`).
+
+Scope: this is a model of `K(ℤ, 2)` in the sense that its native track classes and the `π₂` of
+its realization are computed. Its higher homotopy groups (`π_n`, `n ≥ 3`) and `π₁` of the
+realization are not computed.
 
 ## What remains
 
@@ -445,8 +477,8 @@ statement does not need one, but the negative direction of section 9 is still co
   with topological homotopy groups. That needs the comparison between the combinatorial
   homotopy groups of a Kan complex and those of its geometric realization (Milnor's theorem). It
   is not in Mathlib at this pin, and it is theorem-sized well beyond this tranche.
-- **Group structure.** `HomotopyClasses` is only a set (section 12 uses Mathlib's topological
-  `π_ 2`, which is a group, not `HomotopyClasses`). The winding number identifies `π₁` of the
+- **Group structure.** `HomotopyClasses` is only a set (sections 12–13 use Mathlib's topological
+  `π_ 2`, which is a group, not `HomotopyClasses`; section 13 computes it as a group for `KZ2`). The winding number identifies `π₁` of the
   circle and of `BZ` with `ℤ` as sets. Composition of loops is not formalized, so this is not a
   group isomorphism. Mathlib at this pin has `PtSimplex.MulStruct` but no group law. Abelianness
   for `n ≥ 2` and the action of `π₁` are also absent.

@@ -19,3 +19,5 @@ import NaturalCoherence.RepresentingShapes
 import NaturalCoherence.ShapeTetrahedra
 import NaturalCoherence.Tracks
 import NaturalCoherence.ShapeBridges
+import NaturalCoherence.KZ2
+import NaturalCoherence.KZ2Negative
