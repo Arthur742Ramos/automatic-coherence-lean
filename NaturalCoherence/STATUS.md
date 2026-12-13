@@ -1855,6 +1855,70 @@ checks) and `lake env lean NaturalCoherence/Audit.lean`. There are 76 new audit 
 depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, axiom or
 `native_decide`. The toolchain and Mathlib pin are unchanged.
 
+### 38. Toward Joyal's theorem for the core (`QuasiCoreKan.lean`)
+
+Built on `fe96857` (section 37, PR #39). Namespace `NaturalCoherence.QuasiCore`. Section 37 used
+`[KanComplex (core X)]` as an explicit hypothesis. This section proves its inner and
+low-dimensional parts for every quasicategory and reduces the rest to one named residual. It does
+**not** prove Joyal's theorem.
+
+**Unconditional, for every quasicategory `X`.**
+- `isInvEdge_iff_isIso`: `IsInvEdge e` (an `Edge.InvStruct`) iff the class of `e` is an
+  isomorphism in Mathlib's `HomotopyCategory₂ ((truncation 2).obj X)`.
+- Two-out-of-three: `isInvEdge_comp` (both factors invertible ⇒ composite),
+  `isInvEdge_right` (`f`, `h` ⇒ `g`), `isInvEdge_left` (`g`, `h` ⇒ `f`), for any
+  `Edge.CompStruct f g h`.
+- Special horns in dimension `2`: `exists_compStruct_of_left` (`Λ[2, 0]`, invertible `0 → 1`),
+  `exists_compStruct_of_right` (`Λ[2, 2]`, invertible `1 → 2`), `exists_compStruct_inner`.
+- `core_hornFilling_two`: the core fills `Λ[2, 0]`, `Λ[2, 1]`, `Λ[2, 2]`.
+  `core_lift_of_lift`: in dimension `≥ 3` a filler in `X` of a horn of the core lies in the core.
+  `hornFilling_one`: `Λ[1, i]` always extends.
+- **`quasicategory_core`**: the core of a quasicategory is a quasicategory.
+- **`kanComplex_core_iff`**: `KanComplex (core X) ↔ CoreOuterHornsFill X`. The residual asks that
+  every `Λ[n, 0]` and `Λ[n, n]`, `n ≥ 3`, with values in the core extend in `X`: Joyal's special
+  outer horns of dimension `≥ 3` (every edge of the core is invertible).
+- Components: `compSub x`/`Comp x` (simplices with all vertices in the `π₀`-class of `x`).
+  `kanComplex_comp` (components of a Kan complex are Kan), `comp_emptyOrContractibleMaps` (the
+  hypothesis passes to components), **`isContractibleKan_comp`** (under the hypothesis, each
+  component of a Kan complex is a contractible Kan complex).
+- `realization_isContractibleKan`: if `C` is a contractible Kan complex then so is `Sing |C|`.
+- Non-vacuous instance: `nerve_horn_extends` (horns of dimension `≥ 3` extend in the nerve of a
+  preorder), `nerve_coreOuterHornsFill`, `kanComplex_core_nerve`, `nerve_core_comp_contractible`
+  (any preorder, antisymmetric or not).
+
+**Under `EmptyOrContractibleMaps X` (the exact hypothesis of section 37).**
+- `homotopicL_of_maps`, `hoHom_eq_of_maps`: parallel edges are homotopic, so the homotopy category
+  is thin. `compStruct_of_maps`: every triangle bounds. `isInvEdge_iff_exists_reverse`: an edge is
+  invertible iff there is an edge back.
+- With the residual: `core_comp_isContractibleKan`, `core_comp_realization_isContractibleKan`
+  (`Sing |C|` is a contractible Kan complex for every component `C` of the core),
+  `core_comp_realization_nullRel`, `core_realization_nullRel'` (section 37's
+  `core_realization_nullRel` with `KanComplex (core X)` replaced by the residual).
+
+**Conditional tower obstruction.** `tower_no_sphere_retract`, `tower_core_no_sphere_retract`,
+`tower_conditional`: for `F : ℕ ⥤ SSet` with a cocone whose point satisfies the hypothesis (and,
+for the component clause, is a quasicategory with the residual), no stage carries a sphere
+retract, every core component is contractible with weakly contractible realization, and the
+homotopy category is thin. No antisymmetry is assumed or concluded. Nothing is claimed about the
+existence of a `K∞` with these properties.
+
+**Not proved (exact gaps).**
+- The residual `CoreOuterHornsFill X` for a general quasicategory, i.e. Joyal's special outer
+  horns of dimension `≥ 3`; so `KanComplex (core X)` stays unproved in general, also under
+  `EmptyOrContractibleMaps`. Planned route under the hypothesis, dimension `3` first: fill the
+  inner `Λ[3, 1]`, compare the new face with the given one by an inner `Λ[3, 1]` whose missing
+  face is a loop in `Hom^L(x₀, x₃)`, kill the loop by contractibility (a `2`-simplex of
+  `Hom^L`), then two inner `Λ[4, 3]` fillings. Dimension `≥ 4` needs the same comparison with
+  partially degenerate bases (the left-fibration lemma), which is not started.
+- Topological contractibility of `|C|` (no Whitehead theorem at this pin): the realized statement
+  is that `Sing |C|` is a contractible Kan complex.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `QuasiCoreKanTests`, with `#guard_msgs` axiom
+checks) and `lake env lean NaturalCoherence/Audit.lean`: 57 new audit entries, each depending on
+at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, axiom or
+`native_decide`. Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
