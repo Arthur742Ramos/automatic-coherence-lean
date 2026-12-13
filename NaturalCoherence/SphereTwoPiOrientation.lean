@@ -354,6 +354,70 @@ theorem angle_loopC_liftC : angle (loopC bS isFib_liftC) = -1 * (2 * Real.pi) :=
     · simp [Zc, a, b, c]; linear_combination ((s : ℝ) / 2) * h3
     · simp [Zc, a, b, c]; ring
 
+/-! ### The degree of the quotient simplex -/
+
+/-- Transport of pointed `2`-simplices of `Sing S²` along an equality of base points. -/
+def castPt {y y' : Sph 1} (h : y = y') (f : (toSSet.obj (SphT 1)).PtSimplex 2 (pt y)) :
+    (toSSet.obj (SphT 1)).PtSimplex 2 (pt y') :=
+  cast (congrArg (fun y : Sph 1 => (toSSet.obj (SphT 1)).PtSimplex 2 (pt y)) h) f
+
+lemma cont_castPt {y y' : Sph 1} (h : y = y') (f : (toSSet.obj (SphT 1)).PtSimplex 2 (pt y)) :
+    cont (castPt h f).map = cont f.map := by
+  subst h; rfl
+
+/-- Transport of homotopy classes along an equality of base points. -/
+def castClass {y y' : Sph 1} (h : y = y') :
+    HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt y) ≃ HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt y') :=
+  Equiv.cast (congrArg (fun y : Sph 1 => HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt y)) h)
+
+lemma castClass_mk {y y' : Sph 1} (h : y = y') (f : (toSSet.obj (SphT 1)).PtSimplex 2 (pt y)) :
+    castClass h (HomotopyClasses.mk f) = HomotopyClasses.mk (castPt h f) := by
+  subst h; rfl
+
+lemma castClass_one {y y' : Sph 1} (h : y = y') :
+    castClass h HomotopyClasses.one = HomotopyClasses.one := by
+  subst h; rfl
+
+/-- The quotient simplex `sigma 1` regarded at the base point of the frame `bS`. -/
+def sigmaS : Pt2 bS := castPt base_bS.symm (sigma 1)
+
+/-- **The Hopf degree of the quotient simplex `Δ² → S²` is `-1`** for the frame `bS`. -/
+theorem deg_sigmaS : deg sigmaS = -1 := by
+  have hL : ∀ x, hopfS bS (liftC x) = cont sigmaS.map x := fun x => by
+    rw [hopfS_liftC, sigmaS, cont_castPt, cont_sigma]
+  rw [deg_eq_of_lift sigmaS hL]
+  exact wind_eq_of_angle_eq (by rw [angle_loopC_liftC]; push_cast; ring)
+
+/-- **`π₂ (Sing S², south) ≃ ℤ`**, normalised so that the class of the quotient simplex
+`sigma 1 : Δ² → S²` goes to `1` (`pi2EquivS_sigma`) and the constant class to `0`
+(`pi2EquivS_one`). It is the negated Hopf degree for the frame `bS`. This is a bijection of
+pointed sets; `HomotopyClasses` has no group structure here, so it is not a group isomorphism. -/
+def pi2EquivS : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt (south 1)) ≃ ℤ :=
+  (castClass base_bS.symm).trans ((pi2Equiv bS).trans (Equiv.neg ℤ))
+
+theorem pi2EquivS_sigma : pi2EquivS (HomotopyClasses.mk (sigma 1)) = 1 := by
+  simp only [pi2EquivS, Equiv.trans_apply, castClass_mk, pi2Equiv_apply, degClass_mk,
+    Equiv.neg_apply]
+  rw [← sigmaS, deg_sigmaS, neg_neg]
+
+theorem pi2EquivS_one : pi2EquivS HomotopyClasses.one = 0 := by
+  simp only [pi2EquivS, Equiv.trans_apply, castClass_one, pi2Equiv_apply, degClass_one,
+    Equiv.neg_apply, neg_zero]
+
+/-- The class of the quotient simplex is not the base point (unconditionally). -/
+theorem sigma_one_class_ne_one :
+    HomotopyClasses.mk (sigma 1) ≠
+      (HomotopyClasses.one : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt (south 1))) := by
+  intro h
+  have := congrArg pi2EquivS h
+  rw [pi2EquivS_sigma, pi2EquivS_one] at this
+  exact one_ne_zero this
+
+/-- Every class is the class `pi2EquivS.symm n` of a unique integer `n`; in particular the
+quotient simplex corresponds to `1`. -/
+theorem pi2EquivS_symm_one : pi2EquivS.symm 1 = HomotopyClasses.mk (sigma 1) := by
+  rw [Equiv.symm_apply_eq, pi2EquivS_sigma]
+
 end SphereTwoPi
 
 end NaturalCoherence
