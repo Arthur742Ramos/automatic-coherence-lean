@@ -998,6 +998,69 @@ loop operations.
 - Tests: section `SpineMono` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`
   (10 declarations). The finite checks use the kernel `decide`, not `native_decide`.
 
+### 27. Native choices depending on extra face arguments: countably decorated horns (`DecoratedHorn.lean`, `NativeDecorated.lean`, `NativeDecoratedExample.lean`, `DecoratedSmallObject.lean`)
+
+The native horn `ExtensionalKan.Horn S n missing` has a facet field defined on every natural
+number `i ≠ missing`. Only the facets with `i ≤ n + 1` are constrained and checked by
+`fill_spec`; the facets at `n + 2 + j` are unconstrained extra arguments that a native chosen
+filler may read. So the right horn shape for native choices is the ordinary horn coproduct
+countably many extra `n`-simplices.
+
+Local theory (any index type `E`, in particular `E = ℕ`; `DecoratedHorn.lean`):
+
+- `Decorated.hornι n i E : Λ[n+1,i] ⨿ ∐_E Δ[n] ⟶ Δ[n+1] ⨿ ∐_E Δ[n]` is `Λ[n+1,i].ι ⨿ 𝟙`.
+  `isPushout_hornι`: it is the cobase change of the ordinary horn inclusion along `coprod.inl`.
+  `mono_hornι`, **`anodyne_hornι`**, `anodyne_of_isPushout_hornι` (every cell attachment along it
+  is anodyne).
+- `domEquiv`: decorated horns are pairs (ordinary horn, `E`-family of simplices).
+  **`extensionEquiv`**: extensions along `hornι` are exactly fillers of the ordinary horn part,
+  with the extras unchanged (`extensionEquiv_symm_inr`).
+- **Smallness.** `exists_factor_dom`: for `κ` regular, `ℵ₀ < κ`, `J` `κ`-filtered and `E` of size
+  `< κ`, every decorated horn into a `J`-indexed colimit factors through one stage.
+  `exists_factor_dom_aleph_one`: countable `E` and chains of length `ω₁`
+  (`(ℵ₁).ord.ToType`). Nothing assumes the extras are finitely supported.
+
+Native interface (`NativeDecorated.lean`, for every native simplicial set `S` and its exact
+ordinary simplicial set `S.ordinary`):
+
+- **`nativeHornEquiv`**: `Horn S n k ≃ (Λ[n+1,k] ⟶ S.ordinary) × (ℕ → S.Simplex n)` (facet
+  `n + 2 + j` is the `j`-th extra). `nativeHornDomEquiv`: native horns are decorated horns
+  `dom n k ℕ ⟶ S.ordinary`.
+- `isNativeFiller_iff`, **`nativeFillerEquiv`**: native fillers of `H` are in bijection with
+  extensions of the decorated horn of `H` along `hornι n k ℕ`.
+- **`fillEquiv`** (strict data bridge): `NativeFill S ≃ DecoratedFill S.ordinary`, where
+  `NativeFill` is exactly the filler data of `ExtensionalKan.KanComplex`
+  (`KanComplex.nativeFill`, `NativeFill.kan`, inverse by `rfl`) and `DecoratedFill X` chooses a
+  filler `(Λ[n+1,i] ⟶ X) → (ℕ → X _⦋n⦌) → (Δ[n+1] ⟶ X)`.
+- **`strict_iff`**: a native simplicial map preserves native chosen fillers (`NativeStrict`,
+  via `hornMap`) iff its ordinary map preserves the decorated ones (`DecoratedStrict`).
+
+Test (`NativeDecoratedExample.lean`): `twist F E` refills the `1`-horns of any native filler
+data by the edge whose missing vertex is the extra facet `2` (`twist_face_missing`);
+`twist_fill_ne`. Concretely, on the native singular Kan complex of an indiscrete two-point space,
+**`indisc_fill_depends_on_extra`** gives two native horns with equal in-range facets and different
+chosen fillers, and **`indisc_decorated_fill_depends_on_extra`** gives the same ordinary horn with
+two extra families and different decorated fillers.
+
+Global stage (`DecoratedSmallObject.lean`): `decoratedHorns` (all `hornι n i ℕ`),
+`isCardinalPresentable_dom` (domains are `ℵ₁`-presentable),
+**`instIsCardinalForSmallObjectArgument`** at `ℵ₁`, `instHasSmallObjectArgument`. Hence, for every
+`X : SSet.{0}`: `replacementι X : X ⟶ replacement X` with **`anodyne_replacementι`**,
+`transfiniteCompositions_replacementι` (shape `ω₁`, pushouts of coproducts of decorated
+inclusions), `replacementFill` (chosen fillers for every decorated horn, from `replacement_rlp`),
+`kanComplex_replacement`, functoriality `replacementMap` / `replacementι_naturality`, and the
+native reading `nativeReplacement` (a native Kan complex on `ordinaryNative (replacement X)`,
+via `fillEquiv` and `DecoratedFill.transport`) with `nativeReplacementUnit`.
+
+Scope. The replacement is an algebraic fibrant replacement, not the free decorated chosen Kan
+complex: its fillers come from the lifting property, and no strict universal property is claimed.
+Mathlib's iteration attaches a cell for every decorated horn at each step. The free construction
+with one cell per *new* decorated horn (as in `Free.lean`, but transfinite to `ω₁`, with
+"new at a limit stage" meaning "not factoring through any earlier stage") is not built, so the
+strict universal extension, the anodyne unit of the *free* object, functorial natural filling
+and the universal pointed-origin claim for native choices are not proved here.
+- Tests: section `Decorated` of `Tests.lean`. Audit: appended to `FixedShellsAudit.lean`.
+
 ## What remains
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
@@ -1036,6 +1099,13 @@ loop operations.
 - **Free nullity versus pointed nullity.** The equivalence used is per boundary (move along a
   horn filler, then test). There is no general statement about free homotopy classes of
   spheres as `π₁`-orbits.
+- **Free decorated chosen Kan complex.** Section 27 proves the local decorated theory, the
+  native strict data bridge, `ω₁` smallness and the `ℵ₁` small object argument. Not done: the
+  `ω₁`-transfinite free construction attaching exactly one cell per new decorated horn, its
+  strict universal property (unique extension preserving decorated choices), the anodyne unit of
+  that free object, and the natural-filling / fixed pointed-origin statements for native choices
+  that would follow from it. The existing `free`, `lift_unique`, `unit_anodyne` concern ordinary
+  horns only.
 - **Correspondence with the manuscript.** The manuscript is private and is not in this
   repository, so the Lean names are not mapped to its numbered statements.
 - (Ordinary naturality over unstructured Kan complexes: done in section 24.)

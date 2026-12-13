@@ -38,3 +38,7 @@ import NaturalCoherence.CoinverseNaturality
 import NaturalCoherence.BareOrdinary
 import NaturalCoherence.CircleGroup
 import NaturalCoherence.SpineMono
+import NaturalCoherence.DecoratedHorn
+import NaturalCoherence.NativeDecorated
+import NaturalCoherence.NativeDecoratedExample
+import NaturalCoherence.DecoratedSmallObject

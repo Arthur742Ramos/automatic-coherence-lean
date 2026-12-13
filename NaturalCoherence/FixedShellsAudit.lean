@@ -4,9 +4,11 @@ import NaturalCoherence.CoinverseNaturality
 import NaturalCoherence.BareOrdinary
 import NaturalCoherence.CircleGroup
 import NaturalCoherence.SpineMono
+import NaturalCoherence.NativeDecoratedExample
+import NaturalCoherence.DecoratedSmallObject
 
 /-!
-# Axiom audit for STATUS sections 17-26 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding)
+# Axiom audit for STATUS sections 17-27 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -1131,3 +1133,211 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.Shape.Spine.isoRange_hom_ι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.Shape.Spine.isoRange_hom_ι
+
+-- Section 27: countably decorated horns and native extra-dependent choices
+
+/-- info: 'NaturalCoherence.Decorated.hornι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.hornι
+
+/-- info: 'NaturalCoherence.Decorated.isPushout_hornι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.isPushout_hornι
+
+/-- info: 'NaturalCoherence.Decorated.mono_hornι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.mono_hornι
+
+/-- info: 'NaturalCoherence.Decorated.anodyne_hornι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.anodyne_hornι
+
+/-- info: 'NaturalCoherence.Decorated.anodyne_of_isPushout_hornι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.anodyne_of_isPushout_hornι
+
+/-- info: 'NaturalCoherence.Decorated.domEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.domEquiv
+
+/-- info: 'NaturalCoherence.Decorated.extensionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.extensionEquiv
+
+/-- info: 'NaturalCoherence.Decorated.extensionEquiv_symm_inr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.extensionEquiv_symm_inr
+
+/-- info: 'NaturalCoherence.Decorated.exists_factor_dom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.exists_factor_dom
+
+/-- info: 'NaturalCoherence.Decorated.exists_factor_dom_aleph_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.exists_factor_dom_aleph_one
+
+/-- info: 'NaturalCoherence.NativeDecorated.horn_ext' depends on axioms: [Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.horn_ext
+
+/-- info: 'NaturalCoherence.NativeDecorated.toNativeHorn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.toNativeHorn
+
+/-- info: 'NaturalCoherence.NativeDecorated.toOrd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.toOrd
+
+/-- info: 'NaturalCoherence.NativeDecorated.nativeHornEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.nativeHornEquiv
+
+/-- info: 'NaturalCoherence.NativeDecorated.nativeHornDomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.nativeHornDomEquiv
+
+/-- info: 'NaturalCoherence.NativeDecorated.inl_nativeHornDomEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.inl_nativeHornDomEquiv
+
+/-- info: 'NaturalCoherence.NativeDecorated.isNativeFiller_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.isNativeFiller_iff
+
+/-- info: 'NaturalCoherence.NativeDecorated.nativeFillerEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.nativeFillerEquiv
+
+/-- info: 'NaturalCoherence.NativeDecorated.NativeFill.toDecorated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.NativeFill.toDecorated
+
+/-- info: 'NaturalCoherence.NativeDecorated.DecoratedFill.toNative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.DecoratedFill.toNative
+
+/-- info: 'NaturalCoherence.NativeDecorated.fillEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.fillEquiv
+
+/-- info: 'NaturalCoherence.NativeDecorated.hornMap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.hornMap
+
+/-- info: 'NaturalCoherence.NativeDecorated.toOrd_hornMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.toOrd_hornMap
+
+/-- info: 'NaturalCoherence.NativeDecorated.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.strict_iff
+
+/-- info: 'NaturalCoherence.NativeDecorated.twist' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.twist
+
+/-- info: 'NaturalCoherence.NativeDecorated.twist_face_missing' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.twist_face_missing
+
+/-- info: 'NaturalCoherence.NativeDecorated.twist_fill_ne' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.twist_fill_ne
+
+/-- info: 'NaturalCoherence.NativeDecorated.indiscEdgeData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.indiscEdgeData
+
+/-- info: 'NaturalCoherence.NativeDecorated.indiscTwisted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.indiscTwisted
+
+/-- info: 'NaturalCoherence.NativeDecorated.indisc_fill_depends_on_extra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.indisc_fill_depends_on_extra
+
+/-- info: 'NaturalCoherence.NativeDecorated.indisc_decorated_fill_depends_on_extra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.indisc_decorated_fill_depends_on_extra
+
+/-- info: 'NaturalCoherence.Decorated.decoratedHorns_le_anodyne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.decoratedHorns_le_anodyne
+
+/-- info: 'NaturalCoherence.Decorated.decoratedHorns_rlp_llp_le_anodyne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.decoratedHorns_rlp_llp_le_anodyne
+
+/-- info: 'NaturalCoherence.Decorated.isCardinalPresentable_dom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.isCardinalPresentable_dom
+
+/-- info: 'NaturalCoherence.Decorated.instIsCardinalForSmallObjectArgument' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.instIsCardinalForSmallObjectArgument
+
+/-- info: 'NaturalCoherence.Decorated.instHasSmallObjectArgument' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.instHasSmallObjectArgument
+
+/-- info: 'NaturalCoherence.Decorated.DecoratedFill.ofRlp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.DecoratedFill.ofRlp
+
+/-- info: 'NaturalCoherence.Decorated.replacement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.replacement
+
+/-- info: 'NaturalCoherence.Decorated.replacementι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.replacementι
+
+/-- info: 'NaturalCoherence.Decorated.anodyne_replacementι' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.anodyne_replacementι
+
+/-- info: 'NaturalCoherence.Decorated.transfiniteCompositions_replacementι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.transfiniteCompositions_replacementι
+
+/-- info: 'NaturalCoherence.Decorated.replacement_rlp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.replacement_rlp
+
+/-- info: 'NaturalCoherence.Decorated.replacementFill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.replacementFill
+
+/-- info: 'NaturalCoherence.Decorated.kanComplex_replacement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.kanComplex_replacement
+
+/-- info: 'NaturalCoherence.Decorated.replacementMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.replacementMap
+
+/-- info: 'NaturalCoherence.Decorated.replacementι_naturality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.replacementι_naturality
+
+/-- info: 'NaturalCoherence.NativeDecorated.DecoratedFill.transport' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.NativeDecorated.DecoratedFill.transport
+
+/-- info: 'NaturalCoherence.Decorated.nativeReplacement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.nativeReplacement
+
+/-- info: 'NaturalCoherence.Decorated.nativeReplacementUnit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.Decorated.nativeReplacementUnit
