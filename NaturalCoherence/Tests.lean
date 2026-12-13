@@ -804,4 +804,30 @@ example (A : SSet.{0}) (X : SSet.{0}) [KanComplex X] (x : A ⟶ X) :
 
 end BareOrdinary
 
+section CircleGroup
+
+open CategoryTheory Simplicial SSet NaturalCoherence.Cover
+
+/-- In `BZ`, the winding number of a composite of loop classes is the sum. -/
+example (x : BZ.{0} _⦋0⦌) (a b : HomotopyClasses BZ.{0} 1 x) :
+    windClass (𝟙 BZ.{0}) (mulClass (𝟙 BZ.{0}) (windClass_bijective_BZ x).1 a b) =
+      windClass (𝟙 BZ.{0}) a + windClass (𝟙 BZ.{0}) b :=
+  windClass_mulClass _ _ a b
+
+/-- The group law on `π₁` of the free circle is the composition of loops, and the winding
+number is a group isomorphism onto `ℤ`. -/
+example (x : (free circle.{0}).X _⦋0⦌) (a b : HomotopyClasses (free circle.{0}).X 1 x) :
+    (π₁Group circleCoc.{0} (windClass_bijective_circle x)).mul a b =
+        mulClass circleCoc.{0} (windClass_bijective_circle x).1 a b ∧
+      windMulEquiv_circle x a = Multiplicative.ofAdd (windClass circleCoc.{0} a) :=
+  ⟨π₁Group_mul _ _ a b, rfl⟩
+
+/-- Any `2`-simplex composing two loops gives the same class. -/
+example (x : BZ.{0} _⦋0⦌) {f g fg : BZ.{0}.PtSimplex 1 x} (h : PtSimplex.MulStruct f g fg 0) :
+    mulClass (𝟙 BZ.{0}) (windClass_bijective_BZ x).1 (HomotopyClasses.mk f)
+      (HomotopyClasses.mk g) = HomotopyClasses.mk fg :=
+  mulClass_mk _ _ h
+
+end CircleGroup
+
 end NaturalCoherence.Tests
