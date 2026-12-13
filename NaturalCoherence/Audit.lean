@@ -159,3 +159,10 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.windClass_bijective_BZ
 #print axioms NaturalCoherence.windClass_bijective_circle
 #print axioms NaturalCoherence.circleCoc_weakEquiv
+#print axioms NaturalCoherence.NKan.Hom.leftUnitorPath2_map
+#print axioms NaturalCoherence.NKan.Hom.rightUnitorPath2_map
+#print axioms NaturalCoherence.NKan.Hom.edge_map
+#print axioms NaturalCoherence.NKan.Hom.selected_map
+#print axioms NaturalCoherence.NKan.Hom.selectedLeaf_map
+#print axioms NaturalCoherence.NKan.Hom.selectedDecorated_map
+#print axioms NaturalCoherence.ChosenKan.selectedDecorated_strict

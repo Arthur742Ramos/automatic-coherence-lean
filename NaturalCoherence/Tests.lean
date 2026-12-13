@@ -195,4 +195,23 @@ example (K : ChosenKan.{0}) {a b c d e : K.toNKan.Obj} (p : K.toNKan.PathSpace a
 
 end Shapes
 
+section UnitalStructural
+
+open HigherLambdaModel.Lambda.ExtensionalKan.EqualDuration.Unital
+
+/-- A strict map sends the selected 2-cell of a decorated route with formal units interleaved
+with two leaf actions (actions, then unit deletion and an associator) to the selected 2-cell
+of the transported route. -/
+example (K L : ChosenKan.{0}) (g : K ⟶ L) {a b c : K.toNKan.Obj}
+    {p p' : K.toNKan.PathSpace a b} {q q' : K.toNKan.PathSpace b c}
+    (H : K.toNKan.Path2 p p') (G : K.toNKan.Path2 q q') :
+    let D : Decorated (Expr.node (.node (.leaf p) .unit) (.leaf q)) (.node (.leaf p') (.leaf q')) :=
+      .trans (.leaves (.node (.node (.leaf H) .unit) (.leaf G)))
+        (.structural (.trans (.assoc _ _ _) (.right _ (.unitL _))))
+    (selectedDecorated ((ChosenKan.Hom.toN g).mapDecorated D)).simplex =
+      g.hom.app _ (selectedDecorated D).simplex :=
+  ChosenKan.selectedDecorated_strict g _
+
+end UnitalStructural
+
 end NaturalCoherence.Tests
