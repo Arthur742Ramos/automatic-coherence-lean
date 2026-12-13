@@ -83,7 +83,10 @@ this (`NaturalCoherence/LambdaFullRetract.lean`): a native Kan complex underlies
 extensional Kan complex iff it has exactly one object, so the full semantics identifies terms
 that Church–Rosser separates. Restricted (admissible-function) semantics, with soundness for the
 repository's βη and a separating term model, is in section 15 of
-[NaturalCoherence/STATUS.md](NaturalCoherence/STATUS.md). The port preserves the legacy
+[NaturalCoherence/STATUS.md](NaturalCoherence/STATUS.md). Section 16 interprets actual archived
+reduction lists in single-object `K(A, 2)` models (each step is the degenerate edge; diamond
+comparison labels are length differences times the chosen composition label) and builds the
+disjoint union of `K(A_d, 2)` over βη-classes, whose vertices are the term-model classes. The port preserves the legacy
 interface; it does not verify a replacement with a categorical function space. The selected
 realization–singular theorem is about Mathlib's arbitrary Kan complexes and does not use the
 legacy reflexive interface.

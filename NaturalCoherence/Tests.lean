@@ -568,4 +568,88 @@ example : ¬ ∀ f, termModel.Adm f := termModel_not_forall_adm
 
 end SemanticLambda
 
+section LambdaKanBridge
+
+open HigherLambdaModel.Lambda HigherLambdaModel.Lambda.ExtensionalKan
+open HigherLambdaModel.Lambda.HigherTerms NaturalCoherence.Lambda NaturalCoherence.LambdaKan
+
+/-- A root β-step, interpreted in any extensional Kan complex, is the degenerate edge. -/
+example (X : ExtensionalKanComplex) (M N : Term) (ρ : Valuation X.toReflexiveKanComplex) :
+    (betaEtaStep_in_Theory1 X _ _ (BetaEtaStep.beta (BetaStep.beta M N)) ρ).simplex =
+      (X.reflPath (pt X)).simplex :=
+  betaStep_root_simplex X M N ρ
+
+/-- The actual two-step list is interpreted by `e ⋆ (e ⋆ e)` (reflexive recursion, step edge on
+the left, terminal reflexivity innermost). -/
+example (X : ExtensionalKanComplex) (ρ : Valuation X.toReflexiveKanComplex) :
+    (reductionSeq_in_Theory1 X Diamond.route₂ ρ).simplex =
+      (X.compPath (X.reflPath (pt X))
+        (X.compPath (X.reflPath (pt X)) (X.reflPath (pt X)))).simplex :=
+  reductionSeq_simplex X _ ρ
+
+example : Diamond.route₁ ≠ Diamond.route₂ := Diamond.route₁_ne_route₂
+
+/-- With `A = ℤ` and constant choice `1`, the structural-versus-one-shot comparison of an actual
+two-step list carries `-2`. -/
+example (ρ : Valuation (KA2E ℤ 1).toReflexiveKanComplex) :
+    KA2c.val ((reductionSeq_in_eq_in_Theory2 (KA2E ℤ 1) Diamond.route₁) ρ).simplex = -2 := by
+  erw [val_reductionSeq_in_eq]
+  rfl
+
+/-- The balanced diamond carries `0` whatever the choice; the unbalanced one carries `c`. -/
+example (ρ : Valuation (KA2E ℤ 5).toReflexiveKanComplex) :
+    KA2c.val ((homotopy2_in_Theory2 (KA2E ℤ 5) Diamond.cell) ρ).simplex = 0 := by
+  erw [val_diamond]
+  rfl
+example (ρ : Valuation (KA2E ℤ 5).toReflexiveKanComplex) :
+    KA2c.val ((homotopy2_in_Theory2 (KA2E ℤ 5) Unbalanced.cellI) ρ).simplex = 5 := by
+  erw [val_diamond]
+  rfl
+
+/-- `A = ℤ`, `c = 1`: the unbalanced diamond is not trivial; with the normalized `c = 0` it is. -/
+example (ρ : Valuation (KA2E ℤ 1).toReflexiveKanComplex) :
+    ¬ Nonempty ((KA2E ℤ 1).Path3 ((homotopy2_in_Theory2 (KA2E ℤ 1) Unbalanced.cellI) ρ)
+      (eqPath2 (Y := KA2c ℤ 1) (KA2c.path_eq _ _))) :=
+  fun h => one_ne_zero ((Unbalanced.cellI_trivial_iff ρ).1 h)
+example (ρ : Valuation (KA2E ℤ 0).toReflexiveKanComplex) :
+    Nonempty ((KA2E ℤ 0).Path3 ((homotopy2_in_Theory2 (KA2E ℤ 0) Unbalanced.cellK) ρ)
+      (eqPath2 (Y := KA2c ℤ 0) (KA2c.path_eq _ _))) :=
+  (Unbalanced.cellK_trivial_iff ρ).2 rfl
+
+/-- `A = ZMod 2`: the balanced diamond is trivial; the unbalanced one is not for `c = 1`. -/
+example (ρ : Valuation (KA2E (ZMod 2) 1).toReflexiveKanComplex) :
+    ¬ Nonempty ((KA2E (ZMod 2) 1).Path3
+      ((homotopy2_in_Theory2 (KA2E (ZMod 2) 1) Unbalanced.cellI) ρ)
+      (eqPath2 (Y := KA2c (ZMod 2) 1) (KA2c.path_eq _ _))) :=
+  fun h => absurd ((Unbalanced.cellI_trivial_iff ρ).1 h) (by decide)
+
+/-- The classical filler choice of `K(ℤ, 2)` is a constant choice. -/
+example : KA2Kan ℤ = KA2c ℤ (classicalChoice ℤ) := KA2Kan_eq_KA2c ℤ
+
+/-- A `1`-horn in the term-indexed disjoint union is filled, in the component of its vertex. -/
+example (A : TM → Type) [∀ d, AddCommGroup (A d)] (c : ∀ d, A d) (d : TM) :
+    let Λ : Horn (TKan A c).toSimplicialSet 0 0 :=
+      { missing_le := by omega, facet := fun _ _ => vertex A c d, compatibility := trivial }
+    (TKan A c).face 0 1 ((TKan A c).fill Λ) = vertex A c d ∧ ((TKan A c).fill Λ).1 = d :=
+  ⟨sigmaKan_fill_spec _ (by omega) (by omega), rfl⟩
+
+/-- Vertices are βη-classes, compatibly with the term model. -/
+example (A : TM → Type) [∀ d, AddCommGroup (A d)] (c : ∀ d, A d) (M N : Term) :
+    termVertex A c M = termVertex A c N ↔ BetaEtaConv M N := termVertex_eq_iff A c M N
+example (A : TM → Type) [∀ d, AddCommGroup (A d)] (c : ∀ d, A d) (M : Term) :
+    tVertexEquiv A c (termVertex A c M) = cls M := vertexEquiv_termVertex A c M
+example : termVertex IK.A IK.c1 Term.I ≠ termVertex IK.A IK.c1 Term.K := termVertex_I_ne_K _ _
+
+/-- `I` versus `K` in the total space, constant choice `1`. -/
+example (ρ : Valuation (KA2E (IK.A (cls Term.I)) (IK.c1 (cls Term.I))).toReflexiveKanComplex) :=
+  IK.not_trivial_I ρ
+example (ρ : Valuation (KA2E (IK.A (cls Term.K)) (IK.c1 (cls Term.K))).toReflexiveKanComplex) :=
+  IK.trivial_K ρ
+example (ρ : Valuation (KA2E (IK.A (cls Term.I)) (IK.c0 (cls Term.I))).toReflexiveKanComplex) :=
+  IK.trivial_I_normalized ρ
+example : Subsingleton (IK.A (cls Term.K)) := inferInstance
+noncomputable example : IK.A (cls Term.I) ≃+* ℤ := IK.eI
+
+end LambdaKanBridge
+
 end NaturalCoherence.Tests
