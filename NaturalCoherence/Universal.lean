@@ -11,7 +11,7 @@ import Mathlib.CategoryTheory.Adjunction.Basic
   `F ⊣ U` as functors between simplicial sets and chosen Kan complexes with strict maps;
 * `NaturalCoherence.unit_anodyne`: the unit `A ⟶ U F A` is an anodyne extension (it has the
   left lifting property against every Kan fibration), and it is a monomorphism.
-* `NaturalCoherence.fill_new`: the chosen filler of a horn that is new at a stage is exactly the
+* `NaturalCoherence.Free.fill_new`: the chosen filler of a horn that is new at a stage is exactly the
   simplex attached for it (the construction is intensional: one simplex per new horn).
 -/
 

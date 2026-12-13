@@ -5,10 +5,18 @@ import NaturalCoherence.Ordinary
 
 * `weaklyContractible_of_contraction`: a simplicial set whose identity lies in the component of a
   constant map in `Fun(A, A)` is weakly contractible.
-* `edge_of_homotopy`: a homotopy `B ⊗ Δ[1] ⟶ Z` gives an edge of `Fun(B, Z)`.
+* `edge_of_homotopy`, `edgeOfMap`: a map `B ⊗ Δ[1] ⟶ Z` gives an edge of `Fun(B, Z)` between its
+  two ends.
 * `weaklyContractible_stdSimplex`: every standard simplex `Δ[n]` is weakly contractible (explicit
-  contraction onto the last vertex), so every uniform boundary over the input shape `Δ[n]` has a
-  contractible Kan complex of strictly natural fillers.
+  contraction `StdSimplexContraction.homotopy` onto the last vertex), so every uniform boundary
+  `∂Δ[k] ⟶ U F Δ[n]` has a contractible Kan complex of strictly natural fillers.
+* `weaklyContractible_horn_two_one`: the inner horn `Λ[2, 1]` is weakly contractible (an explicit
+  zigzag `HornContraction.H₁`, `HornContraction.H₂` onto the vertex `1`).
+* `horn_two_one_strict_vs_ordinary`: two different filling problems over the input `Λ[2, 1]`.
+  *Boundary* filling (extending along `∂Δ[n] ⟶ Δ[n]`) has a contractible Kan complex of strictly
+  natural solutions for every uniform boundary. *Horn* filling (extending the input itself along
+  `Λ[2, 1] ⟶ Δ[2]`) has a strictly natural solution (`strictHornFiller`, the chosen filler) but no
+  ordinarily natural one.
 -/
 
 open CategoryTheory Limits Simplicial SSet MonoidalCategory MonoidalClosed
@@ -252,10 +260,17 @@ theorem weaklyContractible_stdSimplex (n : ℕ) : WeaklyContractible (Δ[n] : SS
 theorem weaklyContractible_horn_two_one : WeaklyContractible (Λ[2, 1] : SSet.{u}) :=
   HornContraction.weaklyContractible
 
-/-- **Strict versus ordinary naturality on the inner `2`-horn, in full.** Over the input shape
-`Λ[2, 1]`, every uniform boundary of every dimension has a contractible Kan complex of strictly
-natural fillers; yet the horn itself (the boundary condition `Λ[2, 1].ι ≫ ω(K, x) = x`) has no
-ordinarily natural filler. -/
+/-- **Strict boundary fillers versus ordinary horn fillers over the inner `2`-horn.** Over the
+input shape `Λ[2, 1]`:
+
+1. every uniform boundary `b : ∂Δ[n] ⟶ U F Λ[2, 1]`, of every dimension `n`, has a contractible
+   Kan complex `fiber b` of strictly natural fillers (extensions along `∂Δ[n] ⟶ Δ[n]`);
+2. the horn-filling problem for the input itself, `Λ[2, 1].ι ≫ ω(K, x) = x` with
+   `ω(K, x) : Δ[2] ⟶ K`, has no ordinarily natural solution, although it has a strictly natural one
+   (`strictHornFiller`, see `strict_not_ordinary_horn_two_one`).
+
+These are different extension problems: (1) extends along boundary inclusions, (2) along the horn
+inclusion `Λ[2, 1] ⟶ Δ[2]`. -/
 theorem horn_two_one_strict_vs_ordinary :
     (∀ (n : ℕ) (b : UniformBoundary (Λ[2, 1] : SSet.{u}) n), IsContractibleKan (fiber b)) ∧
       ¬ ∃ ω : OrdNatOp (Λ[2, 1] : SSet.{u}) Δ[2], ∀ K x, Λ[2, 1].ι ≫ ω.op K x = x :=

@@ -60,3 +60,46 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.weaklyContractible_stdSimplex
 #print axioms NaturalCoherence.weaklyContractible_horn_two_one
 #print axioms NaturalCoherence.horn_two_one_strict_vs_ordinary
+-- Boundary gluing (reusable infrastructure)
+#print axioms NaturalCoherence.boundary.IsCompatible.ι_desc
+#print axioms NaturalCoherence.boundary.isCompatible_of_hom
+-- Spheres in Kan complexes and homotopy classes
+#print axioms NaturalCoherence.homotopy_extension
+#print axioms NaturalCoherence.freelyNull_stdSimplex
+#print axioms NaturalCoherence.extends_iff_freelyNull
+#print axioms NaturalCoherence.RelStruct₀.trans_const
+#print axioms NaturalCoherence.RelStruct₀.const_of_const
+#print axioms NaturalCoherence.subsingleton_homotopyClasses_iff
+#print axioms NaturalCoherence.nonempty_edge_of_π₀_eq
+#print axioms NaturalCoherence.sphere_extends_iff
+#print axioms NaturalCoherence.extends_iff_pointed
+#print axioms NaturalCoherence.subsingleton_homotopyClasses_of_π₀_eq
+#print axioms NaturalCoherence.forall_extends_iff_relStruct₀
+#print axioms NaturalCoherence.forall_extends_iff_subsingleton
+#print axioms NaturalCoherence.extends_zero_iff
+#print axioms NaturalCoherence.extends_one_iff
+#print axioms NaturalCoherence.forall_extends_one_iff
+-- Bridge with weak contractibility in the homotopy-group sense
+#print axioms NaturalCoherence.isContractibleKan_iff_homotopicallyTrivial
+#print axioms NaturalCoherence.weaklyContractible_iff_isContractibleKan_of_anodyne
+#print axioms NaturalCoherence.weaklyContractible_iff_homotopicallyTrivial_of_anodyne
+#print axioms NaturalCoherence.weaklyContractible_iff_isWeakEquivToPoint
+#print axioms NaturalCoherence.IsWeakEquivToPoint.homotopicallyTrivial
+-- Natural fillers in a fixed dimension
+#print axioms NaturalCoherence.exists_naturalFiller_iff_freelyNull
+#print axioms NaturalCoherence.forall_exists_naturalFiller_iff_extends
+#print axioms NaturalCoherence.exists_naturalFiller_iff_pointed
+#print axioms NaturalCoherence.forall_exists_naturalFiller_iff_homotopyClasses
+#print axioms NaturalCoherence.exists_naturalFiller_zero_iff
+#print axioms NaturalCoherence.exists_naturalFiller_one_iff
+#print axioms NaturalCoherence.forall_exists_naturalFiller_one_iff
+#print axioms NaturalCoherence.mapπ₀_unit_bijective
+#print axioms NaturalCoherence.exists_naturalFiller_unit_one_iff
+#print axioms NaturalCoherence.forall_exists_naturalFiller_one_iff_input
+#print axioms NaturalCoherence.forall_exists_naturalFiller_iff_homotopyClasses_unit
+-- The circle test
+#print axioms NaturalCoherence.Cocycle.glue
+#print axioms NaturalCoherence.kanComplex_BZ
+#print axioms NaturalCoherence.not_exists_naturalFiller_circleBoundary
+#print axioms NaturalCoherence.not_weaklyContractible_circle
+#print axioms NaturalCoherence.forall_exists_naturalFiller_circle_three_iff

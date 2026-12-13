@@ -6,3 +6,7 @@ import NaturalCoherence.WeakContractible
 import NaturalCoherence.Obstruction
 import NaturalCoherence.Ordinary
 import NaturalCoherence.Examples
+import NaturalCoherence.BoundaryDesc
+import NaturalCoherence.Spheres
+import NaturalCoherence.FixedDim
+import NaturalCoherence.Circle

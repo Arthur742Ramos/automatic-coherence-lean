@@ -66,4 +66,52 @@ ordinarily natural. -/
 example : ¬ ∃ ω' : OrdNatOp (Λ[2, 1] : SSet.{u}) Δ[2], ω'.toNatOp = strictHornFiller 1 1 :=
   strict_not_ordinary_horn_two_one.2 _ (strictHornFiller_spec 1 1)
 
+/-! ### Fixed-dimension obstruction -/
+
+/-- A specified uniform `2`-boundary over `∂Δ[1]` has a filler iff it is freely null. -/
+example (b : UniformBoundary (∂Δ[1] : SSet.{u}) 2) :
+    (∃ ω, IsNaturalFiller b ω) ↔ FreelyNull b :=
+  exists_naturalFiller_iff_freelyNull b
+
+/-- The fixed-dimension homotopy-group criterion in the Kan complex `BZ`, for `∂Δ[2]`. -/
+example : (∀ b : (∂Δ[2] : SSet.{u}) ⟶ BZ.{u}, ∃ σ : Δ[2] ⟶ BZ, ∂Δ[2].ι ≫ σ = b) ↔
+    ∀ x : BZ.{u} _⦋0⦌, Subsingleton (HomotopyClasses BZ.{u} 1 x) :=
+  forall_extends_iff_subsingleton
+
+/-- Dimension `1` over two points: the boundary `(a₀, a₁)` fills iff `a₀ ∼ a₁` in the input. -/
+example (a₀ a₁ : (∂Δ[1] : SSet.{u}) _⦋0⦌) :
+    (∃ ω, IsNaturalFiller (BoundaryOne.desc ((unit _).app _ a₀) ((unit _).app _ a₁)) ω) ↔
+      π₀.mk a₀ = π₀.mk a₁ :=
+  exists_naturalFiller_unit_one_iff a₀ a₁
+
+/-- All uniform `3`-boundaries over `Λ[2, 1]` fill, so `π₂` of `U F Λ[2, 1]` vanishes at every
+base point coming from the input. -/
+example (a : (Λ[2, 1] : SSet.{u}) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (free (Λ[2, 1] : SSet.{u})).X 2 ((unit _).app _ a)) :=
+  forall_exists_naturalFiller_iff_homotopyClasses_unit.1
+    (fun _ => exists_naturalFiller_of_weaklyContractible weaklyContractible_horn_two_one _) a
+
+/-- The bridge: `Δ[3] ⟶ Δ[0]` is a weak homotopy equivalence in the homotopy-group sense. -/
+example : IsWeakEquivToPoint (Δ[3] : SSet.{u}) :=
+  weaklyContractible_iff_isWeakEquivToPoint.1 (weaklyContractible_stdSimplex 3)
+
+/-- … and so the free replacement of `Δ[3]` is homotopically trivial. -/
+example : KanHomotopicallyTrivial (free (Δ[3] : SSet.{u})).X :=
+  (weaklyContractible_iff_homotopicallyTrivial_of_anodyne _ (unit_anodyne _)).1
+    (weaklyContractible_stdSimplex 3)
+
+/-! ### The circle -/
+
+/-- The boundary `(e, e, ℓ)` over the circle has no strictly natural filler. -/
+example : ¬ ∃ ω, IsNaturalFiller circleBoundary.{u} ω :=
+  not_exists_naturalFiller_circleBoundary
+
+/-- Its faces are the constant edge twice and the loop. -/
+example : SSet.boundary.ι 2 ≫ circleBoundary.{u} = circle.loop ≫ unit _ :=
+  boundary.IsCompatible.ι_desc _ 2
+
+/-- The circle is not weakly contractible, so not every uniform boundary over it fills. -/
+example : ¬ IsWeakEquivToPoint circle.{u} :=
+  fun h => not_weaklyContractible_circle (weaklyContractible_iff_isWeakEquivToPoint.2 h)
+
 end NaturalCoherence.Tests

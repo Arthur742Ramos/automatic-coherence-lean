@@ -287,7 +287,9 @@ equivalence in the Kan-complex test sense: for every Kan complex `Z`, precomposi
 `A ⟶ Δ[0]` induces a bijection `π₀ Fun(Δ[0], Z) ≃ π₀ Fun(A, Z)` on connected components of
 mapping spaces.  (Mathlib, at the pinned revision, does not yet define weak equivalences of
 simplicial sets; this is the standard characterization of weak homotopy equivalences by
-homotopy classes of maps into Kan complexes, stated with Mathlib's `π₀` and internal hom.) -/
+homotopy classes of maps into Kan complexes, stated with Mathlib's `π₀` and internal hom.)
+The comparison with the homotopy-group form of weak contractibility is
+`weaklyContractible_iff_isWeakEquivToPoint` in `NaturalCoherence.FixedDim`. -/
 def WeaklyContractible (A : SSet.{u}) : Prop :=
   ∀ (Z : SSet.{u}) [KanComplex Z],
     Function.Bijective (mapπ₀ ((MonoidalClosed.pre (toPt A)).app Z))

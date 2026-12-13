@@ -9,10 +9,11 @@ import NaturalCoherence.WeakContractible
   itself extends along `∂Δ[n] ⟶ Δ[n]` in `U F A` (the universal instance is the only obstruction).
 * `forall_exists_naturalFiller_iff`: **every** uniform boundary of every dimension has a strictly
   natural filler iff `A` is weakly contractible.
-* `disc T`: a discrete simplicial set with its (unique) chosen Kan structure.
-* `not_exists_naturalFiller_boundaryOne`: for the input shape `∂Δ[1]` (two points) the uniform
-  `1`-boundary given by the unit has no strictly natural filler (tested on `disc Bool`); hence
-  `∂Δ[1]` is not weakly contractible.
+* `disc T`, `discKan T`: a discrete simplicial set, and the same with its (unique) chosen fillers.
+* `not_exists_naturalFiller_twoPointBoundary`: for the input shape `∂Δ[1]` (two points) the
+  uniform `1`-boundary `twoPointBoundary` given by the unit has no strictly natural filler (tested
+  on `discKan (ULift Bool)`); hence (`not_weaklyContractible_boundaryOne`) `∂Δ[1]` is not weakly
+  contractible.
 -/
 
 open CategoryTheory Limits Simplicial SSet MonoidalCategory MonoidalClosed
