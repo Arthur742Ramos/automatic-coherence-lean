@@ -324,6 +324,95 @@ def degClass : HomotopyClasses (toSSet.obj (SphT 1)) 2 (pt (base b)) → ℤ :=
 
 @[simp] lemma degClass_mk (f : Pt2 b) : degClass b (HomotopyClasses.mk f) = deg f := rfl
 
+/-! ### Surjectivity of the degree -/
+
+lemma cont_ptOfCont {T : TopCat.{0}} {n : ℕ} (s : C(StdSimplex ℝ (Fin (n + 2)), T)) (e : T)
+    (hs : ∀ (j : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 1))), s (StdSimplex.map j.succAbove z) = e) :
+    cont (CoveringLift.ptOfCont s e hs).map = s := by
+  change T.toSSetObjEquiv _ (SSet.yonedaEquiv (SSet.yonedaEquiv.symm ((T.toSSetObjEquiv _).symm s))) = s
+  simp
+
+/-- The point `(cos θ, sin θ, 0, 0)` of the base fibre. -/
+def fibPt (θ : ℝ) : Sph 2 := ⟨mk4 (Real.cos θ) (Real.sin θ) 0 0, by
+  rw [mem_sphere_zero_iff_norm, norm_eq_one_iff_N4]; simp [N4]⟩
+
+lemma continuous_fibPt : Continuous fibPt :=
+  (continuous_mk4 Real.continuous_cos Real.continuous_sin continuous_const continuous_const).subtype_mk _
+
+lemma fibPt_zero : fibPt 0 = e4S := Subtype.ext (by simp [fibPt, e4S, e4])
+
+lemma hopfS_fibPt (θ : ℝ) : hopfS b (fibPt θ) = base b :=
+  (mem_fiber_iff b _).2 ⟨rfl, rfl⟩
+
+/-- The loop winding `n` times around the base fibre. -/
+def fibLoop (n : ℤ) : Path e4S e4S where
+  toFun s := fibPt (n * (2 * Real.pi) * s)
+  continuous_toFun := continuous_fibPt.comp (continuous_const.mul continuous_subtype_val)
+  source' := by simp [fibPt_zero]
+  target' := by
+    rw [← fibPt_zero]
+    apply Subtype.ext
+    simp only [fibPt, Set.Icc.coe_one, mul_one, Real.cos_zero, Real.sin_zero]
+    rw [Real.cos_int_mul_two_pi, show (n : ℝ) * (2 * Real.pi) = ((2 * n : ℤ) : ℝ) * Real.pi by
+      push_cast; ring, Real.sin_int_mul_pi]
+
+/-- **Every integer is a degree.** The loop of winding `n` in the fibre over `b 0` bounds a
+singular triangle `S` of `S³` (because `π₁ (Sing S³)` is trivial, `nonempty_relStruct₀_of_lt`),
+and `hopf ∘ S` is a pointed `2`-simplex of `Sing S²` of degree `n`, with lift `S`. -/
+theorem exists_deg_eq (n : ℤ) : ∃ f : Pt2 b, deg f = n := by
+  obtain ⟨ρ⟩ := nonempty_relStruct₀_of_lt (k := 0) (n := 2) (by norm_num) e4S (ofLoop (fibLoop n))
+  let S : C(D2, Sph 2) := cont ρ.map
+  have h0 : ∀ z, S (StdSimplex.map (Fin.succAbove 0) z) = fibLoop n (StdSimplex.homeomorphI z) :=
+    fun z => by rw [cont_face (0 : Fin 3) ρ.δ_castSucc_map, cont_ofLoop]
+  have h1 : ∀ z, S (StdSimplex.map (Fin.succAbove 1) z) = e4S := fun z => by
+    rw [cont_face (1 : Fin 3) ρ.δ_succ_map]; exact cont_const (T := SphT 2) e4S z
+  have h2 : ∀ z, S (StdSimplex.map (Fin.succAbove 2) z) = e4S := fun z => by
+    rw [cont_face (2 : Fin 3) (ρ.δ_map_of_gt 2 (by decide))]; exact cont_const (T := SphT 2) e4S z
+  let fS : C(D2, SphT 1) := (hopfS b).comp S
+  have hfS : ∀ (j : Fin 3) (z : StdSimplex ℝ (Fin 2)), fS (StdSimplex.map j.succAbove z) = base b := by
+    intro j z
+    change hopfS b (S _) = base b
+    fin_cases j
+    · exact (congrArg (hopfS b) (h0 z)).trans (hopfS_fibPt (b := b) _)
+    · exact (congrArg (hopfS b) (h1 z)).trans (hopfS_e4S b)
+    · exact (congrArg (hopfS b) (h2 z)).trans (hopfS_e4S b)
+  let f : Pt2 b := CoveringLift.ptOfCont (E := SphT 1) (n := 1) fS (base b) hfS
+  have hL : ∀ x, hopfS b (S x) = cont f.map x := fun x => by
+    rw [cont_ptOfCont]; rfl
+  refine ⟨f, ?_⟩
+  rw [deg_eq_of_lift f hL]
+  apply wind_eq_of_angle_eq
+  rw [angle_loopC]
+  have a01 : angle (edgeC b (isFib_of_lift f hL) e01.toContinuousMap e01_mem) = 0 := by
+    rw [angle_congr (γ' := ContinuousMap.const I 1) fun s => ?_, angle_const]
+    apply Circle.ext
+    have : S (e01 s) = e4S := h2 _
+    simp [this, e4S, e4]
+    rfl
+  have a20 : angle (edgeC b (isFib_of_lift f hL) e20.toContinuousMap e20_mem) = 0 := by
+    rw [angle_congr (γ' := ContinuousMap.const I 1) fun s => ?_, angle_const]
+    apply Circle.ext
+    have : S (e20 s) = e4S := h1 _
+    simp [this, e4S, e4]
+    rfl
+  have a12 : angle (edgeC b (isFib_of_lift f hL) e12.toContinuousMap e12_mem) = n * (2 * Real.pi) := by
+    rw [angle_congr (γ' := expAffine 0 (n * (2 * Real.pi))) fun s => ?_, angle_expAffine]
+    apply Circle.ext
+    have : S (e12 s) = fibPt (n * (2 * Real.pi) * s) := by
+      rw [show e12 s = StdSimplex.map (Fin.succAbove 0) (seg s) from rfl, h0, seg,
+        Homeomorph.apply_symm_apply]
+      rfl
+    simp only [edgeC_apply, coe_circAt, Path.coe_toContinuousMap, this, expAffine,
+      ContinuousMap.coe_mk, zero_add, Circle.coe_exp]
+    apply Complex.ext
+    · simp only [fibPt, mk4_0, Complex.exp_ofReal_mul_I_re]
+    · simp only [fibPt, mk4_1, Complex.exp_ofReal_mul_I_im]
+  rw [a01, a20, a12]; ring
+
+theorem degClass_surjective : Function.Surjective (degClass b) := fun n => by
+  obtain ⟨f, hf⟩ := exists_deg_eq (b := b) n
+  exact ⟨HomotopyClasses.mk f, hf⟩
+
 end SphereTwoPi
 
 end NaturalCoherence
