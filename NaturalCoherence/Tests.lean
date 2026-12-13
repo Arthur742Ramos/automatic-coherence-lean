@@ -1409,4 +1409,64 @@ example (A : SSet.{0}) (n : ℕ) {T T' : KanComplex}
 
 end NativeDecoratedFreeTests
 
+namespace ActualSphereTests
+
+open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops
+
+/-- The comparison, at an arbitrary space and dimension: simplicial relation to the constant
+simplex ⇔ null-homotopy relative to the boundary. -/
+example (T : TopCat.{0}) (t₀ : T) (n : ℕ) (f : (TopCat.toSSet.obj T).PtSimplex (n + 1) (pt t₀)) :
+    HomotopyClasses.mk f = HomotopyClasses.one ↔
+      Nonempty ((cont f.map).HomotopyRel (ContinuousMap.const _ t₀) (boundarySet (n + 1))) :=
+  homotopyClasses_mk_eq_one_iff
+
+/-- The quotient maps: fibres, surjectivity, and `Δⁿ⁺¹/∂Δⁿ⁺¹ ≃ₜ Sⁿ⁺¹`, in dimensions 2 and 3. -/
+example (x y : Simp 1) :
+    q 1 x = q 1 y ↔ x = y ∨ (x ∈ boundarySet 2 ∧ y ∈ boundarySet 2) := q_eq_iff x y
+example : Function.Surjective (q 2) := q_surjective
+noncomputable example : Quotient (boundarySetoid 1) ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
+  quotientHomeomorph 1
+noncomputable example : Quotient (boundarySetoid 2) ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
+  quotientHomeomorph 2
+example : q 2 (bary 2) = north 2 ∧ north 2 ≠ south 2 := ⟨q_bary, north_ne_south⟩
+
+/-- The exact equivalence, for every sphere. -/
+example (n : ℕ) :
+    HomotopyClasses.mk (sigma n) = HomotopyClasses.one ↔ ContractibleSpace (Sph n) :=
+  sigma_class_eq_one_iff
+
+/-- `S¹`: unconditional. -/
+example : HomotopyClasses.mk (sigma 0) ≠ HomotopyClasses.one := S1.sigma_class_ne_one
+example : ¬ ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
+  sphereNotContractible_zero
+
+/-- `S²`: distinct triangles unconditionally; the obstruction is exactly the open criterion. -/
+example : sigma 1 ≠ RelativeMorphism.const := S2.degreeOne_ne_degreeZero
+example : HomotopyClasses.mk (sigma 1) ≠ HomotopyClasses.one ↔
+    ¬ ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := S2.class_ne_iff
+example (h : SphereNotContractible 1) :
+    ¬ ∃ τ : Δ[3] ⟶ TopCat.toSSet.obj (SphT 1), ∂Δ[3].ι ≫ τ = NaturalCoherence.sphere (sigma 1) :=
+  S2.not_extends h
+
+/-- `S³`: two distinct tetrahedra with one boundary; relative homotopy ⇔ contractible. -/
+example : (sigma 2).map ≠ (RelativeMorphism.const :
+    (TopCat.toSSet.obj (SphT 2)).PtSimplex 3 (pt (south 2))).map := S3.tetrahedra_ne
+example : Nonempty ((q 2).HomotopyRel (ContinuousMap.const _ (south 2)) (boundarySet 3)) ↔
+    ContractibleSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := S3.homotopyRel_iff
+
+-- The negative `S²`/`S³` statements take the criterion as an explicit hypothesis; their proofs
+-- use only the standard axioms (no `sorryAx`, no added axiom).
+/--
+info: 'NaturalCoherence.ActualSpheres.S2.not_relStruct₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S2.not_relStruct₀
+/--
+info: 'NaturalCoherence.ActualSpheres.S1.sigma_class_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S1.sigma_class_ne_one
+
+end ActualSphereTests
+
 end NaturalCoherence.Tests

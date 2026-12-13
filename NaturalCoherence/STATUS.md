@@ -1344,6 +1344,8 @@ Blocked, with the exact missing prerequisite:
   the same boundary is easy, but it is not the obstruction asked for and is not recorded as such.
 - **`K(S³)` (distinct same-boundary tetrahedra, relative homotopy obstruction).** Same gap, with
   `π₃(S³) ≠ 0`.
+- (Section 34 reduces both items exactly to `¬ ContractibleSpace S²`, `¬ ContractibleSpace S³`
+  and proves the `S¹` case unconditionally; the two non-contractibility statements remain open.)
 - Lifting along coverings only kills `πₙ`, `n ≥ 2`, of spaces with contractible covers. It says
   nothing about simply connected spheres.
 - Converse of `homotopic_of_relStruct₀` for a general space: building a singular triangle from a
@@ -1520,7 +1522,117 @@ Scope and limits.
 - Tests: section `NativeDecoratedFreeTests` of `Tests.lean`. Axioms: section 33 of
   `FixedShellsAudit.lean` (53 declarations, `#guard_msgs`).
 
+### 34. Actual spheres: quotient maps, relative homotopy comparison, exact `S²`/`S³` obstructions (`SingularRelHomotopy.lean`, `SphereQuotient.lean`, `ActualSpheres.lean`)
+
+Built on the integration head `9b0fde9` (sections 28-31). Sections 32 (`DecoratedFree.lean`) and
+33 (`NativeDecoratedFree.lean`) come from the other branches; this section does not use them. All spaces are actual topological
+spaces: `Sⁿ⁺¹ = Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1`, with Mathlib's singular
+complex `TopCat.toSSet.obj Sⁿ⁺¹`. No `K(A, n)` or other algebraic model stands in for a sphere.
+
+**Based relative homotopy comparison** (`SingularRelHomotopy.lean`, any `T : TopCat.{0}`, any
+pointed `f : (Sing T).PtSimplex (n + 1) (pt t₀)`, `∂Δⁿ⁺¹ = boundarySet (n + 1)`, the points with a
+zero barycentric coordinate):
+- `homotopyRelOfRelStruct₀`: a `RelStruct₀ f const` gives Mathlib's
+  `(cont f.map).HomotopyRel (const t₀) ∂Δⁿ⁺¹`, along the straight-line prism
+  `prismPt t z = (1 - t) δ₀ z + t v₀`.
+- `relStruct₀OfHomotopyRel`: conversely. `prismMap : I × Δⁿ⁺¹ → Δⁿ⁺²` is a continuous
+  surjection from a compact space to a Hausdorff space (`prismPt_surjective`,
+  `isQuotientMap_prismMap`), and its fibres are points except over `v₀`
+  (`prismPt_injective`). The homotopy, which is constant at `t = 1`, descends to an
+  `(n + 2)`-simplex with faces `(f, const, …, const)`.
+- **`relStruct₀_const_iff_homotopyRel`** and **`homotopyClasses_mk_eq_one_iff`**: the class of
+  `f` in `HomotopyClasses (Sing T) (n + 1) (pt t₀)` is the base point iff `f` is null-homotopic
+  relative to `∂Δⁿ⁺¹`. For `n = 0` this is the null-homotopic case of the converse left open in
+  section 31 (a general space, a loop against the constant loop). The case of two arbitrary
+  loops `f ≃ g` is still not done.
+- Helpers: `exists_map_succAbove_of_weights_eq_zero` (a point with `x_j = 0` lies on face `j`),
+  `cont_ptSimplex_of_mem_boundary`, `simplexOfCont`, `face_simplexOfCont`, a `T2Space` instance
+  for `StdSimplex ℝ (Fin k)`.
+
+**The quotient map `Δⁿ⁺¹ → Sⁿ⁺¹`** (`SphereQuotient.lean`). Write `c = n + 2`, `b` for the
+barycenter, `u = (1/√c, …)` for the north pole, and `ρ x = 1 - c · minᵢ xᵢ` for the gauge
+(`0` exactly at `b`: `vec_eq_zero_iff`; `1` exactly on `∂Δ`: `gauge_eq_one_iff`; positively
+homogeneous: `gauge_eq_of_vec_eq_smul`). The map is
+`q x = cos (π ρ x) • u + (sin (π ρ x) / ‖x - b‖) • (x - b)`.
+- `norm_qFun`, `continuous_qFun` (squeeze at the barycenter), `q n : C(Δⁿ⁺¹, Sⁿ⁺¹)`.
+- `q_of_mem_boundary` (`∂Δ ↦ south = -u`), `q_bary` (`b ↦ north`), `north_ne_south`.
+- **`q_eq_iff`**: `q x = q y ↔ x = y ∨ (x ∈ ∂Δ ∧ y ∈ ∂Δ)`. Proof: the `u`-component gives
+  `ρ x = ρ y` (`cos` is injective on `[0, π]`), the radial parts give `x - b = λ (y - b)` with
+  `λ > 0`, and homogeneity forces `λ = 1`.
+- **`q_surjective`**: the poles, and otherwise `θ = arccos ⟨u, y⟩ ∈ (0, π)` along the direction of
+  the hyperplane component, rescaled by the gauge.
+- `isQuotientMap_q`. **`quotientHomeomorph n : Quotient (boundarySetoid n) ≃ₜ Sⁿ⁺¹`**: the
+  quotient `Δⁿ⁺¹/∂Δⁿ⁺¹` is homeomorphic to the standard sphere.
+
+**Exact obstructions** (`ActualSpheres.lean`). `sigma n : (Sing Sⁿ⁺¹).PtSimplex (n + 1) (pt south)`
+is the singular simplex `q n` (`cont_sigma`).
+- `sigma_ne_const` (unconditional): it differs from the constant simplex, which has the same
+  boundary.
+- `contractible_of_homotopyRel`: a null-homotopy of `q` relative to `∂Δ` descends along the
+  quotient map `I × Δⁿ⁺¹ → I × Sⁿ⁺¹` (`prodQ`) to a null-homotopy of `id Sⁿ⁺¹`.
+- `subsingleton_of_contractible`: if `Sⁿ⁺¹` is contractible, every `HomotopyClasses` of
+  `Sing Sⁿ⁺¹` (every degree, every vertex) is trivial (section 28's `simpliciallyContractible_toSSet`).
+- **`sigma_class_eq_one_iff`**: `HomotopyClasses.mk (sigma n) = one ↔ ContractibleSpace Sⁿ⁺¹`.
+  The same holds in the forms `relStruct₀_sigma_iff`, `homotopyRel_q_iff`, `subsingleton_iff` and
+  `sphere_sigma_extends_iff` (the pointed boundary `∂Δ[n + 2] ⟶ Sing Sⁿ⁺¹` with faces
+  `(sigma n, const, …)` has a filler).
+- `SphereNotContractible n := ¬ ContractibleSpace Sⁿ⁺¹` is the non-nullhomotopy criterion:
+  through Mathlib's `contractible_iff_id_nullhomotopic`, it says the identity of the sphere is
+  not null-homotopic.
+
+Proved unconditionally:
+- **`S¹`**: `not_contractibleSpace_circle` (a contractible space is simply connected, but
+  Mathlib's `fundamentalGroupEquiv` for the quotient covering `exp : ℝ → Circle` identifies
+  `π₁` with `ℤ ∙ 2π`), `sphOneHomeomorphCircle` (`ℝ² ≅ ℂ` through
+  `Complex.orthonormalBasisOneI`), `sphereNotContractible_zero`. Hence `S1.sigma_class_ne_one`,
+  `S1.not_relStruct₀`, `S1.not_homotopyRel`, `S1.not_extends`, `S1.not_subsingleton`. The whole
+  route (quotient map, comparison, descent, criterion) is verified in dimension one.
+- `S²` and `S³`: the quotient maps and homeomorphisms (`n = 1, 2`), the distinctness of the
+  degree-one simplex from the constant one (`S2.degreeOne_ne_degreeZero`, `S3.tetrahedra_ne`,
+  `S3.same_boundary`), and the exact equivalences `S2.class_ne_iff`, `S3.class_ne_iff` and
+  `S3.homotopyRel_iff`.
+
+**Open, with the exact missing input.** `SphereNotContractible 1` (`S²`) and
+`SphereNotContractible 2` (`S³`). The pinned Mathlib has no Brouwer fixed point theorem, no
+no-retraction theorem for balls, no degree theory, no Mayer–Vietoris/excision for singular
+homology (only homotopy invariance and `H₀`), and no computation of `π_n Sⁿ`. The repository has
+none of these either. Lifting along coverings does not apply (the spheres are simply connected).
+The negative statements are therefore stated as implications from that hypothesis alone:
+- `S2.not_relStruct₀`: no singular tetrahedron of `S²` relates the degree-one triangle to the
+  constant one.
+- `S2.not_extends`: the boundary `(sigma 1, const, const, const)` of `Δ[3]` has no filler.
+- `S3.not_homotopyRel`: the two tetrahedra with the same boundary are not homotopic relative
+  to `∂Δ³`.
+- `S3.not_relStruct₀`.
+
+The hypothesis is never assumed elsewhere, and no axiom is added. Each implication is also an
+equivalence (`*_iff`), so these statements are exactly as strong as the criterion and no stronger.
+The pentagon/unitor consumers of earlier sections are not instantiated here. "Exact unitor
+obstruction" is matched to the degree-one versus degree-zero class from the task description,
+not to a manuscript statement.
+
+Not done:
+- `S² ≇ S³ ≇ pt` and the group structure on these classes. The classes are pointed sets, as in
+  section 5.
+- Free homotopy versus based. Not needed: the criterion is free (contractibility), and the
+  converse direction goes through simplicial contractibility.
+- A general maximal Kan core for simplicial categories with empty or contractible mapping spaces.
+  Section 31 covers preorders only. It was not attempted, because the sphere route gave exact
+  reductions plus a verified `S¹` case.
+
+Verification: `lake build NaturalCoherence`, default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `ActualSphereTests`, including
+`#guard_msgs` axiom checks for `S2.not_relStruct₀` and `S1.sigma_class_ne_one`), and
+`lake env lean NaturalCoherence/Audit.lean`. The audit now has 962 entries, each depending on at
+most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain and
+the Mathlib pin are unchanged.
+
 ## What remains
+
+- **Non-contractibility of `S²` and `S³`.** Section 34 reduces the `K(S²)` and `K(S³)`
+  obstructions exactly to `SphereNotContractible 1` and `SphereNotContractible 2`. Proving them
+  needs Brouwer/no-retraction, degree theory or a homology computation of spheres, none of which
+  is in the pinned Mathlib.
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
