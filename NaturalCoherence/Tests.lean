@@ -733,6 +733,11 @@ open Geometric Based IntervalExample CoveringLift SingularLoops SingularCircle P
 example : SI.δ 0 tB = eB ∧ SI.δ 2 tB = eB ∧ SI.δ 1 tB = eeB ∧ eeB ≠ eB ∧ eB ≠ SI.σ 0 default :=
   ⟨δ₀_tB, δ₂_tB, δ₁_tB, eeB_ne_eB, eB_ne_degenerate⟩
 
+/-- The literal filler `x₀ x₂`: faces `(c, e, c)`, and the chosen `c ⋆ c` is `e ≠ c`. -/
+example : SI.δ 0 pB = cB ∧ SI.δ 2 pB = cB ∧ SI.δ 1 pB = eB ∧
+    stdSimplex.δ 1 ≫ chosenKanP.fill hornCC = SSet.yonedaEquiv.symm eB ∧ eB ≠ cB :=
+  ⟨δ₀_pB, δ₂_pB, δ₁_pB, chosenKanP_composite⟩
+
 /-- The chosen Kan structure on `S([0, 1], 0)` fills the horn `(e, e)` by `σ`. -/
 example : chosenKan.fill hornEE = triMap := chosenKan_fill_hornEE
 

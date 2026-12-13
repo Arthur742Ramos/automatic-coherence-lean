@@ -782,6 +782,11 @@ In `S([0, 1], 0)` (`SI = basedSingular [0, 1] 0`), with barycentric weights `x�
   horn `Λ[n + 1, i]` of every dimension. `chosenKan_fill_hornEE`: its filler of `(e, e)` is exactly
   `σ`; `chosenKan_composite`: its composite `d₁ (fill (e, e))` is `e ⋆ e`, and `e ⋆ e ≠ e`, `e`
   nonconstant.
+- the literal filler `x₀ x₂` (`pB`): `δ₀_pB`, `δ₂_pB : d₀ = d₂ = c` (the degenerate edge at `0`,
+  `cB`), `δ₁_pB : d₁ = e`. `chosenKanP` is a full chosen Kan structure whose filler of the
+  degenerate `(2, 1)`-horn `(c, c)` is `x₀ x₂`. `chosenKanP_composite`: its chosen `c ⋆ c` is the
+  nonconstant edge `e`, and `e ≠ c`. So a chosen Kan structure on a singular complex need not
+  compose degenerate edges to degenerate edges.
 
 **Lifting along coverings; `πₙ (Sing S¹) = 0` for `n ≥ 2`** (`CoveringLift.lean`).
 - `contract`: the straight-line contraction of `StdSimplex ℝ (Fin (k + 1))` onto vertex `0`.
@@ -858,7 +863,7 @@ Blocked, with the exact missing prerequisite:
 
 Verification for this section: `lake build NaturalCoherence`, default `lake build`,
 `lake env lean NaturalCoherence/Tests.lean` (section `GeometricSphereTests`) and
-`lake env lean NaturalCoherence/Audit.lean`. The audit has 905 declarations, each depending only
+`lake env lean NaturalCoherence/Audit.lean`. The audit has 910 declarations, each depending only
 on `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms. The toolchain
 (`leanprover/lean4:v4.35.0`) and the Mathlib pin are unchanged.
 

@@ -342,6 +342,107 @@ theorem chosenKan_composite :
     rw [chosenKan_fill_hornEE]
     exact tri_composite, eeB_ne_eB, eB_ne_degenerate⟩
 
+/-! ### The literal filler `x₀ x₂` of the degenerate horn
+
+The triangle `π = x₀ x₂` has `d₀ π = d₂ π = c` (the degenerate edge at `0`) and `d₁ π = e`. A chosen
+Kan structure may pick `π` as the filler of the degenerate `(2, 1)`-horn `(c, c)`; then the chosen
+composite `c ⋆ c` is the nonconstant edge `e ≠ c`. -/
+
+/-- The triangle `x₀ x₂`. -/
+def pFun (w : StdSimplex ℝ (Fin 3)) : ℝ := w.weights 0 * w.weights 2
+
+lemma pFun_mem (w : StdSimplex ℝ (Fin 3)) : pFun w ∈ Set.Icc (0 : ℝ) 1 := by
+  have h0 := w.weights_nonneg 0; have h1 := w.weights_nonneg 1; have h2 := w.weights_nonneg 2
+  have hs := weights_three w
+  unfold pFun; constructor <;> nlinarith
+
+/-- The triangle `x₀ x₂` as a continuous map. -/
+def pC : C(StdSimplex ℝ (Fin 3), Iv) :=
+  ⟨fun w => ⟨pFun w, pFun_mem w⟩, by unfold pFun; fun_prop⟩
+
+/-- The singular `2`-simplex `x₀ x₂`. -/
+def pS : (toSSet.obj Iv) _⦋2⦌ := (Iv.toSSetObjEquiv _).symm pC
+
+lemma pS_face_apply (i : Fin 3) (w : StdSimplex ℝ (Fin 2)) :
+    ((Iv.toSSetObjEquiv _ ((toSSet.obj Iv).δ i pS) w : unitInterval) : ℝ) =
+      pFun (StdSimplex.map i.succAbove w) := rfl
+
+/-- The degenerate edge at `0`. -/
+def cB : SI _⦋1⦌ := SI.σ 0 default
+
+lemma cB_apply (w : StdSimplex ℝ (Fin 2)) :
+    ((Iv.toSSetObjEquiv _ cB.1 w : unitInterval) : ℝ) = 0 := rfl
+
+lemma pS_vertex (j : Fin 3) : Iv.toSSetObjEquiv _ pS (StdSimplex.single j) = o := by
+  apply Subtype.ext
+  change pFun _ = _
+  fin_cases j <;> simp [pFun, StdSimplex.single, o]
+
+/-- The triangle `x₀ x₂` in `S([0, 1], 0)`. -/
+def pB : SI _⦋2⦌ := ⟨pS, mem_SI pS pS_vertex⟩
+
+/-- `d₀ (x₀ x₂) = c`. -/
+theorem δ₀_pB : SI.δ 0 pB = cB := by
+  apply Subtype.ext
+  change (toSSet.obj Iv).δ 0 pS = cB.1
+  refine ext_one fun w => ?_
+  rw [pS_face_apply, cB_apply]
+  have a0 : (StdSimplex.map (Fin.succAbove (0 : Fin 3)) w).weights 0 = 0 := map_weights_self _ _
+  simp only [pFun, a0, zero_mul]
+
+/-- `d₂ (x₀ x₂) = c`. -/
+theorem δ₂_pB : SI.δ 2 pB = cB := by
+  apply Subtype.ext
+  change (toSSet.obj Iv).δ 2 pS = cB.1
+  refine ext_one fun w => ?_
+  rw [pS_face_apply, cB_apply]
+  have a2 : (StdSimplex.map (Fin.succAbove (2 : Fin 3)) w).weights 2 = 0 := map_weights_self _ _
+  simp only [pFun, a2, mul_zero]
+
+/-- `d₁ (x₀ x₂) = e = x₀ x₁`. -/
+theorem δ₁_pB : SI.δ 1 pB = eB := by
+  apply Subtype.ext
+  change (toSSet.obj Iv).δ 1 pS = eS
+  refine ext_one fun w => ?_
+  rw [pS_face_apply, eS_apply]
+  have a0 : (StdSimplex.map (Fin.succAbove (1 : Fin 3)) w).weights 0 = w.weights 0 :=
+    map_weights_succAbove (1 : Fin 3) w 0
+  have a2 : (StdSimplex.map (Fin.succAbove (1 : Fin 3)) w).weights 2 = w.weights 1 :=
+    map_weights_succAbove (1 : Fin 3) w 1
+  simp only [pFun, eFun, a0, a2]
+
+/-- `x₀ x₂` as a map `Δ[2] ⟶ S([0, 1], 0)`. -/
+def pMap : Δ[2] ⟶ SI := SSet.yonedaEquiv.symm pB
+
+/-- The composite chosen by `x₀ x₂`. -/
+theorem p_composite : stdSimplex.δ 1 ≫ pMap = SSet.yonedaEquiv.symm eB := by
+  rw [pMap, stdSimplex.δ_comp_yonedaEquiv_symm, δ₁_pB]
+
+/-- The degenerate `(2, 1)`-horn `(c, c)`, read off from `x₀ x₂`. -/
+def hornCC : (Λ[2, 1] : SSet.{0}) ⟶ SI := Λ[2, 1].ι ≫ pMap
+
+lemma hornCC_face₀ :
+    horn.ι (1 : Fin 3) 0 (by decide) ≫ hornCC = SSet.yonedaEquiv.symm cB := by
+  rw [hornCC, horn.ι_ι_assoc, pMap, stdSimplex.δ_comp_yonedaEquiv_symm, δ₀_pB]
+
+lemma hornCC_face₂ :
+    horn.ι (1 : Fin 3) 2 (by decide) ≫ hornCC = SSet.yonedaEquiv.symm cB := by
+  rw [hornCC, horn.ι_ι_assoc, pMap, stdSimplex.δ_comp_yonedaEquiv_symm, δ₂_pB]
+
+/-- A full chosen Kan structure on `S([0, 1], 0)` whose filler of `(c, c)` is `x₀ x₂`. -/
+def chosenKanP : ChosenKan.{0} :=
+  overrideKan (ChosenKan.ofKanComplex SI) hornCC pMap rfl
+
+theorem chosenKanP_fill_hornCC : chosenKanP.fill hornCC = pMap :=
+  overrideKan_fill_self _ _ _ _
+
+/-- **With the filler `x₀ x₂`, the composite `c ⋆ c` of the degenerate edge is `e ≠ c`.** -/
+theorem chosenKanP_composite :
+    stdSimplex.δ 1 ≫ chosenKanP.fill hornCC = SSet.yonedaEquiv.symm eB ∧ eB ≠ cB := by
+  refine ⟨?_, eB_ne_degenerate⟩
+  rw [chosenKanP_fill_hornCC]
+  exact p_composite
+
 end IntervalExample
 
 end NaturalCoherence

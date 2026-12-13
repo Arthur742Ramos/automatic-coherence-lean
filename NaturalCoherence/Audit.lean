@@ -910,6 +910,11 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.IntervalExample.chosenKan
 #print axioms NaturalCoherence.IntervalExample.chosenKan_fill_hornEE
 #print axioms NaturalCoherence.IntervalExample.chosenKan_composite
+#print axioms NaturalCoherence.IntervalExample.δ₀_pB
+#print axioms NaturalCoherence.IntervalExample.δ₂_pB
+#print axioms NaturalCoherence.IntervalExample.δ₁_pB
+#print axioms NaturalCoherence.IntervalExample.chosenKanP_fill_hornCC
+#print axioms NaturalCoherence.IntervalExample.chosenKanP_composite
 #print axioms NaturalCoherence.CoveringLift.contract
 #print axioms NaturalCoherence.CoveringLift.const_of_fiber
 #print axioms NaturalCoherence.CoveringLift.exists_lift_of_faces_const
