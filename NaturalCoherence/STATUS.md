@@ -2164,6 +2164,61 @@ checks) and `lake env lean NaturalCoherence/Audit.lean`: 57 new audit entries (a
 each depending on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`,
 axiom or `native_decide`. Toolchain and Mathlib pin unchanged.
 
+### 42. Joyal's special outer horns in dimension `3`; residual from dimension `4` (`QuasiCoreKan.lean`)
+
+Built on `a22d8ee` (after section 41). Namespace `NaturalCoherence.QuasiCore`. This proves the
+dimension-`3` part of the residual `CoreOuterHornsFill` of section 41 unconditionally, for every
+quasicategory. It does **not** prove Joyal's theorem: dimension `≥ 4` remains open.
+
+**Unconditional, for every quasicategory `X`.**
+- `exists_fill_inner` (inner horn filling stated on faces), `innerFill31`, `innerFill32`,
+  `innerFill41`, `innerFill42`, `innerFill43` (the concrete inner `3`- and `4`-horns used below),
+  `horn_faces_compat`, `horn_eq_of_faces` (faces of a horn in any dimension and gluing back).
+- `joyal3_special`: with `β : f ≫ g = id`, `α : g ≫ f = id` the two `2`-cells of an
+  `Edge.InvStruct` of `f : x₀ → x₁`, every `2`-simplex `γ` on `(x₀, x₁, x)` with first edge `f` is
+  the `2`-nd face of a `3`-simplex on `(x₀, x₁, x₀, x)` with `1`-st face `s₀(x₀ → x)` and `3`-rd face
+  `β`. Inner fillers only: `Λ[3, 2]` on `(x₀, x₁, x₀, x₁)`, `Λ[3, 1]` on `(x₀, x₁, x₁, x)`, `Λ[3, 2]`
+  on `(x₁, x₀, x₁, x)`, and `Λ[4, 3]` on `(x₀, x₁, x₀, x₁, x)`, whose `3`-rd face is the output.
+- **`joyal3_left`** / **`joyal_hornFilling_three_zero`**: a horn `Λ[3, 0] ⟶ X` whose edge `0 → 1`
+  is invertible extends to `Δ[3]` (simplex form with exact faces, and horn form). Proof: the
+  special simplices for the faces `(0, 1, 2)` and `(0, 1, 3)`, an inner `Λ[3, 1]` on
+  `(x₁, x₀, x₂, x₃)` and an inner `Λ[4, 2]` on `(x₀, x₁, x₀, x₂, x₃)` whose `2`-nd face is the
+  filler.
+- **`joyal3_right`** / **`joyal_hornFilling_three_three`**: the mirror statement for `Λ[3, 3]` with
+  invertible `2 → 3` (`joyal3_special'`; written out, no transport through `SSet.op`).
+- `isInvEdge_horn_face`, **`core_outerHornFilling_three`**: outer horns `Λ[3, 0]`, `Λ[3, 3]` with
+  values in the core extend in `X`.
+- `CoreOuterHornsFillFour X` (outer horns of the core of dimension `≥ 4` extend in `X`),
+  **`coreOuterHornsFill_iff_four`** (`CoreOuterHornsFill X ↔ CoreOuterHornsFillFour X`) and
+  **`kanComplex_core_iff_four`**: `KanComplex (core X) ↔ CoreOuterHornsFillFour X`.
+
+All results of section 41 stated with `CoreOuterHornsFill` apply with `CoreOuterHornsFillFour`
+through `coreOuterHornsFill_iff_four`.
+
+**Not proved (exact gaps).**
+- `CoreOuterHornsFillFour X` for a general quasicategory: Joyal's special outer horns `Λ[n, 0]`,
+  `Λ[n, n]` for `n ≥ 4`; so `KanComplex (core X)` is still unproved in general, also under
+  `EmptyOrContractibleMaps X`. The dimension-`3` construction is the `n = 3` instance of
+  Joyal's join argument (`Λ[n, 0] = Δ[1] ⋆ ∂Δ[n - 2] ∪ {0} ⋆ Δ[n - 2]`): in dimension `n` it needs
+  one special simplex on `(x₀, x₁, x₀, …)` for every face of `∂Δ[n - 2]`, built by induction over
+  those faces, i.e. joins/slices (`X_{f/} ⟶ X_{x₀/}`) or an equivalent face-indexed bookkeeping
+  for simplices of arbitrary dimension. Neither joins nor slices are in the pinned Mathlib, and
+  that apparatus is not built here.
+- The route under `EmptyOrContractibleMaps` sketched in section 41 (comparison through
+  `Hom^L(x₀, x₃)`) was not needed for dimension `3` and is not done in dimension `≥ 4`: it
+  requires the left-fibration lemma (a left fibration with contractible fibres lifts against
+  `∂Δ[m] ⟶ Δ[m]`), which needs left-anodyne pushout-products that the pinned Mathlib does not
+  provide (only inner and full anodyne versions).
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `QuasiCoreKanTests`, with `#guard_msgs` axiom
+checks for `joyal_hornFilling_three_zero`, `joyal_hornFilling_three_three` and
+`kanComplex_core_iff_four`), `lake env lean NaturalCoherence/Audit.lean` (24 new entries, each
+depending on at most `propext`, `Classical.choice` and `Quot.sound`),
+`lake env lean NaturalCoherence/FixedShellsTests.lean` and
+`lake env lean NaturalCoherence/FixedShellsAudit.lean`. No `sorry`, `admit`, axiom or
+`native_decide`. Toolchain, Mathlib pin and package files unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2174,8 +2229,9 @@ axiom or `native_decide`. Toolchain and Mathlib pin unchanged.
   group law.)
 - **Numerical degrees of the unitors and of `S³` tetrahedra**: open (section 37 lists the bridges).
 - **Kan-ness of the core of a quasicategory (Joyal)**: open. Section 41 reduces it to
-  `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`), proved only for nerves of
-  preorders.
+  `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`); section 42 proves dimension `3`
+  for every quasicategory, so the residual is `CoreOuterHornsFillFour` (dimension `≥ 4`), proved
+  only for nerves of preorders.
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
