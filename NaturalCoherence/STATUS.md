@@ -7,7 +7,7 @@ target and is not part of the Comparator selection. Build and check it with:
 lake build NaturalCoherence
 lake env lean NaturalCoherence/Audit.lean   # every listed declaration: propext, Classical.choice, Quot.sound
 lake env lean NaturalCoherence/Tests.lean   # concrete instances of the exported theorems
-lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33 and 35, checked with #guard_msgs
+lake env lean NaturalCoherence/FixedShellsAudit.lean  # sections 17-27, 29, 30, 32, 33, 35 and 38, checked with #guard_msgs
 lake env lean NaturalCoherence/FixedShellsTests.lean  # sections 17-19 regression tests
 ```
 
@@ -1128,8 +1128,8 @@ Not done here, and why:
   the comparison of simplicial `πₙ (Sing T)` with topological homotopy groups.
 - The `πₙ` bridge is a bijection of underlying pointed sets; there is no group law on
   `HomotopyClasses` in the repository.
-- Maximal Kan subcomplex / core constructions were not started (done for nerves of preorders
-  in section 31).
+- Maximal Kan subcomplex / core constructions were not started here (section 31 treats nerves of
+  posets; section 39 defines the core of any simplicial set without proving it Kan or maximal).
 - The geometric fixed pentagon shells (sections 17–20, merged from another branch) are not used
   here.
 
@@ -1320,8 +1320,11 @@ In `S([0, 1], 0)` (`SI = basedSingular [0, 1] 0`), with barycentric weights `x�
   `ℤ ∙ 2π`). `basedCirclePi1Equiv` for `S(S¹, t₀)`. These are bijections of sets. The repository
   has no group law on `HomotopyClasses`, so the group structure is Mathlib's, transported.
 
-**Maximal Kan core with empty-or-point morphism spaces** (`PosetCore.lean`). Here a category
-whose hom-sets are empty or a point is a preorder `P`, with Mathlib's `nerve P`.
+**Kan core of the nerve of a poset; maps from Kan complexes into preorder nerves**
+(`PosetCore.lean`). Here a category whose hom-sets are empty or a point is a preorder `P`, with
+Mathlib's `nerve P`. The factorization ("maximal") statement below is proved for **posets** only,
+and "maximal" means only that every map from a Kan complex factors through `disc P`; no general
+maximal Kan subcomplex is constructed.
 - `nerve_le_of_kan`: for a Kan complex `K` and `g : K ⟶ nerve P`, every edge goes to an arrow
   `p ≤ q` with `q ≤ p` (fill `Λ[2, 0]` with a degenerate edge and the edge).
   `vertices_equiv_of_kan`: all vertices of the image of a simplex are pairwise equivalent.
@@ -1618,6 +1621,9 @@ Not done:
 - Free homotopy versus based. Not needed: the criterion is free (contractibility), and the
   converse direction goes through simplicial contractibility.
 - A general maximal Kan core for simplicial categories with empty or contractible mapping spaces.
+  (Section 39 defines the core of a simplicial set, the simplices whose edges are invertible, and
+  proves its Kan-free consequences; that the core is Kan is taken as an explicit hypothesis there
+  and reduced to `CoreOuterHornsFill` in section 41, and maximality is not proved.)
   Section 31 covers preorders only. It was not attempted, because the sphere route gave exact
   reductions plus a verified `S¹` case.
 
@@ -1760,9 +1766,416 @@ and `lake env lean NaturalCoherence/Audit.lean`. There are 31 new audit entries,
 and each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new
 axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
 
+### 37. Low pointed homotopy classes of the actual spheres; the class set behind `π₂ (Sing S³)` is a singleton; the missed-point criterion (`SphereApprox.lean`, `SphereLowHomotopy.lean`)
+
+Built on public `main` at `95c0374` (sections 34-36). The spheres are still
+`Sⁿ⁺¹ = Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1` with Mathlib's singular complex. No
+homotopy group of a sphere is assumed, no degree is defined, no axiom is added, and no `K(A, n)`
+or other algebraic model stands in for a sphere. Brouwer (section 36) is not reproved.
+
+Scope of "trivial" in this section: the **set** `HomotopyClasses (Sing Sⁿ⁺¹) (k + 1) x` of pointed
+classes is a singleton (it contains the constant class `HomotopyClasses.one`). No group law is
+constructed on these sets, so `S3.pi2_trivial`, `S3.pi1_trivial` and `S2.pi1_trivial` are
+statements about singleton sets of pointed classes, not about a constructed group.
+
+**Generic topology** (`SphereApprox.lean`, only Mathlib). `E` a finite-dimensional real inner
+product space, `X` compact with a continuous injection `π : X → V`, `finrank V + 1 < finrank E`:
+- **`nullHomotopyRel_of_finrank_lt`**: every continuous `f : X → sphere (0 : E) 1` with `f = t₀` on
+  `B ⊆ X` is homotopic to the constant map `t₀` relative to `B` (Mathlib's `HomotopyRel`).
+- Steps: `exists_differentiable_near` (Stone–Weierstrass for the subalgebra of `F ∘ π`, `F`
+  differentiable; `diffSubalgebra_separatesPoints` uses `SeparatingDual`), `exists_missed` (the
+  cone `(v, s) ↦ s • G v` has range with dense complement by Mathlib's
+  `Differentiable.dense_compl_range_of_finrank_lt_finrank`, which gives a unit vector `p` far
+  from `t₀` that is no direction of `G`), the cut-off `cutoff` and the normalized deformation
+  `f ≃ f₁` (relative to `B`), and **`homotopyRelConstOfMissed`**: a map missing `p` (with
+  `t₀ ≠ p`) is contracted relative to `B` along Mathlib's `stereographic` projection from `p`.
+
+**Actual spheres** (`SphereLowHomotopy.lean`, namespace `ActualSpheres`). `coords k` (the first
+`k + 1` barycentric coordinates) injects `Δᵏ⁺¹` into `ℝᵏ⁺¹`; the comparison is section 34's
+`homotopyClasses_mk_eq_one_iff`.
+- **`homotopyClasses_eq_one_of_lt`**, **`subsingleton_homotopyClasses_of_lt`**: for `k < n`,
+  `HomotopyClasses (Sing Sⁿ⁺¹) (k + 1) x` is a singleton at **every** vertex `x`
+  (`exists_pt_eq`). `nonempty_relStruct₀_of_lt`, `boundary_extends_of_lt` (every
+  `∂Δ[k + 2] ⟶ Sing Sⁿ⁺¹` extends, via section 5's `forall_extends_iff_subsingleton`).
+- **`S3.pi2_trivial`** (the set of pointed `2`-classes of `Sing S³` is a singleton at every
+  vertex), `S3.pi1_trivial`, `S3.triangle_relStruct₀`, `S3.every_boundary_three_extends`,
+  `S3.every_boundary_two_extends`, `S2.pi1_trivial`, `S2.every_boundary_two_extends`. These are
+  singleton sets of pointed classes; no group law is constructed.
+- **Missed-point criterion, any dimension** (`homotopyClasses_eq_one_of_not_surjective`): a
+  pointed simplex of `Sing Sⁿ⁺¹` whose map misses a point is in the constant class. With
+  section 36: `surjective_of_class_eq_sigma` (every pointed simplex in the class of `sigma n` is
+  surjective), `surjective_cont_sigma`, `class_ne_of_missed`.
+- Pointed tetrahedra of `S³` (boundary at the base point): `S3.tetrahedron_class_eq_one_of_missed`
+  (a pointed tetrahedron missing a point lies in the constant class; the tetrahedron itself need
+  not be constant), `S3.class_ne_sigma_of_missed` (it is not in the class of `sigma 2`),
+  `S3.surjective_of_class_eq_sigma`. The same for pointed triangles of `S²`:
+  `S2.triangle_class_eq_one_of_missed`, `S2.class_ne_sigma_of_missed`,
+  `S2.surjective_of_class_eq_sigma`.
+- The test of the generic theorem (`SphereLowHomotopyTests`) is stated for an arbitrary compact
+  space with a continuous injection into `ℝ²` and target `S³`, not for a specific square.
+
+**Inequivalence versus numerical degree.** Sections 34 and 36 (PR #34) already prove, without any
+degree, that the class of `sigma n` differs from the constant class: `S2.class_ne_one`,
+`S2.isEmpty_relStruct₀`, `S2.no_filler`, `S3.class_ne_one`, `S3.isEmpty_homotopyRel`,
+`S3.isEmpty_relStruct₀`, `S3.no_filler`. That is an inequivalence of two classes, not the
+computation of a number. This section adds the criterion that separates the two classes
+geometrically (missing a point forces the constant class), still without defining a degree.
+
+**Not done, with the exact missing bridge.**
+- **`π₂ (Sing S²) ≃ ℤ`.** Not proved. What is proved about this set: it is not a singleton
+  (`S2.not_subsingleton`, section 36), the class of `sigma 1` is not the constant class, and every
+  non-surjective pointed triangle is in the constant class. A bijection with `ℤ` needs one of:
+  (a) the homotopy lifting property of the Hopf map `S³ → S²` for `Δ² × I` relative to
+  `∂Δ² × I ∪ Δ² × {0}` (a Serre fibration with fibre `S¹`), giving the connecting bijection
+  `π₂ (S²) ≃ π₁ (S¹)`. Of the other inputs of that exact sequence, the following are available as
+  statements about sets: the pointed class sets of `Sing S³` in dimensions `2` and `1` are
+  singletons (this section) and `π₁ (S¹) ≃ ℤ` (Mathlib, section 31). Or
+  (b) a degree theory or a computation of `H₂ (S²)`. Mathlib at this pin has neither the
+  lifting property nor Mayer–Vietoris/excision. A group structure on `HomotopyClasses` is also
+  not in the repository (section 36), so "`= ℤ`" could at present only mean a bijection of sets.
+- **Numerical degree of the quotient triangle `sigma 1`, of `sigma 2`, and of the unitors.** No
+  degree map is defined, so no number (in particular neither `1` for `sigma 1` nor the normalized
+  label `-1` for the unitors) is claimed. The orientation convention that such a statement would
+  have to fix is the one of `q n` (`SphereQuotient.lean`): vertex order of `Δⁿ⁺¹`, boundary to
+  `south = -u`, barycenter to `north = u`, with `u = (1/√(n+2), …)`. The unitor labels of the
+  repository (`lab_leftUnitorPath2 = -b 1 g`, `lab_rightUnitorPath2 = -b g 1`, section 20) live in
+  `N(G) × K(A, 2)`; there is no chosen Kan structure on `Sing S²` in the repository whose
+  composition of the degenerate loop is `sigma 1`, so the actual-`S²` unitors are not defined
+  here and are not identified.
+- **`S³` tetrahedra: constant class versus class of `sigma 2`.** What is available is the constant
+  class (that of the constant tetrahedron, which by the criterion above also contains every
+  non-surjective pointed tetrahedron) and the class of `sigma 2`, which differs (section 36). No
+  degree is attached to either. A statement `deg (sigma 2) = 1` would need
+  `π₃ (S³) ≃ ℤ`, which is further away than `π₂ (S²)` (no Freudenthal suspension, no Hopf degree
+  theorem at this pin).
+
+Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
+`Audit.lean`, `Tests.lean` (section `SphereLowHomotopyTests`, with `#guard_msgs` axiom checks),
+`FixedShellsAudit.lean`, `FixedShellsTests.lean`. There are 40 new audit entries (1033 in total); each new declaration depends on at most
+`propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
+The toolchain and the Mathlib pin are unchanged.
+
+### 38. Natural pointed loops, natural comparison families and their coherence (`NaturalLoopComparison.lean`)
+
+Built on section 35 (namespace `NaturalCoherence.FreePoint`, reusing its `mapPath`, `mapPath2`,
+`mapPath3`, `mapHom`, `K0`, `gen`, `UniformLoop`, `universalClass`, `ev` and `evClass`). The
+pointed-family results are ported from draft PR #36 (`NativeUniversalComparison.lean`); the parts
+of #36 that duplicated section 35 are not re-added.
+
+**Strict maps preserve the chosen vertical structure (new).** `transPath2` and `symmPath2` are
+faces of chosen fillers of `3`-horns, so for a native map `f` with
+`NativeStrict f K.nativeFill L.nativeFill`:
+- **`mapPath2_transPath2`**, **`mapPath2_symmPath2`**: equalities of native `2`-cells.
+- **`mapHom_compose`**, **`mapHom_inverse`**: compatibility of `mapHom` with
+  `VerticalClasses.compose` and `VerticalClasses.inverse`.
+- `mapHom_identity` (no strictness needed).
+
+**Explicit transport.** `Path2.recast`, `Path3.recast`, `Hom.recast` read a cell or class with
+other names for its boundary edges, given equalities of edge simplices; `Hom.recast_rfl`,
+`Hom.recast_recast`, `Hom.recast_identity`, `mapHom_recast`, and (new) `Hom.recast_compose`,
+`Hom.recast_inverse`.
+
+**Natural pointed loops (from #36).** `NaturalLoop`: a loop at the base point of every pointed
+native Kan complex `(T, x)`, natural in strict native maps.
+**`NaturalLoop.equiv : NaturalLoop ≃ UniformLoop`** (Yoneda, #36's `UniformLoop.equiv`). A generic
+`NativeNatOp Δ[0] Δ[1]` corresponds to an edge of `obj Δ[0]` with arbitrary endpoints, so it does
+not by itself give a natural pointed loop; the docstring of `FreePointComparison.lean` that said
+otherwise is corrected. Also `pointEquiv`, `pointInput`, `basept_pointInput`, `comp_pointInput`.
+
+**Natural comparison families (from #36).** `classAt ℓ ℓ' T x := Hom.recast _ _ (evClass T x _ _)`.
+- **`classAt_natural`**: `pushAt ℓ ℓ' g hg x (classAt ℓ ℓ' T x) = classAt ℓ ℓ' T' (g ∘ x)`, an
+  equality after explicit transport (section 35's `evClass_natural` is the `HEq` form).
+- `classAt_universal`, `classAt_self`.
+- **`natural_family_unique`**: every natural family of comparison classes is `classAt`.
+
+**Coherence (new).**
+- `universalClass_compose`, `universalClass_inverse`, `evClass_compose`, `evClass_inverse`.
+- **`classAt_compose`**: `compose T (classAt ℓ ℓ' T x) (classAt ℓ' ℓ'' T x) = classAt ℓ ℓ'' T x`.
+- **`classAt_inverse`**: `inverse T (classAt ℓ ℓ' T x) = classAt ℓ' ℓ T x`.
+- `pushAt_compose`, `pushAt_inverse`: the naturality transport along a strict map commutes with
+  composition and inverses.
+
+**Scope.**
+- Compatibility with composition and inverses is proved for strict native maps only (the hypothesis
+  `NativeStrict`; `ev` is strict by `nativeLift_strict`). Nothing is claimed for non-strict maps.
+- `classAt ℓ ℓ' T x` is one element of the `π₂`-torsor `VerticalClasses.Hom T _ _`; it is not
+  claimed to be the only class in `T`. Uniqueness is for natural families only.
+- Not done: horizontal composition/whiskering of natural classes, and higher (`Path3`-level)
+  coherence of the witnesses; only classes are treated.
+- Tests: section `NaturalLoopComparisonTests` of `Tests.lean` (with `#uses` guards that
+  `classAt_compose` reaches `mapPath2_transPath2` and `nativeLift_strict`, and `classAt_inverse`
+  reaches `mapPath2_symmPath2`). Axioms: section 38 of `FixedShellsAudit.lean` (`#guard_msgs`).
+
+### 39. The core of a simplicial set with empty or contractible mapping spaces (`QuasiCore.lean`)
+
+Built on `95c0374` (after sections 35 and 36). Namespace `NaturalCoherence.QuasiCore`. This
+defines the core (simplices whose edges are all invertible) of an arbitrary simplicial set, with
+the matching conditional CHPO/sphere statement. It is **not** shown to be Kan (that is an explicit
+hypothesis wherever used; section 41 reduces it to `CoreOuterHornsFill`) or maximal among Kan
+subcomplexes; section 31's factorization statement for nerves of posets is not generalized.
+
+**What the pinned Mathlib has and lacks.** It has `Quasicategory`, inner fibrations, the homotopy
+category, `Edge.InvStruct` and `PtSimplex`/`RelStruct`. It has no mapping spaces (left, right or
+balanced), no core, and no Joyal theorem (the core of a quasicategory is Kan). The first two are
+built here. The third is not proved, and it appears only as an explicit
+`[KanComplex (core X)]` hypothesis.
+
+**Definitions.**
+- `shiftHom`/`Dec X`: the left cone `[n] ↦ [n + 1]` and the décalage `(Dec X)_n = X_{n+1}`.
+- `LMap X x y`, the left mapping space `Hom^L_X(x, y)`: the subcomplex of `Dec X` of
+  `(n + 1)`-simplices with vertex `0` at `x` and `0`-th face constant at `y`. `lmapMap` gives
+  functoriality. `lmapZeroEquivEdge` shows its vertices are the edges `x → y`.
+- `IsInvEdge` (an `InvStruct` exists) and `core X`: the simplices all of whose edges are
+  invertible. `vertex_mem_core` puts every vertex in it.
+- The hypothesis: `EmptyOrContractibleMaps X := ∀ x y, IsEmpty (LMap X x y)₀ ∨
+  IsContractibleKan (LMap X x y)`. Contractibility is in the Kan form `IsContractibleKan` (Kan,
+  and every sphere bounds), so the Kan condition on `Hom^L` is part of the hypothesis: that
+  `Hom^L` is Kan for a quasicategory is not formalized (see the gaps below). The hypothesis is about whole mapping spaces,
+  endomorphism spaces included. It is not antisymmetry of the homotopy preorder.
+
+**Theorem A: the core's mapping spaces are the full subcomplexes on the invertible vertices.**
+- `mem_core_of_vEdge`: an `(n + 1)`-simplex whose `0`-th face is constant lies in the core when
+  its vertex edges `0 → k + 1` do. Every other edge is degenerate.
+- `core_lmap_full`: a simplex of `Hom^L_X(x, y)` comes from `Hom^L_{core X}(x, y)` once its
+  vertices (edges `x → y`) are invertible, i.e. `Hom^L_{core X}(x, y) ⟶ Hom^L_X(x, y)` is a full
+  monomorphism onto the full subcomplex on the invertible vertices. Nothing is claimed about
+  components. `allSpheresFill_of_full`: full monomorphisms inherit sphere filling.
+- **`core_emptyOrContractibleMaps`**: the hypothesis passes from `X` to `core X`. No
+  quasicategory assumption is needed.
+
+**Theorem B: positive homotopy from the endomorphism space.** `ptLMap` sends a pointed
+`(n + 1)`-simplex at `x` to a pointed `n`-simplex of `Hom^L_K(x, x)` at the degenerate edge.
+- `relStruct₀_of_lmap`: a filler of its pointed sphere there is a `RelStruct₀` to the constant
+  simplex in `K`.
+- `homotopyClasses_subsingleton_of_lmap`, `homotopyClasses_subsingleton`: every
+  `HomotopyClasses K (n + 1) x` is a singleton set of pointed classes. No Kan hypothesis.
+
+**Main results.**
+- **`core_homotopyClasses_subsingleton`**: under the hypothesis, the core has trivial positive
+  homotopy classes (singleton sets) at every vertex, in every degree. No Kan hypothesis.
+- With an explicit Kan hypothesis:
+  - `core_spheres_extend`: assuming `[KanComplex (core X)]` (Joyal's theorem, taken as a
+    hypothesis, not proved), every sphere of dimension `≥ 1` in the core bounds.
+  - `π₀_eq_iff_lmap_nonempty` (any Kan `K`): the components are the classes under edges.
+  - `isContractibleKan_of_connected` (any Kan `K`): a connected Kan complex satisfying the
+    hypothesis is contractible in the Kan sense `IsContractibleKan` (every sphere bounds). This is
+    not topological contractibility of `|K|` (see the gaps).
+- **Comparison sets.** `LPath2`/`LPath3`/`Comparison` use the native `Path2`/`Path3` boundary
+  conventions. `comparison_unique` and **`core_comparison_unique`**: between parallel
+  (invertible) edges the comparison set is a singleton, so the comparison torsor is trivial.
+- **Compatible boundaries.** `exists_filler_of_faces` (for `AllSpheresFill W`, compatibility as
+  `boundary.IsCompatible`) and, added at integration, `exists_simplex_of_faces`: for any
+  `IsContractibleKan W` (any universe), `n + 3` faces satisfying the simplicial identities bound an
+  `(n + 2)`-simplex. This keeps the generic statement of draft PR #36 (which stays unmerged)
+  without its `SSet.{0}` restriction; one extra audit entry.
+- **Realization.** All of these assume `[KanComplex K]` (for `core_realization_nullRel`:
+  `[KanComplex (core X)]`, i.e. Joyal's theorem as a hypothesis). They go through
+  `AutomaticCoherence.MainTheorem.realizationUnit_isHomotopyEquivalence` (free nullity
+  transported along the homotopy `g ≫ η ≃ 𝟙`).
+  - `realization_spheres_extend`, `realization_homotopyClasses_subsingleton`: the same holds for
+    `Sing |K|` at every point.
+  - `realization_nullRel`, `core_realization_nullRel`: every continuous `Δⁿ⁺¹ → |K|` with boundary
+    at `t₀` is null-homotopic relative to the boundary. This is vanishing of relative-simplex
+    homotopy at every point, not topological contractibility of the components of `|K|`.
+- **Conditional sphere incompatibility.**
+  - `not_retract_sphere`: a simplicial set with contractible `Hom^L(x, x)` at the image of the
+    south pole does not retract onto `Sing Sⁿ⁺¹`.
+  - `not_retract_sphere_of_maps`, `core_not_retract_sphere`: the same under the hypothesis. This
+    uses the unconditional `sigma_class_ne_one'` (section 36) and no Kan hypothesis.
+  - Nothing is claimed about the existence or properties of a `K∞`. A candidate `K∞`, or its
+    core, that satisfies the hypothesis cannot carry a sphere retract. This is conditional on the
+    hypothesis `EmptyOrContractibleMaps`; it is not a CHPO contradiction for an antisymmetric
+    homotopy preorder (antisymmetry does not imply the hypothesis; see
+    `based_sphere_antisymmetric_not_hypothesis` below).
+
+**Examples and precision.**
+- `disc_emptyOrContractibleMaps`.
+- `nerve_emptyOrContractibleMaps`: any preorder, not only posets.
+- `mem_core_nerve_iff`: the core of `nerve P` is the chains with pairwise equivalent vertices.
+  In the tests, the indiscrete preorder on two points gives a non-discrete core with trivial
+  positive classes. This goes beyond section 31's discrete poset core.
+- `sphere_not_emptyOrContractibleMaps`: `Sing Sⁿ⁺¹` fails the hypothesis.
+- `based_sphere_antisymmetric_not_hypothesis`: `S(Sⁿ⁺¹, south)` has one vertex, so its homotopy
+  preorder is the one-point poset. Yet its `πₙ₊₁` classes are nontrivial and the hypothesis fails.
+  Antisymmetry is not enough.
+
+**Gaps (not assumed anywhere except as named hypotheses).**
+- Joyal's theorem `KanComplex (core X)` for quasicategories.
+- That `Hom^L_X(x, y)` is Kan for a quasicategory.
+- Comparison of `Hom^L` with `Hom^R` or with the fibres of `Fun(Δ[1], X) ⟶ X × X`.
+- Topological contractibility of components of `|core X|`. That would need Whitehead's theorem
+  for CW complexes, which the pinned Mathlib lacks. The realized statement is vanishing of
+  relative-simplex homotopy at every point.
+- Bridge of `Comparison` to the native `VerticalClasses.Hom` (native `KanComplex` is a different
+  simplicial-set type), so native `carrierPi2` triviality is not derived here.
+- `Sing ℝ` and other contractible Kan complexes are not shown to satisfy the hypothesis. That
+  needs `Hom^L` spheres as spheres of `K`, which needs joins.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `QuasiCoreTests`, with `#guard_msgs` axiom
+checks) and `lake env lean NaturalCoherence/Audit.lean`. There are 76 new audit entries (1109 in
+`Audit.lean` in total, after section 37's 40), and each
+depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, axiom or
+`native_decide`. The toolchain and Mathlib pin are unchanged.
+
+### 40. The pointed set behind `π₂ (Sing S²)` is in bijection with `ℤ`, through the Hopf fibration; the orientation of the quotient triangle (`CircleWinding.lean`, `HopfBundle.lean`, `SingularRelHomotopyEq.lean`, `SphereTwoPi.lean`, `SphereTwoPiOrientation.lean`)
+
+Built on PR #37 at `161d819` (section 37); integrated after sections 38 and 39. The spheres are the actual ones of sections 34-37
+(`S² = Sph 1 ⊆ ℝ³`, `S³ = Sph 2 ⊆ ℝ⁴`, Mathlib's singular complex). No homotopy group of a sphere
+is assumed, no axiom is added, no algebraic model stands in for a sphere. The only homotopical
+inputs are section 37's unconditional `nonempty_relStruct₀_of_lt` / `nullHomotopyRel_of_finrank_lt`
+for `S³`, and Mathlib's covering-space path lifting for `exp : ℝ → S¹`.
+
+**Statement and its form.** `HomotopyClasses` carries no group law in the repository (section 36),
+so the result is a **bijection of pointed sets** (base class ↦ `0`), not a group isomorphism:
+- **`SphereTwoPi.pi2Equiv b : HomotopyClasses (Sing S²) 2 (pt (b 0)) ≃ ℤ`** for every orthonormal
+  frame `b` of `ℝ³` (`pi2Equiv_apply`, `degClass_one`), and **`exists_pi2Equiv y`**: such an `e`
+  with `e one = 0` exists at **every** vertex `y` (`exists_frame`).
+- **`pi2EquivS : HomotopyClasses (Sing S²) 2 (pt (south 1)) ≃ ℤ`** with
+  **`pi2EquivS_sigma : pi2EquivS [sigma 1] = 1`** and `pi2EquivS_one`; `pi2EquivS_symm_one`,
+  `sigma_one_class_ne_one`.
+
+**Circle winding** (`CircleWinding.lean`, only Mathlib). Real lifts of circle paths
+(`exists_lift`, from `Circle.isCoveringMap_exp`), the angle `angle γ = θ 1 - θ 0` and its
+additivity (`angle_pmul`, `angle_pinv`, `angle_trans`, `angle_eq_add_of_trans`), invariance under
+homotopies of closed loops (`angle_eq_of_homotopy`, by `liftHomotopy`), the winding number
+`wind` (`angle_eq_wind`, `wind_eq_of_angle_eq`), and `exists_closed_lift_of_angle_eq_zero`.
+
+**The concrete Hopf bundle** (`HopfBundle.lean`). `hopfR (z, w) = (|z|² - |w|², 2 Re z̄w, 2 Im z̄w)`
+on `ℝ⁴`, `hopfS b : S³ → S²` (`hopf b v = b.repr.symm (hopfR v)`), the fibre over `b 0` is the
+circle `{v₂ = v₃ = 0}` (`mem_fiber_iff`, `fiber_norm`), fibres are circle orbits
+(`eq_phase_of_hopfR_eq`), `SU(2)` multiplication `suMul`, `suMulStar` (`suMul_suMulStar`,
+`suMulStar_self`, `suMul_fiber`). **Explicit local sections**: `sectionFun u₀ y =
+normalize (proj (b.repr y) u₀)` with the Pauli projector `proj`, continuous and a section on
+`{y ≠ -hopf u₀}` (`continuousOn_sectionFun`, `hopf_sectionFun`). **Relative lifting**
+(`exists_lift`): for a compact `K`, a contraction `Φ : I × K → K` to `c` fixing `c`, any
+`h : K → S²` and `v₀` over `h c` have a lift `L : K → S³` with `L c = v₀`; it is built by
+iterated projections along the contraction with a uniform step (`exists_uniform_delta`,
+`iterP_spec`, `exists_lift_coord`). It is applied to `Δ²` (straight-line contraction to the vertex
+`0`) and to `I × Δ²` (contraction to `(0, 0)`), i.e. the simplex and cylinder pairs.
+
+**Simplicial versus topological relative homotopy** (`SingularRelHomotopyEq.lean`).
+**`homotopyClasses_mk_eq_mk_iff`**: `mk f = mk g ↔ Nonempty (cont f ≃ cont g rel ∂Δⁿ⁺¹)` for
+pointed simplices of any `Sing T` (via the quotient map `interp : I × Δⁿ⁺¹ → Δⁿ⁺²`,
+`isQuotientMap_interp`, `homotopyRelOfRelStruct₀'`, `relStruct₀OfHomotopyRel'`).
+
+**The degree** (`SphereTwoPi.lean`). `deg f` = winding number of the boundary circle loop
+`0 → 1 → 2 → 0` of a Hopf lift of `f : Δ² → S²` (`bdLoop`, `loopC`).
+- Well defined: independent of the lift (`angle_loopC_eq_of_lift`: two lifts differ by a circle
+  valued map on `Δ²`, whose boundary loop is null, `angle_bd_eq_zero`), and invariant under
+  homotopy rel `∂Δ²` (`deg_eq_of_homotopyRel`: lift the homotopy on `I × Δ²`), so
+  `degClass b` descends to classes (`deg_eq_of_mk_eq`).
+- **Surjective** (`exists_deg_eq`, `degClass_surjective`): the fibre loop of winding `n` bounds a
+  singular triangle of `S³` (the pointed `1`-class set of `Sing S³` is a singleton, section 37),
+  whose Hopf image has degree `n`.
+- **Injective** (`homotopyRel_of_deg_eq`, `degClass_injective`): equal degrees give equal boundary
+  angles; the relative phase extends over `Δ²` (`exists_phase`: real lifts along the three edges
+  glued at the vertices, then Tietze); after correcting the lift, `k = L_f⁻¹ L_g' : Δ² → SU(2) = S³`
+  is `1` on `∂Δ²`, hence null-homotopic rel `∂Δ²` (`nullHomotopyRel_of_finrank_lt`), and
+  `hopf (L_f · K)` is a homotopy rel `∂Δ²` from `g` to `f`.
+
+**Orientation of the quotient triangle** (`SphereTwoPiOrientation.lean`). Explicit frame `bS`:
+`bS 0 = -(1,1,1)/√3 = south`, `bS 1 = (2,-1,-1)/√6`, `bS 2 = (0,1,-1)/√2` (`base_bS`). Explicit lift
+of the actual quotient map `q 1` (`liftC`, `hopfS_liftC`):
+`L x = (sin(πg/2)⟪n̂,bS 1⟫, -sin(πg/2)⟪n̂,bS 2⟫, cos(πg/2), 0)`, `g` the gauge, `n̂` the radial
+direction. On each edge the boundary circle path stays in an open half plane, and its angle is
+`-2π/3` (`angle_eq_of_re_pos`, `angle_edge`), so `angle_loopC_liftC = -2π` and
+**`deg_sigmaS : deg sigmaS = -1`** for `sigma 1` read at `pt (base bS)`. This raw degree is
+specific to the frame `bS` (how `deg` changes with the frame is not formalised). Separately,
+`pi2EquivS` is the negated degree, a normalised coordinate chosen so that `[sigma 1] ↦ +1`. The two
+numbers `-1` (raw, frame `bS`) and `+1` (normalised coordinate) are different statements and
+neither is a frame-independent orientation. Neither is identified with the unitor label `-b 1 g` of
+section 20, which lives in `N(G) × K(A, 2)` (see section 37).
+
+**Not done.** No group structure on `HomotopyClasses` (so the bijection is of pointed sets, not a
+group isomorphism); no `π₃ (S³)` statement or `S³` degree; no actual-`S²` unitors or unitor
+degrees.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
+(`Tests.lean` section `SphereTwoPiTests` with `#guard_msgs` axiom checks). 87 new audit entries
+(after section 39); each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No
+`sorry`, no new axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
+
+### 41. The core of a quasicategory: two-out-of-three, special `2`-horns, reduction of Kan-ness to `CoreOuterHornsFill` (`QuasiCoreKan.lean`)
+
+Built on `fe96857` (PR #39, section 39); integrated after section 40. Namespace
+`NaturalCoherence.QuasiCore`. Section 39 used `[KanComplex (core X)]` as an explicit hypothesis.
+This section proves its inner and low-dimensional parts for every quasicategory and reduces the
+rest to one named residual, `CoreOuterHornsFill X`. It does **not** prove Joyal's theorem, and
+every Kan statement about a core below assumes `CoreOuterHornsFill` (except for nerves of
+preorders, where it is proved). "Contractible Kan complex" means `IsContractibleKan` (Kan, every
+sphere bounds); no topological contractibility is claimed.
+
+**Unconditional, for every quasicategory `X`.**
+- `isInvEdge_iff_isIso`: `IsInvEdge e` (an `Edge.InvStruct`) iff the class of `e` is an
+  isomorphism in Mathlib's `HomotopyCategory₂ ((truncation 2).obj X)`.
+- Two-out-of-three: `isInvEdge_comp` (both factors invertible ⇒ composite),
+  `isInvEdge_right` (`f`, `h` ⇒ `g`), `isInvEdge_left` (`g`, `h` ⇒ `f`), for any
+  `Edge.CompStruct f g h`.
+- Special horns in dimension `2`: `exists_compStruct_of_left` (`Λ[2, 0]`, invertible `0 → 1`),
+  `exists_compStruct_of_right` (`Λ[2, 2]`, invertible `1 → 2`), `exists_compStruct_inner`.
+- `core_hornFilling_two`: the core fills `Λ[2, 0]`, `Λ[2, 1]`, `Λ[2, 2]`.
+  `core_lift_of_lift`: in dimension `≥ 3` a filler in `X` of a horn of the core lies in the core.
+  `hornFilling_one`: `Λ[1, i]` always extends.
+- **`quasicategory_core`**: the core of a quasicategory is a quasicategory.
+- **`kanComplex_core_iff`**: `KanComplex (core X) ↔ CoreOuterHornsFill X`. The residual asks that
+  every `Λ[n, 0]` and `Λ[n, n]`, `n ≥ 3`, with values in the core extend in `X`: Joyal's special
+  outer horns of dimension `≥ 3` (every edge of the core is invertible). This is a reduction, not
+  a proof of either side.
+- Components: `compSub x`/`Comp x` (simplices with all vertices in the `π₀`-class of `x`).
+  `kanComplex_comp` (components of a Kan complex are Kan), `comp_emptyOrContractibleMaps` (the
+  hypothesis passes to components), **`isContractibleKan_comp`** (under the hypothesis, each
+  component of a **Kan** complex satisfies `IsContractibleKan`).
+- `realization_isContractibleKan`: if `IsContractibleKan C` then `IsContractibleKan (Sing |C|)`.
+- Non-vacuous instance: `nerve_horn_extends` (horns of dimension `≥ 3` extend in the nerve of a
+  preorder), `nerve_coreOuterHornsFill`, `kanComplex_core_nerve`, `nerve_core_comp_contractible`
+  (any preorder, antisymmetric or not).
+
+**Under `EmptyOrContractibleMaps X` (the exact hypothesis of section 39).**
+- `homotopicL_of_maps`, `hoHom_eq_of_maps`: parallel edges are homotopic, so the homotopy category
+  is thin. `compStruct_of_maps`: every triangle bounds. `isInvEdge_iff_exists_reverse`: an edge is
+  invertible iff there is an edge back.
+- With the residual `CoreOuterHornsFill X`: `core_comp_isContractibleKan`,
+  `core_comp_realization_isContractibleKan` (`IsContractibleKan (Sing |C|)` for every component
+  `C` of the core), `core_comp_realization_nullRel`, `core_realization_nullRel'` (section 39's
+  `core_realization_nullRel` with `KanComplex (core X)` replaced by the residual).
+
+**Conditional tower obstruction.** `tower_no_sphere_retract`, `tower_core_no_sphere_retract`,
+`tower_conditional`: for `F : ℕ ⥤ SSet` with a cocone whose point satisfies the hypothesis (and,
+for the component clause, is a quasicategory with the residual), no stage carries a sphere
+retract, every core component `C` satisfies `IsContractibleKan`, as does `Sing |C|`, and the
+homotopy category is thin. No antisymmetry is assumed or concluded. Nothing is claimed about the
+existence of a `K∞` with these properties.
+
+**Not proved (exact gaps).**
+- The residual `CoreOuterHornsFill X` for a general quasicategory, i.e. Joyal's special outer
+  horns of dimension `≥ 3`; so `KanComplex (core X)` stays unproved in general, also under
+  `EmptyOrContractibleMaps`. Planned route under the hypothesis, dimension `3` first: fill the
+  inner `Λ[3, 1]`, compare the new face with the given one by an inner `Λ[3, 1]` whose missing
+  face is a loop in `Hom^L(x₀, x₃)`, kill the loop by contractibility (a `2`-simplex of
+  `Hom^L`), then two inner `Λ[4, 3]` fillings. Dimension `≥ 4` needs the same comparison with
+  partially degenerate bases (the left-fibration lemma), which is not started.
+- Topological contractibility of `|C|` (no Whitehead theorem at this pin): the realized statement
+  is `IsContractibleKan (Sing |C|)`.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `QuasiCoreKanTests`, with `#guard_msgs` axiom
+checks) and `lake env lean NaturalCoherence/Audit.lean`: 57 new audit entries (after section 40),
+each depending on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`,
+axiom or `native_decide`. Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
+- (Singleton pointed class sets in dimensions `1`, `2` of `Sing S³` and dimension `1` of
+  `Sing S²`: done in section 37; no group law constructed.)
+- (A bijection of pointed sets between the `2`-classes of `Sing S²` and `ℤ`, and the frame-`bS`
+  raw degree `-1` of the quotient triangle (normalised coordinate `+1`): done in section 40; no
+  group law.)
+- **Numerical degrees of the unitors and of `S³` tetrahedra**: open (section 37 lists the bridges).
+- **Kan-ness of the core of a quasicategory (Joyal)**: open. Section 41 reduces it to
+  `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`), proved only for nerves of
+  preorders.
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
@@ -1810,7 +2223,10 @@ axioms, no `native_decide`. The toolchain and the Mathlib pin are unchanged.
   special case of loops at the generator of the free object on `Δ[0]`: there, the exact-track
   comparison class of two uniform loops is unique and is transported naturally along strict
   pointed maps. Witnesses are not claimed unique (only joined by an exact `Path3`), and the general
-  arbitrary-base-point case is unchanged.
+  arbitrary-base-point case is unchanged. Section 38 adds natural pointed loops
+  (`NaturalLoop.equiv`), uniqueness of natural comparison families, and their compatibility with
+  vertical composition and inverses (from strict preservation of `transPath2` and `symmPath2`).
+  Still open: horizontal composition and whiskering of these classes.
 - **Appendix A.** The left unitor's word compatibility and the pentagon from the defect cocycle
   are done (section 30). Still open: an explicit `3`-simplex for this route (it yields
   `Nonempty` only), and a vanishing argument for the defect other than convexity of warps.

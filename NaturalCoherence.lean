@@ -58,5 +58,15 @@ import NaturalCoherence.SingularRelHomotopy
 import NaturalCoherence.SphereQuotient
 import NaturalCoherence.ActualSpheres
 import NaturalCoherence.FreePointComparison
+import NaturalCoherence.NaturalLoopComparison
 import NaturalCoherence.BallNoRetraction
 import NaturalCoherence.SphereNonContractible
+import NaturalCoherence.SphereApprox
+import NaturalCoherence.SphereLowHomotopy
+import NaturalCoherence.QuasiCore
+import NaturalCoherence.CircleWinding
+import NaturalCoherence.HopfBundle
+import NaturalCoherence.SingularRelHomotopyEq
+import NaturalCoherence.SphereTwoPi
+import NaturalCoherence.SphereTwoPiOrientation
+import NaturalCoherence.QuasiCoreKan

@@ -11,9 +11,10 @@ import NaturalCoherence.AppendixAWordPentagon
 import NaturalCoherence.DecoratedFree
 import NaturalCoherence.NativeDecoratedFree
 import NaturalCoherence.FreePointComparison
+import NaturalCoherence.NaturalLoopComparison
 
 /-!
-# Axiom audit for STATUS sections 17-27, 29, 30, 32, 33 and 35 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns, Appendix A, Appendix A word pentagon, free decorated chosen Kan complex, its native universal property, the universal comparison class on `Δ[0]`)
+# Axiom audit for STATUS sections 17-27, 29, 30, 32, 33, 35 and 38 (fixed shells, native pentagon, gauge, route weights, faithful whiskering, coinverse recipes, bare ordinary naturality, loop composition, spine embedding, decorated horns, Appendix A, Appendix A word pentagon, free decorated chosen Kan complex, its native universal property, the universal comparison class on `Δ[0]`, natural pointed loops and their comparison coherence)
 
 Every `#print axioms` below is checked with `#guard_msgs`: this file fails to elaborate if a
 listed declaration acquires `sorryAx` or any axiom beyond the recorded subset of `propext`,
@@ -2145,3 +2146,213 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.FreePoint.ev_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.FreePoint.ev_self
+
+/-! ### Section 38: natural pointed loops, natural comparison families and their coherence (`NaturalLoopComparison.lean`) -/
+
+/-- info: 'NaturalCoherence.FreePoint.PathSpace.ext'' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.PathSpace.ext'
+
+/-- info: 'NaturalCoherence.FreePoint.Path2.ext'' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Path2.ext'
+
+/-- info: 'NaturalCoherence.FreePoint.mapPath_reflPath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapPath_reflPath
+
+/-- info: 'NaturalCoherence.FreePoint.map_reflPath2_reflPath_simplex' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.map_reflPath2_reflPath_simplex
+
+/-- info: 'NaturalCoherence.FreePoint.mapHom_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapHom_identity
+
+/-- info: 'NaturalCoherence.FreePoint.mapPath2_transPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapPath2_transPath2
+
+/-- info: 'NaturalCoherence.FreePoint.mapPath2_symmPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapPath2_symmPath2
+
+/-- info: 'NaturalCoherence.FreePoint.mapHom_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapHom_compose
+
+/-- info: 'NaturalCoherence.FreePoint.mapHom_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapHom_inverse
+
+/-- info: 'NaturalCoherence.FreePoint.source_eq_of_simplex' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.source_eq_of_simplex
+
+/-- info: 'NaturalCoherence.FreePoint.target_eq_of_simplex' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.target_eq_of_simplex
+
+/-- info: 'NaturalCoherence.FreePoint.Path2.recast' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Path2.recast
+
+/-- info: 'NaturalCoherence.FreePoint.Path3.recast' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Path3.recast
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast_ofPath2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast_ofPath2
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast_rfl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast_rfl
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast_recast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast_recast
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast_identity
+
+/-- info: 'NaturalCoherence.FreePoint.mapHom_recast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.mapHom_recast
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast_compose
+
+/-- info: 'NaturalCoherence.FreePoint.Hom.recast_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.Hom.recast_inverse
+
+/-- info: 'NaturalCoherence.FreePoint.unitN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.unitN
+
+/-- info: 'NaturalCoherence.FreePoint.basept_unitN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.basept_unitN
+
+/-- info: 'NaturalCoherence.FreePoint.pointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.pointEquiv
+
+/-- info: 'NaturalCoherence.FreePoint.pointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.pointEquiv_apply
+
+/-- info: 'NaturalCoherence.FreePoint.pointInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.pointInput
+
+/-- info: 'NaturalCoherence.FreePoint.basept_pointInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.basept_pointInput
+
+/-- info: 'NaturalCoherence.FreePoint.comp_pointInput' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.comp_pointInput
+
+/-- info: 'NaturalCoherence.FreePoint.NaturalLoop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.NaturalLoop
+
+/-- info: 'NaturalCoherence.FreePoint.NaturalLoop.ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.NaturalLoop.ext
+
+/-- info: 'NaturalCoherence.FreePoint.recastPath' does not depend on any axioms -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.recastPath
+
+/-- info: 'NaturalCoherence.FreePoint.evalLoop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.evalLoop
+
+/-- info: 'NaturalCoherence.FreePoint.ev_comp_unitN' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.ev_comp_unitN
+
+/-- info: 'NaturalCoherence.FreePoint.loop_simplex_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.loop_simplex_congr
+
+/-- info: 'NaturalCoherence.FreePoint.NaturalLoop.loop_simplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.NaturalLoop.loop_simplex
+
+/-- info: 'NaturalCoherence.FreePoint.NaturalLoop.equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.NaturalLoop.equiv
+
+/-- info: 'NaturalCoherence.FreePoint.NaturalLoop.equiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.NaturalLoop.equiv_apply
+
+/-- info: 'NaturalCoherence.FreePoint.NaturalLoop.equiv_symm_loop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.NaturalLoop.equiv_symm_loop
+
+/-- info: 'NaturalCoherence.FreePoint.classAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.classAt
+
+/-- info: 'NaturalCoherence.FreePoint.classAt_universal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.classAt_universal
+
+/-- info: 'NaturalCoherence.FreePoint.classAt_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.classAt_self
+
+/-- info: 'NaturalCoherence.FreePoint.pushAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.pushAt
+
+/-- info: 'NaturalCoherence.FreePoint.classAt_natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.classAt_natural
+
+/-- info: 'NaturalCoherence.FreePoint.natural_family_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.natural_family_unique
+
+/-- info: 'NaturalCoherence.FreePoint.universalClass_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.universalClass_compose
+
+/-- info: 'NaturalCoherence.FreePoint.universalClass_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.universalClass_inverse
+
+/-- info: 'NaturalCoherence.FreePoint.evClass_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.evClass_compose
+
+/-- info: 'NaturalCoherence.FreePoint.evClass_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.evClass_inverse
+
+/-- info: 'NaturalCoherence.FreePoint.classAt_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.classAt_compose
+
+/-- info: 'NaturalCoherence.FreePoint.classAt_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.classAt_inverse
+
+/-- info: 'NaturalCoherence.FreePoint.pushAt_compose' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.pushAt_compose
+
+/-- info: 'NaturalCoherence.FreePoint.pushAt_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms NaturalCoherence.FreePoint.pushAt_inverse

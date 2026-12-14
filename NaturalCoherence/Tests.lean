@@ -1604,4 +1604,423 @@ info: 'NaturalCoherence.ActualSpheres.S3.isEmpty_relStruct₀' depends on axioms
 
 end SphereNonContractibleTests
 
+namespace SphereLowHomotopyTests
+
+open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops
+
+/-- The generic theorem with target `S³ ⊆ ℝ⁴`, for any compact space `X` with a continuous
+injection into `ℝ²` (not a specific square). -/
+example (X : Type) [TopologicalSpace X] [CompactSpace X] (π : X → EuclideanSpace ℝ (Fin 2))
+    (hπ : Continuous π) (hinj : Function.Injective π)
+    (f : C(X, Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (t₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+    (B : Set X) (hB : ∀ x ∈ B, f x = t₀) :
+    Nonempty (f.HomotopyRel (ContinuousMap.const X t₀) B) :=
+  SphereApprox.nullHomotopyRel_of_finrank_lt π hπ hinj (by simp) f t₀ B hB
+
+/-- The sets of pointed classes underlying `π₂ (Sing S³)`, `π₁ (Sing S³)` and `π₁ (Sing S²)` are
+singletons at every vertex (no group law is constructed). -/
+example (x : (TopCat.toSSet.obj (SphT 2)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 2 x) := S3.pi2_trivial x
+example (x : (TopCat.toSSet.obj (SphT 2)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 1 x) := S3.pi1_trivial x
+example (x : (TopCat.toSSet.obj (SphT 1)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 1)) 1 x) := S2.pi1_trivial x
+/-- In every dimension below the top. -/
+example (x : (TopCat.toSSet.obj (SphT 7)) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 7)) 5 x) :=
+  subsingleton_homotopyClasses_of_lt (k := 4) (by norm_num) x
+
+/-- At the south pole, the pointed sphere set in degree 2 of `S³` is a singleton, while in degree 3
+it is not (section 36): the dimension bound is sharp for `S³`. -/
+example : Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 2 (pt (south 2))) ∧
+    ¬ Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 3 (pt (south 2))) :=
+  ⟨S3.pi2_trivial _, not_subsingleton 2⟩
+
+/-- The set of pointed `2`-classes of `Sing S²` is not a singleton, while that of `Sing S³` is. -/
+example : ¬ Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 1)) 2 (pt (south 1))) ∧
+    Subsingleton (HomotopyClasses (TopCat.toSSet.obj (SphT 2)) 2 (pt (south 2))) :=
+  ⟨S2.not_subsingleton, S3.pi2_trivial _⟩
+
+/-- Every `∂Δ[3] ⟶ Sing S³` fills. -/
+example (b : (∂Δ[3] : SSet.{0}) ⟶ TopCat.toSSet.obj (SphT 2)) :
+    ∃ τ : Δ[3] ⟶ TopCat.toSSet.obj (SphT 2), ∂Δ[3].ι ≫ τ = b := S3.every_boundary_three_extends b
+
+/-- A pointed tetrahedron of `S³` that misses a point (not necessarily a constant tetrahedron) lies
+in the constant class and not in the class of `sigma 2`. -/
+example (f : (TopCat.toSSet.obj (SphT 2)).PtSimplex 3 (pt (south 2)))
+    (hf : ¬ Function.Surjective (cont f.map)) :
+    HomotopyClasses.mk f = HomotopyClasses.one ∧ HomotopyClasses.mk f ≠ HomotopyClasses.mk (sigma 2) :=
+  ⟨S3.tetrahedron_class_eq_one_of_missed _ f hf, S3.class_ne_sigma_of_missed f hf⟩
+example (f : (TopCat.toSSet.obj (SphT 1)).PtSimplex 2 (pt (south 1)))
+    (hf : HomotopyClasses.mk f = HomotopyClasses.mk (sigma 1)) : Function.Surjective (cont f.map) :=
+  S2.surjective_of_class_eq_sigma f hf
+
+/--
+info: 'NaturalCoherence.SphereApprox.nullHomotopyRel_of_finrank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms SphereApprox.nullHomotopyRel_of_finrank_lt
+/--
+info: 'NaturalCoherence.ActualSpheres.S3.pi2_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S3.pi2_trivial
+/--
+info: 'NaturalCoherence.ActualSpheres.S2.pi1_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S2.pi1_trivial
+/--
+info: 'NaturalCoherence.ActualSpheres.homotopyClasses_eq_one_of_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms homotopyClasses_eq_one_of_not_surjective
+/--
+info: 'NaturalCoherence.ActualSpheres.S3.class_ne_sigma_of_missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms S3.class_ne_sigma_of_missed
+
+end SphereLowHomotopyTests
+
+section NaturalLoopComparisonTests
+
+open CategoryTheory Simplicial HigherLambdaModel.Lambda.ExtensionalKan
+  NaturalCoherence.NativeDecorated NaturalCoherence.FreePoint
+
+/-- Strict native maps preserve the chosen vertical composite and inverse, as `2`-cells. -/
+example {K L : KanComplex} (f : NativeSimplicialMap K.toSimplicialSet L.toSimplicialSet)
+    (hf : NativeStrict f K.nativeFill L.nativeFill) {a b : K.Obj} {p q r : K.PathSpace a b}
+    (α : K.Path2 p q) (β : K.Path2 q r) :
+    mapPath2 f (K.transPath2 α β) = L.transPath2 (mapPath2 f α) (mapPath2 f β) ∧
+      mapPath2 f (K.symmPath2 α) = L.symmPath2 (mapPath2 f α) :=
+  ⟨mapPath2_transPath2 f hf α β, mapPath2_symmPath2 f hf α⟩
+
+/-- ... and hence the class-level composite and inverse. -/
+example {K L : KanComplex} (f : NativeSimplicialMap K.toSimplicialSet L.toSimplicialSet)
+    (hf : NativeStrict f K.nativeFill L.nativeFill) {a b : K.Obj} {p q r : K.PathSpace a b}
+    (c : VerticalClasses.Hom K p q) (d : VerticalClasses.Hom K q r) :
+    mapHom f (VerticalClasses.compose K c d) =
+        VerticalClasses.compose L (mapHom f c) (mapHom f d) ∧
+      mapHom f (VerticalClasses.inverse K c) = VerticalClasses.inverse L (mapHom f c) :=
+  ⟨mapHom_compose f hf c d, mapHom_inverse f hf c⟩
+
+/-- Natural pointed loops are the uniform loops at the generator. -/
+noncomputable example : NaturalLoop ≃ UniformLoop := NaturalLoop.equiv
+
+/-- A pointing is a base point. -/
+example (T : KanComplex) (t : T.Obj) : basept (pointInput T t) = t := basept_pointInput T t
+
+/-- Naturality of the comparison class, as an equality after explicit transport. -/
+example (ℓ ℓ' : NaturalLoop) {T T' : KanComplex}
+    (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (t : T.Obj) :
+    pushAt ℓ ℓ' g hg (pointInput T t) (classAt ℓ ℓ' T (pointInput T t)) =
+      classAt ℓ ℓ' T' (g.comp (pointInput T t)) :=
+  classAt_natural ℓ ℓ' g hg _
+
+/-- Uniqueness of natural comparison families. -/
+example (ℓ ℓ' : NaturalLoop)
+    (c : ∀ (T : KanComplex) (x : Pointing T), VerticalClasses.Hom T (ℓ.loop T x) (ℓ'.loop T x))
+    (hc : ∀ {T T' : KanComplex} (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+      (hg : NativeStrict g T.nativeFill T'.nativeFill) x,
+      pushAt ℓ ℓ' g hg x (c T x) = c T' (g.comp x)) :
+    c = classAt ℓ ℓ' :=
+  funext fun T => funext fun x => natural_family_unique ℓ ℓ' c hc T x
+
+/-- The constant natural loop compared with itself gives the identity class. -/
+example (T : KanComplex) (t : T.Obj) :
+    classAt (NaturalLoop.equiv.symm (K0.reflPath gen)) (NaturalLoop.equiv.symm (K0.reflPath gen))
+        T (pointInput T t) =
+      VerticalClasses.identity T
+        ((NaturalLoop.equiv.symm (K0.reflPath gen)).loop T (pointInput T t)) :=
+  classAt_self _ T _
+
+/-- Coherence: the natural comparison classes compose and invert, at every pointed target. -/
+example (ℓ ℓ' ℓ'' : NaturalLoop) (T : KanComplex) (t : T.Obj) :
+    VerticalClasses.compose T (classAt ℓ ℓ' T (pointInput T t)) (classAt ℓ' ℓ'' T (pointInput T t)) =
+        classAt ℓ ℓ'' T (pointInput T t) ∧
+      VerticalClasses.inverse T (classAt ℓ ℓ' T (pointInput T t)) =
+        classAt ℓ' ℓ T (pointInput T t) :=
+  ⟨classAt_compose ℓ ℓ' ℓ'' T _, classAt_inverse ℓ ℓ' T _⟩
+
+/-- The naturality transport commutes with composition and inverses. -/
+example (ℓ ℓ' ℓ'' : NaturalLoop) {T T' : KanComplex}
+    (g : NativeSimplicialMap T.toSimplicialSet T'.toSimplicialSet)
+    (hg : NativeStrict g T.nativeFill T'.nativeFill) (x : Pointing T)
+    (c : VerticalClasses.Hom T (ℓ.loop T x) (ℓ'.loop T x))
+    (d : VerticalClasses.Hom T (ℓ'.loop T x) (ℓ''.loop T x)) :
+    pushAt ℓ ℓ'' g hg x (VerticalClasses.compose T c d) =
+        VerticalClasses.compose T' (pushAt ℓ ℓ' g hg x c) (pushAt ℓ' ℓ'' g hg x d) ∧
+      pushAt ℓ' ℓ g hg x (VerticalClasses.inverse T c) =
+        VerticalClasses.inverse T' (pushAt ℓ ℓ' g hg x c) :=
+  ⟨pushAt_compose ℓ ℓ' ℓ'' g hg x c d, pushAt_inverse ℓ ℓ' g hg x c⟩
+
+/-! Dependency audit: composition coherence of the natural classes goes through strict
+preservation of `transPath2`; the inverse through strict preservation of `symmPath2`. -/
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.classAt_compose NaturalCoherence.FreePoint.mapPath2_transPath2
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.classAt_inverse NaturalCoherence.FreePoint.mapPath2_symmPath2
+
+/-- info: true -/
+#guard_msgs in
+#uses NaturalCoherence.FreePoint.classAt_compose NaturalCoherence.NativeFree.nativeLift_strict
+
+end NaturalLoopComparisonTests
+
+/-! ### Section 39: the core (simplices with invertible edges) of a simplicial set with
+empty-or-contractible mapping spaces; neither Kan-ness nor maximality of the core is proved -/
+
+section QuasiCoreTests
+
+open QuasiCore ActualSpheres SphereQuotient Geometric Based
+
+/-- The core inherits the hypothesis, for every simplicial set (no quasicategory hypothesis). -/
+example (X : SSet.{u}) (h : EmptyOrContractibleMaps X) :
+    EmptyOrContractibleMaps (core X : SSet.{u}) :=
+  core_emptyOrContractibleMaps h
+
+/-- Main theorem: trivial positive homotopy classes of the core, in every degree. -/
+example (X : SSet.{u}) [Quasicategory X] (h : EmptyOrContractibleMaps X)
+    (x : (core X : SSet.{u}) _⦋0⦌) : Subsingleton (HomotopyClasses (core X : SSet.{u}) 3 x) :=
+  core_homotopyClasses_subsingleton h x 2
+
+/-- With `[KanComplex (core X)]` as an explicit hypothesis (Joyal's theorem is not proved), every
+`3`-sphere in the core bounds. -/
+example (X : SSet.{u}) [KanComplex (core X : SSet.{u})] (h : EmptyOrContractibleMaps X)
+    (b : (∂Δ[4] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ σ : Δ[4] ⟶ (core X : SSet.{u}), ∂Δ[4].ι ≫ σ = b :=
+  core_spheres_extend h 2 b
+
+/-- Trivial comparison torsor between parallel invertible edges of the core. -/
+example (X : SSet.{u}) (h : EmptyOrContractibleMaps X) {x y : (core X : SSet.{u}) _⦋0⦌}
+    (p q : (LMap (core X : SSet.{u}) x y) _⦋0⦌) :
+    Nonempty (Comparison p q) ∧ Subsingleton (Comparison p q) :=
+  core_comparison_unique h p q
+
+/-- Contractible Kan complexes fill compatible boundaries, faces given by simplicial identities
+(the interface of draft PR #36, ported generically). -/
+example (W : SSet.{u}) (hW : IsContractibleKan W) (y : Fin 4 → W _⦋2⦌)
+    (hy : ∀ (j k : Fin 4) (hjk : j < k),
+      W.δ (k.pred (Fin.ne_zero_of_lt hjk)) (y j) = W.δ (j.castPred (Fin.ne_last_of_lt hjk)) (y k)) :
+    ∃ σ : W _⦋3⦌, ∀ j, W.δ j σ = y j :=
+  exists_simplex_of_faces (n := 1) hW y hy
+
+/-- A connected Kan complex satisfying the hypothesis satisfies `IsContractibleKan` (every sphere
+bounds; not topological contractibility). -/
+example (K : SSet.{u}) [KanComplex K] (h : EmptyOrContractibleMaps K) (x₀ : K _⦋0⦌)
+    (hc : ∀ x y : K _⦋0⦌, Nonempty ((LMap K x y) _⦋0⦌)) : IsContractibleKan K :=
+  isContractibleKan_of_connected h x₀ hc
+
+/-! Nerves of preorders: a poset and a non-antisymmetric preorder. -/
+
+example : EmptyOrContractibleMaps (nerve (Fin 3)) := nerve_emptyOrContractibleMaps _
+
+example (x : (core (nerve (Fin 3)) : SSet.{0}) _⦋0⦌) :
+    Subsingleton (HomotopyClasses (core (nerve (Fin 3)) : SSet.{0}) 1 x) :=
+  nerve_core_homotopyClasses_subsingleton _ x 0
+
+/-- The indiscrete preorder on two points: every pair is comparable both ways. -/
+structure Indisc : Type where
+  b : Bool
+
+instance : Preorder Indisc where
+  le _ _ := True
+  le_refl _ := trivial
+  le_trans _ _ _ _ _ := trivial
+
+/-- The edge `false → true` of `nerve Indisc` lies in the core, between distinct vertices: the
+core is **not** discrete, unlike the poset case of section 31. -/
+example : ∃ s : (nerve Indisc) _⦋1⦌, s ∈ (core (nerve Indisc)).obj (Opposite.op ⦋1⦌) ∧
+    s.obj 0 ≠ s.obj 1 :=
+  ⟨ComposableArrows.mk₁ (homOfLE (show (⟨false⟩ : Indisc) ≤ ⟨true⟩ from trivial)),
+    (mem_core_nerve_iff _).2 (fun _ _ => trivial), fun h => Bool.false_ne_true (congrArg Indisc.b h)⟩
+
+example (x : (core (nerve Indisc) : SSet.{0}) _⦋0⦌) (n : ℕ) :
+    Subsingleton (HomotopyClasses (core (nerve Indisc) : SSet.{0}) (n + 1) x) :=
+  nerve_core_homotopyClasses_subsingleton _ x n
+
+/-- Discrete simplicial sets (mapping spaces empty or a point). -/
+example (T : Type u) (x : disc T _⦋0⦌) (n : ℕ) :
+    Subsingleton (HomotopyClasses (disc T) (n + 1) x) :=
+  homotopyClasses_subsingleton (disc_emptyOrContractibleMaps T) x n
+
+/-! Precision: the hypothesis fails for spheres, and antisymmetry is not enough. -/
+
+example : ¬ EmptyOrContractibleMaps (TopCat.toSSet.obj (SphT 0)) :=
+  sphere_not_emptyOrContractibleMaps 0
+
+example : ¬ EmptyOrContractibleMaps (TopCat.toSSet.obj (SphT 1)) :=
+  sphere_not_emptyOrContractibleMaps 1
+
+/-- One vertex (one-point homotopy poset), yet `π₂` is nontrivial and the hypothesis fails. -/
+example : Subsingleton ((basedSubcomplex (pt (T := SphT 1) (south 1)) : SSet.{0}) _⦋0⦌) ∧
+    ¬ EmptyOrContractibleMaps (basedSubcomplex (pt (T := SphT 1) (south 1)) : SSet.{0}) :=
+  ⟨(based_sphere_antisymmetric_not_hypothesis 1).1,
+    (based_sphere_antisymmetric_not_hypothesis 1).2.2⟩
+
+/-! Conditional sphere incompatibility. -/
+
+example (X : SSet.{0}) (h : EmptyOrContractibleMaps X)
+    (s : TopCat.toSSet.obj (SphT 1) ⟶ (core X : SSet.{0}))
+    (r : (core X : SSet.{0}) ⟶ TopCat.toSSet.obj (SphT 1)) (hsr : s ≫ r = 𝟙 _) : False :=
+  core_not_retract_sphere h 1 s r hsr
+
+/-! Realization. -/
+
+example (K : SSet.{0}) [KanComplex K] (h : EmptyOrContractibleMaps K) (t₀ : SSet.toTop.obj K)
+    (f : (TopCat.toSSet.obj (SSet.toTop.obj K)).PtSimplex 2 (pt t₀)) :
+    Nonempty ((SingularLoops.cont f.map).HomotopyRel (ContinuousMap.const _ t₀)
+      (SingularRelHomotopy.boundarySet 2)) :=
+  realization_nullRel h 1 t₀ f
+
+/--
+info: 'NaturalCoherence.QuasiCore.core_homotopyClasses_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_homotopyClasses_subsingleton
+
+/--
+info: 'NaturalCoherence.QuasiCore.core_not_retract_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_not_retract_sphere
+
+/--
+info: 'NaturalCoherence.QuasiCore.core_realization_nullRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_realization_nullRel
+
+end QuasiCoreTests
+
+/-! ### Section 40: `π₂ (Sing S²) ≃ ℤ` as pointed sets through the Hopf fibration -/
+
+namespace SphereTwoPiTests
+
+open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops SphereTwoPi
+
+/-- `π₂ (Sing S², y) ≃ ℤ` at every vertex `y` of the actual sphere, sending the base class to `0`
+(a bijection of pointed sets). -/
+example (y : Sph 1) :
+    ∃ e : HomotopyClasses (TopCat.toSSet.obj (SphT 1)) 2 (pt y) ≃ ℤ, e HomotopyClasses.one = 0 :=
+  exists_pi2Equiv y
+
+/-- At the south pole, the class of the quotient simplex `sigma 1` goes to `1`. -/
+example : pi2EquivS (HomotopyClasses.mk (sigma 1)) = 1 ∧ pi2EquivS HomotopyClasses.one = 0 :=
+  ⟨pi2EquivS_sigma, pi2EquivS_one⟩
+
+/-- The Hopf degree of the quotient simplex for the explicit south frame is `-1`. -/
+example : deg sigmaS = -1 := deg_sigmaS
+
+/-- Two pointed triangles of `Sing S²` of the same Hopf degree are homotopic rel `∂Δ²`. -/
+example (b : OrthonormalBasis (Fin 3) ℝ (E 1)) (f g : Pt2 b) (h : deg f = deg g) :
+    HomotopyClasses.mk f = HomotopyClasses.mk g := mk_eq_of_deg_eq h
+
+/-- Relative Hopf lifting along a contraction, on the concrete compact space `Δ²`. -/
+example (b : OrthonormalBasis (Fin 3) ℝ (E 1)) (h : C(D2, Sph 1)) (v : Sph 2)
+    (hv : HopfBundle.hopfS b v = h v0) :
+    ∃ L : C(D2, Sph 2), (∀ x, HopfBundle.hopfS b (L x) = h x) ∧ L v0 = v :=
+  HopfBundle.exists_lift b ctrC v0 ctr_zero ctr_one ctr_v0 h v hv
+
+/--
+info: 'NaturalCoherence.SphereTwoPi.exists_pi2Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms exists_pi2Equiv
+/--
+info: 'NaturalCoherence.SphereTwoPi.pi2EquivS_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms pi2EquivS_sigma
+/--
+info: 'NaturalCoherence.SphereTwoPi.degClass_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degClass_injective
+/--
+info: 'NaturalCoherence.SphereTwoPi.degClass_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degClass_surjective
+/--
+info: 'NaturalCoherence.HopfBundle.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms HopfBundle.exists_lift
+/--
+info: 'NaturalCoherence.SingularRelHomotopy.homotopyClasses_mk_eq_mk_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms homotopyClasses_mk_eq_mk_iff
+
+end SphereTwoPiTests
+
+/-! ### Section 41: core of a quasicategory; Kan reduction to `CoreOuterHornsFill` (no Joyal) -/
+
+section QuasiCoreKanTests
+
+open QuasiCore ActualSpheres SphereQuotient Geometric Based
+
+/-! Two-out-of-three and special `2`-horns in a quasicategory (unconditional). -/
+
+example (X : SSet.{u}) [Quasicategory X] {x y z : X _⦋0⦌} {f : Edge x y} {g : Edge y z}
+    {h : Edge x z} (c : Edge.CompStruct f g h) (hf : IsInvEdge f.edge) (hh : IsInvEdge h.edge) :
+    IsInvEdge g.edge :=
+  isInvEdge_right c hf hh
+
+example (X : SSet.{u}) [Quasicategory X] {x₀ x₁ x₂ : X _⦋0⦌} (f : Edge x₀ x₁)
+    (hf : IsInvEdge f.edge) (g : Edge x₀ x₂) : ∃ h : Edge x₁ x₂, Nonempty (Edge.CompStruct f h g) :=
+  exists_compStruct_of_left f hf g
+
+/-- The core of a quasicategory is a quasicategory. -/
+example (X : SSet.{u}) [Quasicategory X] : Quasicategory (core X : SSet.{u}) := inferInstance
+
+/-- Kan-ness of the core is equivalent to its outer horns of dimension `≥ 3` filling
+(`CoreOuterHornsFill`). This is a reduction, not Joyal's theorem: `CoreOuterHornsFill` is not
+proved here. -/
+example (X : SSet.{u}) [Quasicategory X] :
+    KanComplex (core X : SSet.{u}) ↔ CoreOuterHornsFill X :=
+  kanComplex_core_iff
+
+/-- Instantiation of the conditional component statement for nerves of preorders (the residual
+`CoreOuterHornsFill` is kept as a hypothesis here; it is not proved in this file). -/
+example (P : Type) [Preorder P] (h : CoreOuterHornsFill (nerve P))
+    (x : (core (nerve P) : SSet.{0}) _⦋0⦌) : IsContractibleKan (Comp x) :=
+  core_comp_isContractibleKan h (nerve_emptyOrContractibleMaps P) x
+
+/-- Under the hypothesis the homotopy category is thin. -/
+example (P : Type) [Preorder P] {x y : (nerve P) _⦋0⦌} (p q : Edge x y) : hoHom p = hoHom q :=
+  hoHom_eq_of_maps (nerve_emptyOrContractibleMaps P) p q
+
+/-- Components of a Kan complex with the hypothesis satisfy `IsContractibleKan` (every sphere
+bounds; not topological contractibility); e.g. discrete sets. -/
+example (T : Type u) (x : disc T _⦋0⦌) : IsContractibleKan (Comp x) :=
+  isContractibleKan_comp (disc_emptyOrContractibleMaps T) x
+
+/--
+info: 'NaturalCoherence.QuasiCore.kanComplex_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms kanComplex_core_iff
+
+/--
+info: 'NaturalCoherence.QuasiCore.tower_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms tower_conditional
+
+end QuasiCoreKanTests
+
 end NaturalCoherence.Tests
