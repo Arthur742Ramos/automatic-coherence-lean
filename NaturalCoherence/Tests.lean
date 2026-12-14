@@ -2023,4 +2023,83 @@ info: 'NaturalCoherence.QuasiCore.tower_conditional' depends on axioms: [propext
 
 end QuasiCoreKanTests
 
+/-! ### Section 42: the actual chosen unitors of `Sing S²` at the degenerate loop -/
+
+section SphereUnitorsTests
+
+open SphereUnitors SphereTwoPi ActualSpheres SphereQuotient
+
+/-! Horn selection: the chosen filler of `(e, e)` is the quotient triangle, so `e ⋆ e = e`; every
+other horn keeps its classical filler. -/
+
+example : chosenS2.fill hornEE = (sigma 1).map := chosenS2_fill_hornEE
+
+example : NS.compSimplex e e = SSet.yonedaEquiv (sigma 1).map := compSimplex_e
+
+example : NS.compPath e e = e := compPath_e
+
+example (h : (Λ[2, 0] : SSet.{0}) ⟶ XS) :
+    chosenS2.fill h = (ChosenKan.ofKanComplex XS).fill h :=
+  chosenS2_fill_of_ne h (by decide)
+
+/-! The two actual chosen unitors: normalised label `-1` (`[σ] ↦ 1`), the same class, not the
+base point, and no exact `Path3` to the identity `2`-cell in either direction. -/
+
+example : label lam = -1 ∧ label rho = -1 := ⟨label_lam, label_rho⟩
+
+example : label lam = label rho := label_lam_eq_label_rho
+
+example : label idCell = 0 := label_idCell
+
+example : IsEmpty (NS.Path3 lam idCell) := not_path3_lam.1
+
+example : IsEmpty (NS.Path3 idCell rho) := not_path3_rho.2
+
+/-- Raw Hopf degrees for the explicit frame `bS` (where `deg σ = -1`): both unitors have raw
+degree `+1`. -/
+example : deg (castPt base_bS.symm (cellPt lam)) = 1 := by
+  have := (deg_unitors_eq_neg bS base_bS).1
+  rw [this, show castPt base_bS.symm (sigma 1) = sigmaS from rfl, deg_sigmaS]
+  rfl
+
+/-- The boundary equation applied to a degenerate `3`-simplex `s₀ σ` (faces `σ, σ, c, c`). -/
+example (T : XS _⦋3⦌) (f : Fin 4 → XS.PtSimplex 2 a)
+    (hf : ∀ i, SSet.yonedaEquiv.symm (XS.δ i T) = (f i).map) :
+    pi2EquivS (HomotopyClasses.mk (f 1)) - pi2EquivS (HomotopyClasses.mk (f 0)) =
+      pi2EquivS (HomotopyClasses.mk (f 2)) - pi2EquivS (HomotopyClasses.mk (f 3)) := by
+  have := class_alternating T f hf
+  omega
+
+/--
+info: 'NaturalCoherence.SphereUnitors.unitors_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms unitors_class
+
+/--
+info: 'NaturalCoherence.SphereUnitors.not_path3_lam' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms not_path3_lam
+
+/--
+info: 'NaturalCoherence.SphereUnitors.not_path3_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms not_path3_rho
+
+/--
+info: 'NaturalCoherence.SphereUnitors.deg_alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms deg_alternating
+
+/--
+info: 'NaturalCoherence.SphereUnitors.deg_unitors_eq_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms deg_unitors_eq_neg
+
+end SphereUnitorsTests
+
 end NaturalCoherence.Tests
