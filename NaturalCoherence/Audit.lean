@@ -1575,6 +1575,7 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.PresheafKleisli.nerve_lmap_two_not_emptyOrContractible
 #print axioms NaturalCoherence.PresheafKleisli.not_emptyOrContractibleMaps_discSpaces
 #print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.ofRetract
+#print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.homEquiv_map_of_eq_nerveMap
 #print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.homEquiv_map_nerveMap_comp
 #print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.trunc_separates
 #print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.lmap_not_emptyOrContractible

@@ -144,17 +144,15 @@ theorem aut_two_cases (f : two.{u} ⟶ two.{u}) : f = 𝟙 two ∨ f = swapTwo :
 
 section Detect
 
-variable {C : Type u} [Category.{v} C] {W : SSet.{max u v}}
+variable {C : Type u} [Category.{v} C]
 
 /-- In a contractible Kan complex, two parallel edges `e₁, e₂ : x → y` bound a `2`-simplex with
 faces `(id_y, e₂, e₁)`: a composition structure `e₁ ∘ id_y = e₂`. -/
-theorem exists_compStruct_id (hW : IsContractibleKan W) {x y : W _⦋0⦌} (e₁ e₂ : W.Edge x y) :
+theorem exists_compStruct_id {W : SSet.{u}} (hW : IsContractibleKan W) {x y : W _⦋0⦌} (e₁ e₂ : W.Edge x y) :
     Nonempty (Edge.CompStruct e₁ (Edge.id y) e₂) := by
   obtain ⟨σ, hσ⟩ := exists_simplex_of_faces hW (n := 0) ![W.σ 0 y, e₂.edge, e₁.edge] (by
     intro j k hjk
-    fin_cases j <;> fin_cases k <;> simp at hjk <;>
-      simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.tail_cons]
+    fin_cases j <;> fin_cases k <;> simp at hjk
     · change W.δ 0 (W.σ 0 y) = W.δ 0 e₂.edge
       rw [e₂.tgt_eq]
       exact ConcreteCategory.congr_hom (SimplicialObject.δ_comp_σ_self W (i := 0)) y
@@ -167,22 +165,23 @@ theorem exists_compStruct_id (hW : IsContractibleKan W) {x y : W _⦋0⦌} (e₁
 
 /-- A simplicial map from a contractible Kan complex to a nerve sends any two parallel edges to
 the same morphism. -/
-theorem homEquiv_eq_of_contractible (hW : IsContractibleKan W) (r : W ⟶ nerve C)
+theorem homEquiv_eq_of_contractible {W : SSet.{max u v}} (hW : IsContractibleKan W) (r : W ⟶ nerve C)
     {x y : W _⦋0⦌} (e₁ e₂ : W.Edge x y) :
     nerve.homEquiv (e₁.map r) = nerve.homEquiv (e₂.map r) := by
-  obtain ⟨c⟩ := exists_compStruct_id hW e₁ e₂
+  obtain ⟨c⟩ := exists_compStruct_id.{max u v} hW e₁ e₂
   have h := nerve.homEquiv_comp (c.map r)
-  rw [Edge.map_id, nerve.homEquiv_id, Category.comp_id] at h
+  rw [Edge.map_id] at h
+  erw [nerve.homEquiv_id, Category.comp_id] at h
   exact h
 
 /-- **Detection.** If a simplicial set `W` has a vertex `x` and two loops `e₁, e₂` at `x` that a
 map `r : W ⟶ nerve C` sends to different morphisms, then `W` is not empty or contractible. -/
-theorem not_emptyOrContractible_of_detect (r : W ⟶ nerve C) {x : W _⦋0⦌}
+theorem not_emptyOrContractible_of_detect {W : SSet.{max u v}} (r : W ⟶ nerve C) {x : W _⦋0⦌}
     (e₁ e₂ : W.Edge x x) (hne : nerve.homEquiv (e₁.map r) ≠ nerve.homEquiv (e₂.map r)) :
     ¬ EmptyOrContractible W := by
   rintro (he | hc)
   · exact he.false x
-  · exact hne (homEquiv_eq_of_contractible hc r e₁ e₂)
+  · exact hne (homEquiv_eq_of_contractible.{u, v} hc r e₁ e₂)
 
 end Detect
 
@@ -211,16 +210,23 @@ theorem nerve_lmap_not_emptyOrContractible {C : Type u} [Category.{v} C] {a b : 
     obtain ⟨⟨s, hs1, hs0⟩, -⟩ := comparison_unique hc ((lmapZeroEquivEdge _ _).symm (nerve.edgeMk f))
       ((lmapZeroEquivEdge _ _).symm (nerve.edgeMk g))
     let s' : (nerve C) _⦋2⦌ := s.1
-    have h2 : (nerve C).δ 2 s' = (nerve.edgeMk f).edge := congrArg Subtype.val hs1
-    have h1 : (nerve C).δ 1 s' = (nerve.edgeMk g).edge := congrArg Subtype.val hs0
-    have h0 : (nerve C).δ 0 s' = (Edge.id (nerveEquiv.symm b)).edge := by
-      have := s.2.2
-      rw [Edge.id_edge]
-      refine this.trans ?_
-      change (nerve C).map _ _ = (nerve C).map _ _
+    have h2 : (nerve C).δ 2 s' = (nerve.edgeMk f).edge := by
+      refine Eq.trans ?_ (congrArg Subtype.val hs1)
+      change (nerve C).map (SimplexCategory.δ 2).op s' =
+        (nerve C).map (shiftHom (SimplexCategory.δ (n := 0) 1)).op s'
+      rw [shiftHom_δ]; rfl
+    have h1 : (nerve C).δ 1 s' = (nerve.edgeMk g).edge := by
+      refine Eq.trans ?_ (congrArg Subtype.val hs0)
+      change (nerve C).map (SimplexCategory.δ 1).op s' =
+        (nerve C).map (shiftHom (SimplexCategory.δ (n := 0) 0)).op s'
+      rw [shiftHom_δ]; rfl
+    have h0 : (nerve C).δ 0 s' = (Edge.id (X := nerve C) (nerveEquiv.symm b)).edge := by
+      refine s.2.2.trans ?_
+      change (nerve C).map _ _ = (nerve C).map (SimplexCategory.σ 0).op _
       rw [toZero_eq (SimplexCategory.const ⦋1⦌ ⦋0⦌ 0) (SimplexCategory.σ 0)]
-    have c : Edge.CompStruct (nerve.edgeMk f) (Edge.id (nerveEquiv.symm b)) (nerve.edgeMk g) :=
-      Edge.CompStruct.mk s' h2 h0 h1
+    have c : Edge.CompStruct (nerve.edgeMk f) (Edge.id (X := nerve C) (nerveEquiv.symm b))
+        (nerve.edgeMk g) :=
+      Edge.CompStruct.mk (e₁₂ := Edge.id (nerveEquiv.symm b)) s' h2 h0 h1
     have := nerve.homEquiv_comp c
     rw [nerve.homEquiv_id, Category.comp_id, nerve.homEquiv_edgeMk, nerve.homEquiv_edgeMk] at this
     exact hfg this
@@ -266,15 +272,19 @@ def ofRetract (incl : nerve DiscSpaces.{u} ⟶ LMap K t t) (trunc : LMap K t t �
   faithful := inferInstance
   comp_eq := h.trans (nerveFunctor.map_id (Cat.of DiscSpaces.{u})).symm
 
+lemma homEquiv_map_of_eq_nerveMap (G : DiscSpaces.{u} ⥤ DiscSpaces.{u})
+    (θ : nerve DiscSpaces.{u} ⟶ nerve DiscSpaces.{u}) (h : θ = nerveMap G) {a b : DiscSpaces.{u}}
+    (f : a ⟶ b) : HEq (nerve.homEquiv ((nerve.edgeMk f).map θ)) (G.map f) := by
+  subst h
+  exact heq_of_eq (nerve.homEquiv_edgeMk_map_nerveMap f G)
+
 lemma homEquiv_map_nerveMap_comp {A : SSet.{u + 1}} (φ : nerve DiscSpaces.{u} ⟶ A)
     (ψ : A ⟶ nerve DiscSpaces.{u}) (G : DiscSpaces.{u} ⥤ DiscSpaces.{u})
     (h : φ ≫ ψ = nerveMap G) {a b : DiscSpaces.{u}} (f : a ⟶ b) :
     HEq (nerve.homEquiv (((nerve.edgeMk f).map φ).map ψ)) (G.map f) := by
   have e : ((nerve.edgeMk f).map φ).map ψ = (nerve.edgeMk f).map (φ ≫ ψ) := rfl
   rw [e]
-  generalize hθ : φ ≫ ψ = θ at h
-  subst h
-  exact heq_of_eq (nerve.homEquiv_edgeMk_map_nerveMap f G)
+  exact homEquiv_map_of_eq_nerveMap G _ h f
 
 /-- The loops `𝟙` and `swapTwo` at the discrete two-point space, inside `Map_Kl(t, t)`, are
 separated by the truncation. -/
