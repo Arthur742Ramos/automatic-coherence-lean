@@ -2662,6 +2662,64 @@ axiom checks for `isGreatest_core`, `compHomeoPathComponentVertex`,
 depending on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms,
 no `native_decide`. Toolchain and Mathlib pin unchanged.
 
+### 49. The presheaf Kleisli construction on the point: mapping spaces need not be empty or contractible (`PresheafKleisli.lean`)
+
+Built on `ac9372c` (public `main`, after section 47), reconciled onto `9fba966` (after section 48). Namespace `NaturalCoherence.PresheafKleisli`.
+Independent of the realized-component work (sections 45, 48) and of the `S³` work (sections 43, 47);
+it uses only `QuasiCore` (`LMap`, `lmapZeroEquivEdge`, `EmptyOrContractible`,
+`EmptyOrContractibleMaps`, `exists_simplex_of_faces`, `comparison_unique`) and Mathlib's nerve API
+(`nerve.homEquiv`, `nerve.homEquiv_comp`, `nerve.edgeMk`, `nerveMap`).
+
+**Mathematics.** For the free presheaf construction `P(C) = Fun(Cᵒᵖ, S)`, the Kleisli
+construction has `Map_Kl(C, D) = core Fun(C, P(D))`. On the terminal one-object category,
+presheaves are spaces by evaluation, so `Map_Kl(*, *) ≃ core S`. Its loops at the discrete
+two-point space `2` are `Aut(2) ≃ Σ₂`: exactly two self-equivalences, in different components.
+So `Map_Kl(*, *)` is neither empty nor contractible. This refutes `EmptyOrContractibleMaps` for the
+presheaf Kleisli construction.
+
+**What is proved.**
+- *Evaluation, size-correctly.* `Pt = Discrete PUnit` (small), `PSh = Ptᵒᵖ ⥤ Type u`.
+  `presheafEval : PSh ≌ Type u` (`presheafEval_functor_obj`: it is evaluation at the point, by
+  `rfl`). `kleisliHomEval : (Pt ⥤ PSh) ≌ Type u` (`kleisliHomEval_functor_obj`), and
+  `kleisliHomCoreEquiv : Core (Pt ⥤ PSh) ≌ Core (Type u)`. These categories live in
+  `Type (u + 1)` with `u`-small homs, and the nerve below is an `SSet.{u + 1}`. They concern
+  set-valued presheaves, i.e. the discrete spaces.
+- *The full subgroupoid on discrete spaces* `DiscSpaces = Core (Type u)` (sets and bijections).
+  `two = ULift Bool`. `autTwoEquiv : (two ⟶ two) ≃ Perm (ULift Bool)`, **`card_aut_two`**
+  (`Nat.card (two ⟶ two) = 2`), `swapTwo_ne_id`, `aut_two_cases` (every self-equivalence is `𝟙`
+  or `swapTwo`). `lmapAutTwoEquiv`, `card_lmap_two`: the vertices of `Hom^L(two, two)` in
+  `nerve DiscSpaces` are these two self-equivalences.
+- *Detection, for any simplicial set.* `exists_compStruct_id`: in a contractible Kan complex,
+  parallel edges `e₁, e₂ : x → y` bound a `2`-simplex with faces `(id_y, e₂, e₁)`.
+  `homEquiv_eq_of_contractible`: a map to a nerve then identifies their morphisms.
+  **`not_emptyOrContractible_of_detect`**: a vertex with two loops separated by a map to a nerve
+  rules out `EmptyOrContractible`.
+- *The nerve.* `nerve_lmap_not_emptyOrContractible` (any category, two distinct parallel
+  morphisms), **`nerve_lmap_two_not_emptyOrContractible`** (loops at `two`) and
+  `not_emptyOrContractibleMaps_discSpaces`.
+- *Interface theorem.* `KleisliDiscreteComparison K t` for `K : SSet.{u + 1}` and a vertex `t` is
+  the **explicit comparison assumption**. It consists of maps
+  `incl : nerve DiscSpaces ⟶ LMap K t t` and `trunc : LMap K t t ⟶ nerve DiscSpaces` with
+  `incl ≫ trunc = nerveMap F` for a faithful functor `F`. `ofRetract` covers the strict-retract
+  case `incl ≫ trunc = 𝟙`. `trunc_separates`: the images of `𝟙` and `swapTwo` at `incl two` are
+  separated by `trunc`. **`lmap_not_emptyOrContractible`**: `Hom^L_K(t, t)` is not empty or
+  contractible. **`not_emptyOrContractibleMaps`**: `¬ EmptyOrContractibleMaps K`.
+
+**Not proved / scope.** The pinned Mathlib has no `∞`-category of spaces, no space-valued presheaf
+monad and no Kleisli `∞`-category. None is constructed here, and `Map_Kl(*, *) ≃ core S` is not
+verified. The comparison is exactly the hypothesis `KleisliDiscreteComparison`, and no instance
+of it is built for an actual Kleisli model. The faithful-functor form asks for a strict equality
+of simplicial maps `incl ≫ trunc = nerveMap F`. A comparison holding only up to homotopy is not
+covered. The `1`-categorical evaluation equivalences concern set-valued presheaves only.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `PresheafKleisliTests`, with `#guard_msgs`
+axiom checks for `card_aut_two`, `not_emptyOrContractibleMaps_discSpaces` and
+`KleisliDiscreteComparison.not_emptyOrContractibleMaps`) and
+`lake env lean NaturalCoherence/Audit.lean` (also `FixedShellsTests.lean`, `FixedShellsAudit.lean`): 23 new audit entries, each depending on at most
+`propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
+Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2687,6 +2745,9 @@ no `native_decide`. Toolchain and Mathlib pin unchanged.
   realized vertex in `|core X|`, so every path component of `|core X|` is contractible under
   `EmptyOrContractibleMaps X`.)
 - (Maximality of the core among Kan subcomplexes: done in section 48.)
+
+- **Presheaf Kleisli comparison** (section 49): constructing the space-valued presheaf Kleisli
+  `∞`-category and an instance of `KleisliDiscreteComparison` for it.
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is

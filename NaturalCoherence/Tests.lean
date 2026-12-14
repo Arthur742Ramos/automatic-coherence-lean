@@ -2557,4 +2557,67 @@ info: 'NaturalCoherence.CoreComponents.core_pathComponent_contractibleSpace' dep
 
 end CoreComponentsTests
 
+section PresheafKleisliTests
+
+open PresheafKleisli QuasiCore
+
+/-! Presheaves on the point are sets by evaluation; the Kleisli hom groupoid at the terminal
+object is the groupoid of sets, one universe up. -/
+
+example : PSh.{0} ≌ Type := presheafEval
+
+example (F : PSh.{0}) : presheafEval.functor.obj F = F.obj (Opposite.op ⟨⟨⟩⟩) := rfl
+
+example : CategoryTheory.Core KlHom.{0} ≌ DiscSpaces.{0} := kleisliHomCoreEquiv
+
+/-! The discrete two-point space has exactly two self-equivalences, and they are `𝟙`, `swapTwo`. -/
+
+example : Nat.card (two.{0} ⟶ two.{0}) = 2 := card_aut_two
+
+example : swapTwo.{0} ≠ 𝟙 two := swapTwo_ne_id
+
+example : Nat.card ((LMap (nerve DiscSpaces.{0}) twoV twoV) _⦋0⦌) = 2 := card_lmap_two
+
+/-! The loops at `two` defeat empty-or-contractible mapping spaces in the nerve of discrete
+spaces, and in any model of the Kleisli construction satisfying the comparison assumption. -/
+
+example : ¬ EmptyOrContractible (LMap (nerve DiscSpaces.{0}) twoV twoV) :=
+  nerve_lmap_two_not_emptyOrContractible
+
+example : ¬ EmptyOrContractibleMaps (nerve DiscSpaces.{0}) :=
+  not_emptyOrContractibleMaps_discSpaces
+
+example (K : SSet.{1}) (t : K _⦋0⦌) (incl : nerve DiscSpaces.{0} ⟶ LMap K t t)
+    (trunc : LMap K t t ⟶ nerve DiscSpaces.{0}) (h : incl ≫ trunc = 𝟙 _) :
+    ¬ EmptyOrContractibleMaps K :=
+  (KleisliDiscreteComparison.ofRetract incl trunc h).not_emptyOrContractibleMaps
+
+example (K : SSet.{1}) (t : K _⦋0⦌) (c : KleisliDiscreteComparison.{0} K t) :
+    ¬ EmptyOrContractible (LMap K t t) :=
+  c.lmap_not_emptyOrContractible
+
+/--
+info: 'NaturalCoherence.PresheafKleisli.card_aut_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms card_aut_two
+
+/--
+info: 'NaturalCoherence.PresheafKleisli.not_emptyOrContractibleMaps_discSpaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms not_emptyOrContractibleMaps_discSpaces
+
+/--
+info: 'NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.not_emptyOrContractibleMaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms KleisliDiscreteComparison.not_emptyOrContractibleMaps
+
+end PresheafKleisliTests
+
 end NaturalCoherence.Tests
