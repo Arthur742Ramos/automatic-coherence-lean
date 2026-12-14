@@ -1068,7 +1068,7 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.ActualSpheres.S2.triangle_class_eq_one_of_missed
 #print axioms NaturalCoherence.ActualSpheres.S2.class_ne_sigma_of_missed
 #print axioms NaturalCoherence.ActualSpheres.S2.surjective_of_class_eq_sigma
--- Maximal Kan core with empty or contractible mapping spaces (QuasiCore; STATUS section 39)
+-- Core (simplices with invertible edges) with empty or contractible mapping spaces; Kan-ness and maximality not proved (QuasiCore; STATUS section 39)
 #print axioms NaturalCoherence.QuasiCore.shiftHom
 #print axioms NaturalCoherence.QuasiCore.shiftFunctor
 #print axioms NaturalCoherence.QuasiCore.shiftHom_id
@@ -1126,6 +1126,7 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.QuasiCore.LPath3
 #print axioms NaturalCoherence.QuasiCore.Comparison
 #print axioms NaturalCoherence.QuasiCore.exists_filler_of_faces
+#print axioms NaturalCoherence.QuasiCore.exists_simplex_of_faces
 #print axioms NaturalCoherence.QuasiCore.comparison_unique
 #print axioms NaturalCoherence.QuasiCore.comparison_subsingleton
 #print axioms NaturalCoherence.QuasiCore.core_comparison_unique

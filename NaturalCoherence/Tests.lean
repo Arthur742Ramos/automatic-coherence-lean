@@ -1775,7 +1775,8 @@ preservation of `transPath2`; the inverse through strict preservation of `symmPa
 
 end NaturalLoopComparisonTests
 
-/-! ### Section 39: maximal Kan core with empty-or-contractible mapping spaces -/
+/-! ### Section 39: the core (simplices with invertible edges) of a simplicial set with
+empty-or-contractible mapping spaces; neither Kan-ness nor maximality of the core is proved -/
 
 section QuasiCoreTests
 
@@ -1791,7 +1792,8 @@ example (X : SSet.{u}) [Quasicategory X] (h : EmptyOrContractibleMaps X)
     (x : (core X : SSet.{u}) _⦋0⦌) : Subsingleton (HomotopyClasses (core X : SSet.{u}) 3 x) :=
   core_homotopyClasses_subsingleton h x 2
 
-/-- With the core Kan (Joyal, assumed), every `3`-sphere in the core bounds. -/
+/-- With `[KanComplex (core X)]` as an explicit hypothesis (Joyal's theorem is not proved), every
+`3`-sphere in the core bounds. -/
 example (X : SSet.{u}) [KanComplex (core X : SSet.{u})] (h : EmptyOrContractibleMaps X)
     (b : (∂Δ[4] : SSet.{u}) ⟶ (core X : SSet.{u})) :
     ∃ σ : Δ[4] ⟶ (core X : SSet.{u}), ∂Δ[4].ι ≫ σ = b :=
@@ -1803,7 +1805,16 @@ example (X : SSet.{u}) (h : EmptyOrContractibleMaps X) {x y : (core X : SSet.{u}
     Nonempty (Comparison p q) ∧ Subsingleton (Comparison p q) :=
   core_comparison_unique h p q
 
-/-- Contractible components: a connected Kan complex satisfying the hypothesis is contractible. -/
+/-- Contractible Kan complexes fill compatible boundaries, faces given by simplicial identities
+(the interface of draft PR #36, ported generically). -/
+example (W : SSet.{u}) (hW : IsContractibleKan W) (y : Fin 4 → W _⦋2⦌)
+    (hy : ∀ (j k : Fin 4) (hjk : j < k),
+      W.δ (k.pred (Fin.ne_zero_of_lt hjk)) (y j) = W.δ (j.castPred (Fin.ne_last_of_lt hjk)) (y k)) :
+    ∃ σ : W _⦋3⦌, ∀ j, W.δ j σ = y j :=
+  exists_simplex_of_faces (n := 1) hW y hy
+
+/-- A connected Kan complex satisfying the hypothesis satisfies `IsContractibleKan` (every sphere
+bounds; not topological contractibility). -/
 example (K : SSet.{u}) [KanComplex K] (h : EmptyOrContractibleMaps K) (x₀ : K _⦋0⦌)
     (hc : ∀ x y : K _⦋0⦌, Nonempty ((LMap K x y) _⦋0⦌)) : IsContractibleKan K :=
   isContractibleKan_of_connected h x₀ hc

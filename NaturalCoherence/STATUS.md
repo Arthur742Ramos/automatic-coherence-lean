@@ -1128,8 +1128,8 @@ Not done here, and why:
   the comparison of simplicial `πₙ (Sing T)` with topological homotopy groups.
 - The `πₙ` bridge is a bijection of underlying pointed sets; there is no group law on
   `HomotopyClasses` in the repository.
-- Maximal Kan subcomplex / core constructions were not started (done for nerves of preorders
-  in section 31).
+- Maximal Kan subcomplex / core constructions were not started here (section 31 treats nerves of
+  posets; section 39 defines the core of any simplicial set without proving it Kan or maximal).
 - The geometric fixed pentagon shells (sections 17–20, merged from another branch) are not used
   here.
 
@@ -1320,8 +1320,11 @@ In `S([0, 1], 0)` (`SI = basedSingular [0, 1] 0`), with barycentric weights `x�
   `ℤ ∙ 2π`). `basedCirclePi1Equiv` for `S(S¹, t₀)`. These are bijections of sets. The repository
   has no group law on `HomotopyClasses`, so the group structure is Mathlib's, transported.
 
-**Maximal Kan core with empty-or-point morphism spaces** (`PosetCore.lean`). Here a category
-whose hom-sets are empty or a point is a preorder `P`, with Mathlib's `nerve P`.
+**Kan core of the nerve of a poset; maps from Kan complexes into preorder nerves**
+(`PosetCore.lean`). Here a category whose hom-sets are empty or a point is a preorder `P`, with
+Mathlib's `nerve P`. The factorization ("maximal") statement below is proved for **posets** only,
+and "maximal" means only that every map from a Kan complex factors through `disc P`; no general
+maximal Kan subcomplex is constructed.
 - `nerve_le_of_kan`: for a Kan complex `K` and `g : K ⟶ nerve P`, every edge goes to an arrow
   `p ≤ q` with `q ≤ p` (fill `Λ[2, 0]` with a degenerate edge and the edge).
   `vertices_equiv_of_kan`: all vertices of the image of a simplex are pairwise equivalent.
@@ -1618,8 +1621,9 @@ Not done:
 - Free homotopy versus based. Not needed: the criterion is free (contractibility), and the
   converse direction goes through simplicial contractibility.
 - A general maximal Kan core for simplicial categories with empty or contractible mapping spaces.
-  (Section 39 does this for simplicial sets/quasicategories, conditional on Joyal's theorem for
-  the Kan-dependent parts.)
+  (Section 39 defines the core of a simplicial set, the simplices whose edges are invertible, and
+  proves its Kan-free consequences; that the core is Kan is taken as an explicit hypothesis there
+  and reduced to `CoreOuterHornsFill` in section 41, and maximality is not proved.)
   Section 31 covers preorders only. It was not attempted, because the sphere route gave exact
   reductions plus a verified `S¹` case.
 
@@ -1902,11 +1906,13 @@ otherwise is corrected. Also `pointEquiv`, `pointInput`, `basept_pointInput`, `c
   `classAt_compose` reaches `mapPath2_transPath2` and `nativeLift_strict`, and `classAt_inverse`
   reaches `mapPath2_symmPath2`). Axioms: section 38 of `FixedShellsAudit.lean` (`#guard_msgs`).
 
-### 39. The maximal Kan core with empty or contractible mapping spaces (`QuasiCore.lean`)
+### 39. The core of a simplicial set with empty or contractible mapping spaces (`QuasiCore.lean`)
 
-Built on `95c0374` (after sections 35 and 36). Namespace `NaturalCoherence.QuasiCore`. This is the
-general geometric core that section 31 did only for nerves of preorders, and the matching
-conditional CHPO/sphere statement.
+Built on `95c0374` (after sections 35 and 36). Namespace `NaturalCoherence.QuasiCore`. This
+defines the core (simplices whose edges are all invertible) of an arbitrary simplicial set, with
+the matching conditional CHPO/sphere statement. It is **not** shown to be Kan (that is an explicit
+hypothesis wherever used; section 41 reduces it to `CoreOuterHornsFill`) or maximal among Kan
+subcomplexes; section 31's factorization statement for nerves of posets is not generalized.
 
 **What the pinned Mathlib has and lacks.** It has `Quasicategory`, inner fibrations, the homotopy
 category, `Edge.InvStruct` and `PtSimplex`/`RelStruct`. It has no mapping spaces (left, right or
@@ -1922,16 +1928,18 @@ built here. The third is not proved, and it appears only as an explicit
 - `IsInvEdge` (an `InvStruct` exists) and `core X`: the simplices all of whose edges are
   invertible. `vertex_mem_core` puts every vertex in it.
 - The hypothesis: `EmptyOrContractibleMaps X := ∀ x y, IsEmpty (LMap X x y)₀ ∨
-  IsContractibleKan (LMap X x y)`. Contractibility is in the Kan form (every sphere bounds). For a
-  quasicategory `Hom^L` is a Kan complex, so this is weak contractibility. That `Hom^L` is Kan is
-  itself not formalized (see the gaps below). The hypothesis is about whole mapping spaces,
+  IsContractibleKan (LMap X x y)`. Contractibility is in the Kan form `IsContractibleKan` (Kan,
+  and every sphere bounds), so the Kan condition on `Hom^L` is part of the hypothesis: that
+  `Hom^L` is Kan for a quasicategory is not formalized (see the gaps below). The hypothesis is about whole mapping spaces,
   endomorphism spaces included. It is not antisymmetry of the homotopy preorder.
 
-**Theorem A: the core's mapping spaces are the invertible components.**
+**Theorem A: the core's mapping spaces are the full subcomplexes on the invertible vertices.**
 - `mem_core_of_vEdge`: an `(n + 1)`-simplex whose `0`-th face is constant lies in the core when
   its vertex edges `0 → k + 1` do. Every other edge is degenerate.
 - `core_lmap_full`: a simplex of `Hom^L_X(x, y)` comes from `Hom^L_{core X}(x, y)` once its
-  vertices do. `allSpheresFill_of_full`: full monomorphisms inherit sphere filling.
+  vertices (edges `x → y`) are invertible, i.e. `Hom^L_{core X}(x, y) ⟶ Hom^L_X(x, y)` is a full
+  monomorphism onto the full subcomplex on the invertible vertices. Nothing is claimed about
+  components. `allSpheresFill_of_full`: full monomorphisms inherit sphere filling.
 - **`core_emptyOrContractibleMaps`**: the hypothesis passes from `X` to `core X`. No
   quasicategory assumption is needed.
 
@@ -1955,6 +1963,11 @@ built here. The third is not proved, and it appears only as an explicit
 - **Comparison sets.** `LPath2`/`LPath3`/`Comparison` use the native `Path2`/`Path3` boundary
   conventions. `comparison_unique` and **`core_comparison_unique`**: between parallel
   (invertible) edges the comparison set is a singleton, so the comparison torsor is trivial.
+- **Compatible boundaries.** `exists_filler_of_faces` (for `AllSpheresFill W`, compatibility as
+  `boundary.IsCompatible`) and, added at integration, `exists_simplex_of_faces`: for any
+  `IsContractibleKan W` (any universe), `n + 3` faces satisfying the simplicial identities bound an
+  `(n + 2)`-simplex. This keeps the generic statement of draft PR #36 (which stays unmerged)
+  without its `SSet.{0}` restriction; one extra audit entry.
 - **Realization.** All of these assume `[KanComplex K]` (for `core_realization_nullRel`:
   `[KanComplex (core X)]`, i.e. Joyal's theorem as a hypothesis). They go through
   `AutomaticCoherence.MainTheorem.realizationUnit_isHomotopyEquivalence` (free nullity

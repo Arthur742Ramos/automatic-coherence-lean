@@ -23,20 +23,23 @@ file supplies the first two and proves the conditional theorem without the third
   `(n + 1)`-simplices with vertex `0` at `x` and `0`-th face the constant simplex at `y`.
   `lmapZeroEquivEdge`: its vertices are the edges `x → y`. `lmapMap`: functoriality.
 * `IsInvEdge e := Nonempty (Edge.InvStruct (Edge.mk' e))` and `core X`: the subcomplex of
-  simplices **all of whose edges are invertible**. For a quasicategory this is the maximal Kan
-  complex in `X` (Joyal); that theorem is not proved here and never used except where it is an
-  explicit `[KanComplex (core X)]` hypothesis.
+  simplices **all of whose edges are invertible**. Neither that it is a Kan complex (Joyal's
+  theorem, for a quasicategory) nor that it is maximal among Kan subcomplexes is proved here;
+  Kan-ness is used only where it is an explicit `[KanComplex (core X)]` hypothesis, and
+  maximality is never used.
 * `EmptyOrContractible W := IsEmpty (W _⦋0⦌) ∨ IsContractibleKan W` and
   `EmptyOrContractibleMaps X := ∀ x y, EmptyOrContractible (LMap X x y)`: the hypothesis.
-  Contractibility of a mapping space is in its Kan-complex form (every sphere bounds), which is
-  what weak contractibility means for the Kan complex `Hom^L_X(x, y)` of a quasicategory.
+  Contractibility of a mapping space is in its Kan-complex form `IsContractibleKan` (Kan, and
+  every sphere bounds). That `Hom^L_X(x, y)` is Kan for a quasicategory is not proved here, so the
+  Kan condition is part of the hypothesis.
 
 ## Results
 
 * **Theorem A** (`core_lmap_full`, `core_emptyOrContractibleMaps`): a simplex of
   `Hom^L_X(x, y)` comes from `Hom^L_{core X}(x, y)` as soon as its vertices (edges `x → y`) are
-  invertible (`mem_core_of_vEdge`): the core's mapping spaces are the full subcomplexes on the
-  invertible components. Full monomorphisms inherit sphere filling
+  invertible (`mem_core_of_vEdge`): the inclusion `Hom^L_{core X}(x, y) ⟶ Hom^L_X(x, y)` is a
+  full monomorphism, onto the full subcomplex on the invertible vertices (nothing is claimed
+  about components). Full monomorphisms inherit sphere filling
   (`allSpheresFill_of_full`), so the hypothesis passes from `X` to `core X`.
 * **Theorem B** (`relStruct₀_of_lmap`, `homotopyClasses_subsingleton_of_lmap`): a pointed
   `(n + 1)`-simplex of any simplicial set `K` at `x` is an `n`-simplex of `Hom^L_K(x, x)` with
@@ -191,8 +194,9 @@ lemma isInvEdge_const (v : X _⦋0⦌) :
   exact isInvEdge_σ v
 
 variable (X) in
-/-- The **core** of `X`: simplices all of whose edges are invertible. For a quasicategory this
-is the maximal Kan complex inside `X` (Joyal); that fact is *not* used or proved here. -/
+/-- The **core** of `X`: simplices all of whose edges are invertible. That it is a Kan complex
+for a quasicategory (Joyal), or maximal among Kan subcomplexes, is *not* proved here; Kan-ness
+appears only as an explicit hypothesis and maximality is never used. -/
 def core : X.Subcomplex where
   obj m := {s | ∀ g : ⦋1⦌ ⟶ m.unop, IsInvEdge (X.map g.op s)}
   map {m m'} f s hs g := by
@@ -351,9 +355,10 @@ lemma lmap_vertex_val {X : SSet.{u}} {x y : X _⦋0⦌} {m : ℕ} (s : (LMap X x
     ((LMap X x y).map (SimplexCategory.const ⦋0⦌ ⦋m + 1⦌ k).op s).1 =
       vEdge (m := m + 1) (s.1 : X _⦋m + 1 + 1⦌) k := rfl
 
-/-- **The core's mapping spaces are the invertible part of the mapping spaces.** A simplex of
-`Hom^L_X(x, y)` (for `x, y` in the core) comes from `Hom^L_{core X}(x, y)` as soon as its
-vertices (edges `x → y`) do. -/
+/-- **The core's mapping spaces form the full subcomplex on the invertible vertices.** A simplex
+of `Hom^L_X(x, y)` (for `x, y` in the core) comes from `Hom^L_{core X}(x, y)` as soon as its
+vertices (edges `x → y`) do, so the inclusion is a full monomorphism. Nothing is claimed about
+components. -/
 theorem core_lmap_full (x y : (core X : SSet.{u}) _⦋0⦌) (m : ℕ)
     (s : (LMap X x.1 y.1) _⦋m + 1⦌)
     (hs : ∀ k : Fin (m + 2), ∃ a, (lmapMap (core X).ι x y).app _ a =
@@ -512,8 +517,8 @@ variable {X K : SSet.{u}}
 lemma allSpheresFill_iff {W : SSet.{u}} : AllSpheresFill W ↔ IsContractibleKan W :=
   isContractibleKan_iff_forall_extends.symm
 
-/-- A mapping space is **empty or (weakly) contractible**. Weak contractibility of a mapping
-space is stated in its Kan-complex form `IsContractibleKan` (every sphere bounds). -/
+/-- A mapping space is **empty or contractible in the Kan sense** `IsContractibleKan` (Kan, and
+every sphere bounds); no topological contractibility is involved. -/
 def EmptyOrContractible (W : SSet.{u}) : Prop := IsEmpty (W _⦋0⦌) ∨ IsContractibleKan W
 
 /-- **The hypothesis.** All left mapping spaces `Hom^L_X(x, y)` are empty or contractible. -/
@@ -608,10 +613,11 @@ theorem core_spheres_extend [KanComplex (core X : SSet.{u})] (h : EmptyOrContrac
   (forall_extends_iff_subsingleton (n := n + 1)).2
     (fun x => core_homotopyClasses_subsingleton h x n) b
 
-/-- **Components are contractible (Kan sense).** If a Kan complex `K` satisfying the hypothesis is
-connected through edges, it is a contractible Kan complex (`IsContractibleKan`: every sphere
-bounds). Applied to a Kan core (Joyal's theorem as a hypothesis) or to a component this is the
-per-component statement. Topological contractibility of `|K|` is not claimed. -/
+/-- **Connected Kan complexes are contractible (Kan sense).** If a Kan complex `K` satisfying the
+hypothesis is connected through edges, it is a contractible Kan complex (`IsContractibleKan`:
+every sphere bounds). It applies to a component only once that component is shown to be a Kan
+complex satisfying the hypothesis (not done in this file), and to a core only under an explicit
+Kan hypothesis. Topological contractibility of `|K|` is not claimed. -/
 theorem isContractibleKan_of_connected [KanComplex K] (h : EmptyOrContractibleMaps K)
     (x₀ : K _⦋0⦌) (hconn : ∀ x y : K _⦋0⦌, Nonempty ((LMap K x y) _⦋0⦌)) :
     IsContractibleKan K := by
@@ -649,6 +655,19 @@ lemma exists_filler_of_faces {W : SSet.{u}} (hW : AllSpheresFill W) {n : ℕ}
   refine ⟨SSet.yonedaEquiv σ, fun j => ?_⟩
   rw [← yonedaEquiv_δ_comp, ← SSet.boundary.ι_ι, Category.assoc, hσ, NaturalCoherence.boundary.IsCompatible.ι_desc,
     Equiv.apply_symm_apply]
+
+/-- **Compatible faces bound in a contractible Kan complex**, with the compatibility stated as the
+simplicial identities on the faces (the interface of draft PR #36's `exists_simplex_of_faces`,
+here for any universe): in any `W` with `IsContractibleKan W`, every family of `n + 3` faces
+`y j` with `δ_{k-1} (y j) = δ_j (y k)` for `j < k` is the boundary of an `(n + 2)`-simplex. -/
+theorem exists_simplex_of_faces {W : SSet.{u}} (hW : IsContractibleKan W) {n : ℕ}
+    (y : Fin (n + 3) → W _⦋n + 1⦌)
+    (hy : ∀ (j k : Fin (n + 3)) (hjk : j < k),
+      W.δ (k.pred (Fin.ne_zero_of_lt hjk)) (y j) = W.δ (j.castPred (Fin.ne_last_of_lt hjk)) (y k)) :
+    ∃ σ : W _⦋n + 2⦌, ∀ j, W.δ j σ = y j :=
+  exists_filler_of_faces (allSpheresFill_iff.2 hW) (n := n + 1) y
+    ((NaturalCoherence.boundary.isCompatible_iff _).2 fun j k hjk => by
+      simp only [stdSimplex.δ_comp_yonedaEquiv_symm, hy j k hjk])
 
 /-- **Trivial comparison torsor.** If `Hom^L_K(x, y)` is contractible, then between any two
 parallel edges `p, q` there is a comparison cell and any two comparison cells are related:
@@ -882,9 +901,10 @@ theorem realization_homotopyClasses_subsingleton {K : SSet.{u}} [KanComplex K]
     (realization_spheres_extend ((forall_extends_iff_subsingleton (n := n + 1)).2
       (fun x => homotopyClasses_subsingleton h x n))) t
 
-/-- **Topological form.** For a Kan complex `K` with empty or contractible mapping spaces, every
+/-- **Realized form.** For a Kan complex `K` with empty or contractible mapping spaces, every
 continuous map `Δⁿ⁺¹ → |K|` sending the boundary to a point `t₀` is null-homotopic relative to
-the boundary: all positive (relative-simplex) homotopy of the realization vanishes. -/
+the boundary: all positive (relative-simplex) homotopy of the realization vanishes. This is not
+topological contractibility of `|K|` or of its components. -/
 theorem realization_nullRel {K : SSet.{0}} [KanComplex K] (h : EmptyOrContractibleMaps K)
     (n : ℕ) (t₀ : SSet.toTop.obj K)
     (f : (TopCat.toSSet.obj (SSet.toTop.obj K)).PtSimplex (n + 1) (pt t₀)) :
