@@ -2642,7 +2642,7 @@ Verification: `lake build NaturalCoherence`, the default `lake build`,
 `lake env lean NaturalCoherence/Tests.lean` (section `PresheafKleisliTests`, with `#guard_msgs`
 axiom checks for `card_aut_two`, `not_emptyOrContractibleMaps_discSpaces` and
 `KleisliDiscreteComparison.not_emptyOrContractibleMaps`) and
-`lake env lean NaturalCoherence/Audit.lean`: 23 new audit entries, each depending on at most
+`lake env lean NaturalCoherence/Audit.lean` (also `FixedShellsTests.lean`, `FixedShellsAudit.lean`): 23 new audit entries, each depending on at most
 `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
 Toolchain and Mathlib pin unchanged.
 

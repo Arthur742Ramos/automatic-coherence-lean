@@ -2512,13 +2512,17 @@ info: 'NaturalCoherence.PresheafKleisli.card_aut_two' depends on axioms: [propex
 #print axioms card_aut_two
 
 /--
-info: 'NaturalCoherence.PresheafKleisli.not_emptyOrContractibleMaps_discSpaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'NaturalCoherence.PresheafKleisli.not_emptyOrContractibleMaps_discSpaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms not_emptyOrContractibleMaps_discSpaces
 
 /--
-info: 'NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.not_emptyOrContractibleMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.not_emptyOrContractibleMaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms KleisliDiscreteComparison.not_emptyOrContractibleMaps
