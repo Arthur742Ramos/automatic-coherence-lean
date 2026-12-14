@@ -1556,3 +1556,26 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.SphereModel.hurewicz_tetQ
 #print axioms NaturalCoherence.SphereModel.hurewicz_sigma
 #print axioms NaturalCoherence.SphereModel.degree_of_isIso
+-- Presheaf Kleisli counterexample on the point (section 48)
+#print axioms NaturalCoherence.PresheafKleisli.presheafEval
+#print axioms NaturalCoherence.PresheafKleisli.presheafEval_functor_obj
+#print axioms NaturalCoherence.PresheafKleisli.kleisliHomEval
+#print axioms NaturalCoherence.PresheafKleisli.kleisliHomEval_functor_obj
+#print axioms NaturalCoherence.PresheafKleisli.kleisliHomCoreEquiv
+#print axioms NaturalCoherence.PresheafKleisli.autTwoEquiv
+#print axioms NaturalCoherence.PresheafKleisli.card_aut_two
+#print axioms NaturalCoherence.PresheafKleisli.swapTwo_ne_id
+#print axioms NaturalCoherence.PresheafKleisli.aut_two_cases
+#print axioms NaturalCoherence.PresheafKleisli.exists_compStruct_id
+#print axioms NaturalCoherence.PresheafKleisli.homEquiv_eq_of_contractible
+#print axioms NaturalCoherence.PresheafKleisli.not_emptyOrContractible_of_detect
+#print axioms NaturalCoherence.PresheafKleisli.lmapAutTwoEquiv
+#print axioms NaturalCoherence.PresheafKleisli.card_lmap_two
+#print axioms NaturalCoherence.PresheafKleisli.nerve_lmap_not_emptyOrContractible
+#print axioms NaturalCoherence.PresheafKleisli.nerve_lmap_two_not_emptyOrContractible
+#print axioms NaturalCoherence.PresheafKleisli.not_emptyOrContractibleMaps_discSpaces
+#print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.ofRetract
+#print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.homEquiv_map_nerveMap_comp
+#print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.trunc_separates
+#print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.lmap_not_emptyOrContractible
+#print axioms NaturalCoherence.PresheafKleisli.KleisliDiscreteComparison.not_emptyOrContractibleMaps
