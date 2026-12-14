@@ -2102,4 +2102,96 @@ info: 'NaturalCoherence.SphereUnitors.deg_unitors_eq_neg' depends on axioms: [pr
 
 end SphereUnitorsTests
 
+/-! ### Section 43: the sphere examples in `K(S²)` and `K(S³)` -/
+
+section BasedSphereExamplesTests
+
+open BasedSphereExamples SphereUnitors SphereTwoPi ActualSpheres Based Geometric
+
+/-! `K(T)` is the based-vertex subcomplex of `Sing T`, a Kan complex with one vertex. -/
+
+example (T : TopCat.{0}) (t₀ : T) : K T t₀ = (basedSubcomplex (pt t₀) : SSet.{0}) := rfl
+
+noncomputable example : KanComplex KS := inferInstance
+
+noncomputable example : Unique (KS _⦋0⦌) := basedSubcomplex_vertex_unique _
+
+/-! The chosen structure on `K(S²)`: exactly the `(e, e)` override, by the lift of `σ`. -/
+
+example : chosenK.fill hornEEK = sigK := chosenK_fill_hornEE
+
+example : sigK ≫ (basedSubcomplex a).ι = (sigma 1).map := rfl
+
+example (h : (Λ[2, 0] : SSet.{0}) ⟶ KS) :
+    chosenK.fill h = (ChosenKan.ofKanComplex KS).fill h :=
+  chosenK_fill_of_ne h (by decide)
+
+example (h : (Λ[3, 1] : SSet.{0}) ⟶ KS) :
+    chosenK.fill h = (ChosenKan.ofKanComplex KS).fill h :=
+  chosenK_fill_of_ne h (by decide)
+
+example : NK.compSimplex eK eK = SSet.yonedaEquiv sigK := compSimplex_eK
+
+example : NK.compPath eK eK = eK := compPath_eK
+
+/-! Unitor classes in `K(S²)` itself, in the numerical coordinate `degK` (Hopf degree). -/
+
+example : degK (HomotopyClasses.mk (cellPtK lamK)) = -1 := degK_unitors.1
+
+example : degK (HomotopyClasses.mk (cellPtK rhoK)) = -1 := degK_unitors.2.1
+
+example : degK HomotopyClasses.one = 0 ∧ degK (HomotopyClasses.mk (pullPt (sigma 1))) = 1 :=
+  degK_const_sigma
+
+example : HomotopyClasses.mk (cellPtK lamK) ≠ HomotopyClasses.one := unitorsK_class.2.2.1
+
+example : IsEmpty (NK.Path3 lamK idCellK) := not_path3K.1
+
+example : IsEmpty (NK.Path3 idCellK rhoK) := not_path3K.2.2.2
+
+/-- The transported labels of section 42's structure are section 42's labels. -/
+example : ofS2.labelP ofS2.lam = -1 := ofS2.labelP_lam
+
+example : ofK.labelP lamK = label lam := labelP_lamK_eq.1
+
+/-! `K(S³)`: constant versus quotient tetrahedron. -/
+
+example : ∂Δ[3].ι ≫ tetQ.map = ∂Δ[3].ι ≫ tetC.map := tet_same_boundary
+
+example : HomotopyClasses.mk tetQ ≠ HomotopyClasses.mk tetC := tet_class_ne
+
+example : IsEmpty (PtSimplex.RelStruct₀ tetC tetQ) := tet_not_relStruct₀.2
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.unitorsK_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms unitorsK_class
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.not_path3K' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms not_path3K
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.degK_const_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degK_const_sigma
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.tet_not_relStruct₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms tet_not_relStruct₀
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.tet_no_filler' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms tet_no_filler
+
+end BasedSphereExamplesTests
+
 end NaturalCoherence.Tests
