@@ -69,3 +69,4 @@ import NaturalCoherence.HopfBundle
 import NaturalCoherence.SingularRelHomotopyEq
 import NaturalCoherence.SphereTwoPi
 import NaturalCoherence.SphereTwoPiOrientation
+import NaturalCoherence.QuasiCoreKan

@@ -1956,4 +1956,60 @@ info: 'NaturalCoherence.SingularRelHomotopy.homotopyClasses_mk_eq_mk_iff' depend
 
 end SphereTwoPiTests
 
+/-! ### Section 41: core of a quasicategory; Kan reduction to `CoreOuterHornsFill` (no Joyal) -/
+
+section QuasiCoreKanTests
+
+open QuasiCore ActualSpheres SphereQuotient Geometric Based
+
+/-! Two-out-of-three and special `2`-horns in a quasicategory (unconditional). -/
+
+example (X : SSet.{u}) [Quasicategory X] {x y z : X _⦋0⦌} {f : Edge x y} {g : Edge y z}
+    {h : Edge x z} (c : Edge.CompStruct f g h) (hf : IsInvEdge f.edge) (hh : IsInvEdge h.edge) :
+    IsInvEdge g.edge :=
+  isInvEdge_right c hf hh
+
+example (X : SSet.{u}) [Quasicategory X] {x₀ x₁ x₂ : X _⦋0⦌} (f : Edge x₀ x₁)
+    (hf : IsInvEdge f.edge) (g : Edge x₀ x₂) : ∃ h : Edge x₁ x₂, Nonempty (Edge.CompStruct f h g) :=
+  exists_compStruct_of_left f hf g
+
+/-- The core of a quasicategory is a quasicategory. -/
+example (X : SSet.{u}) [Quasicategory X] : Quasicategory (core X : SSet.{u}) := inferInstance
+
+/-- Kan-ness of the core is equivalent to its outer horns of dimension `≥ 3` filling
+(`CoreOuterHornsFill`). This is a reduction, not Joyal's theorem: `CoreOuterHornsFill` is not
+proved here. -/
+example (X : SSet.{u}) [Quasicategory X] :
+    KanComplex (core X : SSet.{u}) ↔ CoreOuterHornsFill X :=
+  kanComplex_core_iff
+
+/-- Instantiation of the conditional component statement for nerves of preorders (the residual
+`CoreOuterHornsFill` is kept as a hypothesis here; it is not proved in this file). -/
+example (P : Type) [Preorder P] (h : CoreOuterHornsFill (nerve P))
+    (x : (core (nerve P) : SSet.{0}) _⦋0⦌) : IsContractibleKan (Comp x) :=
+  core_comp_isContractibleKan h (nerve_emptyOrContractibleMaps P) x
+
+/-- Under the hypothesis the homotopy category is thin. -/
+example (P : Type) [Preorder P] {x y : (nerve P) _⦋0⦌} (p q : Edge x y) : hoHom p = hoHom q :=
+  hoHom_eq_of_maps (nerve_emptyOrContractibleMaps P) p q
+
+/-- Components of a Kan complex with the hypothesis satisfy `IsContractibleKan` (every sphere
+bounds; not topological contractibility); e.g. discrete sets. -/
+example (T : Type u) (x : disc T _⦋0⦌) : IsContractibleKan (Comp x) :=
+  isContractibleKan_comp (disc_emptyOrContractibleMaps T) x
+
+/--
+info: 'NaturalCoherence.QuasiCore.kanComplex_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms kanComplex_core_iff
+
+/--
+info: 'NaturalCoherence.QuasiCore.tower_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms tower_conditional
+
+end QuasiCoreKanTests
+
 end NaturalCoherence.Tests
