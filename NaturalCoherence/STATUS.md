@@ -1912,7 +1912,7 @@ Built on `95c0374` (after sections 35 and 36). Namespace `NaturalCoherence.Quasi
 defines the core (simplices whose edges are all invertible) of an arbitrary simplicial set, with
 the matching conditional CHPO/sphere statement. It is **not** shown to be Kan (that is an explicit
 hypothesis wherever used; section 41 reduces it to `CoreOuterHornsFill`) or maximal among Kan
-subcomplexes; section 31's factorization statement for nerves of posets is not generalized.
+subcomplexes (both proved later, in sections 46 and 48); section 31's factorization statement for nerves of posets is not generalized.
 
 **What the pinned Mathlib has and lacks.** It has `Quasicategory`, inner fibrations, the homotopy
 category, `Edge.InvStruct` and `PtSimplex`/`RelStruct`. It has no mapping spaces (left, right or
@@ -2007,8 +2007,8 @@ built here. The third is not proved, and it appears only as an explicit
   for CW complexes, which the pinned Mathlib lacks. The realized statement is vanishing of
   relative-simplex homotopy at every point.
   (Section 45 now proves `ContractibleSpace |C|` for each simplicial component `C` of the core,
-  under `CoreOuterHornsFill`, without a Whitehead theorem; identifying `|C|` with a path
-  component of `|core X|` remains open.)
+  under `CoreOuterHornsFill`, without a Whitehead theorem; section 48 identifies `|C|` with the
+  path component of `|core X|` through the realized inclusion.)
 - Bridge of `Comparison` to the native `VerticalClasses.Hom` (native `KanComplex` is a different
   simplicial-set type), so native `carrierPi2` triviality is not derived here.
 - `Sing ℝ` and other contractible Kan complexes are not shown to satisfy the hypothesis. That
@@ -2497,9 +2497,9 @@ pairings (`Subcomplex.PairingCore`, `IsInner`, `IsRegular`,
   `[KanComplex (core X)]` now applies to every quasicategory by `coreOuterHornsFill X` or the
   instance.
 
-**Not proved / scope.** Section 45's caveat is unchanged: `|Comp x|` is the realization of the
-simplicial component, not identified with a path component of `|core X|`. Maximality of the core
-among Kan subcomplexes is not proved. Joins, slices and left fibrations are not used.
+**Not proved / scope.** Section 45's caveat (identification of `|Comp x|` with a path component of
+`|core X|`) and maximality of the core among Kan subcomplexes are both closed in section 48.
+Joins, slices and left fibrations are not used.
 
 Verification: `lake build NaturalCoherence`, the default `lake build`,
 `lake env lean NaturalCoherence/Tests.lean` (section `JoyalCoreTests`, with `#guard_msgs` axiom
@@ -2588,6 +2588,80 @@ Verification: `lake build NaturalCoherence`, the default `lake build`, and the f
 most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
 Toolchain and Mathlib pin unchanged.
 
+### 48. Maximality of the core; realized components are the path components (`CoreComponents.lean`)
+
+Built on `db0b5b4` (public `main`, after section 46), rebased onto `ac9372c` (after section 47).
+Namespace `NaturalCoherence.CoreComponents`.
+This closes the two caveats of sections 45 and 46: maximality of the core, and the identification
+of `|Comp x|` with a topological path component of `|core X|`. Joyal's theorem is used as proved
+in section 46 (`JoyalCore.kanComplex_core`); nothing about it is redone.
+
+**Maximality.**
+- `exists_rightInv`: in a Kan complex, every edge `e : x → y` has an edge `r : y → x` with a
+  `CompStruct e r (id x)` (a `Λ[2, 0]` filler of `(e, id x)`, glued by `horn₂₀.isPushout`).
+- **`isInvEdge_of_kanComplex`**: every edge of a Kan complex is invertible (`IsInvEdge`). Applying
+  `exists_rightInv` to `e` and to `r` makes the class of `e` an isomorphism of the homotopy category
+  (`r` has a left and a right inverse there), and `isInvEdge_iff_isIso` (section 41) gives an
+  `InvStruct`.
+- `isInvEdge_map`: simplicial maps preserve invertible edges (Mathlib's `InvStruct.map`).
+- **`range_le_core`**: the image of any simplicial map from a Kan complex lies in `core X`;
+  **`le_core_of_kanComplex`**: every Kan subcomplex of any simplicial set `X` is contained in
+  `core X`; `eq_core_of_kanComplex_of_le`.
+- **`isGreatest_core`**: for a quasicategory `X`, `core X` is the greatest element of
+  `{A : X.Subcomplex | KanComplex A}`.
+
+**Realized `π₀` and the retraction (any simplicial set `K`, no hypothesis).**
+- `vtx s k`, `vtx_class`: all vertices of a simplex have the same simplicial `π₀`-class (the edge
+  `0 → k` of the simplex). `π₀Disc K`: Mathlib's `π₀ K` with the discrete topology; `classOf s`;
+  `classOf_map`; `mem_compSub_iff`: `s ∈ Comp x ↔ classOf s = [x]`.
+- **`realizedπ₀ K : C(|K|, π₀Disc K)`** (`ℝ≥0` model), by chart descent
+  (`RealizationChartMap.descend`) from the constant charts `Δᵃ → {classOf s}`;
+  `realizedπ₀_char`: every point of a realized simplex goes to the class of its vertices.
+- `compRetract x : K ⟶ Comp x` (identity on the component, constant at `x` elsewhere; natural
+  because membership only depends on `classOf`), **`ι_compRetract`**: `ι ≫ compRetract = 𝟙`.
+- `joined_char`, `joined_vtx`, `joined_of_edge`, **`joined_of_π₀_eq`**: realized vertices with the
+  same simplicial class are joined by a path. `π₀_comp_eq`: any two vertices of `Comp x` have the
+  same class **in `Comp x`** (the zigzag of edges stays in the component).
+  **`pathConnectedSpace_nnToTop_comp`**, `pathConnectedSpace_toTop_comp`: `|Comp x|` is path
+  connected.
+
+**Path components (Mathlib's realization `SSet.toTop`, any `K`).**
+- **`range_realize_ι`**: the range of `|ι| : |Comp x| ⟶ |K|` is `realizedπ₀⁻¹ {[x]}`;
+  `isClopen_range_nnToTop_ι`, **`isClopen_range_toTop_ι`** (transported along `nnToTopIso`).
+- `homeoRange`, `pathComponent_eq_range_of_isClopen`: a continuous map with a continuous left
+  inverse is a homeomorphism onto its range; a path-connected clopen range is the path component
+  of each of its points.
+- **`pathComponent_eq_range`**: `pathComponent (|ι| q) = range |ι|` for every `q ∈ |Comp x|`.
+  **`compHomeoPathComponent`**, **`compHomeoPathComponentVertex`**:
+  `|Comp x| ≃ₜ pathComponent (|ι| q)` and `|Comp x| ≃ₜ pathComponent |x|`; the forward map is
+  `|ι|` (`compHomeoPathComponent_apply`, by `rfl`), the inverse is `|compRetract x|`.
+- **`exists_pathComponent_eq`**: every path component of `|K|` is the range of `|ι|` for some
+  vertex. **`vertexPt_mem_pathComponent_iff`**: realized vertices lie in the same path component
+  iff they have the same simplicial `π₀`-class.
+
+**Core application.**
+- `core_compHomeoPathComponent`: `|Comp x| ≃ₜ pathComponent |x|` in `|core X|`.
+- **`core_pathComponent_contractibleSpace`**: for a quasicategory `X` with
+  `EmptyOrContractibleMaps X` (the conditional hypothesis of section 39; not antisymmetry of a
+  CHPO order, see `based_sphere_antisymmetric_not_hypothesis`), every path component of
+  `|core X|` is a `ContractibleSpace`. The contraction is section 45's on `|Comp x|` (through
+  section 46), transported along the homeomorphism. `core_pathComponent_vertex_contractibleSpace`
+  at a realized vertex; `nerve_core_pathComponent_contractibleSpace`: unconditional for nerves of
+  preorders.
+
+**Scope.** The identification of components holds for every simplicial set; only contractibility
+uses `EmptyOrContractibleMaps X`, which stays an explicit hypothesis. No Whitehead theorem, no
+comparison with `Sing`, no product preservation of realization. Nothing is claimed about
+mapping spaces of a quasicategory being Kan, or about an antisymmetric CHPO order.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `CoreComponentsTests`, with `#guard_msgs`
+axiom checks for `isGreatest_core`, `compHomeoPathComponentVertex`,
+`vertexPt_mem_pathComponent_iff` and `core_pathComponent_contractibleSpace`) and
+`lake env lean NaturalCoherence/Audit.lean`: 57 new audit entries (after section 47), each
+depending on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms,
+no `native_decide`. Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2609,8 +2683,10 @@ Toolchain and Mathlib pin unchanged.
   quasicategory; sections 41 and 44 reduce it to special outer horns, section 46 fills them in all
   dimensions.)
 - (Topological contractibility of realized core components `|Comp x|`: done in section 45, and
-  without residual in section 46; the correspondence with path components of `|core X|` remains
-  open.)
+  without residual in section 46; section 48 identifies `|Comp x|` with the path component of the
+  realized vertex in `|core X|`, so every path component of `|core X|` is contractible under
+  `EmptyOrContractibleMaps X`.)
+- (Maximality of the core among Kan subcomplexes: done in section 48.)
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
