@@ -2720,6 +2720,91 @@ axiom checks for `card_aut_two`, `not_emptyOrContractibleMaps_discSpaces` and
 `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new axioms, no `native_decide`.
 Toolchain and Mathlib pin unchanged.
 
+### 50. Simplicial homology is invariant under anodyne extensions; the sphere model after fibrant replacement (`AnodyneHomology.lean`, `SphereModelAnodyne.lean`)
+
+Developed on `ac9372c` (after section 47), integrated on `de4aebf` (after sections 48-49). Namespaces `NaturalCoherence.AnodyneHomology` and
+`NaturalCoherence.SphereModel`. This tranche attacks the hypothesis left open by
+`degree_of_isIso` (section 47). It proves a general prerequisite and reduces the hypothesis to a
+statement about a map between Kan complexes. **It does not prove the hypothesis.**
+
+**Library check (pinned Mathlib).** Section 47 said that Mathlib lacked the needed homology. At
+this pin Mathlib does have: relative simplicial homology with its long exact sequence
+(`SimplicialSet/Homology/Relative.lean`), homotopy invariance of simplicial homology
+(`SSet.Homotopy.congr_homologyMap`), singular homology of spaces with homotopy invariance
+(`SingularHomology/`), the class `anodyneExtensions` with its small-object-argument description
+(`anodyneExtensions_eq_retracts_transfiniteCompositionsOfShape`), and Grothendieck axioms
+(`AB4`, `AB5` for `ModuleCat`). It does not have singular excision, Mayer–Vietoris,
+`|Δ[n]/∂Δ[n]| ≅ Sⁿ`, the Kan–Quillen model structure, or the statement that homology commutes
+with colimits. So the excision / Mayer–Vietoris route is not available. This tranche follows
+the anodyne route.
+
+**General theorem** (`AnodyneHomology.lean`). Coefficients: any `R` in an abelian category `C`
+(hom universe that of the simplicial sets) with coproducts, `AB4` and `AB5` (`AB5OfSize.{0, 0}`,
+for `ℕ`-indexed compositions); `ModuleCat ℤ` qualifies.
+- **`isIso_homologyMap_of_anodyne`**: for every anodyne extension `f : X ⟶ Y` of simplicial
+  sets, `H_d(f; R)` is an isomorphism for all `d`. **`monoQis_chains_of_anodyne`**: the chain
+  map is a monomorphism and a quasi-isomorphism. No Kan condition on `X` or `Y`.
+- Step 1, horns. `seg a b` is the straight homotopy `Δ[n] ⊗ Δ[1] ⟶ Δ[n]` between
+  order-preserving maps `a ≤ b`. It restricts to subcomplexes stable under it (`homotopyOn`),
+  and `Λ[n, k]` is stable when `a`, `b` take values in `{v, k}` (`stable_horn`). The zigzag
+  `id ≥ min(-, k) ≤ const k` contracts both `Λ[n, k]` and `Δ[n]` to the vertex `k`.
+  **`isIso_homologyMap_horn`** (instance): `H_d(Λ[n, k] ↪ Δ[n]; R)` is an isomorphism, with
+  inverse `H_d(toVertex)`, for any coefficients in a preadditive category with coproducts.
+- Step 2, complexes. `monoQis` = monomorphic quasi-isomorphisms in `HomologicalComplex C c`.
+  `quasiIso_f_iff`: in a short exact sequence, `QuasiIso S.f ↔ S.X₃.Acyclic`. Hence `monoQis_iff`
+  (mono with acyclic cokernel). `monoQis` is stable under cobase change (the cokernels agree,
+  `isIso_cokernel_map_of_isPushout`) and under colimits of every shape `J` with exact
+  `J`-colimits (`exactAt_of_isColimit`: such colimits of complexes exact at `i` are exact at `i`,
+  via `colim.exact_mapShortComplex` and `exact_of_evaluation`). So it is stable under coproducts
+  (`AB4`), filtered colimits (`AB5`), transfinite compositions and retracts.
+- Step 3, transfer. `chains R : SSet ⥤ ChainComplex C ℕ` preserves colimits
+  (`preservesColimitsOfShape_chains`: degreewise it is evaluation followed by the left adjoint
+  `sigmaConst.obj R`). Horn inclusions are in `monoQis` (`horn_mem`), and so are pushouts of
+  coproducts of horn inclusions (`coproducts_le`). Mathlib's description of anodyne extensions
+  as retracts of `ℕ`-indexed compositions of such pushouts then gives the theorem.
+
+**The sphere model and the `S³` hypothesis** (`SphereModelAnodyne.lean`).
+- `repl m`, `replι m`: the small-object fibrant replacement of `Δ[m]/∂Δ[m]`.
+  `anodyneExtensions_replι` holds and `kanComplex_repl` (instance) holds.
+  **`replHomologyIso : H_{n+2}(repl (n+2); R) ≅ R`**, with **`hurewicz_taut_replHomologyIso`**:
+  the image of the quotient class is the generator.
+- **`isIso_homologyMap_realizationUnit`**: for a Kan complex `X`, `X ⟶ Sing |X|` is an
+  isomorphism on simplicial homology with any coefficients. It uses the repository's
+  `realizationUnit_isHomotopyEquivalence` (`Solution.lean`, now imported by `NaturalCoherence`)
+  and homotopy invariance. **`replSingHomologyIso : H_{n+2}(Sing |repl (n+2)|; R) ≅ R`**, with
+  generator the image of the quotient class (**`hurewicz_taut_replSingHomologyIso`**). This is
+  singular homology of an actual space, the realization of the Kan replacement.
+- `exists_extension`: `K(S³)` is Kan, so `q̂ = classify tetQ` extends along any anodyne
+  `j : Δ[3]/∂Δ[3] ⟶ F` to some `φ : F ⟶ K(S³)`.
+- **`isIso_q_iff`**: for every such extension, `IsIso H₃(q̂; ℤ) ↔ IsIso H₃(φ; ℤ)`.
+- **`degree_of_homotopyEquiv`**: if some such `φ` is a simplicial homotopy equivalence, then
+  `H₃(q̂; ℤ)` is an isomorphism and `degree_of_isIso` gives `deg [tetQ] = 1`, `deg [tetC] = 0`.
+
+**Not proved (the exact remaining gap).** `IsIso H₃(q̂; ℤ)` is still open, and so is the numerical
+degree on `K(S³)`. Equivalently (`isIso_q_iff`), what is missing is `IsIso H₃(φ; ℤ)` for the
+extension `φ : repl 3 ⟶ K(S³)`, a map between Kan complexes. Either of the following would close
+it:
+- `φ` is a simplicial homotopy equivalence. This needs Whitehead's theorem for Kan complexes
+  together with the homotopy groups of `S³` and of `repl 3` in all degrees. None of these is
+  formalized here.
+- A comparison of `Sing |repl 3|`, where `H₃ ≅ ℤ` is now proved, with `Sing S³`. This needs
+  (i) a homeomorphism `|Δ[3]/∂Δ[3]| ≅ S³` compatible with `sigma 2`, and (ii) that the realization
+  of an anodyne extension induces an isomorphism on singular homology. Step (ii) is topological:
+  pushouts of `|Λ[n,k]| ↪ |Δ[n]|` and colimits of the realization, or excision.
+
+The `ℕ`-indexed form of the small object argument needs `AB5OfSize.{0, 0}`. The general theorem is
+stated for simplicial sets in any universe `w`, with coefficients whose hom universe is `w`.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `AnodyneHomologyTests`, with `#guard_msgs`
+axiom checks for `isIso_homologyMap_horn`, `monoQis_chains_of_anodyne`,
+`isIso_homologyMap_of_anodyne`, `hurewicz_taut_replHomologyIso`,
+`isIso_homologyMap_realizationUnit`, `hurewicz_taut_replSingHomologyIso`, `exists_extension`,
+`isIso_q_iff`, `degree_of_homotopyEquiv`) and `lake env lean NaturalCoherence/Audit.lean`: 68 new
+audit entries, each depending on at most `propext`, `Classical.choice` and `Quot.sound` (1639
+entries in all, none outside these). No `sorry`, no new axioms, no `native_decide`. Toolchain and
+Mathlib pin unchanged.
+
 ### 51. Finite ordinary horn search in the free chosen Kan complex (`HornSearch.lean`, `HornSearchNatural.lean`)
 
 Built on `de4aebf` (public `main`, after section 49), merged with `f84ebb3` (section 50). Namespace `NaturalCoherence.HornSearch`.
@@ -2798,8 +2883,9 @@ To let the kernel evaluate the check, the stage types use a cast-free `Decidable
 
 Verification: `lake build NaturalCoherence`, the default `lake build`,
 `lake env lean NaturalCoherence/Tests.lean`, `lake env lean NaturalCoherence/Audit.lean` (61 new
-audit entries, each depending on at most `propext`, `Classical.choice` and `Quot.sound`), and the
-two fixed-shell files. No `sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin
+audit entries, each depending on at most `propext`, `Classical.choice` and `Quot.sound`; 1717
+entries in all after the merge with section 50, none outside these), and the two fixed-shell
+files. No `sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin
 unchanged.
 
 ## What remains
@@ -2819,6 +2905,11 @@ unchanged.
   self-maps of the simplicial model. The numerical degree on `K(S³)` (`deg [tetQ] = 1`,
   `deg [tetC] = 0`) is reduced to one open hypothesis: `H₃(q̂; ℤ)` is an isomorphism
   (`degree_of_isIso`), i.e. `H₃(S³; ℤ) ≅ ℤ` generated by the quotient tetrahedron.
+  Section 50 proves that simplicial homology is invariant under anodyne extensions. It computes
+  `H₃ ≅ ℤ` for the Kan fibrant replacement of `Δ[3]/∂Δ[3]` and for `Sing` of its realization,
+  with the quotient class as generator. It reduces the hypothesis to `H₃(φ; ℤ)` being an
+  isomorphism for an extension `φ : repl 3 ⟶ K(S³)` of `q̂` (`isIso_q_iff`); a homotopy
+  equivalence suffices (`degree_of_homotopyEquiv`). That last step is still open.
 - (Kan-ness of the core of a quasicategory (Joyal): done in section 46, for every
   quasicategory; sections 41 and 44 reduce it to special outer horns, section 46 fills them in all
   dimensions.)
