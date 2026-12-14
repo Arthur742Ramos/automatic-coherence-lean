@@ -2319,4 +2319,75 @@ info: 'NaturalCoherence.RealizedContraction.nerve_core_comp_realization_contract
 
 end RealizedContractionTests
 
+
+/-! ### Section 46: Joyal's theorem; special outer horns in all dimensions -/
+
+section JoyalCoreTests
+
+open QuasiCore JoyalCore
+
+/-- `Λ[n, 0]` for every `n ≥ 2`, with invertible edge `0 → 1` (the edge as a simplex of the horn). -/
+example (X : SSet.{u}) [Quasicategory X] (k : ℕ) (σ₀ : (Λ[k + 2, 0] : SSet.{u}) ⟶ X)
+    (hf : IsInvEdge (σ₀.app _ (JoyalSpecial.e01 k))) :
+    ∃ σ : Δ[k + 2] ⟶ X, σ₀ = Λ[k + 2, 0].ι ≫ σ :=
+  JoyalSpecial.joyal_hornFilling_zero k σ₀ hf
+
+/-- `Λ[n, n]` for every `n ≥ 2`, with invertible last edge `n - 1 → n`. -/
+example (X : SSet.{u}) [Quasicategory X] (k : ℕ)
+    (σ₀ : (Λ[k + 2, Fin.last (k + 2)] : SSet.{u}) ⟶ X)
+    (hf : IsInvEdge (X.map (glast k).op
+      (yonedaEquiv (horn.ι (Fin.last (k + 2)) 0 (by simp) ≫ σ₀)))) :
+    ∃ σ : Δ[k + 2] ⟶ X, σ₀ = Λ[k + 2, Fin.last (k + 2)].ι ≫ σ :=
+  joyal_hornFilling_last k σ₀ hf
+
+/-- The edge in `joyal_hornFilling_last` is the edge `k → k + 1` of the `0`-th face. -/
+example (k : ℕ) : ((glast k).toOrderHom 0).val = k ∧
+    ((glast k).toOrderHom 1).val = k + 1 := ⟨rfl, rfl⟩
+
+/-- The residual of section 44 is a theorem. -/
+example (X : SSet.{u}) [Quasicategory X] : CoreOuterHornsFillFour X :=
+  coreOuterHornsFillFour X
+
+example (X : SSet.{u}) [Quasicategory X] : CoreOuterHornsFill X :=
+  coreOuterHornsFill X
+
+/-- **Joyal's theorem**, found by instance search. -/
+example (X : SSet.{u}) [Quasicategory X] : KanComplex (core X : SSet.{u}) := inferInstance
+
+/-- The opposite of a quasicategory is a quasicategory. -/
+example (X : SSet.{u}) [Quasicategory X] : Quasicategory X.op := inferInstance
+
+/-- Realized core components, with no residual hypothesis. -/
+example (X : SSet.{u}) [Quasicategory X] (h : EmptyOrContractibleMaps X)
+    (x : (core X : SSet.{u}) _⦋0⦌) : ContractibleSpace (SSet.toTop.obj (Comp x)) :=
+  core_comp_realization_contractibleSpace' h x
+
+/--
+info: 'NaturalCoherence.JoyalSpecial.joyal_hornFilling_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms JoyalSpecial.joyal_hornFilling_zero
+
+/--
+info: 'NaturalCoherence.JoyalCore.joyal_hornFilling_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms joyal_hornFilling_last
+
+/--
+info: 'NaturalCoherence.JoyalCore.kanComplex_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms kanComplex_core
+
+/--
+info: 'NaturalCoherence.JoyalCore.core_comp_realization_contractibleSpace'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_comp_realization_contractibleSpace'
+
+end JoyalCoreTests
+
 end NaturalCoherence.Tests

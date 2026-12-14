@@ -73,3 +73,5 @@ import NaturalCoherence.QuasiCoreKan
 import NaturalCoherence.SphereUnitors
 import NaturalCoherence.BasedSphereExamples
 import NaturalCoherence.RealizedContraction
+import NaturalCoherence.JoyalSpecial
+import NaturalCoherence.JoyalCore

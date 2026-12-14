@@ -2446,6 +2446,68 @@ Verification: `lake build NaturalCoherence`, the default `lake build`,
 (after section 44). Each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No
 `sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin unchanged.
 
+### 46. Joyal's theorem: special outer horns in all dimensions; the core of a quasicategory is a Kan complex (`JoyalSpecial.lean`, `JoyalCore.lean`)
+
+Built on `1d76e01` (public `main`, after section 45). Namespaces `NaturalCoherence.JoyalSpecial`
+and `NaturalCoherence.JoyalCore`. This proves the residual `CoreOuterHornsFillFour` of section 44
+for every quasicategory, hence Joyal's theorem `KanComplex (core X)`, with no hypothesis beyond
+`[X.Quasicategory]`.
+
+**Special outer horn `Λ[n, 0]`, `n = k + 2 ≥ 2`** (`JoyalSpecial.lean`). The dimension-`3` proof of
+section 44 is generalized as one inner anodyne extension in `Δ[k + 4]`, with Mathlib's Moss
+pairings (`Subcomplex.PairingCore`, `IsInner`, `IsRegular`,
+`Subcomplex.Pairing.innerAnodyneExtensions`) doing the face-indexed induction.
+- Vertices of `Δ[k + 4]`: head `0, 1, 2, 3` (read as `x₀, x₁, x₀, x₁`) and tail `4, …, k + 4`
+  (the horn vertices `2, …, k + 2`). `B`: the simplices `T` with `¬(3 ∈ T ∧ tail ⊆ T)`. `A = R ⊔ Hd`
+  where `R` (no `{1, 2} ⊆ T`, and `1, 3 ∉ T` or `tail ⊄ T`) maps to `Λ[k + 2, 0]` through the
+  collapse `0, 2 ↦ 0`, `1, 3 ↦ 1`, `v ↦ v - 2` (`rmap`), and `Hd` is the head face, mapped by the
+  `3`-simplex `W` of section 44's `joyal3_right` with faces `δ₀ = α` (the `invHomId` cell of the
+  inverse), `δ₁ = s₀ f`, `δ₂ = s₁ f` (`hdmap`). `sq`, `agree`: `R`, `Hd` glue (`BicartSq`).
+- `pc : (A k).PairingCore`: the simplices of `B` not in `A` are paired `T ↔ T ∪ {3}` for
+  `T = {1, 2} ∪ S`, `{0, 1, 2} ∪ S` (`S ⊊ tail`) and `T ↔ T ∪ {2}` for `T = {1} ∪ tail`,
+  `{0, 1} ∪ tail`. All pairs are inner (`IsInner`); the rank `2 |T ∩ tail| + [0 ∈ T]` makes the
+  pairing regular (`IsRegular`). **`innerAnodyne_A`**: `A ⟶ B` is inner anodyne.
+- **`joyal_hornFilling_zero`**: for a quasicategory `X`, a horn `σ₀ : Λ[k + 2, 0] ⟶ X` whose edge
+  `0 → 1` (`e01`, an actual simplex of the horn) is invertible (`IsInvEdge`) extends to
+  `Δ[k + 2]`. Proof: lift `A ⟶ X` along `A ⟶ B` (inner fibration `X ⟶ *`); the filler is the face
+  `{0, 1} ∪ tail` of the lift (`jx`, `face_mem_R`, `rn_en`), checked face by face with
+  `horn_eq_of_faces`. The invertibility of `0 → 1` enters only through `W`.
+
+**Mirror `Λ[n, n]` through `X.op`** (`JoyalCore.lean`).
+- `exists_opHorn`, `exists_unopHorn`: a horn `Λ[n + 2, i] ⟶ X` gives a horn
+  `Λ[n + 2, i.rev] ⟶ X.op` with reversed faces, and conversely (glued with
+  `horn.IsCompatible.exists_desc`; `rev_pred`, `rev_castPred`).
+- **`quasicategory_op`** (instance): `X.op` is a quasicategory. **`isInvEdge_op`**: an invertible
+  edge of `X` is invertible in `X.op` (the two `CompStruct` cells swap).
+- `app_e01`: `e01` is the edge `g01 = (0 → 1)` of the last face. **`joyal_hornFilling_zero'`**:
+  `Λ[k + 2, 0]` with the invertibility read off that face.
+- **`joyal_hornFilling_last`**: a horn `Λ[k + 2, k + 2] ⟶ X` whose edge `k + 1 → k + 2` (the edge
+  `glast = (k → k + 1)` of the `0`-th face) is invertible extends to `Δ[k + 2]`. `rev_g01`:
+  `SimplexCategory.rev` sends `g01` to `glast`.
+
+**Consequences, for every quasicategory `X`.**
+- **`coreOuterHornsFillFour`**: `CoreOuterHornsFillFour X`; `coreOuterHornsFill`:
+  `CoreOuterHornsFill X`. The edges used are invertible because the horn takes values in the core
+  (`isInvEdge_horn_face`).
+- **`kanComplex_core`** (instance): `KanComplex (core X)` (via `kanComplex_core_iff_four`).
+- `core_comp_isContractibleKan'`, **`core_comp_realization_contractibleSpace'`**: the core
+  applications of sections 41 and 45 without the residual (under `EmptyOrContractibleMaps X`,
+  `|Comp x|` is a contractible space for every vertex `x` of the core). Every other result of
+  sections 41, 44, 45 stated with `CoreOuterHornsFill`, `CoreOuterHornsFillFour` or
+  `[KanComplex (core X)]` now applies to every quasicategory by `coreOuterHornsFill X` or the
+  instance.
+
+**Not proved / scope.** Section 45's caveat is unchanged: `|Comp x|` is the realization of the
+simplicial component, not identified with a path component of `|core X|`. Maximality of the core
+among Kan subcomplexes is not proved. Joins, slices and left fibrations are not used.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `JoyalCoreTests`, with `#guard_msgs` axiom
+checks for `joyal_hornFilling_zero`, `joyal_hornFilling_last`, `kanComplex_core` and
+`core_comp_realization_contractibleSpace'`) and `lake env lean NaturalCoherence/Audit.lean`: 31
+new audit entries (after section 45), each depending on at most `propext`, `Classical.choice` and
+`Quot.sound`. No `sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2460,12 +2522,12 @@ Verification: `lake build NaturalCoherence`, the default `lake build`,
   Unitors at non-degenerate loops remain open. For `S³` only the boolean obstruction
   `[tetQ] ≠ [tetC]` in `K(S³)` is proved; a numerical degree needs `π₃ S³ ≅ ℤ` or `H₃ S³ ≅ ℤ` plus
   a Hurewicz-type comparison (section 43 states the exact boundary).
-- **Kan-ness of the core of a quasicategory (Joyal)**: open. Section 41 reduces it to
-  `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`); section 44 proves dimension `3`
-  for every quasicategory, so the residual is `CoreOuterHornsFillFour` (dimension `≥ 4`), proved
-  only for nerves of preorders.
-- (Topological contractibility of realized core components `|Comp x|`: done in section 45, under
-  the same residual; the correspondence with path components of `|core X|` remains open.)
+- (Kan-ness of the core of a quasicategory (Joyal): done in section 46, for every
+  quasicategory; sections 41 and 44 reduce it to special outer horns, section 46 fills them in all
+  dimensions.)
+- (Topological contractibility of realized core components `|Comp x|`: done in section 45, and
+  without residual in section 46; the correspondence with path components of `|core X|` remains
+  open.)
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is
