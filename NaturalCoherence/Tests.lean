@@ -2021,6 +2021,67 @@ info: 'NaturalCoherence.QuasiCore.tower_conditional' depends on axioms: [propext
 #guard_msgs in
 #print axioms tower_conditional
 
+/-! Section 44: Joyal's special outer horns in dimension `3` (unconditional). -/
+
+/-- `Λ[3, 0]` with invertible `0 → 1` fills in any quasicategory (simplex form, exact faces). -/
+example (X : SSet.{u}) [Quasicategory X] {a b c : X _⦋2⦌} (hab : X.δ 1 a = X.δ 1 b)
+    (hac : X.δ 2 a = X.δ 1 c) (hbc : X.δ 2 b = X.δ 2 c) (hf : IsInvEdge (X.δ 2 c)) :
+    ∃ w : X _⦋3⦌, X.δ 1 w = a ∧ X.δ 2 w = b ∧ X.δ 3 w = c :=
+  joyal3_left hab hac hbc hf
+
+/-- `Λ[3, 3]` with invertible `2 → 3` fills in any quasicategory (simplex form, exact faces). -/
+example (X : SSet.{u}) [Quasicategory X] {A B C : X _⦋2⦌} (hAB : X.δ 0 A = X.δ 0 B)
+    (hAC : X.δ 1 A = X.δ 0 C) (hBC : X.δ 1 B = X.δ 1 C) (hh : IsInvEdge (X.δ 0 A)) :
+    ∃ w : X _⦋3⦌, X.δ 0 w = A ∧ X.δ 1 w = B ∧ X.δ 2 w = C :=
+  joyal3_right hAB hAC hBC hh
+
+/-- Horn form of `Λ[3, 0]`: the extension restricts to the given horn. -/
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 0] : SSet.{u}) ⟶ X)
+    (hf : IsInvEdge (X.δ 2 (yonedaEquiv (horn.ι 0 3 (by decide) ≫ σ₀)))) :
+    ∃ σ : Δ[3] ⟶ X, σ₀ = Λ[3, 0].ι ≫ σ :=
+  joyal_hornFilling_three_zero σ₀ hf
+
+/-- Horn form of `Λ[3, 3]`. -/
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 3] : SSet.{u}) ⟶ X)
+    (hh : IsInvEdge (X.δ 0 (yonedaEquiv (horn.ι 3 0 (by decide) ≫ σ₀)))) :
+    ∃ σ : Δ[3] ⟶ X, σ₀ = Λ[3, 3].ι ≫ σ :=
+  joyal_hornFilling_three_three σ₀ hh
+
+/-- The dimension-`3` outer horns of the core extend in `X`, with no residual hypothesis. -/
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 0] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ τ : Δ[3] ⟶ X, Λ[3, 0].ι ≫ τ = σ₀ ≫ (core X).ι :=
+  core_outerHornFilling_three (Or.inl rfl) σ₀
+
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 3] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ τ : Δ[3] ⟶ X, Λ[3, 3].ι ≫ τ = σ₀ ≫ (core X).ι :=
+  core_outerHornFilling_three (Or.inr rfl) σ₀
+
+/-- The residual now starts in dimension `4` (a reduction, not Joyal's theorem). -/
+example (X : SSet.{u}) [Quasicategory X] :
+    KanComplex (core X : SSet.{u}) ↔ CoreOuterHornsFillFour X :=
+  kanComplex_core_iff_four
+
+example (X : SSet.{u}) [Quasicategory X] : CoreOuterHornsFill X ↔ CoreOuterHornsFillFour X :=
+  coreOuterHornsFill_iff_four
+
+/--
+info: 'NaturalCoherence.QuasiCore.joyal_hornFilling_three_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms joyal_hornFilling_three_zero
+
+/--
+info: 'NaturalCoherence.QuasiCore.joyal_hornFilling_three_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms joyal_hornFilling_three_three
+
+/--
+info: 'NaturalCoherence.QuasiCore.kanComplex_core_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms kanComplex_core_iff_four
+
 end QuasiCoreKanTests
 
 /-! ### Section 42: the actual chosen unitors of `Sing S²` at the degenerate loop -/
@@ -2101,5 +2162,97 @@ info: 'NaturalCoherence.SphereUnitors.deg_unitors_eq_neg' depends on axioms: [pr
 #print axioms deg_unitors_eq_neg
 
 end SphereUnitorsTests
+
+/-! ### Section 43: the sphere examples in `K(S²)` and `K(S³)` -/
+
+section BasedSphereExamplesTests
+
+open BasedSphereExamples SphereUnitors SphereTwoPi ActualSpheres Based Geometric
+
+/-! `K(T)` is the based-vertex subcomplex of `Sing T`, a Kan complex with one vertex. -/
+
+example (T : TopCat.{0}) (t₀ : T) : K T t₀ = (basedSubcomplex (pt t₀) : SSet.{0}) := rfl
+
+noncomputable example : KanComplex KS := inferInstance
+
+noncomputable example : Unique (KS _⦋0⦌) := basedSubcomplex_vertex_unique _
+
+/-! The chosen structure on `K(S²)`: exactly the `(e, e)` override, by the lift of `σ`. -/
+
+example : chosenK.fill hornEEK = sigK := chosenK_fill_hornEE
+
+example : sigK ≫ (basedSubcomplex a).ι = (sigma 1).map := rfl
+
+example (h : (Λ[2, 0] : SSet.{0}) ⟶ KS) :
+    chosenK.fill h = (ChosenKan.ofKanComplex KS).fill h :=
+  chosenK_fill_of_ne h (by decide)
+
+example (h : (Λ[3, 1] : SSet.{0}) ⟶ KS) :
+    chosenK.fill h = (ChosenKan.ofKanComplex KS).fill h :=
+  chosenK_fill_of_ne h (by decide)
+
+example : NK.compSimplex eK eK = SSet.yonedaEquiv sigK := compSimplex_eK
+
+example : NK.compPath eK eK = eK := compPath_eK
+
+/-! Unitor classes in `K(S²)` itself, in the numerical coordinate `degK` (Hopf degree). -/
+
+example : degK (HomotopyClasses.mk (cellPtK lamK)) = -1 := degK_unitors.1
+
+example : degK (HomotopyClasses.mk (cellPtK rhoK)) = -1 := degK_unitors.2.1
+
+example : degK HomotopyClasses.one = 0 ∧ degK (HomotopyClasses.mk (pullPt (sigma 1))) = 1 :=
+  degK_const_sigma
+
+example : HomotopyClasses.mk (cellPtK lamK) ≠ HomotopyClasses.one := unitorsK_class.2.2.1
+
+example : IsEmpty (NK.Path3 lamK idCellK) := not_path3K.1
+
+example : IsEmpty (NK.Path3 idCellK rhoK) := not_path3K.2.2.2
+
+/-- The transported labels of section 42's structure are section 42's labels. -/
+example : ofS2.labelP ofS2.lam = -1 := ofS2.labelP_lam
+
+example : ofK.labelP lamK = label lam := labelP_lamK_eq.1
+
+/-! `K(S³)`: constant versus quotient tetrahedron. -/
+
+example : ∂Δ[3].ι ≫ tetQ.map = ∂Δ[3].ι ≫ tetC.map := tet_same_boundary
+
+example : HomotopyClasses.mk tetQ ≠ HomotopyClasses.mk tetC := tet_class_ne
+
+example : IsEmpty (PtSimplex.RelStruct₀ tetC tetQ) := tet_not_relStruct₀.2
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.unitorsK_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms unitorsK_class
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.not_path3K' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms not_path3K
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.degK_const_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degK_const_sigma
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.tet_not_relStruct₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms tet_not_relStruct₀
+
+/--
+info: 'NaturalCoherence.BasedSphereExamples.tet_no_filler' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms tet_no_filler
+
+end BasedSphereExamplesTests
 
 end NaturalCoherence.Tests
