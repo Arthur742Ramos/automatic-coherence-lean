@@ -2356,4 +2356,3 @@ as for the existing repository recipes; it does not by itself indicate a data-le
 /-- info: 'NaturalCoherence.FreePoint.pushAt_inverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms NaturalCoherence.FreePoint.pushAt_inverse
-
