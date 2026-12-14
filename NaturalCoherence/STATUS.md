@@ -2006,6 +2006,9 @@ built here. The third is not proved, and it appears only as an explicit
 - Topological contractibility of components of `|core X|`. That would need Whitehead's theorem
   for CW complexes, which the pinned Mathlib lacks. The realized statement is vanishing of
   relative-simplex homotopy at every point.
+  (Section 45 now proves `ContractibleSpace |C|` for each simplicial component `C` of the core,
+  under `CoreOuterHornsFill`, without a Whitehead theorem; identifying `|C|` with a path
+  component of `|core X|` remains open.)
 - Bridge of `Comparison` to the native `VerticalClasses.Hom` (native `KanComplex` is a different
   simplicial-set type), so native `carrierPi2` triviality is not derived here.
 - `Sing ℝ` and other contractible Kan complexes are not shown to satisfy the hypothesis. That
@@ -2156,7 +2159,8 @@ existence of a `K∞` with these properties.
   `Hom^L`), then two inner `Λ[4, 3]` fillings. Dimension `≥ 4` needs the same comparison with
   partially degenerate bases (the left-fibration lemma), which is not started.
 - Topological contractibility of `|C|` (no Whitehead theorem at this pin): the realized statement
-  is `IsContractibleKan (Sing |C|)`.
+  is `IsContractibleKan (Sing |C|)`. (Closed in section 45 by realizing a simplicial contraction;
+  no Whitehead theorem is used.)
 
 Verification: `lake build NaturalCoherence`, the default `lake build`,
 `lake env lean NaturalCoherence/Tests.lean` (section `QuasiCoreKanTests`, with `#guard_msgs` axiom
@@ -2374,6 +2378,73 @@ depending on at most `propext`, `Classical.choice` and `Quot.sound`),
 `lake env lean NaturalCoherence/FixedShellsTests.lean` and
 `lake env lean NaturalCoherence/FixedShellsAudit.lean`. No `sorry`, `admit`, axiom or
 `native_decide`. Toolchain, Mathlib pin and package files unchanged.
+### 45. Contractible Kan complexes have contractible realizations; realized core components (`RealizedContraction.lean`)
+
+Built on `d950a66` (public `main`, after section 44). Namespace
+`NaturalCoherence.RealizedContraction`. This closes the topological contractibility step for a
+contractible Kan complex directly, by realizing a simplicial contraction. It uses no Whitehead
+theorem, no statement about `Sing |C|`, and no horn filling beyond what is named below. The
+higher outer horns (`CoreOuterHornsFillFour`, section 44) are untouched.
+
+**Simplicial contraction from the lifting property.**
+- `isTerminal_ihom_pt`: `Fun(B, Δ[0])` is terminal. `isContractibleKan_ihom`: if `W ⟶ *` lifts
+  against all monomorphisms, so does `Fun(B, W) ⟶ *` (from `ihom_map_toPt_rlp`).
+- **`simpliciallyContractible_of_isContractibleKan`**: `IsContractibleKan C →
+  SimpliciallyContractible C`, i.e. a vertex `x` and an `SSet.Homotopy (𝟙 C) (const x)`
+  (`C ⊗ Δ[1] ⟶ C`). Proof: `Fun(C, C)` is a contractible Kan complex, so it has one component;
+  `vtx (𝟙 C)` and `vtx (const x)` are joined by an edge (`nonempty_edge_of_π₀_eq`), and an edge of
+  the mapping complex is a homotopy (`homotopyOfEdge`).
+
+**The geometric cylinder comparison** `realizeCylinder X : C(I × |X|, |X ⊗ Δ[1]|)` (in the
+`ℝ≥0` model `SSet.nnToTop`).
+- For an `n`-simplex `x`, `prismToTensor x : N(Fin (n+1) × Fin 2) ⟶ X ⊗ Δ[1]` is
+  `(N(fst) ≫ (Δ[n] ⟶ X), N(snd))`. `prismToTensor_map` gives its naturality for every
+  `f : ⦋n⦌ ⟶ ⦋m⦌`, as an equality of simplicial maps.
+- The charts `cylinderCharts X` push the repository's geometric prisms
+  `standardPrism n : C(I × Δⁿ, |N(Fin (n+1) × Fin 2)|)` along `prismToTensor x`. They agree by
+  `standardPrism_natural`, and descend by `RealizationChartMap.descend` (the weak topology of
+  the realization). No product-preservation property of realization is used.
+- `realizeCylinder_chart`; ends: **`realizeCylinder_zero`** `(0, z) ↦ |ι₀| z` and
+  **`realizeCylinder_one`** `(1, z) ↦ |ι₁| z`. These come from `standardPrism_end` and
+  `prismToTensor_endLabel_zero`/`_one`: the end simplices of the prism are `ι₀ x` and `ι₁ x`.
+
+**Realization of homotopies and contractions.**
+- **`realizeHomotopy`**: an `SSet.Homotopy f g` gives a `ContinuousMap.Homotopy |f| |g|`
+  (`|H| ∘ realizeCylinder`).
+- `nnToTopPtHomeo`, `subsingleton_nnToTop_pt`, `nonempty_nnToTop_pt`: `|Δ[0]|` is a point.
+- `contractibleSpace_nnToTop_of_simpliciallyContractible`, and for Mathlib's realization
+  **`contractibleSpace_toTop_of_simpliciallyContractible`**, transported along `nnToTopIso`.
+- **`contractibleSpace_toTop_of_isContractibleKan`**: `IsContractibleKan C →
+  ContractibleSpace (SSet.toTop.obj C)`. No hypothesis beyond the lifting property.
+
+**Application to the core** (quasicategory `X`, `EmptyOrContractibleMaps X`).
+- **`core_comp_realization_contractibleSpace`**: under the explicit residual
+  `CoreOuterHornsFill X` (equivalently `KanComplex (core X)`, `kanComplex_core_iff`),
+  `ContractibleSpace |Comp x|` for every vertex `x` of the core. It goes through the existing
+  `core_comp_isContractibleKan`.
+- `core_comp_realization_contractibleSpace_four`: the same under the current residual
+  `CoreOuterHornsFillFour X` (dimension `≥ 4`; dimension `3` is section 44's
+  `coreOuterHornsFill_iff_four`).
+- `core_comp_realization_contractibleSpace_of_kanComplex`: the same, with
+  `[KanComplex (core X)]` in place of the residual.
+- `nerve_core_comp_realization_contractibleSpace`: unconditional for nerves of preorders (the
+  residual is `nerve_coreOuterHornsFill`).
+
+**Exact remaining assumptions and gaps.**
+- `CoreOuterHornsFillFour X` (Joyal's special outer horns of dimension `≥ 4`; dimension `3` is
+  proved in section 44) stays an explicit hypothesis of the core application. It is proved only
+  for nerves of preorders.
+- The statement concerns `|Comp x|`, the realization of the *simplicial* component. It does not
+  identify `|Comp x|` with a path component of `|core X|`. That topological component
+  correspondence is not proved and is not used. `Sing |C|` is not claimed to be contractible in
+  any sense beyond section 41's `IsContractibleKan (Sing |C|)`.
+- No CW Whitehead theorem is proved or used.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean` (section `RealizedContractionTests`, with
+`#guard_msgs` axiom checks) and `lake env lean NaturalCoherence/Audit.lean`: 24 new audit entries
+(after section 44). Each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No
+`sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin unchanged.
 
 ## What remains
 
@@ -2393,6 +2464,8 @@ depending on at most `propext`, `Classical.choice` and `Quot.sound`),
   `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`); section 44 proves dimension `3`
   for every quasicategory, so the residual is `CoreOuterHornsFillFour` (dimension `≥ 4`), proved
   only for nerves of preorders.
+- (Topological contractibility of realized core components `|Comp x|`: done in section 45, under
+  the same residual; the correspondence with path components of `|core X|` remains open.)
 
 - **Mathlib weak equivalences.** Not available at this Mathlib pin: the Kan–Quillen model
   structure is still an upstream TODO (`AnodyneExtensions/Basic.lean`). `WeaklyContractible` is

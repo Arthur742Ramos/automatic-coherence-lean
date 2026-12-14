@@ -2254,5 +2254,69 @@ info: 'NaturalCoherence.BasedSphereExamples.tet_no_filler' depends on axioms: [p
 #print axioms tet_no_filler
 
 end BasedSphereExamplesTests
+section RealizedContractionTests
+
+open RealizedContraction QuasiCore HomotopyDiagonal
+
+/-! A contractible Kan complex has a simplicial contraction and a contractible realization; no
+horn filling is assumed. -/
+
+example {C : SSet.{u}} (hC : IsContractibleKan C) : SimpliciallyContractible C :=
+  simpliciallyContractible_of_isContractibleKan hC
+
+example {C : SSet.{u}} (hC : IsContractibleKan C) : ContractibleSpace (SSet.toTop.obj C) :=
+  contractibleSpace_toTop_of_isContractibleKan hC
+
+/-- A simplicial homotopy realizes, with the realized maps at its ends. -/
+example {X Y : SSet.{u}} {f g : X ⟶ Y} (H : SSet.Homotopy f g) :
+    (SSet.nnToTop.map f).hom.Homotopic (SSet.nnToTop.map g).hom :=
+  ⟨realizeHomotopy H⟩
+
+/-- The cylinder comparison has the realized inclusions as its ends. -/
+example (X : SSet.{u}) (z : SSet.nnToTop.obj X) :
+    realizeCylinder X (0, z) = SSet.nnToTop.map SSet.ι₀ z ∧
+      realizeCylinder X (1, z) = SSet.nnToTop.map SSet.ι₁ z :=
+  ⟨realizeCylinder_zero X z, realizeCylinder_one X z⟩
+
+/-- Core components under the explicit residual, and unconditionally for preorder nerves. -/
+example {X : SSet.{u}} [X.Quasicategory] (hres : CoreOuterHornsFill X)
+    (h : EmptyOrContractibleMaps X) (x : (core X : SSet.{u}) _⦋0⦌) :
+    ContractibleSpace (SSet.toTop.obj (Comp x)) :=
+  core_comp_realization_contractibleSpace hres h x
+
+example {X : SSet.{u}} [X.Quasicategory] (hres : CoreOuterHornsFillFour X)
+    (h : EmptyOrContractibleMaps X) (x : (core X : SSet.{u}) _⦋0⦌) :
+    ContractibleSpace (SSet.toTop.obj (Comp x)) :=
+  core_comp_realization_contractibleSpace_four hres h x
+
+example (P : Type) [Preorder P] (x : (core (nerve P) : SSet.{0}) _⦋0⦌) :
+    ContractibleSpace (SSet.toTop.obj (Comp x)) :=
+  nerve_core_comp_realization_contractibleSpace x
+
+/--
+info: 'NaturalCoherence.RealizedContraction.contractibleSpace_toTop_of_isContractibleKan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms contractibleSpace_toTop_of_isContractibleKan
+
+/--
+info: 'NaturalCoherence.RealizedContraction.core_comp_realization_contractibleSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_comp_realization_contractibleSpace
+
+/--
+info: 'NaturalCoherence.RealizedContraction.nerve_core_comp_realization_contractibleSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms nerve_core_comp_realization_contractibleSpace
+
+end RealizedContractionTests
 
 end NaturalCoherence.Tests
