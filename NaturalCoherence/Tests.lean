@@ -2390,4 +2390,80 @@ info: 'NaturalCoherence.JoyalCore.core_comp_realization_contractibleSpace'' depe
 
 end JoyalCoreTests
 
+section SphereModelTests
+
+open SphereModel BasedSphereExamples ActualSpheres Based Geometric
+
+/-! The Hurewicz class is invariant under `RelStruct₀` in any simplicial set, any coefficients. -/
+
+example {C : Type} [Category.{0} C] [HasCoproducts.{0} C] [Preadditive C]
+    [CategoryWithHomology C] (R : C) (X : SSet.{0}) (x : X _⦋0⦌)
+    (f g : X.PtSimplex 3 x) (ρ : PtSimplex.RelStruct₀ f g) :
+    hurewicz R f = hurewicz R g :=
+  hurewicz_eq_of_relStruct₀ R ρ
+
+/-! The sphere model `Δ[3]/∂Δ[3]` has dimension `3`, its top simplex is its only nondegenerate
+`3`-simplex, and `H₃(Δ[3]/∂Δ[3]; ℤ) ≅ ℤ` with the tautological class as generator. -/
+
+example : (sphereModel.{0} 3).HasDimensionLT 4 := inferInstance
+
+example (t : (sphereModel.{0} 3) _⦋3⦌) (ht : t ∈ (sphereModel.{0} 3).nonDegenerate 3) : t = ιS :=
+  eq_ιS_of_mem_nonDegenerate (n := 2) t ht
+
+example : hurewicz Zc (taut.{0} 3) ≫ (homologyIso Zc 1).hom = 𝟙 Zc :=
+  hurewicz_taut_homologyIso Zc 1
+
+/-! Integer degrees of self-maps of the model: `1` for the identity, `0` for the constant map. -/
+
+example : modelDegree 1 (𝟙 _) = 1 := modelDegree_id 1
+
+example : modelDegree 1 (const (base : (sphereModel.{0} 3) _⦋0⦌)) = 0 := modelDegree_const 1
+
+example : modelDegree 1 (classify (taut.{0} 3)) = 1 := modelDegree_taut 1
+
+/-! The `S³` tetrahedra: `[tetC] ↦ 0`, `[tetQ] ↦` the image of the generator under `q̂`. -/
+
+example : hurewiczClass Zc (HomotopyClasses.mk tetC) = 0 := hurewicz_tetC Zc
+
+example : hurewicz Zc tetQ = (homologyIso Zc 1).inv ≫ SSet.homologyMap (classify tetQ) Zc 3 :=
+  hurewicz_tetQ Zc
+
+/--
+info: 'NaturalCoherence.SphereModel.hurewicz_eq_of_relStruct₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms hurewicz_eq_of_relStruct₀
+
+/--
+info: 'NaturalCoherence.SphereModel.hurewicz_taut_homologyIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms hurewicz_taut_homologyIso
+
+/--
+info: 'NaturalCoherence.SphereModel.hurewicz_eq_homologyIso_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms hurewicz_eq_homologyIso_inv
+
+/--
+info: 'NaturalCoherence.SphereModel.modelDegree_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms modelDegree_const
+
+/--
+info: 'NaturalCoherence.SphereModel.hurewicz_tetQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms hurewicz_tetQ
+
+/--
+info: 'NaturalCoherence.SphereModel.degree_of_isIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degree_of_isIso
+
+end SphereModelTests
+
 end NaturalCoherence.Tests
