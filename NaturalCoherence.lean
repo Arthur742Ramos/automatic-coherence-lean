@@ -72,3 +72,4 @@ import NaturalCoherence.SphereTwoPiOrientation
 import NaturalCoherence.QuasiCoreKan
 import NaturalCoherence.SphereUnitors
 import NaturalCoherence.BasedSphereExamples
+import NaturalCoherence.RealizedContraction
