@@ -1892,4 +1892,68 @@ info: 'NaturalCoherence.QuasiCore.core_realization_nullRel' depends on axioms: [
 
 end QuasiCoreTests
 
+/-! ### Section 40: `π₂ (Sing S²) ≃ ℤ` as pointed sets through the Hopf fibration -/
+
+namespace SphereTwoPiTests
+
+open SingularRelHomotopy SphereQuotient ActualSpheres Geometric SingularLoops SphereTwoPi
+
+/-- `π₂ (Sing S², y) ≃ ℤ` at every vertex `y` of the actual sphere, sending the base class to `0`
+(a bijection of pointed sets). -/
+example (y : Sph 1) :
+    ∃ e : HomotopyClasses (TopCat.toSSet.obj (SphT 1)) 2 (pt y) ≃ ℤ, e HomotopyClasses.one = 0 :=
+  exists_pi2Equiv y
+
+/-- At the south pole, the class of the quotient simplex `sigma 1` goes to `1`. -/
+example : pi2EquivS (HomotopyClasses.mk (sigma 1)) = 1 ∧ pi2EquivS HomotopyClasses.one = 0 :=
+  ⟨pi2EquivS_sigma, pi2EquivS_one⟩
+
+/-- The Hopf degree of the quotient simplex for the explicit south frame is `-1`. -/
+example : deg sigmaS = -1 := deg_sigmaS
+
+/-- Two pointed triangles of `Sing S²` of the same Hopf degree are homotopic rel `∂Δ²`. -/
+example (b : OrthonormalBasis (Fin 3) ℝ (E 1)) (f g : Pt2 b) (h : deg f = deg g) :
+    HomotopyClasses.mk f = HomotopyClasses.mk g := mk_eq_of_deg_eq h
+
+/-- Relative Hopf lifting along a contraction, on the concrete compact space `Δ²`. -/
+example (b : OrthonormalBasis (Fin 3) ℝ (E 1)) (h : C(D2, Sph 1)) (v : Sph 2)
+    (hv : HopfBundle.hopfS b v = h v0) :
+    ∃ L : C(D2, Sph 2), (∀ x, HopfBundle.hopfS b (L x) = h x) ∧ L v0 = v :=
+  HopfBundle.exists_lift b ctrC v0 ctr_zero ctr_one ctr_v0 h v hv
+
+/--
+info: 'NaturalCoherence.SphereTwoPi.exists_pi2Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms exists_pi2Equiv
+/--
+info: 'NaturalCoherence.SphereTwoPi.pi2EquivS_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms pi2EquivS_sigma
+/--
+info: 'NaturalCoherence.SphereTwoPi.degClass_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degClass_injective
+/--
+info: 'NaturalCoherence.SphereTwoPi.degClass_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms degClass_surjective
+/--
+info: 'NaturalCoherence.HopfBundle.exists_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms HopfBundle.exists_lift
+/--
+info: 'NaturalCoherence.SingularRelHomotopy.homotopyClasses_mk_eq_mk_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms homotopyClasses_mk_eq_mk_iff
+
+end SphereTwoPiTests
+
 end NaturalCoherence.Tests
