@@ -79,3 +79,5 @@ import NaturalCoherence.SphereModelHomology
 import NaturalCoherence.SphereModelDegree
 import NaturalCoherence.CoreComponents
 import NaturalCoherence.PresheafKleisli
+import NaturalCoherence.AnodyneHomology
+import NaturalCoherence.SphereModelAnodyne
