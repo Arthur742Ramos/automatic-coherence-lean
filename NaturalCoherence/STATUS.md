@@ -2236,6 +2236,90 @@ Verification: `lake build NaturalCoherence`, the default `lake build`, and the f
 (after section 41); each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No
 `sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin unchanged.
 
+### 43. The sphere examples in the based-vertex subcomplexes `K(S²)`, `K(S³)` (`BasedSphereExamples.lean`)
+
+Built on `90bcb31` (public `main` after merging PR #43, whose section-42 commit is `95117b2`). Namespace `NaturalCoherence.BasedSphereExamples`.
+`K T t₀ := (Based.basedSubcomplex (pt t₀) : SSet)` is the based-vertex subcomplex of the actual
+singular complex `Sing T` at the vertex `pt t₀` (definitionally `basedSingular T t₀`,
+`K_eq_basedSingular`): the simplices all of whose vertices are `t₀`. It is Kan
+(`basedSubcomplex_kanComplex`) and has one vertex. `K(S²) = K (SphT 1) south` (`KS`, vertex
+`aK = basePt a`) and `K(S³) = K (SphT 2) south` (`KS3`). The existing `Based` API is reused
+and nothing in it is re-proved: `pullPt` (built from `AllAt`/`liftOf`) lifts the sphere simplices,
+`homotopyClassesEquiv` (forward `pushB`, inverse `pullPt`/`pullRel`) compares classes with
+`Sing T`, `pushPt_pullPt` and `ptSimplexOfδ` build and compare pointed simplices. `SphereUnitors.lean` and the primary
+higher outer horn proof are untouched.
+
+**Restricted transport** (`SigmaChoice`). A `SigmaChoice` is a chosen Kan complex `C`, a map
+`φ : C.X ⟶ Sing S²`, a vertex `c` with `φ c = south`, and a triangle `τ` of `C` with all faces
+`const c`, `τ ≫ φ = σ` and `C.fill (Λ[2, 1].ι ≫ τ) = τ`. Nothing else is assumed about `C`'s
+fillers. Section 42's argument is stated once for all of them, reading labels in `Sing S²` through
+`φ` (`label s := pi2EquivS [ptOf (φ s)]`) and applying section 42's boundary equation
+`class_alternating` to the `φ`-image of each `3`-simplex of `C` (`alt4`; `φ` commutes with faces
+and degeneracies, `app_δ`, `app_σ`). Results for every `SigmaChoice`: horn selection
+(`compHorn_desc`), `compSimplex_e = τ`, `compPath_e : e ⋆ e = e`, `labelP_lam = -1`,
+`labelP_rho = -1`, `labelP_idCell = 0`, `labelP_eq_of_path3`, `not_path3_lam`, `not_path3_rho`,
+and the cross-check `labelP_lam_eq_labelP_rho` (from `reflUnitorsPath3`).
+- `ofS2` (`C = chosenS2`, `φ = 𝟙`) recovers section 42: `ofS2_labelP : ofS2.labelP α = label α`
+  holds by `rfl`.
+
+**The chosen example in `K(S²)`.** `sigK := (pullPt (sigma 1)).map` is the quotient triangle lifted
+into `K(S²)` (`sigK ≫ ι = σ` by `rfl`, faces `const aK`, `δ_sigK`). `chosenK :=
+overrideKan (ChosenKan.ofKanComplex K(S²)) hornEEK sigK`: the classical fillers of the Kan complex
+`K(S²)` itself, except that the single degenerate horn `hornEEK = (e, e)` is filled by `sigK`
+(`chosenK_fill_hornEE`). Every other horn keeps its classical filler: `chosenK_fill_of_ne` (all
+horn types other than `Λ[2, 1]`) and `chosenK_fill_of_ne_hornEE` (other `Λ[2, 1]`-horns). As a
+`SigmaChoice` (`ofK`, `φ` the inclusion `ι : K(S²) ⟶ Sing S²`): `compSimplex_eK`, **`compPath_eK :
+e ⋆ e = e` in `K(S²)`**, and the horn selection is checked, not assumed.
+- **Classes in `K(S²)` itself.** `cellPtK α : K(S²).PtSimplex 2 aK` is the chosen `2`-cell as a
+  pointed simplex of `K(S²)`. `degK := homotopyClassesEquiv a 1 ≫ pi2EquivS :
+  HomotopyClasses K(S²) 2 aK ≃ ℤ`. `degK_cellPtK : degK [cellPtK α] = ofK.labelP α` (through
+  `pushB_ptOfK`, i.e. `Based.pushB` of the `K`-simplex is the `Sing S²` simplex of `ι α`).
+- **`degK_unitors`**: `degK [λ] = -1`, `degK [ρ] = -1`, `degK [id] = 0`.
+  **`unitorsK_class`**: in `HomotopyClasses K(S²) 2`, `[λ] = [ρ] = degK⁻¹ (-1)`, `[λ] ≠ one`, and
+  `[λ] ≠ [sigK]`.
+- **`not_path3K`**: no `NK.Path3` from `λ` or `ρ` to the identity `2`-cell `s₁ e`, nor back.
+- **Comparison with section 42** (`labelP_lamK_eq`): the chosen unitors of `K(S²)` and of `Sing S²`
+  have the same label `-1`. The `2`-cells themselves are not compared and are not claimed equal:
+  the classical `3`-dimensional fillers of `K(S²)` (`ChosenKan.ofKanComplex K(S²)`) and of
+  `Sing S²` are independent choices. The label computation uses only the faces of the unitor
+  tetrahedra, so it does not depend on those choices.
+
+**Constant and quotient tetrahedra in `K(S³)`.** `tetQ := pullPt (sigma 2)`, `tetC := pullPt const`
+(`tetC_eq : tetC = const`), both pointed `3`-simplices of `K(S³)` at its vertex.
+- `tet_same_boundary`: same boundary. `tet_ne`: distinct.
+- **`tet_class_ne`**: `[tetQ] ≠ [tetC]` in `HomotopyClasses K(S³) 3` (by
+  `homotopyClassesEquiv_mk_pullPt` and `homotopyClassesEquiv_one` this is section 36's
+  `S3.class_ne_one`).
+- `tet_not_relStruct₀`: no `4`-simplex of `K(S³)` relates them, in either direction.
+  `tet_no_filler`: the pointed boundary `(tetQ, c, c, c, c)` of `Δ[4]` has no filler in `K(S³)`
+  (through `sphere_extends_iff`).
+- `tri_K`: the `S²` analogue, `sigK` and the constant triangle of `K(S²)` have the same boundary
+  and `degK` values `1` and `0`.
+
+**Numerical degrees: done and not done.**
+- `S²`: **numerical.** `degK` is the normalised Hopf degree of section 40 transported to `K(S²)`
+  (a bijection with `ℤ`), and `degK_const_sigma` gives `degK [const] = 0`,
+  `degK [sigK] = 1`. These are integer values of a topologically defined invariant (the winding
+  of a Hopf lift), not a boolean.
+- `S³`: **only the boolean obstruction** `[tetQ] ≠ [tetC]`. It is not reported as "degree `1`
+  versus `0`". A numerical degree needs new infrastructure that neither the repository nor the
+  pinned Mathlib has: either `π₃ (S³) ≅ ℤ`, or an identification `H₃ (Sing S³; ℤ) ≅ ℤ` (Mathlib
+  has simplicial homology `SSet.homology` with homotopy invariance, `H₀` and relative homology,
+  but no excision or Mayer–Vietoris and no homology of spheres) together with the fact that the
+  quotient tetrahedron `sigma 2` represents a generator (a Hurewicz-type statement, or the
+  relative class of `Δ³ → Δ³/∂Δ³`). The Hopf route of sections 40/42 does not go up a dimension:
+  it uses the circle bundle `S³ → S²` and the winding number of a circle-valued edge loop.
+  No such map was introduced.
+
+**Not done.** The group law on `HomotopyClasses` (unchanged), unitors at non-degenerate loops,
+associator/pentagon cells (section 42's list), and any comparison of the individual `3`-simplices
+chosen in `K(S²)` and `Sing S²`.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
+(`Tests.lean` section `BasedSphereExamplesTests` with `#guard_msgs` axiom checks). 57 new audit
+entries; each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, no new
+axioms, no `native_decide`. Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2245,8 +2329,11 @@ Verification: `lake build NaturalCoherence`, the default `lake build`, and the f
   raw degree `-1` of the quotient triangle (normalised coordinate `+1`): done in section 40; no
   group law.)
 - **Numerical degrees of the unitors and of `S³` tetrahedra**: the actual chosen unitors of
-  `Sing S²` at the degenerate loop (with `fill (e, e) = σ`) have normalised label `-1` (section 42);
-  unitors at non-degenerate loops and `S³` tetrahedra remain open (section 37 lists the bridges).
+  `Sing S²` at the degenerate loop (with `fill (e, e) = σ`) have normalised label `-1` (section 42),
+  and so do those of the based-vertex subcomplex `K(S²)` (section 43, numerical coordinate `degK`).
+  Unitors at non-degenerate loops remain open. For `S³` only the boolean obstruction
+  `[tetQ] ≠ [tetC]` in `K(S³)` is proved; a numerical degree needs `π₃ S³ ≅ ℤ` or `H₃ S³ ≅ ℤ` plus
+  a Hurewicz-type comparison (section 43 states the exact boundary).
 - **Kan-ness of the core of a quasicategory (Joyal)**: open. Section 41 reduces it to
   `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`), proved only for nerves of
   preorders.
