@@ -2466,6 +2466,97 @@ info: 'NaturalCoherence.SphereModel.degree_of_isIso' depends on axioms: [propext
 
 end SphereModelTests
 
+section CoreComponentsTests
+
+open QuasiCore CoreComponents
+
+/-- Every edge of a Kan complex is invertible. -/
+example (K : SSet.{u}) [KanComplex K] (s : K _⦋1⦌) : IsInvEdge s := isInvEdge_of_kanComplex s
+
+/-- Every Kan subcomplex of an arbitrary simplicial set lies in the core. -/
+example (X : SSet.{u}) (A : X.Subcomplex) [KanComplex A.toSSet] : A ≤ core X :=
+  le_core_of_kanComplex A
+
+/-- Maps from Kan complexes land in the core. -/
+example (K X : SSet.{u}) [KanComplex K] (φ : K ⟶ X) : Subcomplex.range φ ≤ core X :=
+  range_le_core φ
+
+/-- The core of a quasicategory is its greatest Kan subcomplex. -/
+example (X : SSet.{u}) [Quasicategory X] :
+    IsGreatest (Set.ofPred fun A : X.Subcomplex => KanComplex A.toSSet) (core X) :=
+  isGreatest_core X
+
+/-- For any simplicial set, `|Comp x|` is homeomorphic to the path component of the realized
+vertex `x` in `|K|`, and the homeomorphism is the realized inclusion. -/
+noncomputable example (K : SSet.{u}) (x : K _⦋0⦌) :
+    SSet.toTop.obj (Comp x) ≃ₜ pathComponent (vertexPtTop K x) :=
+  compHomeoPathComponentVertex x
+
+example (K : SSet.{u}) (x : K _⦋0⦌) (q p : SSet.toTop.obj (Comp x)) :
+    (compHomeoPathComponent x q p : SSet.toTop.obj K) = SSet.toTop.map (compSub x).ι p := rfl
+
+/-- The realized component is clopen and is the path component of each of its points. -/
+example (K : SSet.{u}) (x : K _⦋0⦌) (q : SSet.toTop.obj (Comp x)) :
+    IsClopen (Set.range (realizeι x)) ∧ pathComponent (realizeι x q) = Set.range (realizeι x) :=
+  ⟨isClopen_range_toTop_ι x, pathComponent_eq_range x q⟩
+
+/-- Every path component of `|K|` arises this way. -/
+example (K : SSet.{u}) (p : SSet.toTop.obj K) :
+    ∃ (v : K _⦋0⦌) (q : SSet.toTop.obj (Comp v)), realizeι v q = p ∧
+      pathComponent p = Set.range (realizeι v) :=
+  exists_pathComponent_eq p
+
+/-- Topological path components of realized vertices are the simplicial `π₀`-classes. -/
+example (K : SSet.{u}) (v w : K _⦋0⦌) :
+    vertexPtTop K w ∈ pathComponent (vertexPtTop K v) ↔ π₀.mk w = π₀.mk v :=
+  vertexPt_mem_pathComponent_iff v w
+
+/-- Every point of a realized simplex goes to the class of its vertices. -/
+example (K : SSet.{u}) (n : ℕ) (s : K _⦋n⦌) (w : ⦋n⦌.toTopObj) (k : Fin (n + 1)) :
+    realizedπ₀ K (K.characteristicMapAt _ s w) = cls (CoreComponents.vtx s k) :=
+  (realizedπ₀_char _ s w).trans (classOf_eq_vtx s k)
+
+/-- Path components of `|core X|` are contractible under `EmptyOrContractibleMaps X`. -/
+example (X : SSet.{u}) [Quasicategory X] (h : EmptyOrContractibleMaps X)
+    (p : SSet.toTop.obj (core X : SSet.{u})) : ContractibleSpace (pathComponent p) :=
+  core_pathComponent_contractibleSpace h p
+
+example {P : Type u} [Preorder P] (p : SSet.toTop.obj (core (nerve P) : SSet.{u})) :
+    ContractibleSpace (pathComponent p) :=
+  nerve_core_pathComponent_contractibleSpace p
+
+/--
+info: 'NaturalCoherence.CoreComponents.isGreatest_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms isGreatest_core
+
+/--
+info: 'NaturalCoherence.CoreComponents.compHomeoPathComponentVertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms compHomeoPathComponentVertex
+
+/--
+info: 'NaturalCoherence.CoreComponents.vertexPt_mem_pathComponent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms vertexPt_mem_pathComponent_iff
+
+/--
+info: 'NaturalCoherence.CoreComponents.core_pathComponent_contractibleSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms core_pathComponent_contractibleSpace
+
+end CoreComponentsTests
+
 section PresheafKleisliTests
 
 open PresheafKleisli QuasiCore

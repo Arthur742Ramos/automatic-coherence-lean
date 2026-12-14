@@ -77,4 +77,5 @@ import NaturalCoherence.JoyalSpecial
 import NaturalCoherence.JoyalCore
 import NaturalCoherence.SphereModelHomology
 import NaturalCoherence.SphereModelDegree
+import NaturalCoherence.CoreComponents
 import NaturalCoherence.PresheafKleisli
