@@ -567,4 +567,3 @@ theorem no_simplex_sigma_const (T : XS _⦋3⦌)
 end SphereUnitors
 
 end NaturalCoherence
-
