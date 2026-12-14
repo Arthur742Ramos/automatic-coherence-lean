@@ -2341,8 +2341,8 @@ example (X : SSet.{u}) [Quasicategory X] (k : ℕ)
   joyal_hornFilling_last k σ₀ hf
 
 /-- The edge in `joyal_hornFilling_last` is the edge `k → k + 1` of the `0`-th face. -/
-example (k : ℕ) : (glast k).toOrderHom 0 = ⟨k, by omega⟩ ∧
-    (glast k).toOrderHom 1 = ⟨k + 1, by omega⟩ := ⟨rfl, rfl⟩
+example (k : ℕ) : ((glast k).toOrderHom 0).val = k ∧
+    ((glast k).toOrderHom 1).val = k + 1 := ⟨rfl, rfl⟩
 
 /-- The residual of section 44 is a theorem. -/
 example (X : SSet.{u}) [Quasicategory X] : CoreOuterHornsFillFour X :=
@@ -2381,7 +2381,9 @@ info: 'NaturalCoherence.JoyalCore.kanComplex_core' depends on axioms: [propext, 
 #print axioms kanComplex_core
 
 /--
-info: 'NaturalCoherence.JoyalCore.core_comp_realization_contractibleSpace'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'NaturalCoherence.JoyalCore.core_comp_realization_contractibleSpace'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 -/
 #guard_msgs in
 #print axioms core_comp_realization_contractibleSpace'
