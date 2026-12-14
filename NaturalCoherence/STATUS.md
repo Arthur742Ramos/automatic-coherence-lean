@@ -2805,6 +2805,89 @@ audit entries, each depending on at most `propext`, `Classical.choice` and `Quot
 entries in all, none outside these). No `sorry`, no new axioms, no `native_decide`. Toolchain and
 Mathlib pin unchanged.
 
+### 51. Finite ordinary horn search in the free chosen Kan complex (`HornSearch.lean`, `HornSearchNatural.lean`)
+
+Built on `de4aebf` (public `main`, after section 49), merged with `f84ebb3` (section 50). Namespace `NaturalCoherence.HornSearch`.
+Independent of the `S³` work (sections 43, 47, 50) and of the presheaf Kleisli work (section 49):
+`HornSearch.lean` imports only `Free.lean` and Mathlib's `HornColimits`; `HornSearchNatural.lean`
+adds `Obstruction.lean` (section 2).
+
+**Mathematics.** The ordinary free chosen Kan complex `F A` (`Free.lean`) is the colimit of stages
+`X 0 = A`, `X (m + 1)` = `X m` with one cell attached along each ordinary horn of `X m` that is new
+(does not factor through `X (m - 1)`). For an effectively presented, degreewise finite input,
+every stage is effectively presented and degreewise finite: in degree `d` only horns of
+dimension `≤ d + 1` contribute cells. So the simplices of `F A` are exactly the finite-stage horn
+words, equality of words is decidable, and a filler of finitely represented boundary data can be
+found by enumerating words stage by stage.
+
+**What is proved.**
+- *Effective data* (computable). `Raw`: degreewise types with `DecidableEq`, the action of
+  `SimplexCategory` morphisms, a list of simplices per degree, and a Boolean `old` predicate;
+  `Raw.Lawful` (functoriality, complete lists); `Raw.toSSet`. Horn data `HornD` (missing index,
+  faces with `none` at the missing index; `Good` = well formed, compatible as in
+  `horn.IsCompatible`, new). `Raw.Cell`: good horn data and a monotone `s` outside the horn.
+  `Raw.step` (old simplices `⊕` cells; faces of a cell inside the horn are evaluated through the
+  horn data, `Raw.hornValue`, via the least missed face `firstMiss`), `Raw.cellList`,
+  `dim_le_of_cover`, `mem_cellList`. `eff R0 m`: the `m`-th effective stage.
+- *One stage* (`Free.Stage` with a monic `inc`; any lawful `R` with `Ψ : R ≅ S.cur` whose old
+  simplices are exactly the image of `S.inc`). `horn_factors_iff` (a horn factors through a mono
+  iff its faces do), `semHorn` (the horn glued from effective faces, `horn.IsCompatible.desc`),
+  `hornValue_comp`, **`step_lawful`**, `newOf` (effective cells give new horns), `nextHom`,
+  `dataOf`/`dataOf_good` (new horns give effective horn data), `cellMap`, `nextInv` (by
+  `Free.Stage.descNext`), **`nextIso : R.step ≅ S.next`**, `nextIso_inl`, **`nextIso_old`** (the old
+  simplices of the next stage are exactly the image of `S.toNext`).
+- *Tower.* `input h0` (the simplicial set presented by `R0`), **`stageIso h0 m : eff R0 m ≅
+  Free.X (input h0) m`** for every `m`. `interp`, `interp_inl` (compatible with the stage
+  inclusions), `interp_act`, `interp_injective` (at a fixed stage), **`interp_surjective`** (every
+  simplex of `F A` is a finite-stage word, from `Free.exists_factor`).
+- *Search* (computable). `Word R0 d := Σ m, (eff R0 m).S d`. `wordEq` (compare at the stage
+  `m + m'`, `wordEq_iff`), `wordFace`, **`check`** (the candidate certificate check: the faces of a
+  candidate are the boundary words), **`check_iff`** (sound and complete), `cands N d` (all words of
+  stage `≤ N`; fair: `mem_cands`), `search b N`. **`search_sound`**, **`search_complete`**
+  (termination whenever a filler exists in the ordinary free construction),
+  **`exists_search_iff`**, `findFiller`/`findFiller_fills` (unbounded search via `Nat.find`).
+- *Natural fillers* (`HornSearchNatural.lean`). `extends_iff_faces` (a map `∂Δ[n + 1] ⟶ X` extends
+  to `Δ[n + 1]` iff some simplex has its faces), `Represents`, **`exists_boundaryWords`** (every
+  uniform boundary is represented by `n + 2` words), **`exists_naturalFiller_iff_search`**: a uniform
+  boundary of `F A` has a strictly natural filler iff the search over its boundary words succeeds
+  at some finite bound; `exists_naturalFiller_of_search`.
+- *Effective inputs.* `subSimplex k P hP` (a subcomplex of `Δ[k]` cut out by a Boolean predicate
+  closed under precomposition), `subSimplex_lawful`, `effSimplex`, `effHorn`, `vertexWord`.
+
+**Tests** (section `HornSearchTests` of `Tests.lean`). For `Λ[2, 1]` and the boundary `(2, 0)` of
+the missing edge, `(search b02 0).isNone` and `(search b02 1).isSome` are proved by
+`decide +kernel` (kernel evaluation of the search, no `native_decide`), giving
+`exists_fills_b02 : ∃ σ, Fills _ b02 σ` in `F Λ[2, 1]`. By compiled evaluation (`#guard`): the
+certificate has stage `1`; for `∂Δ[1]` there are `222` words of stage `≤ 2` in degree `1` and none
+fills `(1, 0)`; for `Λ[3, 1]` the missing triangle `023` is filled at stage `1` and not at stage `0`.
+To let the kernel evaluate the check, the stage types use a cast-free `DecidableEq` on sums
+(`sumDecEq`) and the decidability instances are given with `inferInstanceAs`.
+
+**Not proved / scope.**
+- Only ordinary horns and the ordinary free construction of `Free.lean`. Countably decorated
+  horns (sections 27, 32, 33) are not claimed to be effectively enumerable, and nothing here is
+  about `DecoratedFree`; a decorated horn carries `ℕ` many extra simplices, which a finite word
+  does not.
+- The search is a semi-decision procedure. It terminates exactly when a filler exists; it does
+  not decide that no filler exists (the `∂Δ[1]` test is a bounded check only).
+- The input must be given as effective, degreewise finite data (`Raw` with `Raw.Lawful`). An
+  arbitrary `SSet` with finitely many nondegenerate simplices (`SSet.Finite`) is not converted to
+  such data here. The examples `effSimplex`, `effHorn` are effective descriptions; no isomorphism
+  with Mathlib's `Δ[k]`, `Λ[k, i]` is proved.
+- The words are effective normal forms (old simplex or cell simplex at each stage), not a
+  reduced syntax of iterated fills with faces and degeneracies. The enumeration is exhaustive
+  and exponential; no complexity bound is claimed.
+- `#print axioms` lists `Classical.choice` also for the computable definitions (`check`,
+  `search`): it enters through proof terms inside Mathlib decidability instances. Computability is
+  shown by compiled and kernel evaluation in the tests.
+
+Verification: `lake build NaturalCoherence`, the default `lake build`,
+`lake env lean NaturalCoherence/Tests.lean`, `lake env lean NaturalCoherence/Audit.lean` (61 new
+audit entries, each depending on at most `propext`, `Classical.choice` and `Quot.sound`; 1717
+entries in all after the merge with section 50, none outside these), and the two fixed-shell
+files. No `sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin
+unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2835,6 +2918,9 @@ Mathlib pin unchanged.
   realized vertex in `|core X|`, so every path component of `|core X|` is contractible under
   `EmptyOrContractibleMaps X`.)
 - (Maximality of the core among Kan subcomplexes: done in section 48.)
+
+- (Finite ordinary horn search for effective inputs: done in section 51, as a semi-decision
+  procedure; decorated horns are out of scope there.)
 
 - **Presheaf Kleisli comparison** (section 49): constructing the space-valued presheaf Kleisli
   `∞`-category and an instance of `KleisliDiscreteComparison` for it.

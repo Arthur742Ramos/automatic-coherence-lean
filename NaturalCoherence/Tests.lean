@@ -2731,4 +2731,96 @@ info: 'NaturalCoherence.SphereModel.degree_of_homotopyEquiv' depends on axioms: 
 
 end AnodyneHomologyTests
 
+section HornSearchTests
+
+open HornSearch Raw
+
+/-! General statements at an arbitrary effective input. -/
+
+noncomputable example (R0 : Raw) (h0 : R0.Lawful) (m : ℕ) :
+    (eff R0 m).toSSet (stageIso h0 m).lawful ≅ Free.X (input h0) m :=
+  (stageIso h0 m).iso
+
+example (R0 : Raw) (h0 : R0.Lawful) (n : ℕ) (b : Fin (n + 2) → Word R0 n)
+    (c : Word R0 (n + 1)) : check b c = true ↔ Fills h0 b (c.interp h0) :=
+  check_iff h0 b c
+
+example (R0 : Raw) (h0 : R0.Lawful) (n : ℕ) (b : Fin (n + 2) → Word R0 n)
+    (hex : ∃ σ, Fills h0 b σ) : ∃ N, (search b N).isSome :=
+  search_complete h0 b hex
+
+example (R0 : Raw) (h0 : R0.Lawful) (d : ℕ) (y : (Free.obj (input h0)) _⦋d⦌) :
+    ∃ w : Word R0 d, w.interp h0 = y := by
+  obtain ⟨m, x, hx⟩ := interp_surjective h0 y
+  exact ⟨⟨m, x⟩, hx⟩
+
+example (R0 : Raw) (h0 : R0.Lawful) (n : ℕ) (b : UniformBoundary (input h0) (n + 1)) :
+    ∃ w : Fin (n + 2) → Word R0 n, Represents h0 w b ∧
+      ((∃ ω, IsNaturalFiller b ω) ↔ ∃ N, (search w N).isSome) := by
+  obtain ⟨w, hw⟩ := exists_boundaryWords h0 b
+  exact ⟨w, hw, exists_naturalFiller_iff_search h0 b w hw⟩
+
+/-! The inner horn `Λ[2, 1]` (vertices `0, 1, 2`, edges `01`, `12`). The boundary `(2, 0)` of the
+missing edge `0 → 2` has no filler among the stage-`0` words and has one at stage `1`. Both facts
+are checked by the kernel (`decide +kernel`, no `native_decide`). -/
+
+lemma effHorn_lawful (k : ℕ) (i : Fin (k + 2)) : (effHorn k i).Lawful :=
+  subSimplex_lawful _ _ _
+
+/-- The boundary words of the missing edge `0 → 2` of `Λ[2, 1]`. -/
+def b02 : Fin 2 → Word (effHorn 1 1) 0 :=
+  ![vertexWord (hP := _) 2 (by decide), vertexWord (hP := _) 0 (by decide)]
+
+example : (search b02 0).isNone = true := by decide +kernel
+
+lemma search_b02 : (search b02 1).isSome = true := by decide +kernel
+
+/-- The missing edge of `Λ[2, 1]` has a filler in `F Λ[2, 1]`, found by the search. -/
+theorem exists_fills_b02 : ∃ σ, Fills (effHorn_lawful 1 1) b02 σ :=
+  (exists_search_iff (effHorn_lawful 1 1) b02).1 ⟨1, search_b02⟩
+
+-- The certificate is a cell of stage `1` (compiled evaluation).
+#guard ((search b02 1).map (·.1)) == some 1
+
+/-! `∂Δ[1]` (two vertices, no edge): the search finds nothing up to stage `2` (compiled
+evaluation; the search is only a semi-decision procedure, so this is a bounded check). -/
+
+/-- The effective `∂Δ[1]`: the constant monotone maps. -/
+def effBoundary1 : Raw :=
+  subSimplex 1 (fun s => decide (∃ v, ∀ x, s x = v)) (fun s θ h => by
+    rw [decide_eq_true_iff] at h ⊢
+    obtain ⟨v, hv⟩ := h
+    exact ⟨v, fun x => hv _⟩)
+
+/-- The boundary words `(1, 0)` in `∂Δ[1]`. -/
+def b10 : Fin 2 → Word effBoundary1 0 :=
+  ![vertexWord (hP := _) 1 (by decide), vertexWord (hP := _) 0 (by decide)]
+
+#guard (cands (R0 := effBoundary1) 2 1).length == 222
+#guard (search b10 2).isNone
+
+/-! The horn `Λ[3, 1]`: the boundary of the missing triangle `023` (faces `23`, `03`, `02`) is
+filled at stage `1`, not at stage `0` (compiled evaluation). -/
+
+/-- An edge of `Λ[3, 1]` as a stage-`0` word. -/
+def edge31 (a b : Fin 4) (hh : decide (InHorn (1 : Fin 4) ![a, b]) = true) (hab : a ≤ b) :
+    Word (effHorn 2 1) 1 :=
+  ⟨0, ⟨![a, b], by intro x y hxy; fin_cases x <;> fin_cases y <;> simp_all, hh⟩⟩
+
+/-- The boundary words of the missing triangle `023` of `Λ[3, 1]`. -/
+def b023 : Fin 3 → Word (effHorn 2 1) 1 :=
+  ![edge31 2 3 (by decide) (by decide), edge31 0 3 (by decide) (by decide),
+    edge31 0 2 (by decide) (by decide)]
+
+#guard (search b023 0).isNone
+#guard ((search b023 1).map (·.1)) == some 1
+
+/--
+info: 'NaturalCoherence.Tests.exists_fills_b02' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms exists_fills_b02
+
+end HornSearchTests
+
 end NaturalCoherence.Tests
