@@ -2021,6 +2021,67 @@ info: 'NaturalCoherence.QuasiCore.tower_conditional' depends on axioms: [propext
 #guard_msgs in
 #print axioms tower_conditional
 
+/-! Section 44: Joyal's special outer horns in dimension `3` (unconditional). -/
+
+/-- `Λ[3, 0]` with invertible `0 → 1` fills in any quasicategory (simplex form, exact faces). -/
+example (X : SSet.{u}) [Quasicategory X] {a b c : X _⦋2⦌} (hab : X.δ 1 a = X.δ 1 b)
+    (hac : X.δ 2 a = X.δ 1 c) (hbc : X.δ 2 b = X.δ 2 c) (hf : IsInvEdge (X.δ 2 c)) :
+    ∃ w : X _⦋3⦌, X.δ 1 w = a ∧ X.δ 2 w = b ∧ X.δ 3 w = c :=
+  joyal3_left hab hac hbc hf
+
+/-- `Λ[3, 3]` with invertible `2 → 3` fills in any quasicategory (simplex form, exact faces). -/
+example (X : SSet.{u}) [Quasicategory X] {A B C : X _⦋2⦌} (hAB : X.δ 0 A = X.δ 0 B)
+    (hAC : X.δ 1 A = X.δ 0 C) (hBC : X.δ 1 B = X.δ 1 C) (hh : IsInvEdge (X.δ 0 A)) :
+    ∃ w : X _⦋3⦌, X.δ 0 w = A ∧ X.δ 1 w = B ∧ X.δ 2 w = C :=
+  joyal3_right hAB hAC hBC hh
+
+/-- Horn form of `Λ[3, 0]`: the extension restricts to the given horn. -/
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 0] : SSet.{u}) ⟶ X)
+    (hf : IsInvEdge (X.δ 2 (yonedaEquiv (horn.ι 0 3 (by decide) ≫ σ₀)))) :
+    ∃ σ : Δ[3] ⟶ X, σ₀ = Λ[3, 0].ι ≫ σ :=
+  joyal_hornFilling_three_zero σ₀ hf
+
+/-- Horn form of `Λ[3, 3]`. -/
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 3] : SSet.{u}) ⟶ X)
+    (hh : IsInvEdge (X.δ 0 (yonedaEquiv (horn.ι 3 0 (by decide) ≫ σ₀)))) :
+    ∃ σ : Δ[3] ⟶ X, σ₀ = Λ[3, 3].ι ≫ σ :=
+  joyal_hornFilling_three_three σ₀ hh
+
+/-- The dimension-`3` outer horns of the core extend in `X`, with no residual hypothesis. -/
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 0] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ τ : Δ[3] ⟶ X, Λ[3, 0].ι ≫ τ = σ₀ ≫ (core X).ι :=
+  core_outerHornFilling_three (Or.inl rfl) σ₀
+
+example (X : SSet.{u}) [Quasicategory X] (σ₀ : (Λ[3, 3] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ τ : Δ[3] ⟶ X, Λ[3, 3].ι ≫ τ = σ₀ ≫ (core X).ι :=
+  core_outerHornFilling_three (Or.inr rfl) σ₀
+
+/-- The residual now starts in dimension `4` (a reduction, not Joyal's theorem). -/
+example (X : SSet.{u}) [Quasicategory X] :
+    KanComplex (core X : SSet.{u}) ↔ CoreOuterHornsFillFour X :=
+  kanComplex_core_iff_four
+
+example (X : SSet.{u}) [Quasicategory X] : CoreOuterHornsFill X ↔ CoreOuterHornsFillFour X :=
+  coreOuterHornsFill_iff_four
+
+/--
+info: 'NaturalCoherence.QuasiCore.joyal_hornFilling_three_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms joyal_hornFilling_three_zero
+
+/--
+info: 'NaturalCoherence.QuasiCore.joyal_hornFilling_three_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms joyal_hornFilling_three_three
+
+/--
+info: 'NaturalCoherence.QuasiCore.kanComplex_core_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms kanComplex_core_iff_four
+
 end QuasiCoreKanTests
 
 /-! ### Section 42: the actual chosen unitors of `Sing S²` at the degenerate loop -/

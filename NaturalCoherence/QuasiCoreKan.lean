@@ -6,8 +6,9 @@ import Mathlib.AlgebraicTopology.Quasicategory.TwoTruncatedQuasicategory
 
 Section 39 of `STATUS.md` (`QuasiCore.lean`) used `[KanComplex (core X)]` as an explicit
 hypothesis. This file proves the low-dimensional and inner parts of that hypothesis for every
-quasicategory and reduces the rest to one named residual, `CoreOuterHornsFill X`. It does **not**
-prove Joyal's theorem: every Kan conclusion for a core below assumes `CoreOuterHornsFill`.
+quasicategory, proves Joyal's special outer horns in dimension `3`, and reduces the rest to one
+named residual, `CoreOuterHornsFillFour X` (equivalently `CoreOuterHornsFill X`). It does **not**
+prove Joyal's theorem: every Kan conclusion for a core below assumes the residual.
 
 Throughout, "contractible Kan complex" means `IsContractibleKan` (Kan, and every sphere bounds);
 no topological contractibility is claimed.
@@ -27,7 +28,14 @@ no topological contractibility is claimed.
 * `kanComplex_core_iff`: **`KanComplex (core X) ↔ CoreOuterHornsFill X`**, where the residual
   asks exactly that horns `Λ[n, 0]`, `Λ[n, n]` with `n ≥ 3` and values in the core extend in `X`.
   These are Joyal's special outer horns of dimension `≥ 3` (in the core every edge is
-  invertible). They are **not** proved here.
+  invertible). Dimension `3` is proved (next item); dimension `≥ 4` is **not**.
+* **Joyal's special outer horns in dimension `3`**, for any quasicategory: `joyal3_left`,
+  `joyal_hornFilling_three_zero` (`Λ[3, 0]` with invertible `0 → 1`), `joyal3_right`,
+  `joyal_hornFilling_three_three` (`Λ[3, 3]` with invertible `2 → 3`), by an explicit
+  construction using only inner horn fillers of dimension `3` and `4` (`joyal3_special`,
+  `joyal3_special'`). Hence `core_outerHornFilling_three`, `coreOuterHornsFill_iff_four` and
+  `kanComplex_core_iff_four`: **`KanComplex (core X) ↔ CoreOuterHornsFillFour X`**, the residual
+  now starting in dimension `4`.
 * `kanComplex_comp`, `comp_emptyOrContractibleMaps`, `isContractibleKan_comp`: for a Kan complex,
   the component `Comp x` of a vertex is a Kan complex inheriting the hypothesis, hence (under
   `EmptyOrContractibleMaps`) a contractible Kan complex.
@@ -57,9 +65,9 @@ used, and nothing is claimed about the existence or properties of a `K∞`.
 
 ## Not proved
 
-* Joyal's special outer horns `Λ[n, 0]`, `Λ[n, n]` for `n ≥ 3` (the residual), in general or
-  under `EmptyOrContractibleMaps`. Hence `KanComplex (core X)` for a general quasicategory is not
-  proved.
+* Joyal's special outer horns `Λ[n, 0]`, `Λ[n, n]` for `n ≥ 4` (the residual
+  `CoreOuterHornsFillFour`), in general or under `EmptyOrContractibleMaps`. Hence
+  `KanComplex (core X)` for a general quasicategory is not proved. (Dimension `3` is proved.)
 * Topological contractibility of `|C|` (Whitehead's theorem is not in the pinned Mathlib); the
   realized statement is that `Sing |C|` is a contractible Kan complex.
 -/
@@ -365,7 +373,8 @@ instance quasicategory_core : Quasicategory (core X : SSet.{u}) where
 
 /-- **The exact residual of Joyal's theorem for the core**: special outer horns of dimension
 `≥ 3` with values in the core extend in `X`. (In the core every edge is invertible, so these are
-Joyal's special outer horns `Λ[n, 0]`, `Λ[n, n]`, `n ≥ 3`, restricted to the core.) -/
+Joyal's special outer horns `Λ[n, 0]`, `Λ[n, n]`, `n ≥ 3`, restricted to the core.) Dimension `3`
+is proved below (`core_outerHornFilling_three`); see `CoreOuterHornsFillFour`. -/
 def CoreOuterHornsFill (X : SSet.{u}) : Prop :=
   ∀ (n : ℕ) (i : Fin (n + 4)), (i = 0 ∨ i = Fin.last (n + 3)) →
     ∀ σ₀ : (Λ[n + 3, i] : SSet.{u}) ⟶ (core X : SSet.{u}),
@@ -395,6 +404,433 @@ theorem kanComplex_core_iff : KanComplex (core X : SSet.{u}) ↔ CoreOuterHornsF
         exact core_lift_of_lift σ₀ τ hτ.symm
 
 end CoreHorns
+
+/-! ### Joyal's special outer horns in dimension `3`
+
+Explicit proof, using only inner horn fillers of dimension `3` and `4`, that a horn `Λ[3, 0]`
+(resp. `Λ[3, 3]`) whose edge `0 → 1` (resp. `2 → 3`) is invertible extends to `Δ[3]`, in any
+quasicategory. With inverse `g` of `f : x₀ → x₁` and the two `2`-cells of `Edge.InvStruct`:
+
+* `joyal3_special`: given a `2`-simplex `γ` on `(x₀, x₁, x_k)` with first edge `f`, a `3`-simplex on
+  `(x₀, x₁, x₀, x_k)` with faces `s₀(x₀ → x_k)`, `γ`, `homInvId`; built from inner `Λ[3, 2]`,
+  `Λ[3, 1]`, `Λ[3, 2]` fillers and one inner `Λ[4, 3]` filler on `(x₀, x₁, x₀, x₁, x_k)`.
+* `joyal3_left`: the two special simplices for the faces `(0, 1, 2)` and `(0, 1, 3)`, one inner
+  `Λ[3, 1]` filler on `(x₁, x₀, x₂, x₃)` and one inner `Λ[4, 2]` filler on `(x₀, x₁, x₀, x₂, x₃)`
+  whose `2`-nd face is the required `3`-simplex.
+* `joyal3_special'`, `joyal3_right`: the mirror image for `Λ[3, 3]` (written out separately; no
+  opposite-simplicial-set transport is used).
+-/
+
+section Joyal3
+
+variable {X : SSet.{u}}
+
+/-- Applied simplicial identity `δ_i δ_{j+1} = δ_j δ_i` (`i ≤ j`). -/
+lemma δδ_apply {n : ℕ} {i j : Fin (n + 2)} (H : i ≤ j) (s : X _⦋n + 2⦌) :
+    X.δ i (X.δ j.succ s) = X.δ j (X.δ i.castSucc s) := by
+  have := ConcreteCategory.congr_hom (X.δ_comp_δ H) s
+  simpa using this
+
+/-- Applied simplicial identity `δ_i σ_{j+1} = σ_j δ_i` (`i ≤ j`). -/
+lemma δσ_le_apply {n : ℕ} {i : Fin (n + 2)} {j : Fin (n + 1)} (H : i ≤ j.castSucc)
+    (s : X _⦋n + 1⦌) : X.δ i.castSucc (X.σ j.succ s) = X.σ j (X.δ i s) := by
+  have := ConcreteCategory.congr_hom (X.δ_comp_σ_of_le H) s
+  simpa using this
+
+/-- Applied simplicial identity `δ_{i+1} σ_j = σ_j δ_i` (`j < i`). -/
+lemma δσ_gt_apply {n : ℕ} {i : Fin (n + 2)} {j : Fin (n + 1)} (H : j.castSucc < i)
+    (s : X _⦋n + 1⦌) : X.δ i.succ (X.σ j.castSucc s) = X.σ j (X.δ i s) := by
+  have := ConcreteCategory.congr_hom (X.δ_comp_σ_of_gt H) s
+  simpa using this
+
+/-- Applied simplicial identity `δ_i σ_i = id`. -/
+lemma δσ_self_apply {n : ℕ} {i : Fin (n + 1)} (s : X _⦋n⦌) : X.δ i.castSucc (X.σ i s) = s := by
+  simp
+
+/-- Applied simplicial identity `δ_{i+1} σ_i = id`. -/
+lemma δσ_succ_apply {n : ℕ} {i : Fin (n + 1)} (s : X _⦋n⦌) : X.δ i.succ (X.σ i s) = s := by
+  simp
+
+
+variable [X.Quasicategory]
+
+/-- Inner horn filling in terms of faces. -/
+lemma exists_fill_inner {n : ℕ} {i : Fin (n + 3)} (h0 : 0 < i) (hn : i < Fin.last (n + 2))
+    (z : ∀ j : Fin (n + 3), j ≠ i → X _⦋n + 1⦌)
+    (hz : ∀ (j k : Fin (n + 3)) (hj : j ≠ i) (hk : k ≠ i) (hjk : j < k),
+      X.δ (k.pred (Fin.ne_zero_of_lt hjk)) (z j hj) =
+        X.δ (j.castPred (Fin.ne_last_of_lt hjk)) (z k hk)) :
+    ∃ w : X _⦋n + 2⦌, ∀ j (hj : j ≠ i), X.δ j w = z j hj := by
+  have hf : horn.IsCompatible (fun j hj => yonedaEquiv.symm (z j hj)) := by
+    rw [horn.isCompatible_iff]
+    intro j k hj hk hjk
+    rw [stdSimplex.δ_comp_yonedaEquiv_symm, stdSimplex.δ_comp_yonedaEquiv_symm, hz j k hj hk hjk]
+  obtain ⟨σ, hσ⟩ := Quasicategory.hornFilling h0 hn hf.desc
+  refine ⟨yonedaEquiv σ, fun j hj => ?_⟩
+  have := hf.ι_desc j hj
+  rw [hσ, ← Category.assoc, horn.ι_ι] at this
+  apply yonedaEquiv.symm.injective
+  rw [← stdSimplex.δ_comp_yonedaEquiv_symm, Equiv.symm_apply_apply, this]
+
+/-- Inner `Λ[3, 1]` filling from the faces `0`, `2`, `3`. -/
+lemma innerFill31 {z0 z2 z3 : X _⦋2⦌} (h02 : X.δ 1 z0 = X.δ 0 z2) (h03 : X.δ 2 z0 = X.δ 0 z3)
+    (h23 : X.δ 2 z2 = X.δ 2 z3) :
+    ∃ w : X _⦋3⦌, X.δ 0 w = z0 ∧ X.δ 2 w = z2 ∧ X.δ 3 w = z3 := by
+  obtain ⟨w, hw⟩ := exists_fill_inner (X := X) (n := 1) (i := 1) (by decide) (by decide)
+    (fun j _ => if j = 0 then z0 else if j = 2 then z2 else z3) (by
+      intro j k hj hk hjk
+      fin_cases j <;> fin_cases k <;> simp_all <;> first | rfl | (exfalso; revert hjk; decide))
+  exact ⟨w, by simpa using hw 0 (by decide), by simpa using hw 2 (by decide),
+    by simpa using hw 3 (by decide)⟩
+
+/-- Inner `Λ[3, 2]` filling from the faces `0`, `1`, `3`. -/
+lemma innerFill32 {z0 z1 z3 : X _⦋2⦌} (h01 : X.δ 0 z0 = X.δ 0 z1) (h03 : X.δ 2 z0 = X.δ 0 z3)
+    (h13 : X.δ 2 z1 = X.δ 1 z3) :
+    ∃ w : X _⦋3⦌, X.δ 0 w = z0 ∧ X.δ 1 w = z1 ∧ X.δ 3 w = z3 := by
+  obtain ⟨w, hw⟩ := exists_fill_inner (X := X) (n := 1) (i := 2) (by decide) (by decide)
+    (fun j _ => if j = 0 then z0 else if j = 1 then z1 else z3) (by
+      intro j k hj hk hjk
+      fin_cases j <;> fin_cases k <;> simp_all <;> (exfalso; revert hjk; decide))
+  exact ⟨w, by simpa using hw 0 (by decide), by simpa using hw 1 (by decide),
+    by simpa using hw 3 (by decide)⟩
+
+/-- Inner `Λ[4, 2]` filling from the faces `0`, `1`, `3`, `4`. -/
+lemma innerFill42 {z0 z1 z3 z4 : X _⦋3⦌} (h01 : X.δ 0 z0 = X.δ 0 z1) (h03 : X.δ 2 z0 = X.δ 0 z3)
+    (h04 : X.δ 3 z0 = X.δ 0 z4) (h13 : X.δ 2 z1 = X.δ 1 z3) (h14 : X.δ 3 z1 = X.δ 1 z4)
+    (h34 : X.δ 3 z3 = X.δ 3 z4) :
+    ∃ w : X _⦋4⦌, X.δ 0 w = z0 ∧ X.δ 1 w = z1 ∧ X.δ 3 w = z3 ∧ X.δ 4 w = z4 := by
+  obtain ⟨w, hw⟩ := exists_fill_inner (X := X) (n := 2) (i := 2) (by decide) (by decide)
+    (fun j _ => if j = 0 then z0 else if j = 1 then z1 else if j = 3 then z3 else z4) (by
+      intro j k hj hk hjk
+      fin_cases j <;> fin_cases k <;> simp_all <;> first | rfl | (exfalso; revert hjk; decide))
+  exact ⟨w, by simpa using hw 0 (by decide), by simpa using hw 1 (by decide),
+    by simpa using hw 3 (by decide), by simpa using hw 4 (by decide)⟩
+
+/-- Inner `Λ[4, 3]` filling from the faces `0`, `1`, `2`, `4`. -/
+lemma innerFill43 {z0 z1 z2 z4 : X _⦋3⦌} (h01 : X.δ 0 z0 = X.δ 0 z1) (h02 : X.δ 1 z0 = X.δ 0 z2)
+    (h04 : X.δ 3 z0 = X.δ 0 z4) (h12 : X.δ 1 z1 = X.δ 1 z2) (h14 : X.δ 3 z1 = X.δ 1 z4)
+    (h24 : X.δ 3 z2 = X.δ 2 z4) :
+    ∃ w : X _⦋4⦌, X.δ 0 w = z0 ∧ X.δ 1 w = z1 ∧ X.δ 2 w = z2 ∧ X.δ 4 w = z4 := by
+  obtain ⟨w, hw⟩ := exists_fill_inner (X := X) (n := 2) (i := 3) (by decide) (by decide)
+    (fun j _ => if j = 0 then z0 else if j = 1 then z1 else if j = 2 then z2 else z4) (by
+      intro j k hj hk hjk
+      fin_cases j <;> fin_cases k <;> simp_all <;> first | rfl | (exfalso; revert hjk; decide))
+  exact ⟨w, by simpa using hw 0 (by decide), by simpa using hw 1 (by decide),
+    by simpa using hw 2 (by decide), by simpa using hw 4 (by decide)⟩
+
+/-- Inner `Λ[4, 1]` filling from the faces `0`, `2`, `3`, `4`. -/
+lemma innerFill41 {z0 z2 z3 z4 : X _⦋3⦌} (h02 : X.δ 1 z0 = X.δ 0 z2) (h03 : X.δ 2 z0 = X.δ 0 z3)
+    (h04 : X.δ 3 z0 = X.δ 0 z4) (h23 : X.δ 2 z2 = X.δ 2 z3) (h24 : X.δ 3 z2 = X.δ 2 z4)
+    (h34 : X.δ 3 z3 = X.δ 3 z4) :
+    ∃ w : X _⦋4⦌, X.δ 0 w = z0 ∧ X.δ 2 w = z2 ∧ X.δ 3 w = z3 ∧ X.δ 4 w = z4 := by
+  obtain ⟨w, hw⟩ := exists_fill_inner (X := X) (n := 2) (i := 1) (by decide) (by decide)
+    (fun j _ => if j = 0 then z0 else if j = 2 then z2 else if j = 3 then z3 else z4) (by
+      intro j k hj hk hjk
+      fin_cases j <;> fin_cases k <;> simp_all <;> first | rfl | (exfalso; revert hjk; decide))
+  exact ⟨w, by simpa using hw 0 (by decide), by simpa using hw 2 (by decide),
+    by simpa using hw 3 (by decide), by simpa using hw 4 (by decide)⟩
+
+/-- **The special lemma behind `Λ[3, 0]`.** Let `β : f ≫ g = id`, `α : g ≫ f = id` be the
+`2`-cells of an inverse of `f : x₀ → x₁`. For every `2`-simplex `γ` on `(x₀, x₁, x)` with first
+edge `f` there is a `3`-simplex on `(x₀, x₁, x₀, x)` with faces `s₀(x₀ → x)`, `γ` and `β` (its
+`0`-th face is the output). Only inner horns are filled. -/
+lemma joyal3_special {f : X _⦋1⦌} {α β : X _⦋2⦌}
+    (hβ2 : X.δ 2 β = f) (hβ1 : X.δ 1 β = X.σ 0 (X.δ 1 f))
+    (hα0 : X.δ 0 α = f) (hα1 : X.δ 1 α = X.σ 0 (X.δ 0 f)) (hαβ : X.δ 2 α = X.δ 0 β)
+    (γ : X _⦋2⦌) (hγ : X.δ 2 γ = f) :
+    ∃ Y : X _⦋3⦌, X.δ 1 Y = X.σ 0 (X.δ 1 γ) ∧ X.δ 2 Y = γ ∧ X.δ 3 Y = β := by
+  -- `W` on `(0, 1, 0', 1')`
+  obtain ⟨W, hW0, hW1, hW3⟩ := innerFill32 (z0 := α) (z1 := X.σ 0 f) (z3 := β)
+    (by rw [hα0]; exact (δσ_self_apply (i := 0) f).symm) hαβ
+    (by rw [hβ1]; simpa using δσ_gt_apply (X := X) (i := 1) (j := 0) (by decide) f)
+  set ε := X.δ 2 W with hε
+  have hε2 : X.δ 2 ε = f := by
+    rw [hε, show X.δ 2 (X.δ 2 W) = X.δ 2 (X.δ 3 W) by
+      simpa using (δδ_apply (X := X) (i := 2) (j := 2) (by decide) W).symm, hW3, hβ2]
+  have hε0 : X.δ 0 ε = X.σ 0 (X.δ 0 f) := by
+    rw [hε, show X.δ 0 (X.δ 2 W) = X.δ 1 (X.δ 0 W) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 1) (by decide) W, hW0, hα1]
+  have hε1 : X.δ 1 ε = f := by
+    rw [hε, show X.δ 1 (X.δ 2 W) = X.δ 1 (X.δ 1 W) by
+      simpa using δδ_apply (X := X) (i := 1) (j := 1) (by decide) W, hW1]
+    exact δσ_succ_apply (i := 0) f
+  set e := X.δ 0 γ with he
+  have he1 : X.δ 1 e = X.δ 0 f := by
+    rw [he, show X.δ 1 (X.δ 0 γ) = X.δ 0 (X.δ 2 γ) by
+      simpa using (δδ_apply (X := X) (i := 0) (j := 1) (by decide) γ).symm, hγ]
+  -- `Q` on `(0, 1, 1', k)`
+  obtain ⟨Q, hQ0, hQ2, hQ3⟩ := innerFill31 (z0 := X.σ 0 e) (z2 := γ) (z3 := ε)
+    (δσ_succ_apply (i := 0) e)
+    (by rw [hε0, ← he1]; simpa using δσ_gt_apply (X := X) (i := 1) (j := 0) (by decide) e)
+    (by rw [hγ, hε2])
+  set γ' := X.δ 1 Q with hγ'
+  have hγ'0 : X.δ 0 γ' = e := by
+    rw [hγ', show X.δ 0 (X.δ 1 Q) = X.δ 0 (X.δ 0 Q) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 0) (by decide) Q, hQ0]
+    exact δσ_self_apply (i := 0) e
+  have hγ'2 : X.δ 2 γ' = f := by
+    rw [hγ', show X.δ 2 (X.δ 1 Q) = X.δ 1 (X.δ 3 Q) by
+      simpa using (δδ_apply (X := X) (i := 1) (j := 2) (by decide) Q).symm, hQ3, hε1]
+  have hγ'1 : X.δ 1 γ' = X.δ 1 γ := by
+    rw [hγ', show X.δ 1 (X.δ 1 Q) = X.δ 1 (X.δ 2 Q) by
+      simpa using (δδ_apply (X := X) (i := 1) (j := 1) (by decide) Q).symm, hQ2]
+  -- `P` on `(1, 0', 1', k)`
+  obtain ⟨P, hP0, hP1, hP3⟩ := innerFill32 (z0 := γ') (z1 := X.σ 0 e) (z3 := α)
+    (by rw [hγ'0]; exact (δσ_self_apply (i := 0) e).symm) (by rw [hγ'2, hα0])
+    (by rw [hα1, ← he1]; simpa using δσ_gt_apply (X := X) (i := 1) (j := 0) (by decide) e)
+  -- the `4`-simplex on `(0, 1, 0', 1', k)`
+  obtain ⟨S, hS0, hS1, hS2, hS4⟩ := innerFill43 (z0 := P) (z1 := X.σ 0 γ') (z2 := Q) (z4 := W)
+    (by rw [hP0]; exact (δσ_self_apply (i := 0) γ').symm) (by rw [hP1, hQ0])
+    (by rw [hP3, hW0]) (by rw [hγ']; exact δσ_succ_apply (i := 0) _)
+    (by rw [hW1, ← hγ'2]; simpa using δσ_gt_apply (X := X) (i := 2) (j := 0) (by decide) γ')
+    (by rw [hQ3])
+  refine ⟨X.δ 3 S, ?_, ?_, ?_⟩
+  · rw [show X.δ 1 (X.δ 3 S) = X.δ 2 (X.δ 1 S) by
+      simpa using δδ_apply (X := X) (i := 1) (j := 2) (by decide) S, hS1, ← hγ'1]
+    simpa using δσ_gt_apply (X := X) (i := 1) (j := 0) (by decide) γ'
+  · rw [show X.δ 2 (X.δ 3 S) = X.δ 2 (X.δ 2 S) by
+      simpa using δδ_apply (X := X) (i := 2) (j := 2) (by decide) S, hS2, hQ2]
+  · rw [show X.δ 3 (X.δ 3 S) = X.δ 3 (X.δ 4 S) by
+      simpa using (δδ_apply (X := X) (i := 3) (j := 3) (by decide) S).symm, hS4, hW3]
+
+/-- **Joyal's special outer horn `Λ[3, 0]`.** -/
+theorem joyal3_left {a b c : X _⦋2⦌} (hab : X.δ 1 a = X.δ 1 b) (hac : X.δ 2 a = X.δ 1 c)
+    (hbc : X.δ 2 b = X.δ 2 c) (hf : IsInvEdge (X.δ 2 c)) :
+    ∃ w : X _⦋3⦌, X.δ 1 w = a ∧ X.δ 2 w = b ∧ X.δ 3 w = c := by
+  obtain ⟨I⟩ := hf
+  have hY := @joyal3_special _ _ (X.δ 2 c) I.invHomId.simplex I.homInvId.simplex
+    I.homInvId.d₂ I.homInvId.d₁ I.invHomId.d₀ I.invHomId.d₁
+    (by rw [I.invHomId.d₂, I.homInvId.d₀])
+  obtain ⟨Y₂, hY₂1, hY₂2, hY₂3⟩ := hY c rfl
+  obtain ⟨Y₃, hY₃1, hY₃2, hY₃3⟩ := hY b hbc
+  have hτ0 : ∀ Y : X _⦋3⦌, X.δ 0 (X.δ 0 Y) = X.δ 0 (X.δ 1 Y) := fun Y => by
+    simpa using (δδ_apply (X := X) (i := 0) (j := 0) (by decide) Y).symm
+  have hτ2 : ∀ Y : X _⦋3⦌, X.δ 2 (X.δ 0 Y) = X.δ 0 (X.δ 3 Y) := fun Y => by
+    simpa using (δδ_apply (X := X) (i := 0) (j := 2) (by decide) Y).symm
+  obtain ⟨X₁, hX₁0, hX₁2, hX₁3⟩ := innerFill31 (z0 := a) (z2 := X.δ 0 Y₃) (z3 := X.δ 0 Y₂)
+    (by rw [hτ0, hY₃1, hab]; exact (δσ_self_apply (i := 0) _).symm)
+    (by rw [hτ0, hY₂1, hac]; exact (δσ_self_apply (i := 0) _).symm)
+    (by rw [hτ2, hτ2, hY₃3, hY₂3])
+  obtain ⟨S, hS0, hS1, hS3, hS4⟩ := innerFill42 (z0 := X₁) (z1 := X.σ 0 a) (z3 := Y₃) (z4 := Y₂)
+    (by rw [hX₁0]; exact (δσ_self_apply (i := 0) a).symm) hX₁2 hX₁3
+    (by rw [hY₃1, ← hab]; simpa using δσ_gt_apply (X := X) (i := 1) (j := 0) (by decide) a)
+    (by rw [hY₂1, ← hac]; simpa using δσ_gt_apply (X := X) (i := 2) (j := 0) (by decide) a)
+    (by rw [hY₃3, hY₂3])
+  refine ⟨X.δ 2 S, ?_, ?_, ?_⟩
+  · rw [show X.δ 1 (X.δ 2 S) = X.δ 1 (X.δ 1 S) by
+      simpa using δδ_apply (X := X) (i := 1) (j := 1) (by decide) S, hS1]
+    exact δσ_succ_apply (i := 0) a
+  · rw [show X.δ 2 (X.δ 2 S) = X.δ 2 (X.δ 3 S) by
+      simpa using (δδ_apply (X := X) (i := 2) (j := 2) (by decide) S).symm, hS3, hY₃2]
+  · rw [show X.δ 3 (X.δ 2 S) = X.δ 2 (X.δ 4 S) by
+      simpa using (δδ_apply (X := X) (i := 2) (j := 3) (by decide) S).symm, hS4, hY₂2]
+
+/-- The special lemma behind `Λ[3, 3]` (mirror image of `joyal3_special`). -/
+lemma joyal3_special' {h : X _⦋1⦌} {α β : X _⦋2⦌}
+    (hβ0 : X.δ 0 β = h) (hβ1 : X.δ 1 β = X.σ 0 (X.δ 0 h))
+    (hα2 : X.δ 2 α = h) (hα1 : X.δ 1 α = X.σ 0 (X.δ 1 h)) (hαβ : X.δ 0 α = X.δ 2 β)
+    (γ : X _⦋2⦌) (hγ : X.δ 0 γ = h) :
+    ∃ Y : X _⦋3⦌, X.δ 2 Y = X.σ 1 (X.δ 1 γ) ∧ X.δ 1 Y = γ ∧ X.δ 0 Y = β := by
+  obtain ⟨W, hW0, hW2, hW3⟩ := innerFill31 (z0 := β) (z2 := X.σ 1 h) (z3 := α)
+    (by rw [hβ1]; simpa using (δσ_le_apply (X := X) (i := 0) (j := 0) (by decide) h).symm)
+    hαβ.symm
+    (by rw [hα2]; exact δσ_succ_apply (i := 1) h)
+  set ε := X.δ 1 W with hε
+  have hε0 : X.δ 0 ε = h := by
+    rw [hε, show X.δ 0 (X.δ 1 W) = X.δ 0 (X.δ 0 W) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 0) (by decide) W, hW0, hβ0]
+  have hε2 : X.δ 2 ε = X.σ 0 (X.δ 1 h) := by
+    rw [hε, show X.δ 2 (X.δ 1 W) = X.δ 1 (X.δ 3 W) by
+      simpa using (δδ_apply (X := X) (i := 1) (j := 2) (by decide) W).symm, hW3, hα1]
+  have hε1 : X.δ 1 ε = h := by
+    rw [hε, show X.δ 1 (X.δ 1 W) = X.δ 1 (X.δ 2 W) by
+      simpa using (δδ_apply (X := X) (i := 1) (j := 1) (by decide) W).symm, hW2]
+    exact δσ_self_apply (i := 1) h
+  set e := X.δ 2 γ with he
+  have he0 : X.δ 0 e = X.δ 1 h := by
+    rw [he, show X.δ 0 (X.δ 2 γ) = X.δ 1 (X.δ 0 γ) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 1) (by decide) γ, hγ]
+  obtain ⟨Q, hQ0, hQ1, hQ3⟩ := innerFill32 (z0 := ε) (z1 := γ) (z3 := X.σ 1 e)
+    (by rw [hε0, hγ])
+    (by
+      rw [hε2, ← he0]
+      simpa using (δσ_le_apply (X := X) (i := 0) (j := 0) (by decide) e).symm)
+    (δσ_self_apply (i := 1) e).symm
+  set γ' := X.δ 2 Q with hγ'
+  have hγ'2 : X.δ 2 γ' = e := by
+    rw [hγ', show X.δ 2 (X.δ 2 Q) = X.δ 2 (X.δ 3 Q) by
+      simpa using (δδ_apply (X := X) (i := 2) (j := 2) (by decide) Q).symm, hQ3]
+    exact δσ_succ_apply (i := 1) e
+  have hγ'0 : X.δ 0 γ' = h := by
+    rw [hγ', show X.δ 0 (X.δ 2 Q) = X.δ 1 (X.δ 0 Q) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 1) (by decide) Q, hQ0, hε1]
+  have hγ'1 : X.δ 1 γ' = X.δ 1 γ := by
+    rw [hγ', show X.δ 1 (X.δ 2 Q) = X.δ 1 (X.δ 1 Q) by
+      simpa using δδ_apply (X := X) (i := 1) (j := 1) (by decide) Q, hQ1]
+  obtain ⟨P, hP0, hP2, hP3⟩ := innerFill31 (z0 := α) (z2 := X.σ 1 e) (z3 := γ')
+    (by
+      rw [hα1, ← he0]
+      simpa using (δσ_le_apply (X := X) (i := 0) (j := 0) (by decide) e).symm)
+    (by rw [hα2, hγ'0])
+    (by rw [hγ'2]; exact δσ_succ_apply (i := 1) e)
+  obtain ⟨S, hS0, hS2, hS3, hS4⟩ := innerFill41 (z0 := W) (z2 := Q) (z3 := X.σ 2 γ') (z4 := P)
+    hQ0.symm
+    (by
+      rw [hW2, ← hγ'0]
+      simpa using (δσ_le_apply (X := X) (i := 0) (j := 1) (by decide) γ').symm)
+    (by rw [hW3, hP0])
+    (by rw [hγ']; exact (δσ_self_apply (i := 2) _).symm)
+    (by rw [hQ3, hP2])
+    (by rw [hP3]; exact δσ_succ_apply (i := 2) γ')
+  refine ⟨X.δ 1 S, ?_, ?_, ?_⟩
+  · rw [show X.δ 2 (X.δ 1 S) = X.δ 1 (X.δ 3 S) by
+      simpa using (δδ_apply (X := X) (i := 1) (j := 2) (by decide) S).symm, hS3, ← hγ'1]
+    simpa using δσ_le_apply (X := X) (i := 1) (j := 1) (by decide) γ'
+  · rw [show X.δ 1 (X.δ 1 S) = X.δ 1 (X.δ 2 S) by
+      simpa using (δδ_apply (X := X) (i := 1) (j := 1) (by decide) S).symm, hS2, hQ1]
+  · rw [show X.δ 0 (X.δ 1 S) = X.δ 0 (X.δ 0 S) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 0) (by decide) S, hS0, hW0]
+
+/-- **Joyal's special outer horn `Λ[3, 3]`.** -/
+theorem joyal3_right {A B C : X _⦋2⦌} (hAB : X.δ 0 A = X.δ 0 B) (hAC : X.δ 1 A = X.δ 0 C)
+    (hBC : X.δ 1 B = X.δ 1 C) (hh : IsInvEdge (X.δ 0 A)) :
+    ∃ w : X _⦋3⦌, X.δ 0 w = A ∧ X.δ 1 w = B ∧ X.δ 2 w = C := by
+  obtain ⟨I⟩ := hh
+  have hY := @joyal3_special' _ _ (X.δ 0 A) I.homInvId.simplex I.invHomId.simplex
+    I.invHomId.d₀ I.invHomId.d₁ I.homInvId.d₂ I.homInvId.d₁
+    (by rw [I.homInvId.d₀, I.invHomId.d₂])
+  obtain ⟨Y₁, hY₁2, hY₁1, hY₁0⟩ := hY A rfl
+  obtain ⟨Y₂, hY₂2, hY₂1, hY₂0⟩ := hY B hAB.symm
+  have hτ0 : ∀ Y : X _⦋3⦌, X.δ 0 (X.δ 3 Y) = X.δ 2 (X.δ 0 Y) := fun Y => by
+    simpa using δδ_apply (X := X) (i := 0) (j := 2) (by decide) Y
+  have hτ2 : ∀ Y : X _⦋3⦌, X.δ 2 (X.δ 3 Y) = X.δ 2 (X.δ 2 Y) := fun Y => by
+    simpa using δδ_apply (X := X) (i := 2) (j := 2) (by decide) Y
+  obtain ⟨X₁, hX₁0, hX₁1, hX₁3⟩ := innerFill32 (z0 := X.δ 3 Y₁) (z1 := X.δ 3 Y₂) (z3 := C)
+    (by rw [hτ0, hτ0, hY₁0, hY₂0])
+    (by rw [hτ2, hY₁2, ← hAC]; exact δσ_succ_apply (i := 1) _)
+    (by rw [hτ2, hY₂2, ← hBC]; exact δσ_succ_apply (i := 1) _)
+  obtain ⟨S, hS0, hS1, hS3, hS4⟩ := innerFill42 (z0 := Y₁) (z1 := Y₂) (z3 := X.σ 2 C) (z4 := X₁)
+    (by rw [hY₁0, hY₂0])
+    (by
+      rw [hY₁2, hAC]
+      simpa using (δσ_le_apply (X := X) (i := 0) (j := 1) (by decide) C).symm)
+    hX₁0.symm
+    (by
+      rw [hY₂2, hBC]
+      simpa using (δσ_le_apply (X := X) (i := 1) (j := 1) (by decide) C).symm)
+    hX₁1.symm
+    (by rw [hX₁3]; exact δσ_succ_apply (i := 2) C)
+  refine ⟨X.δ 2 S, ?_, ?_, ?_⟩
+  · rw [show X.δ 0 (X.δ 2 S) = X.δ 1 (X.δ 0 S) by
+      simpa using δδ_apply (X := X) (i := 0) (j := 1) (by decide) S, hS0, hY₁1]
+  · rw [show X.δ 1 (X.δ 2 S) = X.δ 1 (X.δ 1 S) by
+      simpa using δδ_apply (X := X) (i := 1) (j := 1) (by decide) S, hS1, hY₂1]
+  · rw [show X.δ 2 (X.δ 2 S) = X.δ 2 (X.δ 3 S) by
+      simpa using (δδ_apply (X := X) (i := 2) (j := 2) (by decide) S).symm, hS3]
+    exact δσ_self_apply (i := 2) C
+
+end Joyal3
+
+section Joyal3Horns
+
+variable {X : SSet.{u}}
+
+/-- Faces of a horn `Λ[n + 2, i]` have matching faces. -/
+lemma horn_faces_compat {n : ℕ} {i : Fin (n + 3)} (φ : (Λ[n + 2, i] : SSet.{u}) ⟶ X)
+    (j k : Fin (n + 3)) (hj : j ≠ i) (hk : k ≠ i) (hjk : j < k) :
+    X.δ (k.pred (Fin.ne_zero_of_lt hjk)) (yonedaEquiv (horn.ι i j hj ≫ φ)) =
+      X.δ (j.castPred (Fin.ne_last_of_lt hjk)) (yonedaEquiv (horn.ι i k hk ≫ φ)) := by
+  have := (horn.IsCompatible.of_hom φ) j k hj hk hjk
+  apply yonedaEquiv.symm.injective
+  rw [← stdSimplex.δ_comp_yonedaEquiv_symm, ← stdSimplex.δ_comp_yonedaEquiv_symm,
+    Equiv.symm_apply_apply, Equiv.symm_apply_apply]
+  exact this
+
+/-- Gluing a simplex to a horn from its faces (any dimension). -/
+lemma horn_eq_of_faces {n : ℕ} {i : Fin (n + 2)} (φ : (Λ[n + 1, i] : SSet.{u}) ⟶ X)
+    (s : X _⦋n + 1⦌) (hs : ∀ j (hj : j ≠ i), X.δ j s = yonedaEquiv (horn.ι i j hj ≫ φ)) :
+    φ = Λ[n + 1, i].ι ≫ yonedaEquiv.symm s := by
+  apply horn.hom_ext'
+  intro j hj
+  rw [horn.ι_ι_assoc, stdSimplex.δ_comp_yonedaEquiv_symm, hs j hj, Equiv.symm_apply_apply]
+
+/-- Edges of a face of a horn of the core are invertible. -/
+lemma isInvEdge_horn_face {n : ℕ} {i : Fin (n + 2)}
+    (σ₀ : (Λ[n + 1, i] : SSet.{u}) ⟶ (core X : SSet.{u}))
+    (j : Fin (n + 2)) (hj : j ≠ i) (g : ⦋1⦌ ⟶ ⦋n⦌) :
+    IsInvEdge (X.map g.op (yonedaEquiv (horn.ι i j hj ≫ σ₀ ≫ (core X).ι))) := by
+  rw [← Category.assoc, yonedaEquiv_comp]
+  exact (yonedaEquiv (horn.ι i j hj ≫ σ₀)).2 g
+
+variable [X.Quasicategory]
+
+/-- **Joyal's special outer horn `Λ[3, 0]`** (horn form): a horn `Λ[3, 0] ⟶ X` whose edge
+`0 → 1` is invertible extends to `Δ[3]`. -/
+theorem joyal_hornFilling_three_zero (σ₀ : (Λ[3, 0] : SSet.{u}) ⟶ X)
+    (hf : IsInvEdge (X.δ 2 (yonedaEquiv (horn.ι 0 3 (by decide) ≫ σ₀)))) :
+    ∃ σ : Δ[3] ⟶ X, σ₀ = Λ[3, 0].ι ≫ σ := by
+  have hc := horn_faces_compat σ₀
+  obtain ⟨w, h1, h2, h3⟩ := joyal3_left (hc 1 2 (by decide) (by decide) (by decide))
+    (hc 1 3 (by decide) (by decide) (by decide)) (hc 2 3 (by decide) (by decide) (by decide)) hf
+  refine ⟨yonedaEquiv.symm w, horn_eq_of_faces σ₀ w fun j hj => ?_⟩
+  fin_cases j
+  · exact absurd rfl hj
+  · exact h1
+  · exact h2
+  · exact h3
+
+/-- **Joyal's special outer horn `Λ[3, 3]`** (horn form): a horn `Λ[3, 3] ⟶ X` whose edge
+`2 → 3` is invertible extends to `Δ[3]`. -/
+theorem joyal_hornFilling_three_three (σ₀ : (Λ[3, 3] : SSet.{u}) ⟶ X)
+    (hh : IsInvEdge (X.δ 0 (yonedaEquiv (horn.ι 3 0 (by decide) ≫ σ₀)))) :
+    ∃ σ : Δ[3] ⟶ X, σ₀ = Λ[3, 3].ι ≫ σ := by
+  have hc := horn_faces_compat σ₀
+  obtain ⟨w, h0, h1, h2⟩ := joyal3_right (hc 0 1 (by decide) (by decide) (by decide))
+    (hc 0 2 (by decide) (by decide) (by decide)) (hc 1 2 (by decide) (by decide) (by decide)) hh
+  refine ⟨yonedaEquiv.symm w, horn_eq_of_faces σ₀ w fun j hj => ?_⟩
+  fin_cases j
+  · exact h0
+  · exact h1
+  · exact h2
+  · exact absurd rfl hj
+
+/-- **The dimension-`3` part of the residual holds**: outer horns `Λ[3, 0]`, `Λ[3, 3]` of the
+core extend in `X`. -/
+theorem core_outerHornFilling_three {i : Fin 4} (hi : i = 0 ∨ i = Fin.last 3)
+    (σ₀ : (Λ[3, i] : SSet.{u}) ⟶ (core X : SSet.{u})) :
+    ∃ τ : Δ[3] ⟶ X, Λ[3, i].ι ≫ τ = σ₀ ≫ (core X).ι := by
+  rcases hi with rfl | rfl
+  · obtain ⟨σ, hσ⟩ := joyal_hornFilling_three_zero (σ₀ ≫ (core X).ι)
+      (isInvEdge_horn_face σ₀ 3 (by decide) (SimplexCategory.δ 2))
+    exact ⟨σ, hσ.symm⟩
+  · obtain ⟨σ, hσ⟩ := joyal_hornFilling_three_three (σ₀ ≫ (core X).ι)
+      (isInvEdge_horn_face σ₀ 0 (by decide) (SimplexCategory.δ 0))
+    exact ⟨σ, hσ.symm⟩
+
+/-- **The remaining residual**: special outer horns of dimension `≥ 4` with values in the core
+extend in `X`. Not proved here. -/
+def CoreOuterHornsFillFour (X : SSet.{u}) : Prop :=
+  ∀ (n : ℕ) (i : Fin (n + 5)), (i = 0 ∨ i = Fin.last (n + 4)) →
+    ∀ σ₀ : (Λ[n + 4, i] : SSet.{u}) ⟶ (core X : SSet.{u}),
+      ∃ τ : Δ[n + 4] ⟶ X, Λ[n + 4, i].ι ≫ τ = σ₀ ≫ (core X).ι
+
+/-- Dimension `3` of `CoreOuterHornsFill` is proved, so the residual is exactly the part of
+dimension `≥ 4`. -/
+theorem coreOuterHornsFill_iff_four : CoreOuterHornsFill X ↔ CoreOuterHornsFillFour X := by
+  constructor
+  · intro h n i hi σ₀
+    exact h (n + 1) i hi σ₀
+  · intro h n i hi σ₀
+    cases n with
+    | zero => exact core_outerHornFilling_three hi σ₀
+    | succ n => exact h n i hi σ₀
+
+/-- **Reduction of Joyal's theorem to outer horns of dimension `≥ 4`.** For a quasicategory `X`,
+the core is a Kan complex iff its special outer horns of dimension `≥ 4` extend in `X`. -/
+theorem kanComplex_core_iff_four : KanComplex (core X : SSet.{u}) ↔ CoreOuterHornsFillFour X :=
+  kanComplex_core_iff.trans coreOuterHornsFill_iff_four
+
+end Joyal3Horns
 
 /-! ### Two-dimensional consequences of the hypothesis -/
 

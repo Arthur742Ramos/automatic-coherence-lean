@@ -1405,3 +1405,29 @@ Every exported result below must depend only on `propext`, `Quot.sound` and
 #print axioms NaturalCoherence.BasedSphereExamples.tet_not_relStruct₀
 #print axioms NaturalCoherence.BasedSphereExamples.tet_no_filler
 #print axioms NaturalCoherence.BasedSphereExamples.tri_K
+
+-- Joyal's special outer horns in dimension 3; residual from dimension 4 (QuasiCoreKan; STATUS section 44)
+#print axioms NaturalCoherence.QuasiCore.δδ_apply
+#print axioms NaturalCoherence.QuasiCore.δσ_le_apply
+#print axioms NaturalCoherence.QuasiCore.δσ_gt_apply
+#print axioms NaturalCoherence.QuasiCore.δσ_self_apply
+#print axioms NaturalCoherence.QuasiCore.δσ_succ_apply
+#print axioms NaturalCoherence.QuasiCore.exists_fill_inner
+#print axioms NaturalCoherence.QuasiCore.innerFill31
+#print axioms NaturalCoherence.QuasiCore.innerFill32
+#print axioms NaturalCoherence.QuasiCore.innerFill42
+#print axioms NaturalCoherence.QuasiCore.innerFill43
+#print axioms NaturalCoherence.QuasiCore.innerFill41
+#print axioms NaturalCoherence.QuasiCore.joyal3_special
+#print axioms NaturalCoherence.QuasiCore.joyal3_left
+#print axioms NaturalCoherence.QuasiCore.joyal3_special'
+#print axioms NaturalCoherence.QuasiCore.joyal3_right
+#print axioms NaturalCoherence.QuasiCore.horn_faces_compat
+#print axioms NaturalCoherence.QuasiCore.horn_eq_of_faces
+#print axioms NaturalCoherence.QuasiCore.isInvEdge_horn_face
+#print axioms NaturalCoherence.QuasiCore.joyal_hornFilling_three_zero
+#print axioms NaturalCoherence.QuasiCore.joyal_hornFilling_three_three
+#print axioms NaturalCoherence.QuasiCore.core_outerHornFilling_three
+#print axioms NaturalCoherence.QuasiCore.CoreOuterHornsFillFour
+#print axioms NaturalCoherence.QuasiCore.coreOuterHornsFill_iff_four
+#print axioms NaturalCoherence.QuasiCore.kanComplex_core_iff_four
