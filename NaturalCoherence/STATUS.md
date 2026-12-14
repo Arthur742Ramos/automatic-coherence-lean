@@ -2089,7 +2089,7 @@ section 20, which lives in `N(G) × K(A, 2)` (see section 37).
 
 **Not done.** No group structure on `HomotopyClasses` (so the bijection is of pointed sets, not a
 group isomorphism); no `π₃ (S³)` statement or `S³` degree; no actual-`S²` unitors or unitor
-degrees.
+degrees (unitors at the degenerate loop: section 42).
 
 Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
 (`Tests.lean` section `SphereTwoPiTests` with `#guard_msgs` axiom checks). 87 new audit entries
@@ -2164,6 +2164,78 @@ checks) and `lake env lean NaturalCoherence/Audit.lean`: 57 new audit entries (a
 each depending on at most `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`,
 axiom or `native_decide`. Toolchain and Mathlib pin unchanged.
 
+### 42. The actual chosen unitors of `Sing S²` at the degenerate loop; a Hopf boundary equation for `3`-simplices (`SphereUnitors.lean`)
+
+Built on `a22d8ee` (public `main`, after section 41). Namespace `NaturalCoherence.SphereUnitors`.
+Everything is about the actual singular complex `Sing S² = TopCat.toSSet.obj (SphT 1)` and the
+classes of section 40 (`pi2EquivS`, normalised so that `[sigma 1] ↦ 1`, and the raw Hopf degree
+`deg`). No algebraic model stands in for `S²`; the Kan core and the package files are untouched.
+
+**Boundary equation** (`deg_alternating`). For every frame `b` and every singular `3`-simplex
+`T : Δ[3] ⟶ Sing S²` whose four faces are pointed `2`-simplices `f 0, …, f 3` at `b 0`:
+`deg (f 0) - deg (f 1) + deg (f 2) - deg (f 3) = 0`. Proof: lift `T` through the Hopf map on all
+of `Δ³` (`HopfBundle.exists_lift`, straight-line contraction `ctr3C` to the vertex `0`); the
+restriction to face `i` lifts `f i`, so `deg (f i) · 2π` is the sum of the three edge angles of
+that face (`angle_loopC`); each of the six edges of `Δ³` occurs in two faces, in the same direction
+(`angle_edge_eq`) or reversed (`angle_edge_eq_neg`, from `angle_reverse`), and the alternating sum
+cancels. No group law is used. Corollaries at the south pole: `deg_alternating_at` (every frame
+`b` with `base b = south`) and `class_alternating` (in the normalised coordinate `pi2EquivS`).
+
+**The chosen Kan structure** (`chosenS2`). `overrideKan (ChosenKan.ofKanComplex (Sing S²)) hornEE
+sigMap`: the classical fillers, except that the degenerate `(2, 1)`-horn `(e, e)` at the south
+pole (`e` the degenerate edge, `hornEE = Λ[2, 1].ι ≫ (sigma 1).map`) is filled by the quotient
+triangle `σ = sigma 1` (`chosenS2_fill_hornEE`); every other horn keeps its classical filler
+(`chosenS2_fill_of_ne`). `NS := chosenS2.toNKan` runs the native recipes.
+- **Horn selection, checked rather than assumed** (`compHorn_desc`): the native composition horn
+  `compHorn e e`, glued into a Mathlib horn by `hornFamily_isCompatible … |>.desc`, is exactly
+  `hornEE`. Hence `compSimplex_e : NS.compSimplex e e = σ` and **`compPath_e : e ⋆ e = e`**.
+
+**The two actual chosen unitors** `lam := NS.leftUnitorPath2 e`, `rho := NS.rightUnitorPath2 e`
+(both `Path2 (e ⋆ e) e`), read as pointed simplices (`cellPt`) with
+`label α := pi2EquivS [cellPt α]`.
+- The unitor tetrahedra have faces `(s₁e, λ, s₀e, σ)` (left) and `(s₁e, ρ, s₁e, σ)` (right), the
+  last face being the chosen triangle `σ`. By the boundary equation:
+  **`label_lam : label lam = -1`**, **`label_rho : label rho = -1`**, and **`unitors_class`**: the
+  two classes are equal, equal to `pi2EquivS.symm (-1)`, and not the base point.
+- **Frame-free form** (`deg_unitors_eq_neg`): for **every** frame `b` with `b 0 = south`,
+  `deg λ = -deg σ` and `deg ρ = -deg σ` (raw Hopf degrees; for `bS`, where `deg σ = -1`, both are
+  `+1`, see the tests). This does not depend on the normalisation of `pi2EquivS`.
+- The argument only uses the faces of the `3`-horns, not which filler was chosen for them, so the
+  labels do not depend on the classical choices in dimension `3`.
+- **No exact `Path3` to the identity.** `idCell` is the degenerate `2`-cell `s₁ e` as a
+  `Path2 (e ⋆ e) e` (`label_idCell = 0`). `label_eq_of_path3`: a native `Path3 α β` forces
+  `label α = label β`. Hence **`not_path3_lam`**, **`not_path3_rho`**: there is no
+  `Path3 λ idCell`, `Path3 idCell λ`, `Path3 ρ idCell` or `Path3 idCell ρ`.
+
+**Independent checks.**
+- `label_lam_eq_label_rho`: the equality of the two labels also follows from the core recipe
+  `reflUnitorsPath3` (a native `Path3 λ_e ⇛ ρ_e`) and the boundary equation, without computing
+  either label.
+- `no_simplex_sigma_const`: no `3`-simplex has faces `(σ, c, c, c)`; this re-derives the `S²`
+  obstruction of sections 34/36 from the Hopf winding sum alone.
+- Tests: raw degree `+1` of `λ` for `bS`, horn selection, `e ⋆ e = e`, the classical filler of a
+  `Λ[2, 0]`-horn is unchanged.
+
+**Conventions.** Faces follow the repository's native convention (`Path2`: `d₀` the degenerate
+edge at the target, `d₁` the target path, `d₂` the source path; `Path3`: `d₁` target, `d₂` source).
+"Label `-1`" means the coordinate `-1` of the pointed-set bijection `pi2EquivS` normalised by
+`[σ] ↦ 1`; `HomotopyClasses` still carries no group law, so it is not stated as an inverse.
+
+**Not done (exact gaps).**
+- Unitors at a non-degenerate loop `p`: their tetrahedra contain the classical (choice) triangle
+  `compTriangle (reflPath a) p`, whose class is not computed; only the degenerate loop is treated.
+- Associator, triangle and pentagon cells of `chosenS2` at `e`: not computed (the boundary
+  equation applies, but the classical fillers of the other `2`-horns that enter `assocTriangle`
+  and the whiskerings are not identified).
+- Correspondence with the manuscript's face orientation: the manuscript is private and not
+  consulted; the repository convention above is the one formalised.
+- A group law on `HomotopyClasses`, and `π₃ (S³)`: unchanged (sections 36, 40).
+
+Verification: `lake build NaturalCoherence`, the default `lake build`, and the four check files
+(`Tests.lean` section `SphereUnitorsTests` with `#guard_msgs` axiom checks). 52 new audit entries
+(after section 41); each depends on at most `propext`, `Classical.choice` and `Quot.sound`. No
+`sorry`, no new axioms, no `native_decide`. Toolchain and Mathlib pin unchanged.
+
 ## What remains
 
 - (Non-contractibility of `S²` and `S³`: done in section 36.)
@@ -2172,7 +2244,9 @@ axiom or `native_decide`. Toolchain and Mathlib pin unchanged.
 - (A bijection of pointed sets between the `2`-classes of `Sing S²` and `ℤ`, and the frame-`bS`
   raw degree `-1` of the quotient triangle (normalised coordinate `+1`): done in section 40; no
   group law.)
-- **Numerical degrees of the unitors and of `S³` tetrahedra**: open (section 37 lists the bridges).
+- **Numerical degrees of the unitors and of `S³` tetrahedra**: the actual chosen unitors of
+  `Sing S²` at the degenerate loop (with `fill (e, e) = σ`) have normalised label `-1` (section 42);
+  unitors at non-degenerate loops and `S³` tetrahedra remain open (section 37 lists the bridges).
 - **Kan-ness of the core of a quasicategory (Joyal)**: open. Section 41 reduces it to
   `CoreOuterHornsFill` (special outer horns of dimension `≥ 3`), proved only for nerves of
   preorders.
